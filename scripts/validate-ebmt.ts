@@ -57,6 +57,7 @@ function main(): void {
   let translated = 0
   let orphans = 0
   let tablesWithoutGrid = 0
+  let gridsUntranslated = 0
   const chaptersStarted: number[] = []
   const progress: Record<string, { blocks: number; translated: number }> = {}
 
@@ -64,7 +65,7 @@ function main(): void {
     const chapter = read(file) as {
       number: number
       title_en: string
-      blocks: { id: string; type: string; en: string; rows_en?: string[][] }[]
+      blocks: { id: string; type: string; num?: string; en: string; rows_en?: string[][] }[]
       references: string[]
     }
     const ids = new Set(chapter.blocks.map((b) => b.id))
@@ -103,6 +104,20 @@ function main(): void {
     for (const id of Object.keys(uk.rows ?? {}))
       if (!ids.has(id))
         problems.push({ file: ukName, message: `translated table ${id} has no English block` })
+
+    // A grid is translated apart from its caption: `rows` is keyed by the same
+    // block id but written by hand row by row. A table whose caption is
+    // translated therefore counts as a translated block while its grid is
+    // still English — and the reader sees English cells under a Ukrainian
+    // caption. The block count cannot show that, so it is counted here.
+    for (const block of chapter.blocks) {
+      if (block.type !== 'table' || !block.rows_en) continue
+      if ((uk.rows ?? {})[block.id]) continue
+      gridsUntranslated++
+      notes.push(
+        `${ukName}: table ${block.num ?? block.id} has an English grid but no Ukrainian one`,
+      )
+    }
   }
 
   // The front-matter translation keys chapters by number and parts by numeral.
@@ -131,7 +146,8 @@ function main(): void {
   console.log(
     `${chapterFiles.length} chapters, ${blocks} blocks, ${translated} translated ` +
       `(${blocks ? Math.round((translated / blocks) * 100) : 0}%), ` +
-      `${chaptersStarted.length} chapters started, ${tablesWithoutGrid} tables without a grid`,
+      `${chaptersStarted.length} chapters started, ${tablesWithoutGrid} tables without a grid, ` +
+      `${gridsUntranslated} grids untranslated`,
   )
   if (notes.length) {
     console.log(`\n${notes.length} note(s):`)

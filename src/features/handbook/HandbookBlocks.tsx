@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { HandbookBlock, HandbookTranslation } from './handbook'
+import { continuesTable, mergeGrids } from './handbook-tables'
 import type { HandbookView } from './handbook-view'
 import classes from './HandbookBlocks.module.css'
 
@@ -22,7 +23,9 @@ interface Props {
  * when the language changes.
  */
 export function HandbookBlocks({ blocks, translation, view, hits }: Props) {
-  const groups = groupBlocks(blocks)
+  // Stitching the pages of one table together depends on which language is on
+  // screen, so the grouping is not a property of the blocks alone.
+  const groups = groupBlocks(blocks, (block) => ownGrid(block, translation, view))
   return (
     <>
       {groups.map((group, i) =>
@@ -36,6 +39,10 @@ export function HandbookBlocks({ blocks, translation, view, hits }: Props) {
               </List.Item>
             ))}
           </List>
+        ) : group.kind === 'table' ? (
+          <Anchored key={group.parts[0]?.id ?? i} block={group.parts} hits={hits}>
+            <TableBlock parts={group.parts} translation={translation} view={view} />
+          </Anchored>
         ) : (
           <Anchored key={group.block.id} block={group.block} hits={hits}>
             <OneBlock block={group.block} translation={translation} view={view} />
@@ -46,35 +53,74 @@ export function HandbookBlocks({ blocks, translation, view, hits }: Props) {
   )
 }
 
-type Group = { kind: 'list'; blocks: HandbookBlock[] } | { kind: 'single'; block: HandbookBlock }
+type Group =
+  | { kind: 'list'; blocks: HandbookBlock[] }
+  | { kind: 'table'; parts: HandbookBlock[] }
+  | { kind: 'single'; block: HandbookBlock }
 
-/** Consecutive list items are one list, so the bullets line up as in the book. */
-function groupBlocks(blocks: HandbookBlock[]): Group[] {
+/**
+ * Consecutive list items are one list, so the bullets line up as in the book,
+ * and the pages of one table are one table — but only while they follow each
+ * other. Where the book put text between two pages of a table, that text keeps
+ * its place: putting the table back together would move prose, and the reading
+ * order of the page is what the extraction works to preserve.
+ */
+function groupBlocks(
+  blocks: HandbookBlock[],
+  gridOf: (block: HandbookBlock) => string[][] | undefined,
+): Group[] {
   const out: Group[] = []
   for (const block of blocks) {
     const last = out[out.length - 1]
     if (block.type === 'li' && last?.kind === 'list') last.blocks.push(block)
     else if (block.type === 'li') out.push({ kind: 'list', blocks: [block] })
+    else if (
+      block.type === 'table' &&
+      last?.kind === 'table' &&
+      continuesTable(block, last.parts, gridOf)
+    )
+      last.parts.push(block)
+    else if (block.type === 'table') out.push({ kind: 'table', parts: [block] })
     else out.push({ kind: 'single', block })
   }
   return out
 }
 
+/** The grid written in the language on screen — no falling back to the other. */
+function ownGrid(
+  block: HandbookBlock,
+  translation: HandbookTranslation,
+  view: HandbookView,
+): string[][] | undefined {
+  return view === 'en' ? block.rows_en : translation.rows[block.id]
+}
+
+/**
+ * One block's place on the page. A stitched table is given every part's id, so
+ * a search hit, a link and the reader's place still find the page of the book
+ * they were looking for — it is now one card.
+ */
 function Anchored({
   block,
   hits,
   children,
 }: {
-  block: HandbookBlock
+  block: HandbookBlock | HandbookBlock[]
   hits?: Set<string>
   children: ReactNode
 }) {
+  const parts = Array.isArray(block) ? block : [block]
+  const first = parts[0]
+  if (!first) return null
   return (
     <Box
-      data-block-id={block.id}
-      id={`b-${block.id}`}
-      className={`${classes.block} ${hits?.has(block.id) ? classes.hit : ''}`}
+      data-block-id={first.id}
+      id={`b-${first.id}`}
+      className={`${classes.block} ${parts.some((p) => hits?.has(p.id)) ? classes.hit : ''}`}
     >
+      {parts.slice(1).map((part) => (
+        <Box key={part.id} data-block-id={part.id} id={`b-${part.id}`} />
+      ))}
       {children}
     </Box>
   )
@@ -103,9 +149,6 @@ function OneBlock({
     )
   }
 
-  if (block.type === 'table')
-    return <TableBlock block={block} translation={translation} view={view} />
-
   if (block.type === 'figure')
     return (
       <Card withBorder padding="xs" mb="sm" bg="var(--mantine-color-body)">
@@ -128,17 +171,23 @@ function OneBlock({
 }
 
 function TableBlock({
-  block,
+  parts,
   translation,
   view,
 }: {
-  block: HandbookBlock
+  parts: HandbookBlock[]
   translation: HandbookTranslation
   view: HandbookView
 }) {
   const { t } = useTranslation()
+  const block = parts[0]
+  if (!block) return null
   const ukRows = translation.rows[block.id]
-  const rows = view === 'en' ? block.rows_en : (ukRows ?? block.rows_en)
+  const grids = parts.map((part) =>
+    view === 'en' ? part.rows_en : (translation.rows[part.id] ?? part.rows_en),
+  )
+  const present = grids.filter((grid): grid is string[][] => grid !== undefined)
+  const rows = present.length === parts.length ? mergeGrids(present) : undefined
   const header = rows?.[0]
   const body = rows?.slice(1) ?? []
   // Where the geometry of the PDF gave no grid, the table's own text is all
