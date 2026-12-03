@@ -80,6 +80,11 @@
    "en": "Second-Line Treatment Before Auto-HCT"
   },
   {
+   "id": "f176ffc0e1",
+   "type": "p",
+   "en": "The principles of management of relapse or refractory cHL are shown in Table 89.1 (von Tresckow and Moskowitz 2016). All chemotherapy- based salvage regimens are associated with haematologic toxicity. Infection and neutropenic fever are reported in 10–24% of cases. Nephrotoxicity, hepatotoxicity, mucositis and gastrointestinal toxicity are observed in <10%. Haematopoietic stem cell mobilization appears adequate with all regimens. Efficacy of different salvage options is shown in Table 89.2."
+  },
+  {
    "id": "54ac84fc7c",
    "type": "table",
    "num": "89.1",
@@ -103,9 +108,105 @@
    ]
   },
   {
-   "id": "f176ffc0e1",
-   "type": "p",
-   "en": "The principles of management of relapse or refractory cHL are shown in Table 89.1 (von Tresckow and Moskowitz 2016). All chemotherapy- based salvage regimens are associated with haematologic toxicity. Infection and neutropenic fever are reported in 10–24% of cases. Nephrotoxicity, hepatotoxicity, mucositis and gastrointestinal toxicity are observed in <10%. Haematopoietic stem cell mobilization appears adequate with all regimens. Efficacy of different salvage options is shown in Table 89.2."
+   "id": "6742eb4646",
+   "type": "table",
+   "num": "89.2",
+   "en": "Table 89.2 Salvage regimens",
+   "columns": 2,
+   "rows_en": [
+    [
+     "Conventional chemotherapy",
+     ""
+    ],
+    [
+     "DHAP",
+     "ORR 89%, CR 21%"
+    ],
+    [
+     "ESHAP",
+     "ORR 67%, CR 50%"
+    ],
+    [
+     "ICE",
+     "ORR 88%, CR 67%"
+    ],
+    [
+     "Gemcitabine-containing regimens",
+     "ORR 81%, CR 54% ORR 70%, CR 19%"
+    ],
+    [
+     "•IGEV",
+     "ORR 62%, CR 1%"
+    ],
+    [
+     "•GVD •GDP •BeGEV",
+     "ORR 83%, CR 73%"
+    ],
+    [
+     "No chemotherapy strategies",
+     ""
+    ],
+    [
+     "Brentuximab vedotin (BV)",
+     "Currently approved after failure of at least two prior multiagent chemotherapy regimens in patients who are not auto-HCT candidates. ORR 50%, CR 12%"
+    ],
+    [
+     "Pembrolizumab",
+     "Currently approved for the treatment of patients with refractory cHL or who have relapsed after three or more prior lines of therapy. ORR 69%, CR 22%"
+    ],
+    [
+     "New drugs in association with chemotherapy",
+     "a,b"
+    ],
+    [
+     "Sequential strategies",
+     ""
+    ],
+    [
+     "•BV followed by ICE",
+     "77%"
+    ],
+    [
+     "•Nivolumab followed by ICE",
+     "86%"
+    ],
+    [
+     "Combination strategies",
+     ""
+    ],
+    [
+     "•BV plus bendamustine",
+     "74% Table 89.3EBMT current indications for autologous"
+    ],
+    [
+     "•BV plus ESHAP",
+     "70% HCT in cHL (Snowden et al. 2022)"
+    ],
+    [
+     "•BV plus ICE",
+     "69% Disease statusRecommendations"
+    ],
+    [
+     "•BV plus DHAP",
+     "90%"
+    ],
+    [
+     "•BV plus nivolumab",
+     "62%First complete remissionGenerally not"
+    ],
+    [
+     "•Pembrolizumab plus GVD",
+     "95%recommended Level of evidence I"
+    ],
+    [
+     "•Pembrolizumab plus ICE",
+     "86%Sensitive relapse/no previous Standard of care auto HCTLevel of evidence I"
+    ],
+    [
+     "a These combinations are not currently approved for this indication b PET-negative response rate",
+     "Sensitive relapse/previous Clinical option auto HCTLevel of evidence III Refractory diseaseClinical option Level of evidence III"
+    ]
+   ]
   },
   {
    "id": "8d51141d36",
@@ -128,13 +229,6 @@
    "id": "04d8ab5b35",
    "type": "p",
    "en": "Haematopoietic stem cells from mobilized PB are the preferred stem cell source for auto-HCT."
-  },
-  {
-   "id": "a3f85be31b",
-   "type": "table",
-   "num": "89.2",
-   "en": "Table 89.2 Salvage regimens",
-   "raw_en": "Table 89.2 Salvage regimens Conventional chemotherapy DHAPORR 89%, CR 21% ESHAPORR 67%, CR 50% ICEORR 88%, CR 67% Gemcitabine-containing ORR 81%, CR 54% regimensORR 70%, CR 19% • IGEVORR 62%, CR 1% • GVDORR 83%, CR 73% • GDP • BeGEV No chemotherapy strategies Brentuximab vedotin Currently approved after (BV)failure of at least two prior multiagent chemotherapy regimens in patients who are not auto-HCT candidates. ORR 50%, CR 12% PembrolizumabCurrently approved for the treatment of patients with refractory cHL or who have relapsed after three or more prior lines of therapy. ORR 69%, CR 22% a,b New drugs in association with chemotherapy Sequential strategies • BV followed by ICE77% • Nivolumab followed 86% by ICE Combination strategies • BV plus 74% bendamustine Table 89.3 EBMT current indications for autologous • BV plus ESHAP70% HCT in cHL (Snowden et al. 2022) • BV plus ICE69% Disease statusRecommendations • BV plus DHAP90% • BV plus nivolumab62%First complete remissionGenerally not • Pembrolizumab plus 95%recommended GVDLevel of evidence I • Pembrolizumab plus 86%Sensitive relapse/no previous Standard of care ICEauto HCTLevel of evidence I aSensitive relapse/previous Clinical option These combinations are not currently approved for this auto HCTLevel of evidence III indication bRefractory diseaseClinical option PET-negative response rate Level of evidence III"
   },
   {
    "id": "27f32e3109",
@@ -162,6 +256,11 @@
    "type": "h3",
    "num": "89.7.3",
    "en": "Results of Auto-HCT"
+  },
+  {
+   "id": "e8b3c04fa4",
+   "type": "aside",
+   "en": "OS at Disease status NRM 5 years PFS at pre-auto-HCT(%)(%)5 years (%) Chemosensitive 0–187550 disease Primary refractory 0–1830–3615–38 disease"
   },
   {
    "id": "4d884139e4",
@@ -192,41 +291,9 @@
    "en": "Disease Relapse After Auto-HCT"
   },
   {
-   "id": "e8b3c04fa4",
-   "type": "aside",
-   "en": "OS at Disease status NRM 5 years PFS at pre-auto-HCT(%)(%)5 years (%) Chemosensitive 0–187550 disease Primary refractory 0–1830–3615–38 disease"
-  },
-  {
    "id": "ae08280396",
    "type": "p",
    "en": "Patients relapsing following auto-HCT used to have an overall poor prognosis. Early relapse, stage IV, bulky disease, poor performance status and age ≥50 years at auto-HCT failure have been identified as predictors of poor outcome (Jethava et al. 2017; Kallam and Armitage 2018; Lapo and Blum 2016). Recently, a large retrospective analysis from the EBMT that included 1781 adult patients with relapsed cHL after auto HCT over a period of 12 years, noted a significant improvement in the 4-year OS after relapse, which increased from 32% in patients who relapsed between 2006 and 2008 to 63% in those who relapsed between 2015 and 2017 (Bazarbachi et al. 2022). In this study, survival increased with the length of time between auto-HCT and relapse, whereas increasing age, poor performance status, bulky disease, extranodal disease and presence of B-symptoms at relapse were associated with a worse OS (Bazarbachi et al. 2022). Therapeutic options are very heterogeneous (Table 89.4) (Martínez et al. 2013; Hahn et al. 2013)."
-  },
-  {
-   "id": "fb33bf16a3",
-   "type": "h2",
-   "num": "89.10",
-   "en": "Allogeneic HCT"
-  },
-  {
-   "id": "15eda2579d",
-   "type": "p",
-   "en": "Allo-HCT is still considered a curative treatment strategy for patients with cHL who relapse or progress after auto-HCT (Peggs et al. 2008). Our knowledge on the curative capacity of allo-HCT relies on the results of several retrospective analyses, some of them registry-based, phase II prospective clinical trials (Sureda et al. 2012) that included low number of patients and retrospective analyses that in a donor-versus-no-donor strategy demonstrate that allo-HCT offers a significant benefit in terms of both PFS and OS. EBMT current indications for allo-HCT in cHL are shown in Table 89.5."
-  },
-  {
-   "id": "683cefda77",
-   "type": "h3",
-   "num": "89.10.1",
-   "en": "Stem Cell Source, Type of Donor and Conditioning Regimen"
-  },
-  {
-   "id": "82ca00c7eb",
-   "type": "p",
-   "en": "HSC from mobilized PB are the preferred stem cell source for allo-HCT. The use of haploidentical donors has increased the use of BM in some of the series. Later studies have demonstrated no significant differences in terms of GVHD incidence with the use of PB in this setting."
-  },
-  {
-   "id": "dbab6fe9ef",
-   "type": "p",
-   "en": "In recent years, there has been a significant increase in the use of haploidentical donors with the introduction of the PT-CY approach. The interesting results observed with this type of transplant have already decreased the use of MUD and MRD in the EBMT reporting centres (Gayoso et al. 2016). Retrospectively, registry-based studies from both EBMT and CIBMTR indicate that outcomes of PT-CY-based haplo-HCT are similar to those of MRD and MUD; cumulative incidence of GVHD seems to be lower with the haploidentical approach and translates into a better PFS-cGVHD in some of the series (Martínez et al. 2017)."
   },
   {
    "id": "8de4c43dab",
@@ -298,9 +365,81 @@
    ]
   },
   {
+   "id": "fb33bf16a3",
+   "type": "h2",
+   "num": "89.10",
+   "en": "Allogeneic HCT"
+  },
+  {
+   "id": "15eda2579d",
+   "type": "p",
+   "en": "Allo-HCT is still considered a curative treatment strategy for patients with cHL who relapse or progress after auto-HCT (Peggs et al. 2008). Our knowledge on the curative capacity of allo-HCT relies on the results of several retrospective analyses, some of them registry-based, phase II prospective clinical trials (Sureda et al. 2012) that included low number of patients and retrospective analyses that in a donor-versus-no-donor strategy demonstrate that allo-HCT offers a significant benefit in terms of both PFS and OS. EBMT current indications for allo-HCT in cHL are shown in Table 89.5."
+  },
+  {
+   "id": "683cefda77",
+   "type": "h3",
+   "num": "89.10.1",
+   "en": "Stem Cell Source, Type of Donor and Conditioning Regimen"
+  },
+  {
+   "id": "82ca00c7eb",
+   "type": "p",
+   "en": "HSC from mobilized PB are the preferred stem cell source for allo-HCT. The use of haploidentical donors has increased the use of BM in some of the series. Later studies have demonstrated no significant differences in terms of GVHD incidence with the use of PB in this setting."
+  },
+  {
+   "id": "dbab6fe9ef",
+   "type": "p",
+   "en": "In recent years, there has been a significant increase in the use of haploidentical donors with the introduction of the PT-CY approach. The interesting results observed with this type of transplant have already decreased the use of MUD and MRD in the EBMT reporting centres (Gayoso et al. 2016). Retrospectively, registry-based studies from both EBMT and CIBMTR indicate that outcomes of PT-CY-based haplo-HCT are similar to those of MRD and MUD; cumulative incidence of GVHD seems to be lower with the haploidentical approach and translates into a better PFS-cGVHD in some of the series (Martínez et al. 2017)."
+  },
+  {
    "id": "8baf64e922",
    "type": "p",
    "en": "More than 50% of the patients with HL treated with allo-HCT receive a RIC protocol. RIC regimens have demonstrated to significantly reduce NRM after transplantation but also to increase RI after transplant (Sureda et al. 2008). There are no formal prospective clinical trials demonstrating the superiority of a given conditioning protocol in front of the others. Retrospective analysis indicates that low-dose TBI-containing regimens are associated with a higher RI and lower survival than non-TBI-containing protocols. A more recent restrospective analysis from the EBMT registry showed that with modern transplant practices, the NRM associated with MAC for HL has strongly decreased, resulting in a trend towards better EFS compared with RIC transplants (Genadieva-Stavrik et al. 2016). Therefore, an MAC could be an option to be considered on a case-by-case basis."
+  },
+  {
+   "id": "ed1544400d",
+   "type": "table",
+   "num": "89.5",
+   "en": "Table 89.5 EBMT current indications for allogeneic HCT in cHL (Snowden et al. 2022)",
+   "columns": 4,
+   "rows_en": [
+    [
+     "Disease risk",
+     "MSD",
+     "MUD",
+     "Alternative donorsa"
+    ],
+    [
+     "First remission",
+     "GNR Level of evidence III",
+     "GNR Level of evidence III",
+     "GNR Level of evidence III"
+    ],
+    [
+     "Chemosensitive relapse, previous auto-HCT: no",
+     "Developmental Level of evidence III",
+     "Developmental Level of evidence III",
+     "GNR Level of evidence III"
+    ],
+    [
+     "Chemosensitive relapse, previous auto-HCT: yes",
+     "Standard Level of evidence II",
+     "Standard Level of evidence II",
+     "Standard Level of evidence II"
+    ],
+    [
+     "Refractory disease",
+     "Developmental Level of evidence II",
+     "Developmental Level of evidence II",
+     "Developmental Level of evidence III"
+    ],
+    [
+     "a MMUD, haploidentical donors, CB.",
+     "GNR generally not recommended",
+     "",
+     ""
+    ]
+   ]
   },
   {
    "id": "5f422aa04b-2",
@@ -346,77 +485,20 @@
    "en": "Results of Allo-HCT"
   },
   {
+   "id": "f7111397ea",
+   "type": "aside",
+   "en": "OS at PFS at Disease status NRM 3 years 3 years pre-allo-HCT(%)(%)(%) Chemosensitive 15–2060–7040–50 disease Chemorefractory 20–3040–5020–30 disease"
+  },
+  {
    "id": "db087f9e18",
    "type": "h3",
    "num": "89.10.5",
    "en": "Disease Relapse After Allo-HCT"
   },
   {
-   "id": "580c28090c",
-   "type": "table",
-   "num": "89.5",
-   "en": "Table 89.5 EBMT current indications for allogeneic HCT in cHL (Snowden et al. 2022)",
-   "columns": 5,
-   "rows_en": [
-    [
-     "Disease risk",
-     "MSD",
-     "MUD",
-     "Alternative donors",
-     "a"
-    ],
-    [
-     "First remission",
-     "GNR Level of evidence III",
-     "GNR Level of evidence III",
-     "GNR Level of evidence III",
-     ""
-    ],
-    [
-     "Chemosensitive relapse, previous auto-HCT: no",
-     "Developmental Level of evidence III",
-     "Developmental Level of evidence III",
-     "GNR Level of evidence III",
-     ""
-    ],
-    [
-     "Chemosensitive relapse, previous auto-HCT: yes",
-     "Standard Level of evidence II",
-     "Standard Level of evidence II",
-     "Standard Level of evidence II",
-     ""
-    ],
-    [
-     "Refractory disease",
-     "Developmental Level of evidence II",
-     "Developmental Level of evidence II",
-     "Developmental Level of evidence III",
-     ""
-    ],
-    [
-     "a MMUD, haploidentical donors, CB.",
-     "GNR generally not recommended",
-     "",
-     "",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "f7111397ea",
-   "type": "aside",
-   "en": "OS at PFS at Disease status NRM 3 years 3 years pre-allo-HCT(%)(%)(%) Chemosensitive 15–2060–7040–50 disease Chemorefractory 20–3040–5020–30 disease"
-  },
-  {
    "id": "0961f21e25",
    "type": "p",
    "en": "Disease relapse carries out a dim prognosis. Therapeutic options are variable and heterogeneous (Table 89.6), and in some cases, palliative care is the only feasible one."
-  },
-  {
-   "id": "c61697b186",
-   "type": "h2",
-   "num": "89.11",
-   "en": "Therapeutic Algorithm Recommended by the Authors (Modified from Yethava et al.)"
   },
   {
    "id": "d089d84e5a",
@@ -462,6 +544,12 @@
    "id": "8c76b9efbf",
    "type": "aside",
    "en": "PCT prospective clinical trials. ¹In young and fit patients acceptable after a careful balance of adverse prognostic with responding disease and an adequate donor available. factors of the patient/transplant-related comorbidities/ Grey arrows. Both options can eventually be considered careful discussion with the patient"
+  },
+  {
+   "id": "c61697b186",
+   "type": "h2",
+   "num": "89.11",
+   "en": "Therapeutic Algorithm Recommended by the Authors (Modified from Yethava et al.)"
   },
   {
    "id": "3041b9ed69",

@@ -68,22 +68,6 @@
    "en": "Classical studies showed a close relationship between the degree of HLA mismatch and the incidence of GF, but it is difficult to draw conclusions because most of them used a limited HLA matching, including only low-resolution A, B, and DR locus (Anasetti et al. 1989; Petersdorf et al. 2001). More recent studies, using high-resolution techniques for HLA typing and including 10–12 loci (A, B, C, DR, DQ, and DP), did not find differences in GF rates between no HLA antigen mismatch and a single HLA mismatch in both conventional MAC (Lee et al. 2007) and RIC (Passweg et al. 2011)."
   },
   {
-   "id": "efa8f21f07",
-   "type": "p",
-   "en": "URD transplant was associated with a higher risk of GF (HR 1.38, p < 0.001 compared to HLA identical sibling) that was even higher when there were two or more mismatches (HR 1.79, p < 0.001) (Olsson et al. 2015)."
-  },
-  {
-   "id": "0f7b1896ab",
-   "type": "p",
-   "en": "In the haploidentical setting, the incidence of GF is around 10%, which seems higher than the 3–5% currently reported for MSD or URD HCT, although there are not well-designed comparative studies."
-  },
-  {
-   "id": "268db94706",
-   "type": "h3",
-   "num": "41.3.2",
-   "en": "Graft Source and Cellular Content"
-  },
-  {
    "id": "9c6d2fd1e5",
    "type": "table",
    "num": "41.1",
@@ -111,27 +95,32 @@
    ]
   },
   {
+   "id": "efa8f21f07",
+   "type": "p",
+   "en": "URD transplant was associated with a higher risk of GF (HR 1.38, p < 0.001 compared to HLA identical sibling) that was even higher when there were two or more mismatches (HR 1.79, p < 0.001) (Olsson et al. 2015)."
+  },
+  {
+   "id": "0f7b1896ab",
+   "type": "p",
+   "en": "In the haploidentical setting, the incidence of GF is around 10%, which seems higher than the 3–5% currently reported for MSD or URD HCT, although there are not well-designed comparative studies."
+  },
+  {
+   "id": "268db94706",
+   "type": "h3",
+   "num": "41.3.2",
+   "en": "Graft Source and Cellular Content"
+  },
+  {
    "id": "c202d82166",
    "type": "p",
    "en": "BM is consistently associated with delayed neutrophil and platelet engraftment across all types of transplants; the impact on GF depends on the donor type. GF incidence is not different for HLA MRD (Bensinger, 2012), but it is higher in the setting of URD (9% vs 3%, for BM and PB, respectively, p < 0.001) (Anasetti et al. 2012). There are no prospective randomized data either looking at MAC or RIC, but retrospective results from EBMT and CIBMTR suggested there were no differences in GF between BM and PB (less than 5% in all cases). In contrast, in a study evaluating donor characteristics, the use of BM was the only factor associated with GF after RIC (HR 2.3; p = 0.02) (Passweg et al. 2011)."
   },
   {
-   "id": "28fdf027a9",
-   "type": "p",
-   "en": "The minimum cellular content required is still a matter of debate. Table 41.2 depicts a conservative proposal based on the literature review."
-  },
-  {
-   "id": "c80972aaa7",
-   "type": "h3",
-   "num": "41.3.3",
-   "en": "Anti-HLA Antibodies"
-  },
-  {
-   "id": "6087edd19e",
+   "id": "e3998fc29d",
    "type": "table",
    "num": "41.2",
    "en": "Table 41.2 Minimum cell content recommendedTable 41.3 Considerations regarding the presence of",
-   "columns": 17,
+   "columns": 16,
    "rows_en": [
     [
      "Progenitors BM progenitors PB progenitors Cord blood TNC ing;",
@@ -143,8 +132,7 @@
      "Amount of cells TNC: 2 × 10 TNC: 3 × 10 Minimum: CD34 > 1 × 10 Optimum: CD34 > 2 × 10 Minimum: CD34 > 2 × 10 Optimum: CD34 > 4 × 10 Minimum: CD34 > 2 × 10 Optimum: CD34 4–8 × 10 TNC >2.5–3 × 10 CD 34 > 1 × 10",
      "6 /kg",
      "⁸/kg 8 /kg",
-     "6 6 6 6 6",
-     "/kg /kg /kg /kg /kg ⁵/kg",
+     "6 /kg 6 /kg 6 /kg 6 /kg 6 /kg ⁵/kg",
      "⁷/kg",
      "-",
      "anti-HLA antibodies Anti-HLA and DSA prevalence Detection methods",
@@ -153,7 +141,6 @@
      "Cell-based (direct test): donor viable lymphocytes and patient serum are needed. Complex and time-consuming technique. Low specificity and variable sensitivity (higher with flow cytometry assays than complement-based assays) Solid-phase immunoassays (virtual test): only require patient serum, and the technique is easy and fast. Sensitivity and specificity are intermediate/high depending on the type of assay. Modified techniques such as C4d or Cq1 assays allow to detect complement-fixing antibodies, which are at higher risk of inducing GF. These are the tests most commonly used nowadays; initial DSA testing and complement assay in case of positivity are recommended Although not well validated, the threshold of positivity for DSA can be considered >1000 and especially >5000 MFI, which is probably associated with the presence of complement-binding antibodies DSA study should be done during donor identification to select a donor and also within the month prior to transplant"
     ],
     [
-     "",
      "",
      "",
      "",
@@ -184,13 +171,23 @@
      "",
      "",
      "",
-     "",
      "DSA donor-specific antibodies; intensity; Ab antibodies; immunoglobulins",
      "",
      "",
      "MFI mean fluorescence IVIg intravenous"
     ]
    ]
+  },
+  {
+   "id": "28fdf027a9",
+   "type": "p",
+   "en": "The minimum cellular content required is still a matter of debate. Table 41.2 depicts a conservative proposal based on the literature review."
+  },
+  {
+   "id": "c80972aaa7",
+   "type": "h3",
+   "num": "41.3.3",
+   "en": "Anti-HLA Antibodies"
   },
   {
    "id": "abe59447ee",
@@ -350,21 +347,6 @@
    "en": "Results and recommendations for second allogeneic transplantation are detailed in Tables 41.4 and 41.5."
   },
   {
-   "id": "b489c5bf93",
-   "type": "li",
-   "en": "• Graft failure is an infrequent but often fatal complication of HCT."
-  },
-  {
-   "id": "375229985f",
-   "type": "li",
-   "en": "• Etiology is complex and usually multifactorial."
-  },
-  {
-   "id": "2920f18ab0",
-   "type": "li",
-   "en": "• Preventive measures and early identification of potential causes in order to try to revert them are the key aspects to treat it."
-  },
-  {
    "id": "e70f20c626",
    "type": "table",
    "num": "41.4",
@@ -521,6 +503,21 @@
      "–avoid ex vivo T-cell depletion, especially if with immune graft rejectionAnasetti C, Amos D, Beatty PG, et al. Effect of HLA com- –in cases of poor graft function, it patibility on engraftment of bone marrow transplants can be a good option as it reduces the in patients with leukemia or lymphoma. N Engl J Med. potential risk of GVHD1989;320:197–204. –ATG or alemtuzumab have been Anasetti C, Logan BR, Lee SJ, et al. Peripheral-blood used to foster IS and also to reduce stem cells versus bone marrow from unrelated donors. the GVHD riskN Engl J Med. 2012;367:1487–96. Bensinger WI. Allogeneic transplantation: periph- BM bone marrow; PB eral blood vs bone marrow. Curr Opin Oncol. 2012;24:191–6."
     ]
    ]
+  },
+  {
+   "id": "b489c5bf93",
+   "type": "li",
+   "en": "• Graft failure is an infrequent but often fatal complication of HCT."
+  },
+  {
+   "id": "375229985f",
+   "type": "li",
+   "en": "• Etiology is complex and usually multifactorial."
+  },
+  {
+   "id": "2920f18ab0",
+   "type": "li",
+   "en": "• Preventive measures and early identification of potential causes in order to try to revert them are the key aspects to treat it."
   }
  ],
  "references": [

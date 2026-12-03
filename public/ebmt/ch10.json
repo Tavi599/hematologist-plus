@@ -164,42 +164,99 @@
    "en": "Immune Monitoring of Virus- Specific T-Cell Responses"
   },
   {
-   "id": "2a7a513fac",
+   "id": "235749b5a8",
+   "type": "p",
+   "en": "Virus-specific immune responses are mainly assessed for cytomegalovirus (CMV) (Tassi et al. 2023; Krawczyk et al. 2018; Wagner-Drouet et al. 2021), human herpesvirus 6 (HHV6) (Noviello et al. 2023), adenovirus (AdV) (Cesaro and Porta 2022), Epstein–Barr virus (EBV), BK virus (Annaloro et al. 2020), and severe acute respiratory syndrome coronavirus 2 (SARS- CoV- 2) (Anon 2022). Different assays have been adopted to assess virus-specific T cells (Table 10.2): flow cytometry-based tests (e.g., intracellular cytokines, MHC multimer binding), interferon-γ (IFN-γ) enzyme-linked immunospot (ELISpot), QuantiFERON-CMV, other home-made tests (e.g., proliferation assays or different CMV-specific T-cell subsets). In a recent EBMT survey, only 13.8% centers have reported to perform at least one type of virus-specific immune monitoring, whereas 31% additional centers are planning to start to do so in the future (Greco et al. 2023; Cordonnier et al. 2021). The quantitative and functional assessment of virus-specific T-cell responses may be more relevant to patient’s risk stratification and clinical decision-making, thereby encouraging immune monitoring of patients. While still experimental and often limited to research studies, adoptive immunotherapy with virus-specific lymphocytes could benefit from more data on virus-specific IR to extend its applicability on a broader scale."
+  },
+  {
+   "id": "a5266f8993",
    "type": "table",
    "num": "10.2",
    "en": "Table 10.2 Example of platforms for virus-specific immunological monitoring (i.e., CMV)",
-   "columns": 16,
+   "columns": 6,
    "rows_en": [
     [
-     "Characteristics Sample Turnaround time Functional analysis Phenotypic characterization Differentiation CD8 HLA restriction Cost Advantages Limitations",
-     "⁺/CD4",
-     "⁺",
-     "IFN- Whole blood 24 h Yes No No (only CD8 Yes + Simple to perform and highly standardized (routine)",
-     "• Only measures CD8 cells • Sensiti • HLA-restricted",
+     "Characteristics",
+     "IFN-",
      "𝛾 QuantiFERON",
-     "ve to lymphopenia",
-     "⁺)",
-     "⁺",
-     "IFN- PBMCs 24–48 h Yes No Yes No ++ Highly sensitive",
-     "• Lack of standardization • Operator-dependent • Requires PBMC isolation (hardworking)",
+     "IFN-",
      "𝛾 ELISpot",
-     "Dextramer Whole blood 24 h No Yes No (only CD8 Yes ++ Increased detectable fluorescence intensity and improved avidity",
-     "• Only measures CD8 • HLA-restricted • Standardized kit",
-     "⁺)",
-     "⁺ cells"
+     "Dextramer"
     ],
     [
-     "PMBC",
-     "peripheral blood mononuclear cell",
+     "Sample",
+     "Whole blood",
      "",
+     "PBMCs",
      "",
+     "Whole blood"
+    ],
+    [
+     "Turnaround time",
+     "24 h",
      "",
+     "24–48 h",
      "",
+     "24 h"
+    ],
+    [
+     "Functional analysis",
+     "Yes",
      "",
+     "Yes",
      "",
+     "No"
+    ],
+    [
+     "Phenotypic characterization",
+     "No",
      "",
+     "No",
      "",
+     "Yes"
+    ],
+    [
+     "Differentiation CD8⁺/CD4⁺",
+     "No (only CD8",
+     "⁺)",
+     "Yes",
      "",
+     "No (only CD8⁺)"
+    ],
+    [
+     "HLA restriction",
+     "Yes",
+     "",
+     "No",
+     "",
+     "Yes"
+    ],
+    [
+     "Cost",
+     "+",
+     "",
+     "++",
+     "",
+     "++"
+    ],
+    [
+     "Advantages",
+     "Simple to perform and highly standardized (routine)",
+     "",
+     "Highly sensitive",
+     "",
+     "Increased detectable fluorescence intensity and improved avidity"
+    ],
+    [
+     "Limitations",
+     "• Only measures CD8 cells • Sensiti • HLA-restricted",
+     "⁺ ve to lymphopenia",
+     "• Lack of standardization • Operator-dependent • Requires PBMC isolation (hardworking)",
+     "",
+     "• Only measures CD8⁺ cells • HLA-restricted • Standardized kit"
+    ],
+    [
+     "PMBC peripheral blood mononuclear cell",
      "",
      "",
      "",
@@ -207,11 +264,6 @@
      ""
     ]
    ]
-  },
-  {
-   "id": "235749b5a8",
-   "type": "p",
-   "en": "Virus-specific immune responses are mainly assessed for cytomegalovirus (CMV) (Tassi et al. 2023; Krawczyk et al. 2018; Wagner-Drouet et al. 2021), human herpesvirus 6 (HHV6) (Noviello et al. 2023), adenovirus (AdV) (Cesaro and Porta 2022), Epstein–Barr virus (EBV), BK virus (Annaloro et al. 2020), and severe acute respiratory syndrome coronavirus 2 (SARS- CoV- 2) (Anon 2022). Different assays have been adopted to assess virus-specific T cells (Table 10.2): flow cytometry-based tests (e.g., intracellular cytokines, MHC multimer binding), interferon-γ (IFN-γ) enzyme-linked immunospot (ELISpot), QuantiFERON-CMV, other home-made tests (e.g., proliferation assays or different CMV-specific T-cell subsets). In a recent EBMT survey, only 13.8% centers have reported to perform at least one type of virus-specific immune monitoring, whereas 31% additional centers are planning to start to do so in the future (Greco et al. 2023; Cordonnier et al. 2021). The quantitative and functional assessment of virus-specific T-cell responses may be more relevant to patient’s risk stratification and clinical decision-making, thereby encouraging immune monitoring of patients. While still experimental and often limited to research studies, adoptive immunotherapy with virus-specific lymphocytes could benefit from more data on virus-specific IR to extend its applicability on a broader scale."
   },
   {
    "id": "0f63f1e9b9",
@@ -229,6 +281,11 @@
    "type": "h2",
    "num": "10.4",
    "en": "In Summary"
+  },
+  {
+   "id": "f74ae31f86",
+   "type": "p",
+   "en": "The failure or success of HCT is significantly impacted by the patient’s immune status. However, only a minority of HCT programs systematically consider individualized drug monitoring during conditioning, graft design, and immune monitoring as key for patient surveillance, in order to maximally control and capture essential details of the intervention HCT. Therefore, guidelines are needed to further harmonize the HCT procedure and standardized immune monitoring to allow for distillation of the key features for success and failure. First, careful recommendations for individualized drug dosing and graft compositions can be made based on available data sets. However, within the new cellular therapy registry of EBMT, it will be key to register additional details of drug dosages, graft compositions, and immune reconstitution, to capture clinical variations in programs, as well as defined immune reconstitutions. This will enable a retrospective increase in insight into daily clinical practice, and its impact on immune reconstitution, as well as clinical outcome. Moreover, clinical trials should adopt such consensus measurements. Nevertheless, the markers and phenotypes studied in one setting may not be considered relevant in another, supporting the definition of a set of general recommended protocols and a set of add-on trial-specific parameters (Table 10.3). A new survey is currently being prepared by the Cellular Therapy and Immunobiology Working Party (CTIWP) of EBMT and GoCART Coalition for both hematopoietic cell transplantation and CAR T therapies. A harmonization procedure to achieve a more balanced immune reconstitution might have a more profound impact on patient survival than any other novel maintenance therapy (Admiraal et al. 2017; Boelens et al. 2018) and allow for a better success rate for novel drugs tested as maintenance therapy."
   },
   {
    "id": "82b237fdd5",
@@ -328,11 +385,6 @@
      ""
     ]
    ]
-  },
-  {
-   "id": "f74ae31f86",
-   "type": "p",
-   "en": "The failure or success of HCT is significantly impacted by the patient’s immune status. However, only a minority of HCT programs systematically consider individualized drug monitoring during conditioning, graft design, and immune monitoring as key for patient surveillance, in order to maximally control and capture essential details of the intervention HCT. Therefore, guidelines are needed to further harmonize the HCT procedure and standardized immune monitoring to allow for distillation of the key features for success and failure. First, careful recommendations for individualized drug dosing and graft compositions can be made based on available data sets. However, within the new cellular therapy registry of EBMT, it will be key to register additional details of drug dosages, graft compositions, and immune reconstitution, to capture clinical variations in programs, as well as defined immune reconstitutions. This will enable a retrospective increase in insight into daily clinical practice, and its impact on immune reconstitution, as well as clinical outcome. Moreover, clinical trials should adopt such consensus measurements. Nevertheless, the markers and phenotypes studied in one setting may not be considered relevant in another, supporting the definition of a set of general recommended protocols and a set of add-on trial-specific parameters (Table 10.3). A new survey is currently being prepared by the Cellular Therapy and Immunobiology Working Party (CTIWP) of EBMT and GoCART Coalition for both hematopoietic cell transplantation and CAR T therapies. A harmonization procedure to achieve a more balanced immune reconstitution might have a more profound impact on patient survival than any other novel maintenance therapy (Admiraal et al. 2017; Boelens et al. 2018) and allow for a better success rate for novel drugs tested as maintenance therapy."
   },
   {
    "id": "65ea55c3d1",

@@ -25,15 +25,15 @@
    "en": "Secondary neoplasia (SN) after HCT includes any malignant disorder occurring after HCT, irrespectively, if related or not to transplantation. For an individual patient, a clear relationship between HCT and SN often cannot be demonstrated. Posttransplant lymphoproliferative disorders are discussed elsewhere (see Chap. 45)."
   },
   {
+   "id": "8aac5d1432",
+   "type": "aside",
+   "en": "Therapy-related myeloid Donor-derived malignancy (DDM) Second solid neoplasms (SSN) neoplasms (t-MN) (Pedersen- (Sala-Torra et al. 2006; Wiseman (Kolb et al. 1999; Rizzo et al. Bjergaard et al. 2000)2011; Engel et al. 2019)2009) Definitiont-MDS or t-AML after Hematologic neoplasms occurring Solid cancers of any site and exposition chemo- or radiation in grafted donor cellshistology occurring after HCT therapy OccurrenceMainly after auto-HCTAfter allo-HCT onlyAfter allo-HCT and auto-HCT Not excluded after allo-HCT (Yamasaki et al. 2017) AppearanceWithin the first 10 years VariableIncreasing incidental rate with mainlylonger follow-up PrognosisPoorPoorDepends mainly on the cancer type"
+  },
+  {
    "id": "4b65846562",
    "type": "h2",
    "num": "47.2",
    "en": "Types of Secondary Neoplasia After HCT"
-  },
-  {
-   "id": "8aac5d1432",
-   "type": "aside",
-   "en": "Therapy-related myeloid Donor-derived malignancy (DDM) Second solid neoplasms (SSN) neoplasms (t-MN) (Pedersen- (Sala-Torra et al. 2006; Wiseman (Kolb et al. 1999; Rizzo et al. Bjergaard et al. 2000)2011; Engel et al. 2019)2009) Definitiont-MDS or t-AML after Hematologic neoplasms occurring Solid cancers of any site and exposition chemo- or radiation in grafted donor cellshistology occurring after HCT therapy OccurrenceMainly after auto-HCTAfter allo-HCT onlyAfter allo-HCT and auto-HCT Not excluded after allo-HCT (Yamasaki et al. 2017) AppearanceWithin the first 10 years VariableIncreasing incidental rate with mainlylonger follow-up PrognosisPoorPoorDepends mainly on the cancer type"
   },
   {
    "id": "529b5313eb",
@@ -175,33 +175,6 @@
    "en": "• Association with viral infection"
   },
   {
-   "id": "1a02fbe91c",
-   "type": "li",
-   "en": "– HCV infection associated with hepatocellular cancer"
-  },
-  {
-   "id": "9c852ea9e6",
-   "type": "li",
-   "en": "– HPV-related precancer or second cancer, with increased cumulative incidence for cervical, head and neck, vulvar, vaginal, anal, and penile second cancer (Zhao et al. 2021)"
-  },
-  {
-   "id": "8f9cfe27ba",
-   "type": "h2",
-   "num": "47.4",
-   "en": "Frequency and Risk Factors (See Table 47.1)"
-  },
-  {
-   "id": "6eb9f02bd8",
-   "type": "h3",
-   "num": "47.4.1",
-   "en": "Remarks on SSN"
-  },
-  {
-   "id": "3ca908d644",
-   "type": "p",
-   "en": "The CI of second solid cancer is 2.2% at 10 years and 6.7% at 15 years (Rizzo et al. 2009)."
-  },
-  {
    "id": "6c22dc4442",
    "type": "table",
    "num": "47.1",
@@ -241,9 +214,75 @@
    ]
   },
   {
+   "id": "1a02fbe91c",
+   "type": "li",
+   "en": "– HCV infection associated with hepatocellular cancer"
+  },
+  {
+   "id": "9c852ea9e6",
+   "type": "li",
+   "en": "– HPV-related precancer or second cancer, with increased cumulative incidence for cervical, head and neck, vulvar, vaginal, anal, and penile second cancer (Zhao et al. 2021)"
+  },
+  {
+   "id": "8f9cfe27ba",
+   "type": "h2",
+   "num": "47.4",
+   "en": "Frequency and Risk Factors (See Table 47.1)"
+  },
+  {
+   "id": "6eb9f02bd8",
+   "type": "h3",
+   "num": "47.4.1",
+   "en": "Remarks on SSN"
+  },
+  {
+   "id": "3ca908d644",
+   "type": "p",
+   "en": "The CI of second solid cancer is 2.2% at 10 years and 6.7% at 15 years (Rizzo et al. 2009)."
+  },
+  {
    "id": "043971feb4",
    "type": "p",
    "en": "Increased risk for SSN after HCT has been demonstrated from breast, thyroid, skin, liver, lung, oral cavity and pharynx, brain and CNS, bone and connective tissue cancers and malignant melanoma."
+  },
+  {
+   "id": "ac33e99c44",
+   "type": "table",
+   "num": "47.1",
+   "en": "Table 47.1 (continued)",
+   "columns": 3,
+   "rows_en": [
+    [
+     "Type of SN",
+     "Frequency",
+     "Risk factors"
+    ],
+    [
+     "SSC of skin, oral cavity, and esophagus",
+     "SCC of the skin: 3.4 at 20 years (Curtis et al. 2005) Increased risk of atypical melanocytic proliferations and nonmelanoma skin cancer in pediatric HCT recipients (Song et al. 2017)",
+     "Chronic GVHD Prolonged GvHD therapy IS including azathioprine Male sex Unrelated with radiation At any time after HCT"
+    ],
+    [
+     "Hepatocellular carcinoma",
+     "Patients with HCV infection: CI 16% at 20 years (de Latour et al. 2004)",
+     "Chronic HCV infection Cirrhosis"
+    ],
+    [
+     "Lung cancer",
+     "SIR 2.59 after BuCy (Majhail et al. 2011)",
+     "Conditioning with Bu-Cy Smoking prior to HCT"
+    ],
+    [
+     "Genital and anal cancer",
+     "Cervical SIR 2.13; anal SIR 4.85; vulvar and vaginal SIR 22.76; penile SIR 22.76 compared to general population (Zhao et al. 2021)",
+     "HPV reactivation (in female and male)"
+    ],
+    [
+     "BCC basal cell carcinoma of the skin, ders, SIR standardized incidence ratio",
+     "SSC squamous cell carcinoma, CI cumulative incidence,",
+     "AID autoimmune disor-"
+    ]
+   ]
   },
   {
    "id": "56feb17a40",
@@ -299,45 +338,6 @@
    "en": "Chimerism monitoring of the malignant cells is needed in case of “relapse” or new hematological malignancy after allo-HCT."
   },
   {
-   "id": "ac33e99c44",
-   "type": "table",
-   "num": "47.1",
-   "en": "Table 47.1 (continued)",
-   "columns": 3,
-   "rows_en": [
-    [
-     "Type of SN",
-     "Frequency",
-     "Risk factors"
-    ],
-    [
-     "SSC of skin, oral cavity, and esophagus",
-     "SCC of the skin: 3.4 at 20 years (Curtis et al. 2005) Increased risk of atypical melanocytic proliferations and nonmelanoma skin cancer in pediatric HCT recipients (Song et al. 2017)",
-     "Chronic GVHD Prolonged GvHD therapy IS including azathioprine Male sex Unrelated with radiation At any time after HCT"
-    ],
-    [
-     "Hepatocellular carcinoma",
-     "Patients with HCV infection: CI 16% at 20 years (de Latour et al. 2004)",
-     "Chronic HCV infection Cirrhosis"
-    ],
-    [
-     "Lung cancer",
-     "SIR 2.59 after BuCy (Majhail et al. 2011)",
-     "Conditioning with Bu-Cy Smoking prior to HCT"
-    ],
-    [
-     "Genital and anal cancer",
-     "Cervical SIR 2.13; anal SIR 4.85; vulvar and vaginal SIR 22.76; penile SIR 22.76 compared to general population (Zhao et al. 2021)",
-     "HPV reactivation (in female and male)"
-    ],
-    [
-     "BCC basal cell carcinoma of the skin, ders, SIR standardized incidence ratio",
-     "SSC squamous cell carcinoma, CI cumulative incidence,",
-     "AID autoimmune disor-"
-    ]
-   ]
-  },
-  {
    "id": "7842ad510d",
    "type": "p",
    "en": "Whether to search for clonal hematopoiesis, lymphoid malignant clone, and germline mutations in the donor in case of DDM remains controversial."
@@ -357,21 +357,6 @@
    "id": "a65dff1ff6",
    "type": "p",
    "en": "General recommendations are as follows:"
-  },
-  {
-   "id": "cf4a9cc7a7",
-   "type": "li",
-   "en": "• During annual control, clinical screening and reviewing for possible symptoms of SSN."
-  },
-  {
-   "id": "6136a258bf",
-   "type": "li",
-   "en": "• Follow country-specific or international guidelines for cancer screening recommendations for the general population."
-  },
-  {
-   "id": "f8632b7b98",
-   "type": "li",
-   "en": "• Be informed and counselled about the risk of SSN."
   },
   {
    "id": "437b3b7da5",
@@ -428,6 +413,21 @@
    ]
   },
   {
+   "id": "cf4a9cc7a7",
+   "type": "li",
+   "en": "• During annual control, clinical screening and reviewing for possible symptoms of SSN."
+  },
+  {
+   "id": "6136a258bf",
+   "type": "li",
+   "en": "• Follow country-specific or international guidelines for cancer screening recommendations for the general population."
+  },
+  {
+   "id": "f8632b7b98",
+   "type": "li",
+   "en": "• Be informed and counselled about the risk of SSN."
+  },
+  {
    "id": "c3e4424907",
    "type": "li",
    "en": "Specific recommendations are included in Table 47.2."
@@ -443,6 +443,16 @@
    "type": "h2",
    "num": "47.7",
    "en": "Outcome"
+  },
+  {
+   "id": "a06e5fe92a",
+   "type": "aside",
+   "en": "NeoplasmOutcome t-MNGenerally very poor Median survival of 6 m Identical outcome than t-MN in general DDMFew data available In most cases, mortality high and OS poor In a small series of 47 DDM, median survival 32.8% months Death mainly due to progression or relapse of DDM SSNMainly dependent on the type of SSN (Ehrhardt et al. 2016; Tichelli et al. 2019; Inamoto et al. 2018) Favorable outcome • Thyroid, breast, prostate, melanoma, cervix Intermediate outcome • Oropharyngeal, colorectal, bladder, renal, ovarian, endometrial Poor outcome • Pancreas, lung, brain, hepatobiliary, esophageal"
+  },
+  {
+   "id": "be8ac1ad16",
+   "type": "aside",
+   "en": "Key Points NeoplasmTreatment t-MNSame treatment than de novo myeloid neoplasms Early donor search and rapid allo-HCT (Finke et al. 2016; Kroger et al. 2011; Metafuni et al. 2018) Decision-making including consideration of cumulative toxicity due to previous HCT, age, and comorbidity DDMNo standard treatment Treatment depends on the nature of disease Reported treatments (Engel et al. 2019) • Retransplantation • Conventional chemotherapy • DLI • Palliation SSNShould be treated as de novo cancers of the same type"
   },
   {
    "id": "378bf5eab0",
@@ -468,16 +478,6 @@
    "id": "73e42624bc",
    "type": "li",
    "en": "• Outcome of t-MN is poor, and allogeneic HCT represents the only curative treatment."
-  },
-  {
-   "id": "be8ac1ad16",
-   "type": "aside",
-   "en": "Key Points NeoplasmTreatment t-MNSame treatment than de novo myeloid neoplasms Early donor search and rapid allo-HCT (Finke et al. 2016; Kroger et al. 2011; Metafuni et al. 2018) Decision-making including consideration of cumulative toxicity due to previous HCT, age, and comorbidity DDMNo standard treatment Treatment depends on the nature of disease Reported treatments (Engel et al. 2019) • Retransplantation • Conventional chemotherapy • DLI • Palliation SSNShould be treated as de novo cancers of the same type"
-  },
-  {
-   "id": "a06e5fe92a",
-   "type": "aside",
-   "en": "NeoplasmOutcome t-MNGenerally very poor Median survival of 6 m Identical outcome than t-MN in general DDMFew data available In most cases, mortality high and OS poor In a small series of 47 DDM, median survival 32.8% months Death mainly due to progression or relapse of DDM SSNMainly dependent on the type of SSN (Ehrhardt et al. 2016; Tichelli et al. 2019; Inamoto et al. 2018) Favorable outcome • Thyroid, breast, prostate, melanoma, cervix Intermediate outcome • Oropharyngeal, colorectal, bladder, renal, ovarian, endometrial Poor outcome • Pancreas, lung, brain, hepatobiliary, esophageal"
   },
   {
    "id": "7fa50886ae",

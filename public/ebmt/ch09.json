@@ -89,6 +89,39 @@
    "en": "HLA molecules were first detected by serological methods, through the ability of the sera from sensitized individuals to agglutinate some but not all leukocytes (hence the term “human leukocyte antigen”) (Thorsby 2009). Until the mid-1990s, serological typing was the main method of tissue typing. With the advent of polymerase chain reaction (PCR) techniques, molecular tissue typing took over and unraveled a far greater degree of HLA allelic polymorphism than previously appreciated (Erlich 2012). HLA nucleotide polymorphism is clustered in the so-called hypervariable regions (HVRs) mainly in exons 2, 3, and 4 of HLA class I and exons 2 and 3 of HLA class II, encoding the functional antigen-binding groove and CD4/CD8 coreceptor-binding regions. Therefore, PCR-based molecular typing focused on these exons, leading to different levels of typing resolution (Table 9.1). With the advent of next-generation sequencing (NGS) for tissue typing purposes (Gabriel et al. 2014, Cornaby et al. 2021), allelic or at least high-resolution typing can be achieved in most cases. Moreover, NGS enables high-throughput sequencing of the entire HLA coding and noncoding regions, unraveling an additional layer of polymorphism, with more than 50% of all submissions resulting from NGS-based typing techniques (Barker et al. 2023). Due to the ability to sequence large numbers of samples in a single run and multiple loci per individual, the NGS technology allows for highly accurate and reliable HLA typing, which is essential for selecting the best possible donor and minimizing the risk of GVHD. As a result, NGS has become an indispensable tool in the field of transplantation and has greatly improved the success rates of allo-HCT (Penack et al. 2020)."
   },
   {
+   "id": "f8e4712621",
+   "type": "table",
+   "num": "9.1",
+   "en": "Table 9.1 HLA typing resolution and appropriate typing methods",
+   "columns": 2,
+   "rows_en": [
+    [
+     "HLA typing resolutiona",
+     "Appropriate typing methodsb"
+    ],
+    [
+     "Low (first field)",
+     "Serology, SSP, SSOP, others"
+    ],
+    [
+     "High (second field)",
+     "NGS, SBT"
+    ],
+    [
+     "Allelic (all fields)",
+     "NGS, SBT"
+    ],
+    [
+     "Intermediate",
+     "SSP, SSOP, SBT"
+    ],
+    [
+     "a As defined in Nunes et al. (typing result or DNA-based typing at the first field in the DNA-based nomenclature. encode the same protein sequence in the antigen-binding groove and that exclude alleles not expressed on the cell surface. High resolution thus includes alleles reported with the suffix P (a set of alleles encoding the same amino acid sequence at the antigen-binding groove). Unique nucleotide sequence for a gene as defined using all the digits in a current allele name. level of resolution that falls between high and low resolu tion, as agreed with the entity requesting the testing. Examples are restriction to common and well-documented (CWD) alleles (Sanchez-Mazas et al. intermediate and well-documented (CIWD) alleles (Hurley et al. 2020), or reporting by the National Marrow Donor Program (NMDP) codes (bethematchclinical.org/hla- allele-code-lists/) b Serology complement-dependent cytotoxicity of specific antisera, SSP sequence-specific priming, specific oligonucleotide probing, molecular typing approaches, including quantitative PCR and restriction fragment length polymorphism (RFLP), SBT sequencing-based typing (Sanger sequencing), next-generation sequencing",
+     "2011). Low: A serological High: A set of alleles that Allelic: Intermediate: A - 2017), common https://bioinformatics. resources/allele-codes/ SSOP sequence- Others additional NGS"
+    ]
+   ]
+  },
+  {
    "id": "08f12cce86",
    "type": "p",
    "en": "Next-generation sequencing has also become an increasingly important tool for HLA typing in registry donors. The high-throughput sequencing capabilities of NGS make it possible to efficiently process large numbers of donor samples. It enabled registries to rapidly expand their donor pools, increase the likelihood of finding a suitable match for any given patient, and extend the basic typing for each donor to the HLA-DPB1, HLA-DPA1, HLA-DQA1, and HLA-DRB345 loci. The introduction of NGS has significantly increased the quality of the donor registry typing per individual registry donor. When comparing the data from 2016 and 2022, the percentage of registry donors with at least an HLA-A, HLA-B, HLA-C, HLA-DRB1, HLA-DQB1, and HLA-DPB1 has almost doubled to 43% worldwide in the past years (source: WMDA Global Trends Report 2022; https://wmda.info/publications. Accessed 26 June 2023). Moreover, qualitatively, the introduction of NGS into registry typing has catalyzed faster donor selection and workup procedures in recent years. Overall, NGS has transformed the landscape of HLA typing for registry donors, providing a more comprehensive and accurate means of identifying donors, thus improving the likelihood and speed of selecting a well-matched donor upfront, associated with the lowest possible clinical risks."
@@ -100,54 +133,14 @@
    "en": "T-Cell Alloreactivity"
   },
   {
-   "id": "dd07a2c5f1",
-   "type": "table",
-   "num": "9.1",
-   "en": "Table 9.1 HLA typing resolution and appropriate typing methods",
-   "columns": 4,
-   "rows_en": [
-    [
-     "HLA typing resolution",
-     "a",
-     "Appropriate typing methods",
-     "b"
-    ],
-    [
-     "Low (first field)",
-     "",
-     "Serology, SSP, SSOP, others",
-     ""
-    ],
-    [
-     "High (second field)",
-     "",
-     "NGS, SBT",
-     ""
-    ],
-    [
-     "Allelic (all fields)",
-     "",
-     "NGS, SBT",
-     ""
-    ],
-    [
-     "Intermediate",
-     "",
-     "SSP, SSOP, SBT",
-     ""
-    ],
-    [
-     "a As defined in Nunes et al. (typing result or DNA-based typing at the first field in the DNA-based nomenclature. encode the same protein sequence in the antigen-binding groove and that exclude alleles not expressed on the cell surface. High resolution thus includes alleles reported with the suffix P (a set of alleles encoding the same amino acid sequence at the antigen-binding groove). Unique nucleotide sequence for a gene as defined using all the digits in a current allele name. level of resolution that falls between high and low resolu tion, as agreed with the entity requesting the testing. Examples are restriction to common and well-documented (CWD) alleles (Sanchez-Mazas et al. intermediate and well-documented (CIWD) alleles (Hurley et al. 2020), or reporting by the National Marrow Donor Program (NMDP) codes (bethematchclinical.org/hla- allele-code-lists/) b Serology complement-dependent cytotoxicity of specific antisera, SSP sequence-specific priming, specific oligonucleotide probing, molecular typing approaches, including quantitative PCR and restriction fragment length polymorphism (RFLP), SBT sequencing-based typing (Sanger sequencing), next-generation sequencing",
-     "",
-     "2011). Low: A serological High: A set of alleles that Allelic Intermediate: A 2017), common https://bioinformatics. resources/allele-codes/ SSOP sequence- Others additional NGS",
-     ": -"
-    ]
-   ]
-  },
-  {
    "id": "ae14c1c3d1",
    "type": "p",
    "en": "The ability of T cells to specifically recognize non-self, allogeneic tissues is called T-cell alloreactivity. T-cell alloreactivity is the main mediator of both the major benefit and the major toxicity of allogeneic HCT i.e. GVL and GVHD, respectively. T-cell allorecognition can be either direct or indirect. Direct T-cell alloreactivity is targeted to intact mismatched HLA–peptide complexes expressed on the cell surface of allogeneic cells and can be mediated by both naïve and memory T cells (Archbold et al. 2008). Alloreactive T-cell receptors (TCRs) cross-recognize foreign HLA molecules associated with the so-called allopeptides, i.e., different peptides of a largely unknown sequence and origin within the global array of peptides displayed in the antigen-binding groove, the immunopeptidome (Meurer et al. 2021; van Balen et al. 2020; Crivello et al. 2023). Instead, indirect T-cell alloreactivity refers to the recognition of peptides derived from the mismatched HLA proteins and presented in the antigen-binding groove of self-HLA molecules (Gokmen et al. 2008). These peptides are also referred to as Predicted Indirectly ReCognizable HLA Epitopes (PIRCHE, see Sect. 3.5) (Geneugelijk and Spierings 2018; Geneugelijk et al. 2019). A special form of indirect T-cell alloreactivity is the recognition of foreign peptides not deriving from mismatched HLA but from any other expressed polymorphic gene and presented by self-HLA molecules. These peptides are referred to as minor histocompatibility antigens (mHAgs) (Spierings 2014); mHAgs are the only targets of T-cell alloreactivity in HLA-matched allo-HCT and are mainly recognized by naïve T cells."
+  },
+  {
+   "id": "42c4f51568",
+   "type": "aside",
+   "en": "Key Points"
   },
   {
    "id": "e8bcb3ece2",
@@ -175,11 +168,6 @@
    "type": "h3",
    "num": "9.3.1",
    "en": "Donor Types"
-  },
-  {
-   "id": "42c4f51568",
-   "type": "aside",
-   "en": "Key Points"
   },
   {
    "id": "07cb78c9a3",
@@ -272,6 +260,127 @@
    "en": "Next to donor–recipient HLA matching status, donor age has been shown as the single most important factor associated with post-transplant survival (Kollman et al. 2016; Shaw et al. 2018). Instead, other clinical factors, including donor sex, blood group, and cytomegalovirus serostatus, have not been conclusively associated with patient outcomes. As mentioned above, the GVHD prophylaxis used, in particular PTCy, has an important impact on the role of HLA. Further work is needed to redefine the rules of HLA mismatching in this particular context. For HLA-mismatched allo-HCT, donor-specific antibodies (DSAs) should be searched according to the guidelines of the European Federation for Immunogenetics (European Federation for Immunogenetics, Standards for histocompatibility & immunogenetics testing, Version 8.0. https://efi- web.org/committees/standards-committee – accessed 19 May 2023) and avoided."
   },
   {
+   "id": "b9e637476a",
+   "type": "table",
+   "num": "9.2",
+   "en": "Table 9.2 Models of high-risk/nonpermissive HLA mismatches",
+   "columns": 2,
+   "rows_en": [
+    [
+     "",
+     "HLA locus, donor type, and"
+    ],
+    [
+     "Model",
+     "clinical association"
+    ],
+    [
+     "T-cell epitope",
+     "HLA-DPB1; 8/8 UD; mortality"
+    ],
+    [
+     "(TCE) groupsa",
+     "and acute GVHD"
+    ],
+    [
+     "Expression levelsb",
+     "HLA C and DPB1; 7–8/8 UD;"
+    ],
+    [
+     "",
+     "acute GVHD"
+    ],
+    [
+     "Mismatch",
+     "HLA C and DPB1; 7–8/8 UD;"
+    ],
+    [
+     "combinationsc",
+     "mortality, acute GVHD and"
+    ],
+    [
+     "",
+     "relapse"
+    ],
+    [
+     "PIRCHEd",
+     "HLA C and DPB1; 8/8 UD; 9/10"
+    ],
+    [
+     "",
+     "UD, CBU, acute GVHD"
+    ],
+    [
+     "a",
+     ""
+    ],
+    [
+     "TCE groups: HLA-DPB1 mismatches involving alleles",
+     "Key Points"
+    ],
+    [
+     "from the same (permissive) or different (nonpermissive)",
+     ""
+    ],
+    [
+     "TCE groups (Fleischhauer and Shaw",
+     "2017, Meurer et al."
+    ],
+    [
+     "2021)",
+     ""
+    ],
+    [
+     "b",
+     ""
+    ],
+    [
+     "Expression levels: HLA-C or HLA-DPB1 mismatches",
+     ""
+    ],
+    [
+     "involving a high-expression allele in the patient, as pre",
+     "-"
+    ],
+    [
+     "dicted by noncoding, single nucleotide expression poly",
+     "-"
+    ],
+    [
+     "morphisms (Petersdorf et al.",
+     "2014, 2015)"
+    ],
+    [
+     "c Mismatch combinations",
+     ": High-risk allele mismatches"
+    ],
+    [
+     "defined by statistical associations (Fernandez-Vina et al.",
+     ""
+    ],
+    [
+     "2014; Kawase et al. 2009",
+     ")"
+    ],
+    [
+     "d PIRCHE: Predicted, indirectly recognizable HLA epit",
+     "-"
+    ],
+    [
+     "ope numbers as predicted by online tools (Thus et al.",
+     ""
+    ],
+    [
+     "2014a; Thus et al. 2014b",
+     "; Thus et al. 2016; Geneugelijk"
+    ],
+    [
+     "and Spierings 2018; Geneugelijk et al.",
+     "2019)"
+    ]
+   ]
+  },
+  {
    "id": "4bab69ef68",
    "type": "h3",
    "num": "9.3.7",
@@ -286,39 +395,6 @@
    "id": "41011f42b6",
    "type": "li",
    "en": "• Allo-HCT donor types (in parenthesis the percentage probability of their identification for a given patient) include genotypically HLA-identical siblings (25%), HLA-haploidentical family donors (>90%), UDs (30–90%), and UCB units (>80%)."
-  },
-  {
-   "id": "0ca481bf68",
-   "type": "table",
-   "num": "9.2",
-   "en": "Table 9.2 Models of high-risk/nonpermissive HLA mismatches",
-   "columns": 2,
-   "rows_en": [
-    [
-     "Model",
-     "HLA locus, donor type, and clinical association"
-    ],
-    [
-     "T-cell epitope (TCE) groupsa",
-     "HLA-DPB1; 8/8 UD; mortality and acute GVHD"
-    ],
-    [
-     "Expression levelsb",
-     "HLA C and DPB1; 7–8/8 UD; acute GVHD"
-    ],
-    [
-     "Mismatch combinationsc",
-     "HLA C and DPB1; 7–8/8 UD; mortality, acute GVHD and relapse"
-    ],
-    [
-     "PIRCHEd",
-     "HLA C and DPB1; 8/8 UD; 9/10 UD, CBU, acute GVHD"
-    ],
-    [
-     "a TCE groups: HLA-DPB1 mismatches involving alleles from the same (permissive) or different (nonpermissive) TCE groups (Fleischhauer and Shaw 2021) b Expression levels: HLA-C or HLA-DPB1 mismatches involving a high-expression allele in the patient, as pre dicted by noncoding, single nucleotide expression poly morphisms (Petersdorf et al. c Mismatch combinations defined by statistical associations (Fernandez-Vina et al. 2014; Kawase et al. 2009 d PIRCHE: Predicted, indirectly recognizable HLA epit ope numbers as predicted by online tools (Thus et al. 2014a; Thus et al. 2014b and Spierings 2018; Geneugelijk et al.",
-     "Key Points 2017, Meurer et al. - - 2014, 2015): High-risk allele mismatches) -; Thus et al. 2016; Geneugelijk 2019)"
-    ]
-   ]
   },
   {
    "id": "788f3d26f8",
@@ -379,19 +455,23 @@
    "en": "Clinical Impact of Non-HLA Immunogenetic Factors"
   },
   {
-   "id": "fb9e6ea5a8",
+   "id": "bbf2f89b8a",
    "type": "p",
-   "en": "mHAgs are the only targets of T-cell alloreactivity in HLA-identical HCT (see Sect. 2.2) and, as such, play an important role in both GVHD and"
+   "en": "mHAgs are the only targets of T-cell alloreactivity in HLA-identical HCT (see Sect. 2.2) and, as such, play an important role in both GVHD and GVL (Spierings 2014). This dual function is related to their different modes of tissue and cell expression, i.e. hematopoietic system-restricted or broad. Broadly expressed mHAgs can cause both GVHD and GVL, and donor–recipient matching for these mHAgs is therefore desirable yet virtually impossible due to their large number, with many of them probably currently undefined. In contrast, mHAgs restricted to hematopoietic cells are more prone to induce selective GVL. The latter is being explored as a target for HCT-based immunotherapy of hematological malignancies, in which mHAg-specific responses are specifically enhanced to promote GVL."
   },
   {
-   "id": "168f7849d7",
+   "id": "88394c0f08",
    "type": "table",
    "num": "9.3",
    "en": "Table 9.3 Non-HLA immunogenetic factors and HCT outcome",
    "columns": 2,
    "rows_en": [
     [
-     "Non-HLA factor",
+     "Non-HLA",
+     ""
+    ],
+    [
+     "factor",
      "Clinical outcome association"
     ],
     [
@@ -404,22 +484,61 @@
     ],
     [
      "MICc",
-     "GVHD, relapse, and transplant-related mortality"
+     "GVHD, relapse, and transplant-related"
+    ],
+    [
+     "",
+     "mortality"
     ],
     [
      "Othersd",
      "GVHD and transplant-related mortality"
     ],
     [
-     "a Minor histocompatibility antigens (Spierings b Killer Ig-like receptors (Heidenreich and Kröger Shaffer and Hsu c MHC class I-related chain (Isernhagen et al. Cytokine, chemokine, and immune response gene poly morphisms, including tumor necrosis factor, interleukin (IL)-10, the IL-1 gene family, IL-2, IL-6, interferon- tumor growth factor receptors (NOD2/CARD15), toll-like receptors, and micro-RNAs (Dickinson and Holler 2017; Chen and Zeiser",
-     "2014) 2017; 2016) 2016) - γ, β and their receptors, NOD-like 2008; Gam et al. 2018)"
+     "a Minor histocompatibility antigens (Spierings",
+     "2014)"
+    ],
+    [
+     "b Killer Ig-like receptors (Heidenreich and Kröger",
+     "2017;"
+    ],
+    [
+     "Shaffer and Hsu",
+     "2016)"
+    ],
+    [
+     "c MHC class I-related chain (Isernhagen et al.",
+     "2016)"
+    ],
+    [
+     "d Cytokine, chemokine, and immune response gene poly",
+     "-"
+    ],
+    [
+     "morphisms, including tumor necrosis factor, interleukin",
+     ""
+    ],
+    [
+     "(IL)-10, the IL-1 gene family, IL-2, IL-6, interferon-",
+     "γ,"
+    ],
+    [
+     "tumor growth factor",
+     "β and their receptors, NOD-like"
+    ],
+    [
+     "receptors (NOD2/CARD15), toll-like receptors, and",
+     ""
+    ],
+    [
+     "micro-RNAs (Dickinson and Holler",
+     "2008; Gam et al."
+    ],
+    [
+     "2017; Chen and Zeiser",
+     "2018)"
     ]
    ]
-  },
-  {
-   "id": "a811caf78b",
-   "type": "p",
-   "en": "d GVL (Spierings 2014). This dual function is related to their different modes of tissue and cell expression, i.e. hematopoietic system-restricted or broad. Broadly expressed mHAgs can cause both GVHD and GVL, and donor–recipient matching for these mHAgs is therefore desirable yet virtually impossible due to their large number, with many of them probably currently undefined. In contrast, mHAgs restricted to hematopoietic cells are more prone to induce selective GVL. The latter is being explored as a target for HCT-based immunotherapy of hematological malignancies, in which mHAg-specific responses are specifically enhanced to promote GVL."
   },
   {
    "id": "72be9f2777",
@@ -435,6 +554,11 @@
    "id": "1871885d29",
    "type": "p",
    "en": "Immune response gene polymorphisms have also been reported to contribute to the risks associated with HCT (Dickinson and Holler 2008; Gam et al. 2017; Chen and Zeiser 2018). They often comprise SNPs in cytokine- or chemokine- coding genes or their regulatory elements such as micro-RNAs (miRNAs). These variations in both the donor and the recipient can have a significant impact on transplant outcome and the development of GVHD; however, their relative role in different transplant settings is not yet fully elucidated."
+  },
+  {
+   "id": "42c4f51568-2",
+   "type": "aside",
+   "en": "Key Points"
   },
   {
    "id": "648a66f6ab",

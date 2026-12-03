@@ -139,6 +139,11 @@
    "en": "Some patients experience inadequate increment after PC transfusions, i.e., a corrected count increment (CCI) below 5000/μL at 1 h after transfusion of fresh, ABO-identical PCs on at least two subsequent transfusions. Refractoriness can be caused by non-immunological factors (>80%) or immunological factors (<20%) (Fig. 24.1). If platelet refractoriness is suspected and no apparent nonimmune causes can be identified, screening for the presence of HLA-Ab is recommended. If HLA-Ab is present, the patient should receive apheresis PCs from matched donors (Juskewitch et al. 2017; Stanworth et al. 2015): ideally all four antigens (HLA-A, HLA-B) of donor and recipient are identical. Also PCs from donors expressing only antigens which are present in the recipient can be used. If PCs from such donors are not available, donors with “permissive” mismatches in HLA-A or HLA-B shall be selected (e.g., based on cross-reactive groups or computer algorithms that determine HLA compatibility at the epitope level). A noninferiority, crossover, randomized trial compared HLA epitope-matched platelets with HLA standard antigen-matched platelet transfusion. It supported a role for epitope-matched platelets for HLA alloimmunized, platelet refractory patients (Marsh et al. 2021). If no better-matched donor is available, antigen-negative platelets, i.e., not expressing the target antigen(s) of the recipients’ HLA allo-Ab, can be transfused. Screening for antibodies against human platelet antigens (HPAs) should be performed if refractoriness persists also after transfusion of HLA-matched PCs and nonimmune causes are unlikely. Approaches for patients without compatible platelet donors are autologous cryopreserved platelets (e.g., collected in remission prior to allogeneic HCT), IS (e.g., rituximab), and high-dose IVIg and plasmapheresis."
   },
   {
+   "id": "bf26ca4d13",
+   "type": "figure",
+   "en": "Fig. 24.1 Etiology of platelet transfusion refractoriness (modified according to Pavenski et al. 2012)"
+  },
+  {
    "id": "ce89153057",
    "type": "h2",
    "num": "24.6",
@@ -153,11 +158,6 @@
    "id": "b5581085f9",
    "type": "p",
    "en": "Delayed hemolysis can occur in minor ABO-mismatched HCT, in particular after RIC, due to hemolysis of remaining recipient red cells by isoagglutinins produced by donor B lymphocytes."
-  },
-  {
-   "id": "bf26ca4d13",
-   "type": "figure",
-   "en": "Fig. 24.1 Etiology of platelet transfusion refractoriness (modified according to Pavenski et al. 2012)"
   },
   {
    "id": "fa2147dcf4",
@@ -176,6 +176,35 @@
    "en": "The change of blood group and the persistence of recipient isoagglutinins require a special approach for transfusion support in ABO-incompatible HCT considering several aspects: isoagglutinins might target engrafting progenitors and transfused platelets to which variable amounts of ABO antigens can be bound. ABO blood group antigens are expressed in many non-hematopoietic tissues which continue to express the recipients’ ABO antigens also after engraftment. ABO antigens can be secreted into body fluids. If possible, exposure of HSC recipients to isoagglutinins should be avoided. RBCs which are ABO compatible with both HSC donor and recipient are mandatory. Plasma and PCs which are compatible with both the donor and the recipient should be preferred. Table 24.1 summarizes the recommendation for ABO preference of transfusions in ABO-incompatible HCT."
   },
   {
+   "id": "e6a758dc8e",
+   "type": "table",
+   "num": "24.1",
+   "en": "Table 24.1 RBC, platelet, and plasma transfusion support for patients undergoing ABO-incompatible HCT",
+   "columns": 3,
+   "rows_en": [
+    [
+     "",
+     "Phase Ia",
+     "Phase II and phase IIIa"
+    ],
+    [
+     "",
+     "",
+     "RBCPlateletsPlasma"
+    ],
+    [
+     "ABO incompatibilityRecipientDonor MajorOA OB OAB AAB BAB MinorAO BO ABO ABA ABB BidirectionalAB BA",
+     "All products Recipient Recipient Recipient Recipient Recipient Recipient Recipient Recipient Recipient Recipient Recipient Recipient",
+     "First Second First Second Choicebchoicechoicebchoicechoice OAAB, B, OAAB OBAB, A, OBAB OABA, B, OAB– A, OABA, B, OAB– B, OABB, A, OAB– OAcAB, B, OAAB OBcAB, A, OBAB OABcA, B, OAB– A, OABcA, B, OAB– B, OABcB, A, OAB– OABB, A, OAB– OABA, B, OAB–"
+    ],
+    [
+     "– Not applicable a Phase I until preparative regimen, phase II until complete engraftment, phase III after complete engraftment b Choices are listed in the order of preference c For practical reasons, the use of donor type platelets might be defined as first choice, in phase III, i.e., after complete engraftment",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
    "id": "b9dccb7ee4",
    "type": "p",
    "en": "For PCs, some choices of blood groups might not always be available. To reduce the risk of adverse events due to isoagglutinins, apheresis PC donors with high-titer ABO antibodies should be excluded. However, a preferred strategy is the use of plasma-reduced PC (both for apheresis PC and pooled PC from whole blood donations). These are suspended in platelet additive solution with only about 30% plasma volume remaining."
@@ -184,43 +213,6 @@
    "id": "6b325a7c42",
    "type": "p",
    "en": "HSC recipients should receive RhD-negative RBC and also RhD-negative PC except when both HSC donor and recipient are RhD-positive. If the HSC donor is RhD-positive and the recipient is RhD-negative, platelet transfusion can be switched to RhD-positive products after erythroid engraftment, i.e., appearance of RhD-positive red cells."
-  },
-  {
-   "id": "58fac94bec",
-   "type": "table",
-   "num": "24.1",
-   "en": "Table 24.1 RBC, platelet, and plasma transfusion support for patients undergoing ABO-incompatible HCT",
-   "columns": 5,
-   "rows_en": [
-    [
-     "",
-     "Phase I",
-     "a",
-     "Phase II and phase III",
-     "a"
-    ],
-    [
-     "",
-     "",
-     "",
-     "RBCPlatelets",
-     "Plasma"
-    ],
-    [
-     "ABO incompatibilityRecipientDonor MajorOA OB OAB AAB BAB MinorAO BO ABO ABA ABB BidirectionalAB BA",
-     "All products Recipient Recipient Recipient Recipient Recipient Recipient Recipient Recipient Recipient Recipient Recipient Recipient",
-     "",
-     "First Choicebchoice OA OB OAB A, OAB B, OAB OAc OBc OABc A, OABc B, OABc OAB OAB",
-     "Second First Second choicebchoicechoice AB, B, OAAB AB, A, OBAB A, B, OAB– A, B, OAB– B, A, OAB– AB, B, OAAB AB, A, OBAB A, B, OAB– A, B, OAB– B, A, OAB– B, A, OAB– A, B, OAB–"
-    ],
-    [
-     "– Not applicable a Phase I until preparative regimen, phase II until complete engraftment, phase III after complete engraftment b Choices are listed in the order of preference c For practical reasons, the use of donor type platelets might be defined as first choice, in phase III, i.e., after complete engraftment",
-     "",
-     "",
-     "",
-     ""
-    ]
-   ]
   },
   {
    "id": "858b6507e5",
@@ -237,6 +229,11 @@
    "id": "22fbed8650",
    "type": "p",
    "en": "In life-threatening non-viral infections during neutropenia, the use of irradiated granulocyte transfusions should be considered. Response and survival after granulocyte transfusion correlate strongly with hematopoietic recovery. Thus, granulocyte transfusions may mainly bridge the gap between specific treatment and neutrophil recovery (Nguyen et al. 2020). Granulocyte transfusions can help to control active fungal infections in a very high-risk population of patients who otherwise are denied by transplant program. A retrospective study suggested that granulocyte transfusion might maintain the mucosal integrity and thus reduces bacterial translocation and triggers for GvHD. In the randomized RING trial, success rates for granulocyte and control arms did not differ within any infection type. The overall success rates for the control and granulocyte transfusion group were 41% and 49% (n.s.) (Price et al. 2015). However, patients who received high dose (≥0.6 × 10⁹ granulocytes/kg per transfusion) fared better than patients who received lower doses. The collection center should ensure to provide a high-dose concentrate by appropriate donor selection, pre- collection stimulation, and apheresis techniques. The optimal number of granulocyte transfusions is unclear. Adverse events of granulocyte infusions are fever, chills, pulmonary reactions, and alloimmunization. Studies demonstrated that overall risk of alloimmunizations was low and there was no effect of alloimmunization on the primary outcome (survival, microbial response), the occurrence of transfusion reactions, or post transfusion neutrophil increments. Alloimmunization remains a problem because of its negative impact on increments after platelet transfusion and potential increase of graft failure after HCT. Donor-specific HLA-Ab might be implicated in early graft failure. If granulocyte transfusions are used prior to a planned unrelated HCT, recipients should be monitored for the development of HLA-Ab and the search algorithm for the UD should take into account donor- specific antibodies. Granulocyte concentrates must be irradiated and should be obtained from CMV-seronegative donors, ideally also confirmed by CMV-PCR to avoid donations in the serological window period."
+  },
+  {
+   "id": "42c4f51568",
+   "type": "aside",
+   "en": "Key Points"
   },
   {
    "id": "232b84f6fb",

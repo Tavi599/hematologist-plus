@@ -104,21 +104,225 @@
    "en": "18.3.2.1 Safety It is essential that UCB is screened for those infectious diseases which can be transmitted via blood (as described above). In addition, product should be free of microbial contamination (or with an appropriate antibiogram for related uses). Prior to release for administration, each UCB unit must have undergone hemoglobinopathy screening."
   },
   {
+   "id": "636f6b36a1",
+   "type": "table",
+   "num": "18.1",
+   "en": "Table 18.1 Lists the specification requirements for CBU stored for clinical application, according to appendix V of the seventh edition NetCord-FACT International Standards for Cord Blood Collection, Banking, and Release for Administration (www.factwebsite.org)",
+   "columns": 3,
+   "rows_en": [
+    [
+     "Specification requirements for cord blood units stored for clinical administration",
+     "",
+     ""
+    ],
+    [
+     "Test",
+     "Unrelated specification",
+     "Related specification"
+    ],
+    [
+     "",
+     "Fresh post-Post-thaw attached processing samplesegment or representative sample prior to release",
+     "Fresh post-processing Post-thaw attached samplesegment or representative sample prior to release"
+    ],
+    [
+     "Total nucleated cell count",
+     "≥5.0 × 10⁸",
+     "Enumerated"
+    ],
+    [
+     "Total nucleated cell recovery",
+     "Should be ≥60%",
+     "Should be ≥60%"
+    ],
+    [
+     "Total viability",
+     "≥85%",
+     "≥70%"
+    ],
+    [
+     "Viable CD34 count",
+     "≥1.25 × 10⁶",
+     ""
+    ],
+    [
+     "Viability of CD34 cells",
+     "≥70%",
+     ""
+    ],
+    [
+     "CFU (or other validated potency assay)a",
+     "Growth (or positive result for potency)",
+     "Growth (or positive result for potency)"
+    ],
+    [
+     "Sterility",
+     "Negative for aerobes, anaerobes, and fungus",
+     "Negative for aerobic and anaerobic bacteria and fungi—OR—Identify and provide results of antibiotic sensitivities"
+    ],
+    [
+     "Donor screening and testing",
+     "Acceptable as defined by applicable law and NetCord-FACT standards",
+     "Acceptable as defined by applicable law and NetCord-FACT standards"
+    ],
+    [
+     "Identity",
+     "Verified",
+     "Verified"
+    ],
+    [
+     "a There should be evidence of potency by CFU or other validated potency assay on a fresh post-processing sample",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
    "id": "c12a2101ef",
    "type": "p",
    "en": "18.3.2.2 Identity At least, HLA-A, HLA-B, HLA-C, and DRB1 loci must be determined using DNA-based methods and result included when listing a UCB unit on the search registries. It is recommended that HLA typing is performed in an accredited laboratory. ABO blood group and Rh type must be reported prior to listing a UCB unit for search. Prior to the release of a UCB unit for administration, it is imperative that HLA identity is confirmed. Ideally, confirmatory typing will be performed on a sample taken from a contiguous segment. HLA typing on maternal blood may also be performed prior to release of a UCB unit. Haplotype matching between maternal donor and infant donor confirms linkage between the two and serves as a secondary confirmation of identity."
   },
   {
-   "id": "5b2a202aed",
-   "type": "table",
-   "num": "18.1",
-   "en": "Table 18.1 Lists the specification requirements for CBU stored for clinical application, according to appendix V of the seventh edition NetCord-FACT International Standards for Cord Blood Collection, Banking, and Release for Administration (www.factwebsite.org)",
-   "raw_en": "Table 18.1 Lists the specification requirements for CBU stored for clinical application, according to appendix V of the seventh edition NetCord-FACT International Standards for Cord Blood Collection, Banking, and Release for Administration (www.factwebsite.org) Specification requirements for cord blood units stored for clinical administration TestUnrelated specificationRelated specification Fresh post- Post-thaw attached Fresh post-processing Post-thaw attached processing samplesegment or samplesegment or representative sample representative sample prior to releaseprior to release Total ≥5.0 × 10⁸Enumerated nucleated cell count Total Should be ≥60%Should be ≥60% nucleated cell recovery Total viability≥85%≥70% Viable CD34 ≥1.25 × 10⁶ count Viability of ≥70% CD34 cells CFU (or other Growth (or positive Growth (or positive validated result for potency)result for potency) potency assay)a SterilityNegative for Negative for aerobic and aerobes, anaerobes, anaerobic bacteria and and fungusfungi—OR—Identify and provide results of antibiotic sensitivities Donor Acceptable as Acceptable as defined by screening and defined by applicable law and testingapplicable law and NetCord-FACT standards NetCord-FACT standards IdentityVerifiedVerified a There should be evidence of potency by CFU or other validated potency assay on a fresh post-processing sample"
-  },
-  {
    "id": "1895742395",
    "type": "p",
    "en": "18.3.2.3 Purity UCB unit specifications report total nucleated cells, total nucleated RBC count, and CD34⁺ cells, and a cell blood count with differential should be performed, with parameters for neutrophils, lymphocytes, monocytes, and platelets defined. 18.3.2.4 Potency Potency testing to determine the growth potential and viability of progenitor cells in a UCB unit should be performed post-processing (prior to cryopreservation), in addition to being performed on a representative thawed sample prior to release for administration."
+  },
+  {
+   "id": "f59f3d7da3",
+   "type": "table",
+   "num": "18.2",
+   "en": "Table 18.2 Recommendations for unrelated CBU selection and transplantationa",
+   "columns": 2,
+   "rows_en": [
+    [
+     "Initial selection of single CBU should be based upon",
+     ""
+    ],
+    [
+     "(a)",
+     "HLA matching of the recipient and CBU"
+    ],
+    [
+     "(b)",
+     "CBU cell dose (TNC ± CD34⁺) at cryopreservation"
+    ],
+    [
+     "(c)",
+     "Patient’s diagnosis (malignant versus nonmalignant)"
+    ],
+    [
+     "(d) the recipient",
+     "Avoiding CBU containing Ag that matches the specificity of any pretransplant donor-specific anti-HLA Ab in"
+    ],
+    [
+     "HLA matching",
+     ""
+    ],
+    [
+     "•Malignant disorders",
+     "(Eapen et al. 2014)"
+    ],
+    [
+     "HLA matching should be based upon allelic typing for HLA-A, HLA-B, HLA-C, and HLA-DRB1 for single CBT",
+     ""
+    ],
+    [
+     "1.Select an HLA-matched (8/8) CBU. TNC dose should be >3 × 10",
+     "⁷/kg"
+    ],
+    [
+     "2.If an HLA-matched (8/8) CBU is unavailable, select a CBU matched at 7/8 HLA loci. HLA-A or HLA-B mismatches are preferable to HLA-DRB1 mismatches. TNC dose should be >3 × 10",
+     "⁷/kg for 5–7/8 matched units"
+    ],
+    [
+     "3.If a CBU matched at 8/8 or 7/8 HLA loci is unavailable, consider a CBU matched at 5 or 6/8 HLA loci. Avoid mismatches in HLA-DRB1",
+     ""
+    ],
+    [
+     "4.If CBU 4/8 matched, CBU may rarely be considered as a single CB graft if no other option is available. TNC dose should be >5 × 10",
+     "⁷/kg for 4/8 matched units"
+    ],
+    [
+     "5.CBU 3/8 HLA-matched CBU is not recommended",
+     ""
+    ],
+    [
+     "•Nonmalignant disorders",
+     "(Eapen et al. 2017)"
+    ],
+    [
+     "1.CBU with HLA 8/8 or 7/8 gives same survival results",
+     ""
+    ],
+    [
+     "2.CBU with HLA 6/8 and 5/8 gives inferior survival rates and is alternative options",
+     ""
+    ],
+    [
+     "3.We do not recommend selecting cord blood units with more HLA disparities",
+     ""
+    ],
+    [
+     "TNC and CD34",
+     "⁺cell dose"
+    ],
+    [
+     "•Malignant disorders",
+     ""
+    ],
+    [
+     "Nucleated cell dose",
+     "bAt freezing, minimum TNC dose 3.0 × 10⁷/kg, or"
+    ],
+    [
+     "",
+     "After thawing, minimum TNC of 2.0–2.5 × 10⁷/kg"
+    ],
+    [
+     "CD34",
+     "⁺ cell dosecAt freezing, 1.0–1.7 × 10⁵/kg, or"
+    ],
+    [
+     "",
+     "After thawing, around 1.0–1.2 × 10⁵/kg"
+    ],
+    [
+     "•Nonmalignant disorders",
+     "d"
+    ],
+    [
+     "Nucleated cell dose",
+     "At freezing, minimum cell dose 3.5 × 10⁷/kg, or"
+    ],
+    [
+     "",
+     "After thawing, minimum cell dose 3.0 × 10⁷/kg"
+    ],
+    [
+     "CD34",
+     "⁺ cell doseAt freezing or after thawing, >1.7 × 10⁵/kg"
+    ],
+    [
+     "Colony-forming unit assay: This assay is important to evaluate the functional capacity of HPCs after thawing an aliquot or after thawing the product; however, it is difficult to establish a generalized CFU-GM dose due to variations of colony setup and counting between centers",
+     ""
+    ],
+    [
+     "Other considerations when selecting single CB units",
+     ""
+    ],
+    [
+     "If many CBUs meeting the criteria above are available, the following factors should also be considered",
+     ""
+    ],
+    [
+     "•Use accredited cord blood banks. organizations should be used",
+     "For safety, only accredited banks recognized by national and international"
+    ],
+    [
+     "•ABO compatibility: conflicting",
+     "ABO compatibility may be associated with improved outcomes, although the data are"
+    ]
+   ]
   },
   {
    "id": "bd223947ee",
@@ -127,14 +331,162 @@
    "en": "Selecting CBU for Transplantation"
   },
   {
-   "id": "6387d37f91",
-   "type": "aside",
-   "en": "a Table 18.2 Recommendations for unrelated CBU selection and transplantation Initial selection of single CBU should be based upon (a) HLA matching of the recipient and CBU (b) CBU cell dose (TNC ± CD34⁺) at cryopreservation (c) Patient’s diagnosis (malignant versus nonmalignant) (d) Avoiding CBU containing Ag that matches the specificity of any pretransplant donor-specific anti-HLA Ab in the recipient HLA matching • Malignant disorders (Eapen et al. 2014) HLA matching should be based upon allelic typing for HLA-A, HLA-B, HLA-C, and HLA-DRB1 for single CBT 1. Select an HLA-matched (8/8) CBU. TNC dose should be >3 × 10⁷/kg 2. If an HLA-matched (8/8) CBU is unavailable, select a CBU matched at 7/8 HLA loci. HLA-A or HLA-B mismatches are preferable to HLA-DRB1 mismatches. TNC dose should be >3 × 10⁷/kg for 5–7/8 matched units 3. If a CBU matched at 8/8 or 7/8 HLA loci is unavailable, consider a CBU matched at 5 or 6/8 HLA loci. Avoid mismatches in HLA-DRB1 4. If CBU 4/8 matched, CBU may rarely be considered as a single CB graft if no other option is available. TNC dose should be >5 × 10⁷/kg for 4/8 matched units 5. CBU 3/8 HLA-matched CBU is not recommended • Nonmalignant disorders (Eapen et al. 2017) 1. CBU with HLA 8/8 or 7/8 gives same survival results 2. CBU with HLA 6/8 and 5/8 gives inferior survival rates and is alternative options 3. We do not recommend selecting cord blood units with more HLA disparities TNC and CD34⁺cell dose • Malignant disorders Nucleated cell dosebAt freezing, minimum TNC dose 3.0 × 10⁷/kg, or After thawing, minimum TNC of 2.0–2.5 × 10⁷/kg CD34⁺ cell dosecAt freezing, 1.0–1.7 × 10⁵/kg, or After thawing, around 1.0–1.2 × 10⁵/kg d • Nonmalignant disorders Nucleated cell doseAt freezing, minimum cell dose 3.5 × 10⁷/kg, or After thawing, minimum cell dose 3.0 × 10⁷/kg CD34⁺ cell doseAt freezing or after thawing, >1.7 × 10⁵/kg Colony-forming unit assay: This assay is important to evaluate the functional capacity of HPCs after thawing an aliquot or after thawing the product; however, it is difficult to establish a generalized CFU-GM dose due to variations of colony setup and counting between centers Other considerations when selecting single CB units If many CBUs meeting the criteria above are available, the following factors should also be considered • Use accredited cord blood banks. For safety, only accredited banks recognized by national and international organizations should be used • ABO compatibility: ABO compatibility may be associated with improved outcomes, although the data are conflicting"
-  },
-  {
    "id": "1fc3a0aa5d",
    "type": "p",
    "en": "The success of the UCB transplantation (UCBT) will depend on the characteristics of the CBU. Tables 18.2 and 18.3 list the recommendation for selection of single and double cord blood units, respectively, for allogeneic transplantation."
+  },
+  {
+   "id": "f94522df3d",
+   "type": "table",
+   "num": "18.2",
+   "en": "Table 18.2 (continued)",
+   "columns": 3,
+   "rows_en": [
+    [
+     "Initial selection of single CBU should be based upon",
+     "",
+     ""
+    ],
+    [
+     "•",
+     "NIMA",
+     ": If the cord banks have the mother’s HLA typing, the potential effect of NIMA should be noted in context"
+    ],
+    [
+     "of clinical trials",
+     "",
+     ""
+    ],
+    [
+     "•",
+     "KIR ligand:",
+     "Due to conflicting data, KIR ligand matching should not be used in the selection of CBUs"
+    ],
+    [
+     "•",
+     "Sex matching:",
+     "Sex matching between CBUs and patients in single or double UCBT is not necessary"
+    ],
+    [
+     "a Based on Eurocord recommendations (Ruggeri",
+     "",
+     "2019, modified)"
+    ],
+    [
+     "b If the infused TNC dose is 1.0–2.0 × 10",
+     "",
+     "7+ /kg, the number of CD34 cells or CFU-GM should be taken into consideration"
+    ],
+    [
+     "to predict the probability of neutrophil recovery and to discuss the possibility of a second transplant. If both cell doses",
+     "",
+     ""
+    ],
+    [
+     "are lower than recommended, a BM aspirate and chimerism analysis should be performed between days +20 and 28.",
+     "",
+     ""
+    ],
+    [
+     "The absence of engraftment indicates the need for a second transplant; preliminary data shows that haploidentical or",
+     "",
+     ""
+    ],
+    [
+     "double CBT should be considered",
+     "",
+     ""
+    ],
+    [
+     "c Due to variation in counting CD34",
+     "",
+     "+ cells, this recommendation should be taken with caution. However, if colonies are"
+    ],
+    [
+     "not growing, the transplant physicians should consider a second transplant after day +30",
+     "",
+     ""
+    ],
+    [
+     "d For patients with BMF syndromes (aplastic anemia or congenital bone marrow failure states) or hemoglobinopathies,",
+     "",
+     ""
+    ],
+    [
+     "the number of TNC at freezing should be greater than 5 × 10",
+     "",
+     "⁷/kg"
+    ]
+   ]
+  },
+  {
+   "id": "32fae6e21d",
+   "type": "table",
+   "num": "18.3",
+   "en": "Table 18.3 Additional criteria for double CBU selection",
+   "columns": 3,
+   "rows_en": [
+    [
+     "– treatment of malignant disorders",
+     "When a single CBU contains insufficient cells (as specified abo",
+     "ve), double UCBT is recommended for the"
+    ],
+    [
+     "– nonmalignant disorders",
+     "There are currently insufficient data to make recommendations for double UCBT in the treatment of",
+     ""
+    ],
+    [
+     "HLA matching",
+     "",
+     ""
+    ],
+    [
+     "• used, i.e., the minimum acceptable HLA matching between either CBU and the recipient is 4/6 using low/ intermediate typing (antigen) for HLA-A and HLA-B and high-resolution typing (allelic) for HLA-DRB1",
+     "The recommended indications for HLA matching for single CBU with the recipient for double UCBTs should be",
+     ""
+    ],
+    [
+     "•",
+     "There is no requirement for intercord HLA matching",
+     ""
+    ],
+    [
+     "Cell dose",
+     "",
+     ""
+    ],
+    [
+     "Nucleated cell dose",
+     "At freezing, the sum of both CBUs >3.5 × 10",
+     "⁷/kg"
+    ],
+    [
+     "",
+     "The minimum cell dose of each unit should be >1.5 × 10",
+     "⁷/kg"
+    ],
+    [
+     "CD34",
+     "⁺ cell doseAt freezing or after thawing, the sum of both CBUs >1.8 × 10",
+     "⁵/kg"
+    ],
+    [
+     "ABO matching",
+     "",
+     ""
+    ],
+    [
+     "Two prospective trials (Wagner et al. in children and young adults with hematological malignancies using a MAC regimen, when a single CBU with an adequate cell dose is available.",
+     "2014; Michel et al. 2016) did not demonstrate an advantage of double UCBT",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "42c4f51568",
+   "type": "aside",
+   "en": "Key Points"
   },
   {
    "id": "4b0c15a946",
@@ -150,25 +502,6 @@
    "id": "1f63b06c15",
    "type": "li",
    "en": "• A public cord blood bank is a stem cell registry that provides ready-to-use banked medicinal products for any patient in need through international networking of stem cell donor organizations."
-  },
-  {
-   "id": "3485712aa8",
-   "type": "table",
-   "num": "18.2",
-   "en": "Table 18.2 (continued)",
-   "raw_en": "Table 18.2 (continued) Initial selection of single CBU should be based upon • NIMA: If the cord banks have the mother’s HLA typing, the potential effect of NIMA should be noted in context of clinical trials • KIR ligand: Due to conflicting data, KIR ligand matching should not be used in the selection of CBUs • Sex matching: Sex matching between CBUs and patients in single or double UCBT is not necessary a Based on Eurocord recommendations (Ruggeri 2019, modified) b7+ If the infused TNC dose is 1.0–2.0 × 10/kg, the number of CD34 cells or CFU-GM should be taken into consideration to predict the probability of neutrophil recovery and to discuss the possibility of a second transplant. If both cell doses are lower than recommended, a BM aspirate and chimerism analysis should be performed between days +20 and 28. The absence of engraftment indicates the need for a second transplant; preliminary data shows that haploidentical or double CBT should be considered c+ Due to variation in counting CD34 cells, this recommendation should be taken with caution. However, if colonies are not growing, the transplant physicians should consider a second transplant after day +30 d For patients with BMF syndromes (aplastic anemia or congenital bone marrow failure states) or hemoglobinopathies, the number of TNC at freezing should be greater than 5 × 10⁷/kg"
-  },
-  {
-   "id": "af78427e26",
-   "type": "table",
-   "num": "18.3",
-   "en": "Table 18.3 Additional criteria for double CBU selection",
-   "raw_en": "Table 18.3 Additional criteria for double CBU selection – When a single CBU contains insufficient cells (as specified above), double UCBT is recommended for the treatment of malignant disorders – There are currently insufficient data to make recommendations for double UCBT in the treatment of nonmalignant disorders HLA matching • The recommended indications for HLA matching for single CBU with the recipient for double UCBTs should be used, i.e., the minimum acceptable HLA matching between either CBU and the recipient is 4/6 using low/ intermediate typing (antigen) for HLA-A and HLA-B and high-resolution typing (allelic) for HLA-DRB1 • There is no requirement for intercord HLA matching Cell dose Nucleated cell doseAt freezing, the sum of both CBUs >3.5 × 10⁷/kg The minimum cell dose of each unit should be >1.5 × 10⁷/kg CD34⁺ cell doseAt freezing or after thawing, the sum of both CBUs >1.8 × 10⁵/kg ABO matching Two prospective trials (Wagner et al. 2014; Michel et al. 2016) did not demonstrate an advantage of double UCBT in children and young adults with hematological malignancies using a MAC regimen, when a single CBU with an adequate cell dose is available."
-  },
-  {
-   "id": "42c4f51568",
-   "type": "aside",
-   "en": "Key Points"
   },
   {
    "id": "43821a4546",

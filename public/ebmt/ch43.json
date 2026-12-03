@@ -40,7 +40,12 @@
    "en": "– The administration of the graft to an immunosuppressed host unable to reject the graft cells"
   },
   {
-   "id": "ee5627e45c",
+   "id": "6bae7f3474",
+   "type": "p",
+   "en": "In the human setting, we traditionally recognize two forms of GvHD, acute (aGvHD) and chronic (cGvHD). The original distinction of acute from chronic GvHD, namely, the occurrence before or after day 100 post stem cell infusion, has become blurred due to occurrence of aGvHD symptoms beyond day 100 after RIC regimens and/or after DLI (usually given after day 100). Nevertheless, the underlying combination of symptoms and signs affecting the skin, liver, and gastrointestinal tract forms a classical clinical syndrome enabling the diagnosis, and a helpful guide to the appropriate terminology is provided in Table 43.1 (Filipovich et al. 2005)."
+  },
+  {
+   "id": "3f99b0442b",
    "type": "table",
    "num": "43.1",
    "en": "Table 43.1 Current classification of acute and chronic GvHD",
@@ -53,7 +58,13 @@
      "Features of chronic GvHD"
     ],
     [
-     "Acute GvHD –Classic acute",
+     "Acute GvHD",
+     "",
+     "",
+     ""
+    ],
+    [
+     "–Classic acute",
      "<100 days",
      "Yes",
      "No"
@@ -83,11 +94,6 @@
      "Yes"
     ]
    ]
-  },
-  {
-   "id": "6bae7f3474",
-   "type": "p",
-   "en": "In the human setting, we traditionally recognize two forms of GvHD, acute (aGvHD) and chronic (cGvHD). The original distinction of acute from chronic GvHD, namely, the occurrence before or after day 100 post stem cell infusion, has become blurred due to occurrence of aGvHD symptoms beyond day 100 after RIC regimens and/or after DLI (usually given after day 100). Nevertheless, the underlying combination of symptoms and signs affecting the skin, liver, and gastrointestinal tract forms a classical clinical syndrome enabling the diagnosis, and a helpful guide to the appropriate terminology is provided in Table 43.1 (Filipovich et al. 2005)."
   },
   {
    "id": "aff4abbdb0",
@@ -143,6 +149,11 @@
    "en": "For this reason, it is essential to establish the diagnosis by biopsy of one or more affected organs and confirmation of the characteristic histopathological features (Table 43.3). The targets of the immune response in aGvHD are the epithelial cells including basal and suprabasal cells of the epidermis, the intestinal epithelium, and the biliary duct epithelium, and the characteristic feature is identical, i.e., the presence of infiltrating immune cells close to apoptotic cells known as “satellite cell necrosis.”"
   },
   {
+   "id": "ead7552a14",
+   "type": "p",
+   "en": "The first classification of aGvHD was developed by Glucksberg et al. (1974). Each organ was staged from 0 to 4 (Table 43.4), and the resultant stages were combined to provide an overall grade (Glucksberg et al. 1974). In 1994 Przepiorka et al. described the outcome of a consensus workshop to develop an improved scoring system that retained most of the characteristics of Glucksberg but dropped the use of the clinical performance score and included upper intestinal symptoms within the definition of aGvHD (Przepiorka et al. 1995). Subsequently, the IBMTR prospectively evaluated a “severity index” against the Glucksberg criteria but were unable to identify any particular advantage for the new system (Rowlings et al. 1997). In fact, the Glucksberg score was a better predictor of survival and remains in regular use (Cahn et al. 2005). Currently, electronic applications are developed supporting the accuracy of staging and grading of acute GvHD (Schoemans et al. 2018)."
+  },
+  {
    "id": "3bcedb95e5",
    "type": "table",
    "num": "43.3",
@@ -177,9 +188,62 @@
    ]
   },
   {
-   "id": "ead7552a14",
-   "type": "p",
-   "en": "The first classification of aGvHD was developed by Glucksberg et al. (1974). Each organ was staged from 0 to 4 (Table 43.4), and the resultant stages were combined to provide an overall grade (Glucksberg et al. 1974). In 1994 Przepiorka et al. described the outcome of a consensus workshop to develop an improved scoring system that retained most of the characteristics of Glucksberg but dropped the use of the clinical performance score and included upper intestinal symptoms within the definition of aGvHD (Przepiorka et al. 1995). Subsequently, the IBMTR prospectively evaluated a “severity index” against the Glucksberg criteria but were unable to identify any particular advantage for the new system (Rowlings et al. 1997). In fact, the Glucksberg score was a better predictor of survival and remains in regular use (Cahn et al. 2005). Currently, electronic applications are developed supporting the accuracy of staging and grading of acute GvHD (Schoemans et al. 2018)."
+   "id": "6fda65c1b8",
+   "type": "table",
+   "num": "43.4",
+   "en": "Table 43.4 Staging of acute graft-versus-host disease (according to Harris et al. 2016)",
+   "columns": 5,
+   "rows_en": [
+    [
+     "GVHD target organ staging",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Stage",
+     "Skin (active erythema only)",
+     "Liver (bilirubin)",
+     "Upper GI",
+     "Lower GI (stool output/day)"
+    ],
+    [
+     "0",
+     "No active (erythematous) GVHD rash",
+     "<2 mg/dL",
+     "No or intermittent nausea, vomiting, or anorexia",
+     "Adult: <500 mL/day or <3 episodes/day Child: <10 mL/kg/day or <4 episodes/day"
+    ],
+    [
+     "1",
+     "Maculopapular rash <25% BSA",
+     "2–3 mg/dL",
+     "Persistent nausea, vomiting, or anorexia",
+     "Adult: 500–999 mL/day or 3–4 episodes/ day Child: 10–19.9 mL/kg/day or 4–6 episodes/ day"
+    ],
+    [
+     "2",
+     "Maculopapular rash 25–50% BSA",
+     "3.1–6 mg/dL",
+     "–",
+     "Adult: 1000–1500 mL/day or 5–7 episodes/ day Child: 20–30 mL/kg/day or 7–10 episodes/ day"
+    ],
+    [
+     "3",
+     "Maculopapular rash >50% BSA",
+     "6.1–15 mg/dL",
+     "–",
+     "Adult: >1500 mL/day or >7 episodes/day Child: >30 mL/kg/day or >10 episodes/day"
+    ],
+    [
+     "4",
+     "Generalized erythroderma (>50% BSA) plus bullous formation and desquamation >5% BSA",
+     ">15 mg/dL",
+     "–",
+     "Severe abdominal pain with or without ileus, or grossly bloody stool (regardless of stool volume)"
+    ]
+   ]
   },
   {
    "id": "7108f3b2b6",
@@ -227,13 +291,6 @@
    "type": "h2",
    "num": "43.6",
    "en": "Prevention (also See Chap. 26)"
-  },
-  {
-   "id": "d9d11fce0f",
-   "type": "table",
-   "num": "43.4",
-   "en": "Table 43.4 Staging of acute graft-versus-host disease (according to Harris et al. 2016)",
-   "raw_en": "Table 43.4 Staging of acute graft-versus-host disease (according to Harris et al. 2016) GVHD target organ staging StageSkin (active erythema only)Liver (bilirubin)Upper GILower GI (stool output/day) 0No active (erythematous) <2 mg/dLNo or Adult: <500 mL/day or <3 episodes/day GVHD rashintermittent Child: <10 mL/kg/day or <4 episodes/day nausea, vomiting, or anorexia 1Maculopapular rash2–3 mg/dLPersistent Adult: 500–999 mL/day or 3–4 episodes/ <25% BSAnausea, day vomiting, or Child: 10–19.9 mL/kg/day or 4–6 episodes/ anorexiaday 2Maculopapular rash3.1–6 mg/dL–Adult: 1000–1500 mL/day or 5–7 episodes/ 25–50% BSAday Child: 20–30 mL/kg/day or 7–10 episodes/ day 3Maculopapular rash6.1–15 mg/dL–Adult: >1500 mL/day or >7 episodes/day >50% BSAChild: >30 mL/kg/day or >10 episodes/day 4Generalized erythroderma >15 mg/dL–Severe abdominal pain with or without (>50% BSA) plus bullous ileus, or grossly bloody stool (regardless of formation and stool volume) desquamation >5% BSA"
   },
   {
    "id": "50d5419684",
@@ -326,6 +383,11 @@
    "id": "c47eed20a1",
    "type": "p",
    "en": "The difficulties to improve results in SR-aGvHD underline that steroid resistance might not just represent resistance of alloreactive T cells but loss of immunoregulation and tissue tolerance (Wu and Reddy 2017) which is difficult to overcome by classical immunosuppressants. Besides new approaches of modulation, potential solutions might be earlier risk adapted or even preemptive treatment strategies which require, however, reliable and reproducible identification of these patients. Recently, clinical risk scores (MacMillan et al. 2015) and novel biomarkers have been reported. The strength of these biomarkers for early identification of high-risk patients at day 7 after HCT or at onset of GvHD has been proven in large multicenter consortia and needs now confirmation by trials on biomarker- guided treatment strategies (Vander Lugt et al. 2013; Hartwell et al. 2017; Levine et al. 2015). The strength of the current biomarkers and scores are partially explained by the fact that they identify GI GvHD as the most severe and deleterious manifestation in an early phase of the disease. Besides the immunosuppressive approaches for aGVHD novel treatment that aim at regenerating the intestinal tract including IL-22 and glucagon-like peptide 2 (GLP-2) have been tested in mouse models of GVHD (Norona et al. 2020; Hanash et al. 2012) and in early clinical trials (Ponce et al. 2023). The data show acceptable toxicity and signs of efficacy that need to be validated in prospective phase III"
+  },
+  {
+   "id": "42c4f51568",
+   "type": "aside",
+   "en": "Key Points"
   },
   {
    "id": "a0be3ddc36",

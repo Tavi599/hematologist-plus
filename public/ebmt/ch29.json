@@ -75,63 +75,72 @@
    "en": "General interest: as a general healthcare principle, all the population should be correctly vaccinated, including adults and of course HCT recipients. If an increasing collective of patients, like HCT, is not well vaccinated, which can generate holes of immunity that can be a risk for the health of the general population."
   },
   {
-   "id": "9000854107",
+   "id": "9b7a4dbe3f",
+   "type": "li",
+   "en": "• Individual interest for each HCT patient: vaccination protects the patient against infections that can cause important morbi-mortality. There are frequent infections in HCT that have safe vaccines (pneumococcus, influenza, and HBV) and other rare infections associated with high mortality that have an unsatisfactory prevention/treatment but can be prevented by immunization (tetanus, diphtheria, measles, and polio)."
+  },
+  {
+   "id": "52d764a033",
    "type": "table",
    "num": "29.1",
    "en": "Table 29.1 ECIL recommendations for allogeneic-HCT recipients (Cordonnier et al. 2019)",
-   "columns": 5,
+   "columns": 4,
    "rows_en": [
     [
      "Vaccine",
-     "No. of doses",
-     "a",
+     "No. of dosesa",
      "Time post-HCT to initiate vaccine",
      "Grading"
     ],
     [
      "Influenza (inactivated)",
-     "1 (or 2, special cases)",
-     "b",
+     "1 (or 2, special cases)b",
      "•>6 months •As long as patient is judged to be IS •Yearly, lifelong •From 3 months in case of a community outbreak",
      "AIIr BIIr BIIr"
     ],
     [
-     "Measles–mumps–rubella •Measles In sero(−) patients, with no GVHD, no IS, no REL of underlying disease, and no IGIV during the previous months, at least 3 months, ideally between 8 and 11 months •Rubella In sero(−) women and of childbearing potential, with same precautions as for measles vaccine",
-     "1 (2 in children) MMR 1 MMR",
-     "",
-     "•≥24 months ≥12 months in case of measles outbreak in patients with low-grade IS •≥24 months",
-     "BIIu CIII CIIu"
+     "Measles–mumps–rubella",
+     "1 (2 in",
+     "•≥24 months",
+     "BIIu"
     ],
     [
-     "Virus hepatitis Bc •Sero(−) patients before HCT and patients vaccinated pre-HCT but lost their immunity at 6 months) •Previously infected and anti-HBs <10 IU/L •Sero(−) patients with a donor with positive anti-HBc",
+     "•Measles In sero(−) patients, with no GVHD, no IS, no REL of underlying disease, and no IGIV during the previous months, at least 3 months, ideally between 8 and 11 months •Rubella In sero(−) women and of childbearing potential, with same precautions as for measles vaccine",
+     "children) MMR 1 MMR",
+     "≥12 months in case of measles outbreak in patients with low-grade IS •≥24 months",
+     "CIII CIIu"
+    ],
+    [
+     "Virus hepatitis Bc",
      "3d",
+     "6–12 months",
+     "BIIt"
+    ],
+    [
+     "•Sero(−) patients before HCT and patients vaccinated pre-HCT but lost their immunity at 6 months) •Previously infected and anti-HBs <10 IU/L •Sero(−) patients with a donor with positive anti-HBc",
      "",
-     "6–12 months 6–12 months Vaccine before transplant",
-     "BIIt BIII BIII"
+     "6–12 months Vaccine before transplant",
+     "BIII BIII"
     ],
     [
      "Human papilloma virus (HPV) Follow recommendations for general population in each country",
      "According to official label",
-     "",
      "From 6 to 12 months",
      "BIIu"
     ],
     [
      "Inactivated polio",
      "3e",
-     "",
      "6–12 months",
      "BIIu"
     ],
     [
      "Live-attenuated varicella vaccine",
      "1",
-     "",
      "Can be considered in sero(−) patients, with ALL",
      "BIIr"
     ],
     [
-     "",
      "",
      "",
      "the following: >24 m from HCT, no GVHD, no IS, no REL of the underlying disease, and no IGIV in the previous months, at least 3 months, ideally between 8 and 11 months",
@@ -140,7 +149,6 @@
     [
      "",
      "2",
-     "",
      "The addition of a second dose in adults may be considered in patients who were sero(−) before HCT or had no history of VZ infect",
      ""
     ],
@@ -148,47 +156,40 @@
      "Live-attenuated zoster vaccine",
      "Not recommended",
      "",
-     "",
      "DIII"
     ],
     [
      "Pneumococcal conjugate (PCV) Polysaccharidic vaccine In case of GVHD, use PCV instead of PPS for this fourth dose (BIIr)",
      "3 1",
-     "",
      "3 months 12 months (no earlier than 8 weeks after last PCV)",
      "AI BI"
     ],
     [
      "Meningococcal conjugate (in accordance with country recommendations and local prevalence)",
      "2",
-     "",
      "From 6 months •For men-C or tetravalent vaccine •For men-B vaccine",
      "BIIu BIII"
     ],
     [
      "Haemophilus influenzae conjugate",
      "3",
-     "",
      "3 months or 6 months",
      "BIIr"
     ],
     [
      "Diphtheria-tetanus (DT is preferred to Td CIII)",
      "3e",
-     "",
      "From 6 months",
      "BIu"
     ],
     [
      "Pertussis (acellular) (DTaP is preferred over Tdap CIII)",
      "3e",
-     "",
      "From 6 to 12 months",
      "CIII"
     ],
     [
      "Note for auto-HCT: same recommendations but grading changes for some vaccines a If not specified otherwise, the interval between dose is 1 month b Influenza: a second dose of influenza vaccine, after 3–4 weeks from the first, may have a marginal benefit and should preferably be considered in patients with severe GVHD or low lymphocyte count (B II r) and also for the patients vac cinated early (from 3 months after transplant) (B II r). Children first time after transplant, should receive a second dose at least 4 weeks after the first dose",
-     "",
      "",
      "≥6 months through 8 years, receiving influenza for the",
      "-"
@@ -196,9 +197,43 @@
    ]
   },
   {
-   "id": "9b7a4dbe3f",
-   "type": "li",
-   "en": "• Individual interest for each HCT patient: vaccination protects the patient against infections that can cause important morbi-mortality. There are frequent infections in HCT that have safe vaccines (pneumococcus, influenza, and HBV) and other rare infections associated with high mortality that have an unsatisfactory prevention/treatment but can be prevented by immunization (tetanus, diphtheria, measles, and polio)."
+   "id": "cc2af9113f",
+   "type": "table",
+   "num": "29.1",
+   "en": "Table 29.1 (continued) c",
+   "columns": 3,
+   "rows_en": [
+    [
+     "HBV. After posttransplant vaccination, if anti-HBs are <10 mIU/mL 1–2 months after the initial series of three vaccine",
+     "",
+     ""
+    ],
+    [
+     "doses, an additional three doses should be considered, but the benefit of this second series of vaccination is uncertain.",
+     "",
+     ""
+    ],
+    [
+     "IDSA guidelines (Rubin et al.",
+     "2014",
+     "): give the same recommendations (strong, low); for adolescents and adults, a high"
+    ],
+    [
+     "dose of vaccine (40 μg) is recommended for these booster doses (strong, low)",
+     "",
+     ""
+    ],
+    [
+     "d Three doses: interval 0, 1, and 6 months",
+     "",
+     ""
+    ],
+    [
+     "e At 1–2 months interval",
+     "",
+     ""
+    ]
+   ]
   },
   {
    "id": "0f7061d49f",
@@ -264,13 +299,6 @@
    "id": "e079e1bc94",
    "type": "p",
    "en": "29.2.4.1 Time from Transplantation As a general rule, the later time a vaccine is administered, the better response is obtained (there are exceptions; see pneumococcal vaccine section). Usually >12 months from transplant is associated with better responses."
-  },
-  {
-   "id": "6714aecd9b",
-   "type": "table",
-   "num": "29.1",
-   "en": "Table 29.1 (continued) c",
-   "raw_en": "Table 29.1 (continued) c HBV. After posttransplant vaccination, if anti-HBs are <10 mIU/mL 1–2 months after the initial series of three vaccine doses, an additional three doses should be considered, but the benefit of this second series of vaccination is uncertain. IDSA guidelines (Rubin et al. 2014): give the same recommendations (strong, low); for adolescents and adults, a high dose of vaccine (40 μg) is recommended for these booster doses (strong, low) d Three doses: interval 0, 1, and 6 months e At 1–2 months interval"
   },
   {
    "id": "d1c09507af",
@@ -794,15 +822,15 @@
    "en": "An expert group of pediatric infectious disease and transplant physicians within the Pediatric Diseases Working Party of the EBMT identified the specific clinical demand, reviewed currently available evidence focusing on the pediatric age group and in 2021, generated the current consensus recommendation detailed in Fig. 29.1 and publication (Ifversen et al. 2021). Major aspects are summarized in the following paragraphs."
   },
   {
+   "id": "1b24fc6ee6",
+   "type": "figure",
+   "en": "Fig. 29.1 Recommended and optional/conditional vac-V, live attenuated measles, mumps, rubella, varicella-zos- cinations after allogeneic hematopoietic cell transplanta-ter virus vaccine; HPV, human- papilloma- virus vaccine; tion in childhood.TBE, tick-born-encephalitis vaccine; HAV, hepatitis A vaccine. #Start of vaccination at 3 months post-HCT pos- DTaP-IPV-HBV/Hib, hexavalent diphtheria, tetanus, acel- sible after individual risk–benefit analysis (please refer to lular pertussis, inactivated poliovirus, hepatitis B, text). $Start of vaccination at 6 months post-HCT possible Haemophilus influenzae type B vaccine; PCV13, after individual risk–benefit analysis (please refer to text). 13-valent pneumococcal conjugate vaccine; Men ACWY- *Only immunocompetent patients post-HCT, if ≥3 months 135, quadrivalent meningococcal conjugate vaccine; Men without immunosuppressive therapy and ≥3 months with- B, recombinant meningococcal type B vaccine; PPSV23, out active cGvHD 23-valent pneumococcal polysaccharide vaccine; MMR-"
+  },
+  {
    "id": "d1db9749cb",
    "type": "h3",
    "num": "29.6.1",
    "en": "General Principles for Immunization Post-HCT in Children"
-  },
-  {
-   "id": "1b24fc6ee6",
-   "type": "figure",
-   "en": "Fig. 29.1 Recommended and optional/conditional vac-V, live attenuated measles, mumps, rubella, varicella-zos- cinations after allogeneic hematopoietic cell transplanta-ter virus vaccine; HPV, human- papilloma- virus vaccine; tion in childhood.TBE, tick-born-encephalitis vaccine; HAV, hepatitis A vaccine. #Start of vaccination at 3 months post-HCT pos- DTaP-IPV-HBV/Hib, hexavalent diphtheria, tetanus, acel- sible after individual risk–benefit analysis (please refer to lular pertussis, inactivated poliovirus, hepatitis B, text). $Start of vaccination at 6 months post-HCT possible Haemophilus influenzae type B vaccine; PCV13, after individual risk–benefit analysis (please refer to text). 13-valent pneumococcal conjugate vaccine; Men ACWY- *Only immunocompetent patients post-HCT, if ≥3 months 135, quadrivalent meningococcal conjugate vaccine; Men without immunosuppressive therapy and ≥3 months with- B, recombinant meningococcal type B vaccine; PPSV23, out active cGvHD 23-valent pneumococcal polysaccharide vaccine; MMR-"
   },
   {
    "id": "bf5dadd7ef",
@@ -899,6 +927,36 @@
    "raw_en": "Table 29.2 Vaccinations before travel to areas endemic for infections (Ljungman et al. 2009) If contraindications for the vaccine exist, the patient should be advised not to travel to endemic areas (CIII) Vaccination is one of the precautions that the HCT patients should observe. There are other equal important measures that should be followed: chemoprophylaxis against malaria; mosquito-oriented precautions; food safety to prevent traveler’s diarrhea; avoiding sun exposure, particularly for those under treatments associated with photosensitivity (like voriconazole) Tick-borne and Japanese • According to local B encephalitispolicy in endemic areas (CIII), no data exist regarding the time after HCT when vaccination can be expected to induce an immune response Rabies • Rabies vaccine is made from killed virus and cannot cause rabies. Nonetheless, there are no data regarding safety, immunogenicity, or efficacy among HCT recipients • Preexposure rabies vaccination should probably be delayed until 12–24 months after HCT • Postexposure administration of rabies vaccine with human rabies Ig can be administered any time after HCT, as indicated Yellow fever (live) • Limited data regarding safety and efficacy (C III). Yellow fever vaccine has been safely administered to a limited number of post-HCT patients (Rubin et al. 2014) • The risk–benefit balance may favor the use of the vaccine in patients residing in or traveling to endemic areas"
   },
   {
+   "id": "f9790b75e7",
+   "type": "table",
+   "num": "29.2",
+   "en": "Table 29.2 (continued)",
+   "columns": 5,
+   "rows_en": [
+    [
+     "Hepatitis A",
+     "• recommendations for general population in each country (CIII) • administered to hepatitis A-susceptible HCT recipients who anticipate hepatitis A exposure (for example, during travel to endemic areas) and for postexposure prophylaxis",
+     "F Ig",
+     "ollow",
+     "should be"
+    ],
+    [
+     "Typhoid (IM), inactivated vaccine",
+     "• regarding safety, immunogenicity, or efficacy among HCT recipients. DIII. Remember that typhoid oral vaccine is live attenuated and is contraindicated in HCT patients (DIII)",
+     "No data were found",
+     "",
+     ""
+    ],
+    [
+     "Cholera",
+     "• regarding safety and immunogenicity among HCT recipients. Vaccine is not recommended (DIII)",
+     "No data were found",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
    "id": "ca1b8881ad",
    "type": "h2",
    "num": "29.8",
@@ -958,41 +1016,11 @@
    "en": "Vaccinations for Donors, Close Contacts/Family, and HCWs of HCT Recipients (See Table 29.3) (Ljungman et al. 2009; Cordonnier et al. 2019; Rubin et al. 2014)"
   },
   {
-   "id": "f9790b75e7",
-   "type": "table",
-   "num": "29.2",
-   "en": "Table 29.2 (continued)",
-   "columns": 5,
-   "rows_en": [
-    [
-     "Hepatitis A",
-     "• recommendations for general population in each country (CIII) • administered to hepatitis A-susceptible HCT recipients who anticipate hepatitis A exposure (for example, during travel to endemic areas) and for postexposure prophylaxis",
-     "F Ig",
-     "ollow",
-     "should be"
-    ],
-    [
-     "Typhoid (IM), inactivated vaccine",
-     "• regarding safety, immunogenicity, or efficacy among HCT recipients. DIII. Remember that typhoid oral vaccine is live attenuated and is contraindicated in HCT patients (DIII)",
-     "No data were found",
-     "",
-     ""
-    ],
-    [
-     "Cholera",
-     "• regarding safety and immunogenicity among HCT recipients. Vaccine is not recommended (DIII)",
-     "No data were found",
-     "",
-     ""
-    ]
-   ]
-  },
-  {
    "id": "79e3ee1d46",
    "type": "table",
    "num": "29.3",
    "en": "Table 29.3 Vaccinations for donors, close contacts/family, and HCWs of HCT recipients",
-   "raw_en": "Table 29.3 Vaccinations for donors, close contacts/family, and HCWs of HCT recipients General comments Inactivated vaccines can be safely given for donors, close contacts, and HCWs of HCT patients For live vaccines, a careful evaluation should be done (see below). Some have no safety issues for HCT recipients, but other can cause severe damage Donors a,b Guidelines do not recommend donor vaccination for the benefit of the recipient • Only vaccines that are indicated and recommended based on the donor’s age, vaccination history, and exposure history should be administered • Nonetheless, vaccination of the donor has been shown to improve the posttransplant immunity of the patient in the case of tetanus, diphtheria, 7-valent pneumococcal conjugate vaccine (PCV), and Haemophilus influenzae type b-conjugate vaccines. Donation is an opportunity to update the donor vaccination calendar. If the donor has to receive any of these vaccines in his/her own interest, the administration of at least one dose pre-collection of stem cells could also benefit the receptor Administration of MMR, MMRV, varicella, and zoster vaccines should be avoided within 4 weeks of stem cell harvestb. By extension, all live vaccines should be avoided before stem cell collection due to the risk of transmission c of the pathogen with the graft Vaccines recommended for close contacts and HCWs of HCT recipients Who?VaccineDose/notes AllInfluenza, • Annually, as long as there is in contact with an IS recipienta: close contacts: inactivatedAIIa–AIIIc; HCWs: AIa–AIItc All sero(−) Varicella: • 2 doses, separated by at least 28 days VZAIIIa ab,c HCWs Measles • AIII; recommended, not graded Sero(−) Live vaccines given for close contacts or HCWs of HCST patients: precautions Intranasal influenza • If live influenza vaccine is administered to a close contact/HCWs, contact vaccinebetween the IS patient and household member should be avoided for 7 days (weak, very low)b Measles-mumps-rubella • No risk for the HCT patient Varicella • The vaccination dose or doses should be completed >4 weeks before the conditioning regimen begins or >6 weeks (42 days) before contact with the HCT a recipient is planned (BIII) • If a varicella vaccine develops a postvaccination rash within 42 days of vaccination, the vaccinee should avoid contact with HCT recipients until all rash a lesions are crusted or the rash has resolved Oral polio vaccine (OPV) • Oral polio vaccine (OPV) should not be administered to individuals who live in a household with IS patients (strong, moderate)b. These vaccinated contacts shed the live-attenuated poliovirus strains of the vaccine in the stools that can induce paralytic poliomyelitis in immunocompromised patients like HCT • If live-attenuated oral polio vaccine, that is still available in some non-US/ non-European countries, is given to a household contact, a 4–6-week furlough is advised Rotavirus • Rotavirus vaccine is included in the children vaccine calendar of many countries, so it will be frequent that a HCT patient has a child candidate for the vaccine • Virus is shed in stools for 2–4 weeks after vaccination. Transmission from vaccinated to IS person has been confirmed, but there are no reported cases of symptomatic infection in contacts • Highly IS patients should avoid handling diapers of infants who have been vaccinated with rotavirus vaccine for 4 weeks after vaccination (strong, very low) • HCT recipients should have no contact with the stools or diapers of vaccinated c children for 4 weeks following vaccination b Vaccines for travel: Yellow • Can safely be administered fever vaccine; oral typhoid vaccine HCWs: healthcare workers a Ljungman et al. (2009) b Rubin et al. (2014) c"
+   "raw_en": "Table 29.3 Vaccinations for donors, close contacts/family, and HCWs of HCT recipients General comments Inactivated vaccines can be safely given for donors, close contacts, and HCWs of HCT patients For live vaccines, a careful evaluation should be done (see below). Some have no safety issues for HCT recipients, but other can cause severe damage Donors Guidelines do not recommend donor vaccination for the benefit of the recipienta,b • Only vaccines that are indicated and recommended based on the donor’s age, vaccination history, and exposure history should be administered • Nonetheless, vaccination of the donor has been shown to improve the posttransplant immunity of the patient in the case of tetanus, diphtheria, 7-valent pneumococcal conjugate vaccine (PCV), and Haemophilus influenzae type b-conjugate vaccines. Donation is an opportunity to update the donor vaccination calendar. If the donor has to receive any of these vaccines in his/her own interest, the administration of at least one dose pre-collection of stem cells could also benefit the receptor Administration of MMR, MMRV, varicella, and zoster vaccines should be avoided within 4 weeks of stem cell harvestb. By extension, all live vaccines should be avoided before stem cell collection due to the risk of transmission of the pathogen with the graftc Vaccines recommended for close contacts and HCWs of HCT recipients Who?VaccineDose/notes AllInfluenza, • Annually, as long as there is in contact with an IS recipienta: close contacts: inactivatedAIIa–AIIIc; HCWs: AIa–AIItc All sero(−) Varicella: • 2 doses, separated by at least 28 days VZAIIIa HCWs Measles • AIIIa; recommended, not gradedb,c Sero(−) Live vaccines given for close contacts or HCWs of HCST patients: precautions Intranasal influenza • If live influenza vaccine is administered to a close contact/HCWs, contact vaccinebetween the IS patient and household member should be avoided for 7 days (weak, very low)b Measles-mumps-rubella • No risk for the HCT patient Varicella • The vaccination dose or doses should be completed >4 weeks before the conditioning regimen begins or >6 weeks (42 days) before contact with the HCT recipient is planned (BIII)a • If a varicella vaccine develops a postvaccination rash within 42 days of vaccination, the vaccinee should avoid contact with HCT recipients until all rash lesions are crusted or the rash has resolveda Oral polio vaccine (OPV) • Oral polio vaccine (OPV) should not be administered to individuals who live in a household with IS patients (strong, moderate)b. These vaccinated contacts shed the live-attenuated poliovirus strains of the vaccine in the stools that can induce paralytic poliomyelitis in immunocompromised patients like HCT • If live-attenuated oral polio vaccine, that is still available in some non-US/ non-European countries, is given to a household contact, a 4–6-week furlough is advised Rotavirus • Rotavirus vaccine is included in the children vaccine calendar of many countries, so it will be frequent that a HCT patient has a child candidate for the vaccine • Virus is shed in stools for 2–4 weeks after vaccination. Transmission from vaccinated to IS person has been confirmed, but there are no reported cases of symptomatic infection in contacts • Highly IS patients should avoid handling diapers of infants who have been vaccinated with rotavirus vaccine for 4 weeks after vaccination (strong, very low) • HCT recipients should have no contact with the stools or diapers of vaccinated children for 4 weeks following vaccinationc Vaccines for travel: Yellow • Can safely be administeredb fever vaccine; oral typhoid vaccine HCWs: healthcare workers a Ljungman et al. (2009) b Rubin et al. (2014) c"
   },
   {
    "id": "79ff7d7e3e",

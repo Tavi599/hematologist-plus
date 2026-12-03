@@ -519,6 +519,40 @@
    "en": "Following primary infection, ADVs can persist in different tissues, particularly tonsillar and adenoidal T-lymphocyte, from where active infection may recur in the presence of immunosuppression. In contrast to the rest of community-acquired respiratory viruses, adenoviral infections can occur by exogenous acquisition or by reappearance of persistent endogenous virus."
   },
   {
+   "id": "21e838669f",
+   "type": "table",
+   "num": "38.1",
+   "en": "Table 38.1 Management of patients with COVID-19",
+   "columns": 3,
+   "rows_en": [
+    [
+     "Pre-exposure prophylaxis (patient at high risk of severe- critical COVID-19)",
+     "•",
+     "Monoclonal antibodies against anti-Spike protein, as long as they are active against the circulating variant(s)"
+    ],
+    [
+     "Post-exposure prophylaxis (patient at high risk of severe- critical COVID-19)",
+     "•",
+     "Monoclonal antibodies against anti-spike protein, as long as they are active against the circulating variant(s)"
+    ],
+    [
+     "Mild/moderate Early treatment with: COVID-19, no O₂ requirement or",
+     "• •",
+     "Antivirals (nirmatrelvir/ ritonavir or remdesivir or molnupiravir Monoclonal antibodies against anti-spike protein, as long as they are active against the circulating variant(s)"
+    ],
+    [
+     "Moderate COVID with O₂ required/severe COVID-19",
+     "• • •",
+     "Dexamethasone (in case of worsening add a second immunosuppressant: anti-IL-6 (tocilizumab, sarilumab), or JAK—inhibitor JAK— inhibitor (baricitinib, tofacitinib), or anti-IL1 (anakinra) Remdesivir Monoclonal antibodies against anti-Spike protein, as long as they are active against the circulating variant(s) or high titer of convalescent plasma if monoclonals not available"
+    ],
+    [
+     "Critical COVID-19",
+     "• • •",
+     "Dexamethasone (in case of worsening add a second immunosuppressant: anti-IL-6 (tocilizumab, sarilumab) Remdesivir Monoclonal antibodies against anti-pike protein, as long as they are active against the circulating variant(s)"
+    ]
+   ]
+  },
+  {
    "id": "83506b1c0e-2",
    "type": "h3",
    "num": "38.4.1",
@@ -555,40 +589,6 @@
    "type": "h3",
    "num": "38.4.3",
    "en": "Prophylaxis"
-  },
-  {
-   "id": "21e838669f",
-   "type": "table",
-   "num": "38.1",
-   "en": "Table 38.1 Management of patients with COVID-19",
-   "columns": 3,
-   "rows_en": [
-    [
-     "Pre-exposure prophylaxis (patient at high risk of severe- critical COVID-19)",
-     "•",
-     "Monoclonal antibodies against anti-Spike protein, as long as they are active against the circulating variant(s)"
-    ],
-    [
-     "Post-exposure prophylaxis (patient at high risk of severe- critical COVID-19)",
-     "•",
-     "Monoclonal antibodies against anti-spike protein, as long as they are active against the circulating variant(s)"
-    ],
-    [
-     "Mild/moderate Early treatment with: COVID-19, no O₂ requirement or",
-     "• •",
-     "Antivirals (nirmatrelvir/ ritonavir or remdesivir or molnupiravir Monoclonal antibodies against anti-spike protein, as long as they are active against the circulating variant(s)"
-    ],
-    [
-     "Moderate COVID with O₂ required/severe COVID-19",
-     "• • •",
-     "Dexamethasone (in case of worsening add a second immunosuppressant: anti-IL-6 (tocilizumab, sarilumab), or JAK—inhibitor JAK— inhibitor (baricitinib, tofacitinib), or anti-IL1 (anakinra) Remdesivir Monoclonal antibodies against anti-Spike protein, as long as they are active against the circulating variant(s) or high titer of convalescent plasma if monoclonals not available"
-    ],
-    [
-     "Critical COVID-19",
-     "• • •",
-     "Dexamethasone (in case of worsening add a second immunosuppressant: anti-IL-6 (tocilizumab, sarilumab) Remdesivir Monoclonal antibodies against anti-pike protein, as long as they are active against the circulating variant(s)"
-    ]
-   ]
   },
   {
    "id": "d7ce5bf58f",
@@ -865,6 +865,11 @@
    "en": "The relevance to HCT comes from 2 sides. First, this virus can be transmitted by blood and hematopoietic progenitors. That affects the screening of donors. And second, for ATLL only, allogeneic HCT appears to be curative. Persons with HTLV-1 infection should be permanently deferred from donation of blood and blood components, although routine screening of blood donation is not recommended. Anti-HTLV-1 screening should be attempted in donors from geographical regions with a high prevalence of HTLV-1 infection or with sexual partners originating from those areas or where the donor’s parents originate from those areas."
   },
   {
+   "id": "42c4f51568",
+   "type": "aside",
+   "en": "Key Points"
+  },
+  {
    "id": "1903352514",
    "type": "li",
    "en": "• Epidemiology: Latent (especially CMV) and endemic (especially CARV including SARS-CoV-2 and ADV) viruses are important pathogens after HCT"
@@ -883,11 +888,6 @@
    "id": "a0f1b8ed22",
    "type": "li",
    "en": "• Outcome: Viral infections contribute to non-relapse mortality after HCT"
-  },
-  {
-   "id": "42c4f51568",
-   "type": "aside",
-   "en": "Key Points"
   },
   {
    "id": "aec2f00dbd",

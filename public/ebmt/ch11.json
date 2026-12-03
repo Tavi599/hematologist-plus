@@ -329,14 +329,14 @@
    "en": "11.1.4.1 Individual Risk Factors There are a group of variables that have a prognostic value in all predictive models."
   },
   {
-   "id": "febb4b571f",
-   "type": "p",
-   "en": "11.1.4.2 Predictive Models"
-  },
-  {
    "id": "982b7ee6df",
    "type": "aside",
    "en": "VariablesHigh risk AgeOlder. Do not use as a single criterion. Relative importance General conditionKarnofsky index <80% DiseaseNot in remission. See specific chapters Type of donorOthers rather than HLA-identical siblings HLA Any HLA-A, HLA-B, HLA-C, and compatibilityDRB1 difference CMV serologyDifferent serology than the donor DonorAge > 35–40 years For a male recipient, a female donor (especially if multiparous) Interval diagnosis Prolonged (relevant in chronic of HCTmyeloid leukemia (CML) and Severe aplastic anemia (SAA)) ComorbiditiesSee HCT-CI model Iron overloadPresent Experience of the Non-JACIE/FACT-accredited centercenters HCT-CI HCT-specific Comorbidity Index, JACIE Joint Accreditation Committee of International Society for Cell and Gene Therapy-European Society for Blood and Marrow Transplantation (ISCT-European Society for Blood and Marrow Transplantation (EBMT)), FACT Foundation for the Accreditation of Cellular Therapy"
+  },
+  {
+   "id": "febb4b571f",
+   "type": "p",
+   "en": "11.1.4.2 Predictive Models"
   },
   {
    "id": "e63a4d3a66",
@@ -344,12 +344,7 @@
    "en": "The Disease Risk Index (DRI) The Disease Risk Index categorizes people according to disease type and its status at the time of HCT. It does not take into account factors such as age or comorbidities. This score index classifies the disease into four prognostic groups and anticipates the overall survival, progression-free survival, cumulative incidence of relapse, and cumulative incidence of non-relapse mortality (see Table 11.1) (Armand et al. 2012, 2014). The EBMT Risk Score (Gratwohl et al. 1998, 2009) This predictive score, validated with 56,505 patients, allows estimating the 5-year probability of OS and the treatment related mortality (TRM) for the main diseases (see Tables 11.2, 11.3, and 11.4)."
   },
   {
-   "id": "d001c0990b",
-   "type": "p",
-   "en": "The EBMT risk score is also useful for predicting OS and TRM in patients receiving a second HCT (Rezvani et al. 2012) and in those receiving a T-cell depletion (TCD) HCT (Lodewyck et al. 2011)."
-  },
-  {
-   "id": "a2f96705c9",
+   "id": "d94e86993a",
    "type": "table",
    "num": "11.1",
    "en": "Table 11.1 The disease risk index (Armand et al. 2012, Table 11.2 EBMT risk score (Gratwohl et al. 2009) 2014)",
@@ -376,14 +371,68 @@
     [
      "indolent B-cell NHL",
      "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
      ">40 Years",
      "2"
     ],
     [
-     "IntermediateAML intermediate cyt., MDS intermediate cyt., myeloproliferative neoplasms, MM, HL, DLBCL/ transformed indolent B-NHL, MCL, T-cell lymphoma nodal HighAML adverse cyt., MDS adverse cyt.,",
-     "a Disease status Interval diagnosis of HCTb",
-     "Early Intermediate Advanced <12 Months ≥12 Months",
-     "0 1 2 0 1"
+     "IntermediateAML intermediate cyt., MDS",
+     "a Disease status",
+     "Early",
+     "0"
+    ],
+    [
+     "intermediate cyt., myeloproliferative",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Intermediate",
+     "1"
+    ],
+    [
+     "neoplasms, MM, HL, DLBCL/",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Advanced",
+     "2"
+    ],
+    [
+     "transformed indolent B-NHL, MCL,",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "Interval diagnosis of",
+     "<12 Months",
+     "0"
+    ],
+    [
+     "T-cell lymphoma nodal",
+     "",
+     "",
+     ""
+    ],
+    [
+     "HighAML adverse cyt., MDS adverse cyt.,",
+     "HCTb",
+     "≥12 Months",
+     "1"
     ],
     [
      "T-cell lymphoma extranodal",
@@ -399,6 +448,12 @@
     ],
     [
      "RiskStage",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
      "",
      "Unrelated donor",
      "1"
@@ -416,9 +471,27 @@
      "0"
     ],
     [
-     "HighPR ≥ 2 (if MAC), induction failure, active relapse, CML AP or BP",
-     "Adapted from Gratwohl et al. (a Does not apply in patients with SAA. Early = AL in",
+     "HighPR ≥ 2 (if MAC), induction failure,",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "Adapted from Gratwohl et al. (",
      "2009)",
+     ""
+    ],
+    [
+     "active relapse, CML AP or BP",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "a Does not apply in patients with SAA. Early = AL in",
+     "",
      ""
     ],
     [
@@ -452,8 +525,38 @@
      ""
     ],
     [
-     "IntermediateHighHigh26% HighLow(21–31%) HighHighVery high6 (0–21%)",
-     "CML in blastic crisis; MDS in all other stages; NHL/MM in all other stages b Does not apply to patients in CR1",
+     "",
+     "CML in blastic crisis; MDS in all other stages; NHL/MM",
+     "",
+     ""
+    ],
+    [
+     "IntermediateHighHigh26%",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "in all other stages",
+     "",
+     ""
+    ],
+    [
+     "HighLow(21–31%)",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "b Does not apply to patients in CR1",
+     "",
+     ""
+    ],
+    [
+     "HighHighVery high6 (0–21%)",
+     "",
      "",
      ""
     ],
@@ -470,10 +573,22 @@
      ""
     ],
     [
-     "cyt. cytogenetics, CLL chronic lymphocytic leukemia, NHL Non-Hodgkin’s lymphoma, MDS myelodisplastic syndrome, HL Hodgkin’s lymphoma, DLBCL diffuse",
-     "Table 11.3Probability (%) of TRM at 5 years by apply ing the EBMT risk score",
+     "cyt. cytogenetics, CLL chronic lymphocytic leukemia,",
+     "Table 11.3Probability (%) of TRM at 5 years by apply",
      "",
      "-"
+    ],
+    [
+     "NHL Non-Hodgkin’s lymphoma, MDS myelodisplastic",
+     "ing the EBMT risk score",
+     "",
+     ""
+    ],
+    [
+     "syndrome, HL Hodgkin’s lymphoma, DLBCL diffuse",
+     "",
+     "",
+     ""
     ],
     [
      "large B-cell lymphoma, MCL mantle cell lymphoma, CR1",
@@ -532,6 +647,16 @@
    ]
   },
   {
+   "id": "d001c0990b",
+   "type": "p",
+   "en": "The EBMT risk score is also useful for predicting OS and TRM in patients receiving a second HCT (Rezvani et al. 2012) and in those receiving a T-cell depletion (TCD) HCT (Lodewyck et al. 2011)."
+  },
+  {
+   "id": "74ded3679f",
+   "type": "p",
+   "en": "Some authors have introduced modifications in this risk score (including the concept of disease stage) to improve its predictivity (Terwey et al. 2010; Hemmati et al. 2011). Similarly, it has been combined with the HCT-CI (Barba et al. 2014)."
+  },
+  {
    "id": "bac5230df5",
    "type": "table",
    "num": "11.4",
@@ -561,11 +686,6 @@
    ]
   },
   {
-   "id": "74ded3679f",
-   "type": "p",
-   "en": "Some authors have introduced modifications in this risk score (including the concept of disease stage) to improve its predictivity (Terwey et al. 2010; Hemmati et al. 2011). Similarly, it has been combined with the HCT-CI (Barba et al. 2014)."
-  },
-  {
    "id": "d5c7315fc7",
    "type": "p",
    "en": "This score has been validated by many groups and for many diseases (AML, ALL, myelofibrosis (MF), CLL, and CML, among others)."
@@ -574,16 +694,6 @@
    "id": "ebf859fa42",
    "type": "p",
    "en": "HCT-Specific Comorbidity Index (HCT-CI) (Sorror et al. 2005) This was developed in Seattle in 2005. It is an adaptation of the classical Charlson Comorbidity Index (CCI). It has been validated in several cohorts and is widely used. The score analyzes 17 comorbidities and their degree (see Table 11.5)."
-  },
-  {
-   "id": "f34cd03e1d",
-   "type": "p",
-   "en": "Given the impact of age on outcomes, the authors modified the model (Sorror et al. 2014), including a 1-point score for patients aged 40. This modification significantly improved the predictive capacity of the model. Consequently, the patients could be classified into three different risk groups (0 points: low risk; 1–2 points: intermediate risk; and 3 or more points: high risk) that clearly correlated with 2-year non-relapsed mortality (NRM)."
-  },
-  {
-   "id": "56a5678dcf",
-   "type": "p",
-   "en": "Other authors re-stratified the HCT-CI index (flexible HCT-CI) as low risk: 0–3 points; intermediate risk: 4–5 points; and high risk: >5 points, with this classification being a better predictor of NRM. In an RIC setting, the 100-day and 2-year NRM incidence in these risk categories was 4%, 16%, and 29% and 19%, 33%, and 40%, respectively. The authors found this predictive NRM value using neither the original HCT-CI nor the pre-transplant assessment of mortality (PAM) or Charlson Comorbidity Index (CCI) models. Regarding the 2-year OS, this flexible HCT-CI score was also associated with the highest predictive hazard ratio (Barba et al. 2010)."
   },
   {
    "id": "f3344d4f1a",
@@ -680,6 +790,16 @@
    ]
   },
   {
+   "id": "f34cd03e1d",
+   "type": "p",
+   "en": "Given the impact of age on outcomes, the authors modified the model (Sorror et al. 2014), including a 1-point score for patients aged 40. This modification significantly improved the predictive capacity of the model. Consequently, the patients could be classified into three different risk groups (0 points: low risk; 1–2 points: intermediate risk; and 3 or more points: high risk) that clearly correlated with 2-year non-relapsed mortality (NRM)."
+  },
+  {
+   "id": "56a5678dcf",
+   "type": "p",
+   "en": "Other authors re-stratified the HCT-CI index (flexible HCT-CI) as low risk: 0–3 points; intermediate risk: 4–5 points; and high risk: >5 points, with this classification being a better predictor of NRM. In an RIC setting, the 100-day and 2-year NRM incidence in these risk categories was 4%, 16%, and 29% and 19%, 33%, and 40%, respectively. The authors found this predictive NRM value using neither the original HCT-CI nor the pre-transplant assessment of mortality (PAM) or Charlson Comorbidity Index (CCI) models. Regarding the 2-year OS, this flexible HCT-CI score was also associated with the highest predictive hazard ratio (Barba et al. 2010)."
+  },
+  {
    "id": "c927ea0f95",
    "type": "p",
    "en": "HCT-CI has also been validated in CD34⁺selected HCT (Barba et al. 2017) and combined with the EBMT risk score, thus allowing a higher discrimination (Barba et al. 2014; Versluis et al. 2015). The EBMT Machine Learning Algorithm (Shouval et al. 2015) This algorithm is based on an alternating decision tree that is able to detect variables associated with the primary outcome, assigning weights and ignoring redundancies. This score was developed to not only analyze the NRM at day +100 in patients with acute leukemia but also predict NRM, Disease Free-Survival (DFS), and OS at 2 years."
@@ -711,16 +831,6 @@
    "en": "Practical Applications of Risk Assessment"
   },
   {
-   "id": "cb662806f2",
-   "type": "li",
-   "en": "• Evaluation of a candidate must be carried out according to a preestablished work plan designed by each institution. The use of standardized procedures reduces the risk of errors or omissions."
-  },
-  {
-   "id": "9021760316",
-   "type": "li",
-   "en": "• Pretransplant variables (such as age) have a clear impact on the results of the procedure but, when assessed in isolation, are highly insufficient to predict the results."
-  },
-  {
    "id": "515b03e7ea",
    "type": "aside",
    "en": "Election of the In patients with a high risk of NRM conditioningfollowing one of the mentioned risk scores, an RIC should be considered Relative Uncontrolled infection, severe or contraindicationschronic liver disease (excluding cirrhosis), severe disturbances in heart function (FEV <40%), respiratory (DLCO <40%), or renal (creatinine clearance <30 mL/min). Cirrhosis: Even compensated cirrhosis receiving RIC has a high likelihood of hepatic decompensation (Hogan et al. 2004) Absolute Pregnancy contraindications"
@@ -729,6 +839,16 @@
    "id": "42c4f51568",
    "type": "aside",
    "en": "Key Points"
+  },
+  {
+   "id": "cb662806f2",
+   "type": "li",
+   "en": "• Evaluation of a candidate must be carried out according to a preestablished work plan designed by each institution. The use of standardized procedures reduces the risk of errors or omissions."
+  },
+  {
+   "id": "9021760316",
+   "type": "li",
+   "en": "• Pretransplant variables (such as age) have a clear impact on the results of the procedure but, when assessed in isolation, are highly insufficient to predict the results."
   },
   {
    "id": "9ac13163ad",

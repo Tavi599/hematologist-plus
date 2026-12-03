@@ -30,22 +30,23 @@
    "en": "MDS/MPN are typically diagnosed in elderly age with CMML being definitely the most frequent subtype (incidence of around 0.3–0.4 case/100,000 inhabitants per year, median age 74–79 years) (Benzarti et al. 2019). Being very uncommon, data concerning the incidence of MDS/MPN with neutrophilia, MDS/MPN-SF3B1- T, and MDS/MPN-NOS are currently unknown."
   },
   {
-   "id": "73e66bcc37",
-   "type": "h2",
-   "num": "76.2",
-   "en": "Risk Factors and Prognostic Index"
-  },
-  {
-   "id": "b75b27240d",
-   "type": "p",
-   "en": "The clinical course of MDS/MPN varies from an indolent course over several years for a minor fraction of patients with CMML and MDS/MPN-SF3B1- T to a more rapid progression with dismal prognosis and frequent transformation into secondary acute myeloid leukemia in the preponderance of patients with CMML and in the vast majority of patients with MDS/MPN with neutrophilia and MDS/MPN-NOS, for whom allo-HCT still represents the only curative option (Onida and Beran 2008; Onida 2017; Patnaik and Tefferi 2022, 2023)."
-  },
-  {
-   "id": "8831da65e2",
+   "id": "63214ed5da",
    "type": "table",
    "num": "76.1",
    "en": "Table 76.1 Classification and diagnostic criteria of MDS/MPNs",
-   "raw_en": "Table 76.1 Classification and diagnostic criteria of MDS/MPNs DiseaseBlood findingsBone marrow findings 9ab Chronic myelomonocytic Monocytes ≥0.5 × 10/L, and <20% blasts leukemia (CMML):relative (≥10%)Not meeting the criteria of chronic myeloid leukemia Myelodysplastic CMML <20% blastsor other myeloid neoplasms. (MD-CMML)MD-CMML: <13 × 10⁹/L Not meeting diagnostic criteria of myeloid/lymphoid Myeloproliferative WBCneoplasms with tyrosine kinase fusions. 9c CMML (MP-CMML)MP-CMML: ≥13 × 10/L WBCDysplasia in one or more myeloid lineages"
+   "columns": 3,
+   "rows_en": [
+    [
+     "Disease",
+     "Blood findings",
+     "Bone marrow findings"
+    ],
+    [
+     "Chronic myelomonocytic leukemia (CMML): Myelodysplastic CMML (MD-CMML) Myeloproliferative CMML (MP-CMML)",
+     "Monocytes ≥0.5 × 10⁹/La, and relative (≥10%) <20% blasts MD-CMML: <13 × 10⁹/L WBC MP-CMML: ≥13 × 10⁹/L WBC",
+     "<20% blastsb Not meeting the criteria of chronic myeloid leukemia or other myeloid neoplasms. Not meeting diagnostic criteria of myeloid/lymphoid neoplasms with tyrosine kinase fusions. Dysplasia in one or more myeloid lineagesc"
+    ]
+   ]
   },
   {
    "id": "13577713bd",
@@ -63,14 +64,20 @@
    "en": "MDS/MPN not otherwise <20% blasts<20% blasts specified (MDS/ d MPN-NOS) IMC immature myeloid cells (promyelocytes, myelocytes, and metamyelocytes) a9 If blood monocytes ≥0.5 but <1.0 × 10/L, acquired clonal cytogenetic or molecular abnormality is an additional required criteria for CMML diagnosis. Abnormal partitioning of peripheral blood monocyte subsets is introduced as a new supporting criterion b Including blasts equivalent: myeloblasts, monoblasts, and promonocytes c Morphologic dysplasia should be present in ≥10% of cells of a haematopoietic lineage in the bone marrow d Myeloid neoplasms with mixed proliferative and dysplastic features that do not meet the criteria for CMML, MDS/ MPN with neutrophilia, or MDS/MPN-with SF3B1 mutation and thrombocytosis are classified as MDS/MPN-NOS"
   },
   {
+   "id": "73e66bcc37",
+   "type": "h2",
+   "num": "76.2",
+   "en": "Risk Factors and Prognostic Index"
+  },
+  {
+   "id": "b75b27240d",
+   "type": "p",
+   "en": "The clinical course of MDS/MPN varies from an indolent course over several years for a minor fraction of patients with CMML and MDS/MPN-SF3B1- T to a more rapid progression with dismal prognosis and frequent transformation into secondary acute myeloid leukemia in the preponderance of patients with CMML and in the vast majority of patients with MDS/MPN with neutrophilia and MDS/MPN-NOS, for whom allo-HCT still represents the only curative option (Onida and Beran 2008; Onida 2017; Patnaik and Tefferi 2022, 2023)."
+  },
+  {
    "id": "c07230192e",
    "type": "p",
    "en": "CMML is highly heterogeneous, with clinical and hematological characteristics varying from mainly myelodysplastic to predominantly myeloproliferative which has led both the last version of the WHO classification (Khoury et al. 2022) and the International Consensus Classification (Arber et al. 2022) to retain the distinction of MD-CMML and MP-CMML variants, on the base of total WBC count < or ≥13 × 10⁹/L, respectively (Bennett et al. 1994). Based on marrow and peripheral blood blast percentage, there are now only two disease subtypes (CMML-1, and CMML-2), associated to a corresponding decreasing life expectations (Khoury et al. 2022; Arber et al. 2022). Over the latest years, a number of disease-specific prognostic systems have been developed in CMML in order to allow the best treatment strategy allocation (Onida 2017). The most recent ones are listed in Table 76.2."
-  },
-  {
-   "id": "204c6599b0",
-   "type": "p",
-   "en": "MDS/MPN with neutrophilia, previously called atypical CML, is a rare hematologic malignancy with an overall dismal prognosis (median 24 months). Age, hemoglobin level, and leukocyte count have been identified as variables with independent prognostic significance, allowing the stratification of two groups with significantly different life expectations. Likewise, for MDS/MPN-SF3B1-T, three risk categories of patients were recently differentiated by a Mayo Clinic prognostic model including molecular investigations (Table 76.2)."
   },
   {
    "id": "30d736a945",
@@ -157,6 +164,11 @@
      "RUNX1"
     ]
    ]
+  },
+  {
+   "id": "204c6599b0",
+   "type": "p",
+   "en": "MDS/MPN with neutrophilia, previously called atypical CML, is a rare hematologic malignancy with an overall dismal prognosis (median 24 months). Age, hemoglobin level, and leukocyte count have been identified as variables with independent prognostic significance, allowing the stratification of two groups with significantly different life expectations. Likewise, for MDS/MPN-SF3B1-T, three risk categories of patients were recently differentiated by a Mayo Clinic prognostic model including molecular investigations (Table 76.2)."
   },
   {
    "id": "ce9dd84cbf",
@@ -324,14 +336,14 @@
    "en": "The use of lenalidomide and checkpoint inhibitors, but also JAK2 or PARP inhibitors, alone or even in combination, together with post transplant targeted therapies represents areas of growing interest under development."
   },
   {
-   "id": "ac0003e9aa",
-   "type": "li",
-   "en": "• MDS/MPNs include heterogeneous hematologic malignancies with mostly dismal prognosis (except low-risk CMML and MDS/MPN-SF3B1-T), for which allogeneic HCT still represents the only curative treatment option."
-  },
-  {
    "id": "42c4f51568",
    "type": "aside",
    "en": "Key Points"
+  },
+  {
+   "id": "ac0003e9aa",
+   "type": "li",
+   "en": "• MDS/MPNs include heterogeneous hematologic malignancies with mostly dismal prognosis (except low-risk CMML and MDS/MPN-SF3B1-T), for which allogeneic HCT still represents the only curative treatment option."
   },
   {
    "id": "0103de71ef",

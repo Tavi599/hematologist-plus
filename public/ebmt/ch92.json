@@ -55,16 +55,49 @@
    "en": "The current state of the EBMT database in relation to various ADs is summarised in Tables 92.1 and 92.2. At the time of writing, over 4000 patients receiving HCT for an AD have been reported to the EBMT, the largest international database, with activity reported to other registries adding substantially to the worldwide numbers."
   },
   {
-   "id": "cc87ee7310",
-   "type": "table",
-   "num": "92.1",
-   "en": "Table 92.1 Overview of data reported to the EBMT database (March 2023)",
-   "raw_en": "Table 92.1 Overview of data reported to the EBMT database (March 2023) Patients4055 Transplant procedures4140 Centres/countries323/44 Autografts/allografts3854 (93%)/286 (7%) Median age at autografts/38 (3–76), 11 allografts (years)(<1–64) Male/female40/60%"
-  },
-  {
    "id": "14b34cc35e",
    "type": "p",
    "en": "Based on this reported activity, this chapter will cover the main neurological, rheumatological and gastroenterological indications for auto-HCT, along with reference to the rare AD indications and allogeneic HCT. More detailed literature can be sourced from recently published reviews (Achini‐Gutzwiller et al. 2022; Alexander and Greco 2022; Snowden et al. 2017)."
+  },
+  {
+   "id": "87018cb4a7",
+   "type": "table",
+   "num": "92.1",
+   "en": "Table 92.1 Overview of data reported to the EBMT database (March 2023)",
+   "columns": 2,
+   "rows_en": [
+    [
+     "Patients",
+     "4055"
+    ],
+    [
+     "Transplant procedures",
+     "4140"
+    ],
+    [
+     "Centres/countries",
+     "323/44"
+    ],
+    [
+     "Autografts/allografts",
+     "3854 (93%)/286 (7%)"
+    ],
+    [
+     "Median age at autografts/ allografts (years)",
+     "38 (3–76), 11 (<1–64)"
+    ],
+    [
+     "Male/female",
+     "40/60%"
+    ]
+   ]
+  },
+  {
+   "id": "d83221e8b1",
+   "type": "table",
+   "num": "92.2",
+   "en": "Table 92.2 Distribution of diagnosis in the EBMT database (March 2023)",
+   "raw_en": "Table 92.2 Distribution of diagnosis in the EBMT database (March 2023) Multiple sclerosis (MS)2132Haematological diseases161 Connective tissue diseases1028Immune thrombocytopenia purpura (ITP)42 Systemic sclerosis835Haemolytic anaemia36 Systemic lupus erythemathosus126Evans syndrome24 Polymalgia/dermatomyositis18Other60 Sjögren’s syndrome6Vasculitis67 Antiphospholipid syndrome6Granulomatosis with polyangiitis (GPA)12 Other37Behcet’s disease18 Arthritis209Takayasu’s arteritis3 Rheumatoid arthritis82Polyarteritis nodosa (PAN)4 Juvenile chronic arthritis (JIA):Eosinophilic granulomatosis with polyangiitis (EGPA) (EGPA)2 • Systemic JIA74Other28 • Other JIA19Other neurological diseases146 • Articular JIA22Chronic inflammatory demyelinating polyneuropathy (CIDP)65 Psoriatic arthritis3Neuromyelitis optica29 Other9Myasthenia gravis11 Inflammatory bowel diseases283Other41 Crohn’s disease233Insulin dependent diabetes mellitus (IDDM)20 Coeliac disease18Other94 Other32"
   },
   {
    "id": "9563a24a05",
@@ -82,13 +115,6 @@
    "type": "h2",
    "num": "92.3",
    "en": "HCT for Multiple Sclerosis (MS)"
-  },
-  {
-   "id": "d83221e8b1",
-   "type": "table",
-   "num": "92.2",
-   "en": "Table 92.2 Distribution of diagnosis in the EBMT database (March 2023)",
-   "raw_en": "Table 92.2 Distribution of diagnosis in the EBMT database (March 2023) Multiple sclerosis (MS)2132Haematological diseases161 Connective tissue diseases1028Immune thrombocytopenia purpura (ITP)42 Systemic sclerosis835Haemolytic anaemia36 Systemic lupus erythemathosus126Evans syndrome24 Polymalgia/dermatomyositis18Other60 Sjögren’s syndrome6Vasculitis67 Antiphospholipid syndrome6Granulomatosis with polyangiitis (GPA)12 Other37Behcet’s disease18 Arthritis209Takayasu’s arteritis3 Rheumatoid arthritis82Polyarteritis nodosa (PAN)4 Juvenile chronic arthritis (JIA):Eosinophilic granulomatosis with polyangiitis (EGPA) (EGPA)2 • Systemic JIA74Other28 • Other JIA19Other neurological diseases146 • Articular JIA22Chronic inflammatory demyelinating polyneuropathy (CIDP)65 Psoriatic arthritis3Neuromyelitis optica29 Other9Myasthenia gravis11 Inflammatory bowel diseases283Other41 Crohn’s disease233Insulin dependent diabetes mellitus (IDDM)20 Coeliac disease18Other94 Other32"
   },
   {
    "id": "cf37175815",
@@ -232,6 +258,11 @@
    "en": "In addition, comprehensive data reporting, harmonisation and exploitation of existing biobanking infrastructure (Alexander et al. 2015), education at individual centre and network level, including ADWP educational activities (Burt et al. 2021) and health economic evaluations along with evidence-based recommendations will establish the future place of HCT in the treatment algorithms for various autoimmune and inflammatory diseases."
   },
   {
+   "id": "42c4f51568",
+   "type": "aside",
+   "en": "Key Points"
+  },
+  {
    "id": "e0689b8f7f",
    "type": "li",
    "en": "• With accumulating evidence, including randomised controlled trials, AD has become one of the fastest-growing indication for autologous HCT."
@@ -255,13 +286,14 @@
    "id": "fea7bbb16b",
    "type": "li",
    "en": "• Immune reconstitution studies are providing insights into the mechanisms of immune reset following HCT and disease processes underlying various AD."
+  },
+  {
+   "id": "e59e6f43fa",
+   "type": "aside",
+   "en": "Acknowledgments The authors thank Manuela Badoglio and Myriam Labopin in the EBMT Paris Office for provi- sion of data from the EBMT registry, EBMT centres for their contributions to the registry and those active in the ADWP."
   }
  ],
  "references": [
-  "Acknowledgments The authors thank Manuela Badoglio",
-  "and Myriam Labopin in the EBMT Paris Office for provi",
-  "sion of data from the EBMT registry, EBMT centres for",
-  "their contributions to the registry and those active in the",
   "Achini‐Gutzwiller FR, Snowden JA, Corbacioglu S, Greco R. Haematopoietic stem cell transplantation for severe autoimmune diseases in children: a review of current literature, registry activity and future directions on behalf of the autoimmune diseases and paediatric diseases working parties of the European Society for Blood and Marrow Transplantation. Br J Haematol. 2022;198:24–45. https://doi.org/10.1111/bjh.18176.",
   "Alchi B, Jayne D, Labopin M, Demin A, Sergeevicheva V, Alexander T, Gualandi F, Gruhn B, Ouyang J, Rzepecki P, et al. Autologous haematopoietic stem cell transplantation for systemic lupus erythematosus: data from the European Group for Blood and Marrow Transplantation registry. Lupus. 2013;22:245–53. https://doi.org/10.1177/0961203312470729.",
   "Alexander T, Greco R. Hematopoietic stem cell transplantation and cellular therapies for autoimmune diseases: overview and future considerations from the Autoimmune Diseases Working Party (ADWP) of the European Society for Blood and Marrow Transplantation (EBMT). Bone Marrow Transplant. 2022;57:1055–62. https://doi.org/10.1038/s41409- 022- 01702- w.",

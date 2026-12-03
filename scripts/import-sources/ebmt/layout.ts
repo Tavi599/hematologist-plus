@@ -42,6 +42,15 @@ export interface Baseline {
 const SCRIPT_SIZE = 7.5
 /** How far off the line's baseline a super- or subscript can sit. */
 const SCRIPT_RISE = 5
+/**
+ * How wide a run is, estimated from its text. The font's own metrics are not
+ * read by this import, and they do not have to be: the estimate only answers
+ * whether a raised run sits at the end of a line, where a few points either way
+ * change nothing. 0.45 of the point size per character is the average measured
+ * over the book's 8.5 pt type.
+ */
+const CHAR_WIDTH = 0.45
+const runEnd = (r: TextRun): number => r.x + r.text.length * r.size * CHAR_WIDTH
 
 /**
  * Runs that share a baseline, each group ordered left to right, top page first.
@@ -73,9 +82,27 @@ function hostOf(group: Baseline, main: Baseline[]): Baseline | null {
     const rise = Math.abs(m.y - group.y)
     if (rise > SCRIPT_RISE || rise < 1) continue
     const xs = m.runs.map((r) => r.x)
+    // Past the right end the window has to reach as far as the line's last run
+    // actually runs, not a fixed distance from where that run starts: the
+    // footnote marker of a table caption sits right after the caption's last
+    // word, and a flat 40 pt fell short of it, so the marker became a line of
+    // its own above the caption and the caption stopped looking like one
+    // (chapter 22, table 22.1). The left end stays where it was: a footnote
+    // marker set in front of its own line is 3 pt out, and reaching for it
+    // swallowed the marker of a table's footnote into the body paragraph beside
+    // it, which broke the paragraph of chapter 49 in two mid-word.
     const from = Math.min(...xs) - 2
-    const to = Math.max(...xs) + 40
+    const to = Math.max(Math.max(...xs) + 40, Math.max(...m.runs.map(runEnd)) + 4)
     if (!group.runs.every((r) => r.x >= from && r.x <= to)) continue
+    // A line of body text is bound by its column, whatever the estimate of its
+    // right end says: without that, the estimate for a long line in the left
+    // column reached across the split and took the footnote marker of a table
+    // set in the right one (chapter 49), which then opened a paragraph of its
+    // own there. The caption of a table is not bound that way — it is set
+    // across the whole frame — so the rule asks the type size.
+    const body = m.runs.every((r) => !r.text.trim() || r.size >= BODY_SIZE)
+    const column = Math.max(...xs) < COL_SPLIT
+    if (body && column && group.runs.some((r) => r.x >= COL_SPLIT)) continue
     if (host === null || rise < Math.abs(host.y - group.y)) host = m
   }
   return host
@@ -340,16 +367,22 @@ const clusterX = (xs: number[]): number[] => {
  * linked citation year is a run of its own at an arbitrary x, and taking every
  * x would read each of those as a column. A leading stub column — the row
  * groupings down the left edge — has no header, so it is added separately.
+ *
+ * A raised footnote letter in a header — the «b» of «Recommended screeningᵇ» in
+ * table 22.1 — is not a column either: it is set small and on its own baseline,
+ * and reading it as one gave the table a sixth column holding nothing but that
+ * letter. Such a run belongs to the column its own x falls in.
  */
 function columnAnchors(groups: Baseline[], headerRows: Baseline[]): number[] {
+  const anchoring = (r: TextRun): boolean => r.text.trim() !== '' && r.size > SCRIPT_SIZE
   const headXs: number[] = []
-  for (const g of headerRows) for (const r of g.runs) if (r.text.trim()) headXs.push(r.x)
+  for (const g of headerRows) for (const r of g.runs) if (anchoring(r)) headXs.push(r.x)
   let anchors = clusterX(headXs)
   const firstAnchor = anchors[0]
   if (firstAnchor === undefined) return []
   const stub: number[] = []
   for (const g of groups)
-    for (const r of g.runs) if (r.text.trim() && r.x < firstAnchor - 6) stub.push(r.x)
+    for (const r of g.runs) if (anchoring(r) && r.x < firstAnchor - 6) stub.push(r.x)
   if (stub.length >= 2) anchors = clusterX([Math.min(...stub), ...anchors])
   return anchors
 }
@@ -366,20 +399,57 @@ export function tableRows(groups: Baseline[]): Grid | null {
   for (let i = 1; i < ys.length; i++)
     gaps.push(Number(((ys[i - 1] ?? 0) - (ys[i] ?? 0)).toFixed(2)))
   const sorted = gaps.slice().sort((a, b) => a - b)
-  const lineGap = sorted[Math.floor(sorted.length / 2)] ?? 10
+  // The gap of a wrapped line is the type's leading, which is the smallest gap
+  // the zone uses *often* — not its median, and not its smallest. The median
+  // measures a row boundary in a table whose rows mostly hold a single line,
+  // and every boundary of that table was then read as a wrap (table 22.1, where
+  // it fused the header row into the first row of the body). The smallest gap
+  // is no good either: where a neighbouring cell is the taller one, a row's own
+  // first line can sit two points under the line above it, and a footnote
+  // marker whose host was not found sits closer still. The leading is the one
+  // gap that recurs, so the smallest gap that a sixth of the lines share is it.
+  const need = Math.max(2, Math.ceil(gaps.length * 0.15))
+  const common = sorted.find((g) => sorted.filter((x) => Math.abs(x - g) <= 0.4).length >= need)
+  const lineGap = common ?? sorted[Math.floor(sorted.length / 2)] ?? 10
   // Wrapped cell text sits exactly one line apart; a new row is set off by a
   // slightly wider gap, because the cells carry padding.
   const breaks = [0]
   for (let i = 1; i < groups.length; i++)
     if ((ys[i - 1] ?? 0) - (ys[i] ?? 0) > lineGap + 0.4) breaks.push(i)
-  const headerEnd = breaks[1] ?? groups.length
-  const anchors = columnAnchors(groups, groups.slice(0, headerEnd))
+  // The header is the first row, but a header whose own first line holds a
+  // single cell — a column title that wraps, or a table whose first column has
+  // no title — names only one column, and the table would be given up on. Try
+  // the next row too, up to four lines, before deciding there is no grid.
+  let anchors: number[] = []
+  for (const end of [breaks[1] ?? groups.length, breaks[2], breaks[3]]) {
+    if (end === undefined) continue
+    if (anchors.length && end > 4) break
+    anchors = columnAnchors(groups, groups.slice(0, end))
+    if (anchors.length >= 2) break
+  }
   if (anchors.length < 2) return null
   const colOf = (x: number): number => {
     let best = 0
     for (let i = 0; i < anchors.length; i++) if (x >= (anchors[i] ?? 0) - 3) best = i
     return best
   }
+  // A cell that spans two rows keeps its own lines on one even grid, and the
+  // rows beside it are then set at exactly the gap of a wrapped line: in table
+  // 22.1 the comments of «Counseling and autoexamination» run past the row
+  // below it, so the gap alone read two rows of screening as one cell and the
+  // «1» of each landed in the same cell as «1 1». A dash item in the first
+  // column that carries values of its own in the other columns is a row, not a
+  // line of the item above it. An item with nothing beside it stays where it
+  // was — part of the cell above — because a cell can hold several of them.
+  const startsRow = (g: Baseline | undefined): boolean => {
+    const solid = (g?.runs ?? []).filter((r) => r.text.trim())
+    const first = solid[0]
+    if (!first || colOf(first.x) !== 0 || !/^[–—•▪*-]$/.test(first.text.trim())) return false
+    return solid.some((r) => colOf(r.x) > 0)
+  }
+  for (let i = 1; i < groups.length; i++)
+    if (!breaks.includes(i) && startsRow(groups[i])) breaks.push(i)
+  breaks.sort((a, b) => a - b)
 
   const rows: string[][] = []
   let row: string[] = []

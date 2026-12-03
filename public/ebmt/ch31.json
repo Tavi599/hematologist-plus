@@ -188,18 +188,7 @@
    "en": "Pharmaceutical interactions manifest when two or more drugs and their diluents are mixed in the same infusion bag/syringe or when infusion lines (including parenteral nutrition) meet at a Y-site junction. They are the result of incompatibilities and can cause visible changes including color, turbidimetry, and precipitation or non-visible changes that may also lead to a significant drug degradation. To assess the compatibility and stability of intravenous drug mixtures, multiple factors need to be taken into consideration. Therefore, establishing compatibility charts or consulting the hospital pharmacy is advisable."
   },
   {
-   "id": "52d1b108eb",
-   "type": "h2",
-   "num": "31.2",
-   "en": "Drug Interactions in HCT Practice"
-  },
-  {
-   "id": "b4d6ba3e01",
-   "type": "p",
-   "en": "Drug interactions can occur as early as during the conditioning regimen. Drugs as etoposide and thiotepa rely on CYP450 enzymes for metabolism, while cyclophosphamide needs to be converted to become functional. Also, there are several clinically relevant drug interactions for busulfan, which is known to have a high interindividual variability considering the ratio of dose and drug exposure. Therefore, to maintain the narrow therapeutic range, it is recommended to conduct therapeutic drug monitoring for busulfan in myeloablative conditioning regimens (McCune and Holmberg 2009). A non-limitative list of PK interactions with busulfan and recommendations for management are summarized in Table 31.2."
-  },
-  {
-   "id": "7f27185ea3",
+   "id": "fae68bac56",
    "type": "table",
    "num": "31.1",
    "en": "Table 31.1 CYP3A4 substrates, inhibitors, and inducers commonly used in HCT (non-limitative list) (Lexicomp drug interactions 2023, MedicinesComplete 2023, Stockley’s Interactions Checker)",
@@ -211,26 +200,289 @@
      "Inducers"
     ],
     [
-     "Acalabrutinib Apixaban Benzodiazepinesa Budesonide Calcium Channel Blockersb Carbamazepine Corticosteroids Cyclosporine Etoposide Gilteritinib Macrolide antibioticsc Rivaroxaban Sirolimus Statinsd Steroidse Tacrolimus Thiotepa Quetiapine Venetoclax f Miscellaneous",
-     "Amiodarone Aprepitant Cimetidine Ciprofloxacin Clarithromycin Diltiazem Erythromycin Fedratinib Fluconazole Grapefruit juice Itraconazole Ketoconazole Letermovir Nirmatrelvir-Ritonavir Posaconazole Voriconazole Verapamil",
-     "Barbiturates (phenobarbital) Carbamazepine Corticosteroids Phenytoin Rifabutin Rifampicin St John’s wort"
+     "Acalabrutinib",
+     "Amiodarone",
+     "Barbiturates (phenobarbital)"
     ],
     [
-     "Bold font indicates strong inhibitors/inducers a Alprazolam, diazepam, midazolam b Amlodipine, diltiazem, verapamil c Clarithromycin, erythromycin, NOT azithromycin d Atorvastatin, simvastatin NOT pravastatin, fluvastatin e Estradiol, progesterone, testosterone f Aprepitant, fentanyl, ondansetron, zolpidem",
+     "Apixaban",
+     "Aprepitant",
+     "Carbamazepine"
+    ],
+    [
+     "Benzodiazepinesa",
+     "Cimetidine",
+     "Corticosteroids"
+    ],
+    [
+     "Budesonide",
+     "Ciprofloxacin",
+     "Phenytoin"
+    ],
+    [
+     "Calcium Channel Blockersb",
+     "Clarithromycin",
+     "Rifabutin"
+    ],
+    [
+     "Carbamazepine",
+     "Diltiazem",
+     "Rifampicin"
+    ],
+    [
+     "Corticosteroids",
+     "Erythromycin",
+     "St John’s wort"
+    ],
+    [
+     "Cyclosporine",
+     "Fedratinib",
+     ""
+    ],
+    [
+     "Etoposide",
+     "Fluconazole",
+     ""
+    ],
+    [
+     "Gilteritinib",
+     "Grapefruit juice",
+     ""
+    ],
+    [
+     "Macrolide antibioticsc",
+     "Itraconazole",
+     ""
+    ],
+    [
+     "Rivaroxaban",
+     "Ketoconazole",
+     ""
+    ],
+    [
+     "Sirolimus",
+     "Letermovir",
+     ""
+    ],
+    [
+     "Statinsd",
+     "Nirmatrelvir-Ritonavir",
+     ""
+    ],
+    [
+     "Steroidse",
+     "Posaconazole",
+     ""
+    ],
+    [
+     "Tacrolimus",
+     "Voriconazole",
+     ""
+    ],
+    [
+     "Thiotepa",
+     "Verapamil",
+     ""
+    ],
+    [
+     "Quetiapine",
+     "",
+     ""
+    ],
+    [
+     "Venetoclax",
+     "",
+     ""
+    ],
+    [
+     "Miscellaneousf",
+     "",
+     ""
+    ],
+    [
+     "Bold font indicates strong inhibitors/inducers",
+     "",
+     ""
+    ],
+    [
+     "a Alprazolam, diazepam, midazolam",
+     "",
+     ""
+    ],
+    [
+     "b Amlodipine, diltiazem, verapamil",
+     "",
+     ""
+    ],
+    [
+     "c Clarithromycin, erythromycin, NOT azithromycin",
+     "",
+     ""
+    ],
+    [
+     "d Atorvastatin, simvastatin NOT pravastatin, fluvastatin",
+     "",
+     ""
+    ],
+    [
+     "e Estradiol, progesterone, testosterone",
+     "",
+     ""
+    ],
+    [
+     "f Aprepitant, fentanyl, ondansetron, zolpidem",
      "",
      ""
     ]
    ]
   },
   {
-   "id": "73662cb333",
-   "type": "aside",
-   "en": "a Table 31.2 Drug interactions with busulfan (BU) (non-limitative list) Interacting drugProposed mechanismEffectRecommended action BlinatumomabUnclear (probably cytokine- ▲ BU mediated CYP3A4-inhibition)levels DeferasiroxUnclear (probably inhibition of – Concurrent administration possible, CYP2C8 and CYP1A2)however TDM necessary ParacetamolCompetition for glutathione – Avoid paracetamol within 72 h prior to or concurrently with BU – Monitor for increased BU concentrations/ toxicity when used concurrently MetronidazoleCYP3A4 inhibition – Monitor for increased BU concentrations/ Competition for glutathionetoxicity when used concurrently ItraconazoleUnclear (probably CYP3A4 Posaconazoleinhibition) Voriconazole PhenytoinCYP3A4/glutathione-S-transferase ▼ BU – Use alternative antiepileptic (levetiracetam) inductionlevels a Lexicomp drug interactions (2023), Glotzbecker et al. (2012), Myers et al. (2017), Sweiss et al. (2019) and Essmann et al. (2021)"
+   "id": "52d1b108eb",
+   "type": "h2",
+   "num": "31.2",
+   "en": "Drug Interactions in HCT Practice"
   },
   {
-   "id": "d8ef6bedc3",
-   "type": "aside",
-   "en": "a Table 31.3 Pharmacokinetic interactions with cyclosporine (C), tacrolimus (T) and sirolimus (S) (non-limitative list) Interacting drugProposed mechanismEffectRecommended action Anticoagulants DabigatranP-gP/ABCB1 – ▲ dabigatran/edoxaban • Monitor closely for excessive Edoxabaninhibitionlevelclinical response to dabigatran/ edoxaban Antivirals LetermovirCYP3A4 inhibition – ▲ C/T/S levels • Monitor C/S/T levels (decrease letermovir dose when combined with C) Antiepileptics CarbamazepineCYP3A4 induction – ▼ C/T/S level • Monitor C/T/S levels Phenobarbital • Increased C/T/S doses will Phenytoinlikely be needed • Consider therapy modification (levetiracetam) Antifungals CaspofunginUnknown – C: ▲ adverse/toxic effect • Monitor liver function/ of caspofunginhepatotoxicity in combination with – ▼ T/S levelsC • Monitor T/S levels and adjust as necessary FluconazoleCYP3A4 and/or PgP – ▲ C/T/S levels • Monitor clinical response of ItraconazoleinhibitionC/T/S closely Posaconazole • Monitor C/T/S levels closely Voriconazole • Decreased C/T/S doses will likely be needed • Itraconazole: consider therapy modification (C/T/S) • Posaconazole/voriconazole: consider therapy modification (C/T), avoid combination (S)"
+   "id": "b4d6ba3e01",
+   "type": "p",
+   "en": "Drug interactions can occur as early as during the conditioning regimen. Drugs as etoposide and thiotepa rely on CYP450 enzymes for metabolism, while cyclophosphamide needs to be converted to become functional. Also, there are several clinically relevant drug interactions for busulfan, which is known to have a high interindividual variability considering the ratio of dose and drug exposure. Therefore, to maintain the narrow therapeutic range, it is recommended to conduct therapeutic drug monitoring for busulfan in myeloablative conditioning regimens (McCune and Holmberg 2009). A non-limitative list of PK interactions with busulfan and recommendations for management are summarized in Table 31.2."
+  },
+  {
+   "id": "edb2f80577",
+   "type": "p",
+   "en": "Many clinically relevant interactions have been reported with calcineurin inhibitors (cyclosporine and tacrolimus) and sirolimus. A non-limitative overview of PK interactions with these drugs is presented in Table 31.3."
+  },
+  {
+   "id": "1fb6394ee9",
+   "type": "table",
+   "num": "31.2",
+   "en": "Table 31.2 Drug interactions with busulfan (BU) (non-limitative list)a",
+   "columns": 4,
+   "rows_en": [
+    [
+     "Interacting drug",
+     "Proposed mechanism",
+     "Effect",
+     "Recommended action"
+    ],
+    [
+     "Blinatumomab",
+     "Unclear (probably cytokine- mediated CYP3A4-inhibition)",
+     "▲ BU levels",
+     ""
+    ],
+    [
+     "Deferasirox",
+     "Unclear (probably inhibition of CYP2C8 and CYP1A2)",
+     "",
+     "–Concurrent administration possible, however TDM necessary"
+    ],
+    [
+     "Paracetamol",
+     "Competition for glutathione",
+     "",
+     "–Avoid paracetamol within 72 h prior to or concurrently with BU –Monitor for increased BU concentrations/ toxicity when used concurrently"
+    ],
+    [
+     "Metronidazole",
+     "CYP3A4 inhibition Competition for glutathione",
+     "",
+     "–Monitor for increased BU concentrations/ toxicity when used concurrently"
+    ],
+    [
+     "Itraconazole Posaconazole Voriconazole",
+     "Unclear (probably CYP3A4 inhibition)",
+     "",
+     ""
+    ],
+    [
+     "Phenytoin",
+     "CYP3A4/glutathione-S-transferase induction",
+     "▼ BU levels",
+     "–Use alternative antiepileptic (levetiracetam)"
+    ],
+    [
+     "a Lexicomp drug interactions (et al. (2021)",
+     "2023), Glotzbecker et al. (",
+     "2012), Myers et al. (",
+     "2017), Sweiss et al. (2019) and Essmann"
+    ]
+   ]
+  },
+  {
+   "id": "0599b5f05b",
+   "type": "table",
+   "num": "31.3",
+   "en": "Table 31.3 Pharmacokinetic interactions with cyclosporine (C), tacrolimus (T) and sirolimus (S) (non-limitative list)a",
+   "columns": 4,
+   "rows_en": [
+    [
+     "Interacting drug",
+     "Proposed mechanism",
+     "Effect",
+     "Recommended action"
+    ],
+    [
+     "Anticoagulants",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Dabigatran Edoxaban",
+     "P-gP/ABCB1 inhibition",
+     "–▲ dabigatran/edoxaban level",
+     "•Monitor closely for excessive clinical response to dabigatran/ edoxaban"
+    ],
+    [
+     "Antivirals",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Letermovir",
+     "CYP3A4 inhibition",
+     "–▲ C/T/S levels",
+     "•Monitor C/S/T levels (decrease letermovir dose when combined with C)"
+    ],
+    [
+     "Antiepileptics",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Carbamazepine Phenobarbital Phenytoin",
+     "CYP3A4 induction",
+     "–▼ C/T/S level",
+     "•Monitor C/T/S levels •Increased C/T/S doses will likely be needed •Consider therapy modification (levetiracetam)"
+    ],
+    [
+     "Antifungals",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Caspofungin",
+     "Unknown",
+     "–C: ▲ adverse/toxic effect",
+     "•Monitor liver function/"
+    ],
+    [
+     "",
+     "",
+     "of caspofungin –▼ T/S levels",
+     "hepatotoxicity in combination with C •Monitor T/S levels and adjust as necessary"
+    ],
+    [
+     "Fluconazole Itraconazole Posaconazole Voriconazole",
+     "CYP3A4 and/or PgP inhibition",
+     "–▲ C/T/S levels",
+     "•Monitor clinical response of C/T/S closely •Monitor C/T/S levels closely •Decreased C/T/S doses will likely be needed •Itraconazole: consider therapy modification (C/T/S) •Posaconazole/voriconazole: consider therapy modification (C/T), avoid combination (S)"
+    ]
+   ]
   },
   {
    "id": "176dccac28",
@@ -368,50 +620,6 @@
    ]
   },
   {
-   "id": "edb2f80577",
-   "type": "p",
-   "en": "Many clinically relevant interactions have been reported with calcineurin inhibitors (cyclosporine and tacrolimus) and sirolimus. A non-limitative overview of PK interactions with these drugs is presented in Table 31.3."
-  },
-  {
-   "id": "3359b51756",
-   "type": "h2",
-   "num": "31.3",
-   "en": "Interactions with Herbal Drugs and Food"
-  },
-  {
-   "id": "bd504c3649",
-   "type": "h3",
-   "num": "31.3.1",
-   "en": "Herbal Drugs"
-  },
-  {
-   "id": "070dfb24a9",
-   "type": "p",
-   "en": "The use of herbal drugs is growing worldwide, and a number of serious interactions with conventional drugs have been reported (Enioutina et al. 2017). Patients often do not perceive herbal supplements as drugs and prescribers are not always aware that patients are taking these products. A thorough drug history anamnesis is important and should be performed by asking very specific questions about herbal drug use."
-  },
-  {
-   "id": "9965b810bf",
-   "type": "p",
-   "en": "An example of an herbal drug frequently involved in major drug interactions is St John’s wort (SJW) (Hypericum perforatum). SJW is an over-the-counter product commonly used in HCT patients for the treatment of mild depression. SJW can reduce the serum concentration of CYP3A4 substrates as cyclosporine and tacrolimus by induction of CYP3A4 or by increasing PgP expression, resulting in lack of response. Concomitant use of SJW with drugs metabolized by CYP3A4 should be avoided or monitored if no alternative for SJW is available (Enioutina et al. 2017; Lexicomp drug interactions 2023)."
-  },
-  {
-   "id": "cf323a53ca",
-   "type": "h3",
-   "num": "31.3.2",
-   "en": "Food"
-  },
-  {
-   "id": "4aa8235359",
-   "type": "p",
-   "en": "Drug interactions with food and drinks are known to occur. Grapefruit juice is a potent inhibitor of intestinal CYP3A4, and many clinically relevant interactions have been reported (e.g., with simvastatin and calcineurin inhibitors). Cruciferous vegetables (Brussels sprouts, cabbage, and broccoli) contain substances that are inducers of CYP1A2 but do not appear to cause clinically important drug interactions (Thanacoody 2012)."
-  },
-  {
-   "id": "3448dea169",
-   "type": "h2",
-   "num": "31.4",
-   "en": "Resources for Drug Interactions"
-  },
-  {
    "id": "6dabe6991b",
    "type": "table",
    "num": "31.3",
@@ -455,6 +663,45 @@
      ""
     ]
    ]
+  },
+  {
+   "id": "3359b51756",
+   "type": "h2",
+   "num": "31.3",
+   "en": "Interactions with Herbal Drugs and Food"
+  },
+  {
+   "id": "bd504c3649",
+   "type": "h3",
+   "num": "31.3.1",
+   "en": "Herbal Drugs"
+  },
+  {
+   "id": "070dfb24a9",
+   "type": "p",
+   "en": "The use of herbal drugs is growing worldwide, and a number of serious interactions with conventional drugs have been reported (Enioutina et al. 2017). Patients often do not perceive herbal supplements as drugs and prescribers are not always aware that patients are taking these products. A thorough drug history anamnesis is important and should be performed by asking very specific questions about herbal drug use."
+  },
+  {
+   "id": "9965b810bf",
+   "type": "p",
+   "en": "An example of an herbal drug frequently involved in major drug interactions is St John’s wort (SJW) (Hypericum perforatum). SJW is an over-the-counter product commonly used in HCT patients for the treatment of mild depression. SJW can reduce the serum concentration of CYP3A4 substrates as cyclosporine and tacrolimus by induction of CYP3A4 or by increasing PgP expression, resulting in lack of response. Concomitant use of SJW with drugs metabolized by CYP3A4 should be avoided or monitored if no alternative for SJW is available (Enioutina et al. 2017; Lexicomp drug interactions 2023)."
+  },
+  {
+   "id": "cf323a53ca",
+   "type": "h3",
+   "num": "31.3.2",
+   "en": "Food"
+  },
+  {
+   "id": "4aa8235359",
+   "type": "p",
+   "en": "Drug interactions with food and drinks are known to occur. Grapefruit juice is a potent inhibitor of intestinal CYP3A4, and many clinically relevant interactions have been reported (e.g., with simvastatin and calcineurin inhibitors). Cruciferous vegetables (Brussels sprouts, cabbage, and broccoli) contain substances that are inducers of CYP1A2 but do not appear to cause clinically important drug interactions (Thanacoody 2012)."
+  },
+  {
+   "id": "3448dea169",
+   "type": "h2",
+   "num": "31.4",
+   "en": "Resources for Drug Interactions"
   },
   {
    "id": "f58dcc6b06",

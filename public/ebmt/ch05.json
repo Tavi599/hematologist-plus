@@ -11,7 +11,7 @@
  "affiliations": "R. Saccardi (*) Department of Cellular Therapies and Transfusion Medicine, Careggi University Hospital, Florence, Italy e-mail: riccardo.saccardi@unifi.it T. Rintala European Society for Blood and Marrow Transplantation (EBMT), Barcelona, Spain e-mail: tuula.rintala@ebmt.org E. McGrath International Council for Commonality in Blood Banking Automation (ICCBBA), Redlands, CA, USA e-mail: eoin.mcgrath@iccbba.org J. A. Snowden Department of Haematology, Sheffield Teaching Hospitals NHS Foundation Trust and Division of Clinical Medicine, School of Medicine and Population Health, The University of Sheffield, Sheffield, UK e-mail: john.snowden@sth.nhs.uk",
  "doi": "10.1007/978-3-031-44080-9_5",
  "licence": "Open Access This chapter is licensed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license and indicate if changes were made. The images or other third party material in this chapter are included in the chapter's Creative Commons license, unless indicated otherwise in a credit line to the material. If material is not included in the chapter's Creative Commons license and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder.",
- "dropped_fragments": 9,
+ "dropped_fragments": 10,
  "blocks": [
   {
    "id": "394ae89be4",
@@ -114,6 +114,16 @@
    "en": "Introduction of “benchmarking” standards related to 1-year survival/mortality, 1 year event-free survival, 100-day survival mortality, and other patient outcomes has developed into a collaboration between JACIE and the EBMT registry which will enable centers to address these new JACIE standards within their own BMT community and across the international boundaries. The “benchmarking” initiative at the EBMT is comprehensively covered in Snowden et al. (2020) and Saccardi et al. (2023). Based on individual center EBMT registry returns and a minimum level of data completeness over a 5-year period, annual reports are issued reflecting center performance “benchmarked” against the broader EBMT returns with adjustment for case mix and follow-up."
   },
   {
+   "id": "831649f585",
+   "type": "figure",
+   "en": "Fig. 5.1 Example of One-year mortality / Autologous transplants funnel plot for 1-year 3 mortality following autologous transplantation Performance comparing observed 2Clearly worse than average over expected mortality adjusted for case mix Worse than average and center follow-up. Within range * Precision reflects Better than average increasing number of 1 transplants per centreClearly better than average Observed / Expected"
+  },
+  {
+   "id": "1ea6369f8f",
+   "type": "figure",
+   "en": "Fig. 5.2 Example Day 100 mortality / Allogeneic transplants funnel plot for 100-day 3 mortality following allogeneic transplantation Performance comparing observed over expected mortality 2Clearly worse than average adjusted for case mix Worse than average and center follow-up. *Within range Precision reflects increasing number of Better than average 1 transplants per centre Clearly better than average Observed / Expected"
+  },
+  {
    "id": "f52b52525d",
    "type": "p",
    "en": "Only centers reporting at least 80% of follow-up in transplants performed in the 5-year observed interval are included in the benchmarking analysis. Results are presented as “funnel plots” and other data outputs for autologous and allogeneic transplants. Results are highly affected by data completeness and quality of follow-up over the period. Examples of funnel plots are provided below comparing “observed over expected” 1-year and 100-day survival/mortality (Figs. 5.1 and 5.2)."
@@ -123,16 +133,6 @@
    "type": "h2",
    "num": "5.6",
    "en": "Activity of JACIE, Including Impact of Pandemic"
-  },
-  {
-   "id": "831649f585",
-   "type": "figure",
-   "en": "Fig. 5.1 Example of One-year mortality / Autologous transplants funnel plot for 1-year 3 mortality following autologous transplantation Performance comparing observed 2Clearly worse than average over expected mortality adjusted for case mix Worse than average and center follow-up. Within range * Precision reflects Better than average increasing number of 1 transplants per centreClearly better than average Observed / Expected"
-  },
-  {
-   "id": "1ea6369f8f",
-   "type": "figure",
-   "en": "Fig. 5.2 Example Day 100 mortality / Allogeneic transplants funnel plot for 100-day 3 mortality following allogeneic transplantation Performance comparing observed over expected mortality 2Clearly worse than average adjusted for case mix Worse than average and center follow-up. *Within range Precision reflects increasing number of Better than average 1 transplants per centre Clearly better than average Observed / Expected"
   },
   {
    "id": "c8d18119fb",
@@ -160,6 +160,11 @@
    "en": "JACIE accreditation is now mandatory in several European countries to apply for reimbursement of the procedure and/or to be authorized to perform HCT."
   },
   {
+   "id": "253445d2e7",
+   "type": "figure",
+   "en": "Fig. 5.5 JACIE 90 accreditations 80 2014–2022 70 60 50 40 30 20 10 0 201420152016201720182019202020212022"
+  },
+  {
    "id": "09c8909b77",
    "type": "li",
    "en": "• JACIE accreditation is based on an internationally-agreed quality standard system led and delivered by the professionals in the field of HCT and cell therapy."
@@ -178,11 +183,6 @@
    "id": "20da79e384",
    "type": "li",
    "en": "• JACIE continues to develop the standards to meet the changing needs of the evolving field in CAR-T and immune effector cells (IEC), “benchmarking” of patient survival and extending the access in LMIC countries through “stepwise” initiative."
-  },
-  {
-   "id": "253445d2e7",
-   "type": "figure",
-   "en": "Fig. 5.5 JACIE 90 accreditations 80 2014–2022 70 60 50 40 30 20 10 0 201420152016201720182019202020212022"
   }
  ],
  "references": [

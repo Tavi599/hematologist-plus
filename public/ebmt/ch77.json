@@ -57,12 +57,6 @@
    "en": "The Myeloproliferative Disorders Research Consortium performed also a prospective phase II trial including 66 patients with primary or post-ET/PV myelofibrosis investigating a reduced conditioning regimen with MEL/FLU. With a median follow-up of 25 months, OS was 75% in the sibling group and only 32% in the unrelated (URD) group due to a higher NRM in the URD group (59% vs. 22%) (Rondelli et al. 2014). Other studies using RIC or MAC confirmed the curative effect of allo-HCT irrespective of the intensity of the conditioning (summarized in Kröger et al. 2015a). Transplantation outcomes in accelerated phase are similar to chronic phase while outcome in blastic phase is worse (Gagelmann et al. 2022a, b; Orti et al. 2023)."
   },
   {
-   "id": "0ea7205af7",
-   "type": "h3",
-   "num": "77.1.3",
-   "en": "Disease-Specific Risk Factors"
-  },
-  {
    "id": "c631e40299",
    "type": "table",
    "num": "77.1",
@@ -110,6 +104,12 @@
      "in-myelofibrosis"
     ]
    ]
+  },
+  {
+   "id": "0ea7205af7",
+   "type": "h3",
+   "num": "77.1.3",
+   "en": "Disease-Specific Risk Factors"
   },
   {
    "id": "bf31b9787d",
@@ -166,9 +166,19 @@
    "en": "About 90% of myelofibrosis patients harbor one of the driver mutations JAK2V617F, calreticulin (CALR), or MPL which are used to monitor MRD in PB by highly sensitive qPCR or digital PCR to determine molecular remission (Wolschke et al. 2017). In a retrospective single center experience, no achievement of molecular remission on day 180 post-allograft was associated with a significantly higher incidence of a subsequent clinical relapse. Due to a graft-versus-myelofibrosis effect, donor lymphocyte infusion has been successfully applied in patients with molecular or hematological relapse to induce a molecular remission (Kröger et al. 2009; Gagelmann et al. 2023) (Fig. 77.1)."
   },
   {
+   "id": "42af97ef50",
+   "type": "figure",
+   "en": "Fig. 77.1 MSD matched sibling donor, MUD matched unrelated donor, MMUD mismatched unrelated donor, MRD minimal residual disease, CNI calcineurin inhibitor, GVHD graft-versus-host disease"
+  },
+  {
    "id": "2d9d87575f",
    "type": "p",
    "en": "Furthermore, BM fibrosis is another hallmark of the disease, with rapid regression after allo-HCT suggesting that fibrogenesis is a highly dynamic process. Systematic investigations have shown that about 60% of the patients have a complete or nearly CR of BM fibrosis on day+100, and the percentage of patients increased to 90% at day+180. Notably, those patients with a rapid resolution of BM fibrosis had the best long-term outcome (Kröger et al. 2007)."
+  },
+  {
+   "id": "42c4f51568",
+   "type": "aside",
+   "en": "Key Points"
   },
   {
    "id": "7d25fe839a",
@@ -184,16 +194,6 @@
    "id": "3cb3d9ed43",
    "type": "li",
    "en": "• Splenectomy or splenic irradiation prior to transplant can be considered in patients with extensive spleen size and or response to JAK inhibitor treatment prior to transplantation."
-  },
-  {
-   "id": "42af97ef50",
-   "type": "figure",
-   "en": "Fig. 77.1 MSD matched sibling donor, MUD matched unrelated donor, MMUD mismatched unrelated donor, MRD minimal residual disease, CNI calcineurin inhibitor, GVHD graft-versus-host disease"
-  },
-  {
-   "id": "42c4f51568",
-   "type": "aside",
-   "en": "Key Points"
   },
   {
    "id": "70c3dccf39",
@@ -259,6 +259,36 @@
    "en": "Data provided by Mrs. Linda Koster on behalf of the EBMT CMWP. ab"
   },
   {
+   "id": "76ad4c38f9",
+   "type": "figure",
+   "en": "Fig. 77.2 (a) OS of CML patients after allo-HCT accord-Modified from (Gratwohl et al. 1998). (b) OS curves sup- ing to EBMT risk score. Original curves published in plied by Mrs. Linda Koster for the EBMT CMWP and 3142 patients transplanted between 1989 and 1996. based on 3497 patients transplanted from 2011 to 2021"
+  },
+  {
+   "id": "291213aa71",
+   "type": "table",
+   "num": "77.2",
+   "en": "Table 77.2 Change in proportion of patients transplanted in each disease phase from 2011 to 2021",
+   "columns": 6,
+   "rows_en": [
+    [
+     "",
+     "1st CP",
+     "AP",
+     "≥",
+     "2CP",
+     "BC"
+    ],
+    [
+     "Year of transplant 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021",
+     "Number (% total) 154 (46) 128 (45) 137 (44) 140 (43) 141 (44) 115 (41) 99 (39) 130 (48) 127 (43) 108 (44) 96 (37)",
+     "Number (% total) 50 (15) 34 (12) 42 (13) 49 (15) 43 (14) 31 (11) 29 (11) 31 (11) 40 (14) 26 (10) 33 (12)",
+     "Number (% total) 84 (25) 75 (27) 77 (25) 75 (23) 75 (23) 73 (26) 76 (30) 55 (20) 69 (23) 59 (24) 47 (18)",
+     "",
+     "Number (% total) 46 (14) 44 (16) 55 (18) 60 (19) 62 (19) 62 (22) 51 (20) 56 (21) 59 (20) 55 (22) 87 (33)"
+    ]
+   ]
+  },
+  {
    "id": "2778c392e6",
    "type": "p",
    "en": "Allografts for CML were initially restricted to patients in AP, and improvements in survival came only when transplant was performed in the CP. Data of 138 patients with CML transplanted between 1978 and 1982 and reported to the IBMTR showed 3-year survivals of 63%, 36%, and 12% for patients transplanted in the CP, AP, and BC, respectively. The probability of relapse for those transplanted in CP was 7% (Speck et al. 1984). The effect of disease phase on the outcome of transplantation has not changed over the years. To optimize the effect of allo-HCT for a patient who has progressed to blast crisis, a second CP should be achieved using TKI and/or conventional combination chemotherapy, but to further improve the results, physicians who are taking care of CML patients should follow them closely and send them to transplant as soon as there is molecular progression after all line of TKIs given prior to being in a more advanced phase (AP, BC, ≥CP2) (Chalandon et al. 2023)."
@@ -268,18 +298,6 @@
    "type": "h3",
    "num": "77.2.3",
    "en": "Pretransplantation Treatment"
-  },
-  {
-   "id": "76ad4c38f9",
-   "type": "figure",
-   "en": "Fig. 77.2 (a) OS of CML patients after allo-HCT accord-Modified from (Gratwohl et al. 1998). (b) OS curves sup- ing to EBMT risk score. Original curves published in plied by Mrs. Linda Koster for the EBMT CMWP and 3142 patients transplanted between 1989 and 1996. based on 3497 patients transplanted from 2011 to 2021"
-  },
-  {
-   "id": "8fedabfdf7",
-   "type": "table",
-   "num": "77.2",
-   "en": "Table 77.2 Change in proportion of patients transplanted in each disease phase from 2011 to 2021",
-   "raw_en": "Table 77.2 Change in proportion of patients trans- planted in each disease phase from 2011 to 2021 1st CPAP≥2CPBC Year of Number Number Number Number transplant(% total)(% total)(% total)(% total) 2011154 (46)50 (15)84 (25)46 (14) 2012128 (45)34 (12)75 (27)44 (16) 2013137 (44)42 (13)77 (25)55 (18) 2014140 (43)49 (15)75 (23)60 (19) 2015141 (44)43 (14)75 (23)62 (19) 2016115 (41)31 (11)73 (26)62 (22) 201799 (39)29 (11)76 (30)51 (20) 2018130 (48)31 (11)55 (20)56 (21) 2019127 (43)40 (14)69 (23)59 (20) 2020108 (44)26 (10)59 (24)55 (22) 202196 (37)33 (12)47 (18)87 (33)"
   },
   {
    "id": "1c957e7c80",
@@ -367,6 +385,11 @@
    "id": "80e8ed6d35",
    "type": "li",
    "en": "Administration of DLI can re-induce remission in 60–90% of patients with CML transplanted in, and relapsing in CP. The use of escalating doses in case of persistent disease reduces the risk of GvHD (Mackinnon et al. 1995). An EBMT study showed 69% 5-year survival in 328 patients who received DLI for relapsed CML. DLI-related mortality was 11%, and disease-related mortality was 20%. Some form of GvHD was observed in 38% of patients. Risk factors for developing GvHD after DLI were T-cell dose at first DLI, time interval from transplant to DLI and donor type. In a time-dependent multivariate analysis, GvHD after DLI was associated with a 2.3-fold increase in risk of death as compared with patients without GvHD (Chalandon et al. 2010). With the advent of TKI, the CML post transplant interventions are more complexes but give more opportunities to rescue patients. It is possible to combine DLI and TKI for relapsing patients; however, the best order (TKI first, DLI first, or both combined) has not yet been defined. The CMWP of the EBMT reported 431 patients with CML relapses post-allo-HCT who received TKI either alone (55%) or in combination with DLI (14.5% before, 4.4% at the same time, and 26% after TKI). Only 42% of the patient obtained either a complete molecular (17.7%), cytogenetic (4.4%) or hematological (20.2%) remission with a 5-year OS of 60% and of 47% for RFS (Chalandon et al. 2017). This rather low response rate may be in relation with the fact that 235 patients were transplanted for advanced phases (AP, BC, or > CP1). Maintenance with TKI post allo-HCT has been evaluated in a registry study of the CIBMTR which suggested that patients who received TKI maintenance did not have a better outcome as compared to the one who did not with a 5-year leukemia-free survival of 42% vs 44%, respectively, p = 0.65 (DeFilipp et al. 2020)."
+  },
+  {
+   "id": "42c4f51568-2",
+   "type": "aside",
+   "en": "Key Points"
   },
   {
    "id": "63497443a7",

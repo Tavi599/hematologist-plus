@@ -25,6 +25,11 @@
    "en": "Neurological complications of hematopoietic cell transplantation (HCT) are frequent and can be highly challenging to manage. Their reported incidence ranges from 8 to 65%, depending on types of manifestations included, transplant setting, and patient population (Maffini et al. 2017). The severity varies widely, ranging from mild transient disorders to life-threatening illnesses. Main factors and causative agents include neurotoxic drugs, infectious pathogens, cerebrovascular illness, metabolic encephalopathy, and immune-mediated diseases. CNS relapse of the underlying disease, thrombotic microangiopathy (TAM), and posttransplant lymphoproliferative disorder (PTLD) should also be ruled out (Table 53.1)."
   },
   {
+   "id": "f2074227ec",
+   "type": "p",
+   "en": "Neurological complications can also be classified based on their onset after HCT. Early events are primarily due to drugs administered in the conditioning regimen and IS therapy, while later complications typically arise from the consequences of immunodeficiency, particularly infections (Schmidt-Hieber et al. 2011, 2020). Because clinical manifestations are often misleading and nonspecific, finding the right etiology may be long and difficult. Yet, early diagnosis and treatment are of paramount importance to reduce the risks of irreversible complications, impairment of quality of life, and transplantation-related death."
+  },
+  {
    "id": "9c4159eef4",
    "type": "table",
    "num": "53.1",
@@ -66,11 +71,6 @@
    ]
   },
   {
-   "id": "f2074227ec",
-   "type": "p",
-   "en": "Neurological complications can also be classified based on their onset after HCT. Early events are primarily due to drugs administered in the conditioning regimen and IS therapy, while later complications typically arise from the consequences of immunodeficiency, particularly infections (Schmidt-Hieber et al. 2011, 2020). Because clinical manifestations are often misleading and nonspecific, finding the right etiology may be long and difficult. Yet, early diagnosis and treatment are of paramount importance to reduce the risks of irreversible complications, impairment of quality of life, and transplantation-related death."
-  },
-  {
    "id": "3b667609cb",
    "type": "h2",
    "num": "53.2",
@@ -98,7 +98,7 @@
    "en": "PRES refers to a disorder of reversible subcortical vasogenic brain edema and is caused by endothelial injury related to abrupt blood pressure changes or direct effects of cytokines on the endothelium. It may occur in 1.6–7.2% of HCT recipients and, if diagnosed early, is reversible after CNI withdrawal. Symptoms such as headache, visual disturbance, seizures, encephalopathy, or focal neurologic deficit, when associated with renal failure or blood pressure fluctuations, are highly suggestive of PRES (Schmidt et al. 2016)."
   },
   {
-   "id": "de0f91c4fc",
+   "id": "1deae7fccd",
    "type": "table",
    "num": "53.2",
    "en": "Table 53.2 Main neurological side effects of the major drugs used in HCT",
@@ -109,8 +109,76 @@
      "Most common symptoms"
     ],
     [
-     "Acyclovir Amphotericin B Busulfan Blinatumomab Cefepime CSA/TAC Fludarabine Foscarnet Ganciclovir Imipenem/ cilastatin Isavuconazole Methotrexate Posaconazole Rituximab Sorafenib Thiotepa Treosulfan Voriconazole",
-     "Headache, tremor, dysarthria, hallucinations, encephalopathy Headache, encephalopathy, numbness, vision changes Seizures, headache, dizziness Encephalopathy, headache, aphasia, ataxia, tremor, seizures Headache, paresthesia, encephalopathy PRES, confusion, tremor, ataxia, seizures, cortical blindness Acute toxic leukoencephalopathy Headache, vertigo, paresthesia, seizures, tremor, encephalopathy Headache, numbness, tremor, seizures Seizures, tremor, vertigo, paresthesia, somnolence, encephalopathy Headache, somnolence, encephalopathy, seizures, paresthesia, peripheral neuropathy Headache, lethargy, dysarthria, diffuse necrotizing leukoencephalopathy Paresthesia, dizziness, somnolence, headache, seizures, tremor PML PRES, peripheral sensory neuropathy Headache, encephalopathy, seizures, paresthesia Headache, dizziness, intracranial hemorrhage, peripheral sensory neuropathy Headache, seizures, vision changes, hallucinations, numbness, encephalopathy"
+     "Acyclovir",
+     "Headache, tremor, dysarthria, hallucinations, encephalopathy"
+    ],
+    [
+     "Amphotericin B",
+     "Headache, encephalopathy, numbness, vision changes"
+    ],
+    [
+     "Busulfan",
+     "Seizures, headache, dizziness"
+    ],
+    [
+     "Blinatumomab",
+     "Encephalopathy, headache, aphasia, ataxia, tremor, seizures"
+    ],
+    [
+     "Cefepime",
+     "Headache, paresthesia, encephalopathy"
+    ],
+    [
+     "CSA/TAC",
+     "PRES, confusion, tremor, ataxia, seizures, cortical blindness"
+    ],
+    [
+     "Fludarabine",
+     "Acute toxic leukoencephalopathy"
+    ],
+    [
+     "Foscarnet",
+     "Headache, vertigo, paresthesia, seizures, tremor, encephalopathy"
+    ],
+    [
+     "Ganciclovir",
+     "Headache, numbness, tremor, seizures"
+    ],
+    [
+     "Imipenem/ cilastatin",
+     "Seizures, tremor, vertigo, paresthesia, somnolence, encephalopathy"
+    ],
+    [
+     "Isavuconazole",
+     "Headache, somnolence, encephalopathy, seizures, paresthesia, peripheral neuropathy"
+    ],
+    [
+     "Methotrexate",
+     "Headache, lethargy, dysarthria, diffuse necrotizing leukoencephalopathy"
+    ],
+    [
+     "Posaconazole",
+     "Paresthesia, dizziness, somnolence, headache, seizures, tremor"
+    ],
+    [
+     "Rituximab",
+     "PML"
+    ],
+    [
+     "Sorafenib",
+     "PRES, peripheral sensory neuropathy"
+    ],
+    [
+     "Thiotepa",
+     "Headache, encephalopathy, seizures, paresthesia"
+    ],
+    [
+     "Treosulfan",
+     "Headache, dizziness, intracranial hemorrhage, peripheral sensory neuropathy"
+    ],
+    [
+     "Voriconazole",
+     "Headache, seizures, vision changes, hallucinations, numbness, encephalopathy"
     ]
    ]
   },
@@ -301,6 +369,11 @@
    "en": "Neurological complications of HCT, particularly allo-HCT, are frequent and can be fatal. The main causes of these complications include drug-related toxicities, infections, metabolic disorders, cerebrovascular events, immune-mediated disorders, and disease recurrence. Although their management can be highly challenging, early diagnosis and treatment, guided by the expertise of a neurologist, are extremely important to reduce mortality and improve quality of life."
   },
   {
+   "id": "42c4f51568",
+   "type": "aside",
+   "en": "Key Points"
+  },
+  {
    "id": "6faa79b07f",
    "type": "li",
    "en": "• Neurological complications of HCT require prompt diagnosis and timely treatment to reduce posttransplant mortality and enhance quality of life."
@@ -319,11 +392,6 @@
    "id": "cfaff8eabd",
    "type": "li",
    "en": "• CNS manifestations of GVHD are considered rare and often pose considerable challenges to manage."
-  },
-  {
-   "id": "42c4f51568",
-   "type": "aside",
-   "en": "Key Points"
   },
   {
    "id": "3188d7d8ca",

@@ -35,45 +35,95 @@
    "en": "Noninfectious lung injury following HCT may be mediated by immune or nonimmune mechanisms and accounts for up to 50% of noninfectious mortality after allo-HCT."
   },
   {
-   "id": "743637967a",
+   "id": "2ca522a280",
+   "type": "p",
+   "en": "These complications have been classified by the American Thoracic Society according to the tissue primarily injured and its etiology (Panoskaltsis-Mortari et al. 2011) (Table 52.1)."
+  },
+  {
+   "id": "f6388d69b0",
    "type": "table",
    "num": "52.1",
    "en": "Table 52.1 Noninfectious pulmonary complications after HCTa",
-   "columns": 7,
+   "columns": 2,
    "rows_en": [
     [
-     "Localization Pulmonary parenchyma",
-     "Entity – – – – – – – –",
-     "Acute interstitial pneumonitis Acute respiratory distress syndrome (ARDS) BCNU pneumonitis Radiation pneumonitis Delayed pulmonary toxicity syndrome Post-HCT lymphoproliferative disease (see Chap. Eosinophilic pneumonia Pulmonary alveolar proteinosis",
-     "b",
-     "b 45",
-     ")",
-     "b"
+     "Localization",
+     "Entity"
+    ],
+    [
+     "Pulmonary parenchyma",
+     "–Acute interstitial pneumonitisb –Acute respiratory distress b syndrome (ARDS) –BCNU pneumonitis –Radiation pneumonitis –Delayed pulmonary toxicity syndromeb –Post-HCT lymphoproliferative disease (see Chap. 45) –Eosinophilic pneumonia –Pulmonary alveolar proteinosis"
     ],
     [
      "Vascular endothelium",
-     "– – – – – – – –",
-     "Peri-engraftment respiratory distress syndrome (PERDS) Capillary leak syndrome (CLS) (see Chap. Diffuse alveolar hemorrhage (DAH)b Pulmonary VOD Transfusion-associated acute lung injury Pulmonary cytolytic syndrome Pulmonary arterial hypertension Pulmonary thromboembolism",
-     "42)",
-     "",
-     "b",
-     "b"
+     "–Peri-engraftment respiratory distress syndrome (PERDS)b –Capillary leak syndrome (CLS)b (see Chap. 42) –Diffuse alveolar hemorrhage (DAH)b –Pulmonary VOD –Transfusion-associated acute lung injury –Pulmonary cytolytic syndrome –Pulmonary arterial hypertension –Pulmonary thromboembolism"
     ],
     [
      "",
-     "",
-     "",
-     "",
-     "",
-     "(continued)",
-     ""
+     "(continued)"
     ]
    ]
   },
   {
-   "id": "2ca522a280",
-   "type": "p",
-   "en": "These complications have been classified by the American Thoracic Society according to the tissue primarily injured and its etiology (Panoskaltsis-Mortari et al. 2011) (Table 52.1)."
+   "id": "2c6ae1ecb8",
+   "type": "table",
+   "num": "52.1",
+   "en": "Table 52.1 (continued)",
+   "columns": 2,
+   "rows_en": [
+    [
+     "Localization",
+     "Entity"
+    ],
+    [
+     "Airway",
+     "–Interstitial lung disease including"
+    ],
+    [
+     "epithelium",
+     "cryptogenic organizing pneumonia"
+    ],
+    [
+     "",
+     "(COP)b, c"
+    ],
+    [
+     "",
+     "–Bronchiolitis obliterans syndrome"
+    ],
+    [
+     "",
+     "(BOS)"
+    ],
+    [
+     "a Importantly, this classification does not include the most",
+     ""
+    ],
+    [
+     "frequent lung complication after HCT, i.e., pulmonary",
+     ""
+    ],
+    [
+     "edema secondary to fluid overload",
+     ""
+    ],
+    [
+     "b All these complications could be categorized as IPS if",
+     ""
+    ],
+    [
+     "occurring early after HCT",
+     ""
+    ],
+    [
+     "c Formerly called bronchiolitis obliterans organizing",
+     ""
+    ],
+    [
+     "pneumonia (BOOP)",
+     ""
+    ]
+   ]
   },
   {
    "id": "6af964f46c",
@@ -120,27 +170,6 @@
    "id": "4cd3bbb8b5",
    "type": "li",
    "en": "• If negative, consider empiric treatment and consideration for idiopathic pneumonia syndrome (IPS) and other etiologies (see below)."
-  },
-  {
-   "id": "77ffe8c1c5",
-   "type": "table",
-   "num": "52.1",
-   "en": "Table 52.1 (continued)",
-   "columns": 2,
-   "rows_en": [
-    [
-     "Localization",
-     "Entity"
-    ],
-    [
-     "Airway epithelium",
-     "–Interstitial lung disease including cryptogenic organizing pneumonia (COP)b, c –Bronchiolitis obliterans syndrome (BOS)"
-    ],
-    [
-     "a Importantly, this classification does not include the most frequent lung complication after HCT, i.e., pulmonary edema secondary to fluid overload b All these complications could be categorized as IPS if occurring early after HCT c Formerly called bronchiolitis obliterans organizing pneumonia (BOOP)",
-     ""
-    ]
-   ]
   },
   {
    "id": "8bce23befd",
@@ -196,6 +225,16 @@
    "en": "Despite not being included in most classifications of pulmonary complications after HCT, pulmonary edema (PE) as a consequence of a fluid overload (FO) is extremely frequent (Rondón et al. 2017):"
   },
   {
+   "id": "9ec715914e",
+   "type": "aside",
+   "en": "IncidenceFO may be observed in up to 60% of patients early after HCT. The exact incidence of PE is not established although it could be higher than 20%. Symptoms – Weight gain, shortness of breath, and signsnonproductive cough, moderate hypoxemia. – Crackles and rales in both lung bases. – Chest radiology with diffuse alveolar/interstitial infiltrates."
+  },
+  {
+   "id": "94219694f6",
+   "type": "aside",
+   "en": "DiagnosisPE should be suspected in the context of weight gain, an increased cardiothoracic index on imaging, and crackles/rales. Though rarely necessary, the diagnosis can be confirmed by pulmonary pressure measurements. Differential – Heart failure (prior anthracycline diagnosistoxicity or conditioning with CY). – Endothelial syndromes: SOS, CLS, ES (see Chaps. 42 and 49). – Respiratory tract infections: • Idiopathic pneumonia syndrome (IPS) – Posttransfusion reactions (TRALI). TreatmentGoal: Re-establish fluid homeostasis/ euvolemia via fluid restriction and diuretics."
+  },
+  {
    "id": "86884da8e5",
    "type": "h3",
    "num": "52.3.2",
@@ -212,14 +251,9 @@
    "en": "52.3.2.2 Clinical Manifestations Signs and symptoms of IPS classically occur within 120 days (but as early as 3 weeks and as late as 180 days) after HCT and include fever, nonproductive cough, dyspnea, tachypnea, hypoxemia, rales, and diffuse alveolar or interstitial infiltrates on X-rays or CT scans."
   },
   {
-   "id": "94219694f6",
-   "type": "aside",
-   "en": "DiagnosisPE should be suspected in the context of weight gain, an increased cardiothoracic index on imaging, and crackles/rales. Though rarely necessary, the diagnosis can be confirmed by pulmonary pressure measurements. Differential – Heart failure (prior anthracycline diagnosistoxicity or conditioning with CY). – Endothelial syndromes: SOS, CLS, ES (see Chaps. 42 and 49). – Respiratory tract infections: • Idiopathic pneumonia syndrome (IPS) – Posttransfusion reactions (TRALI). TreatmentGoal: Re-establish fluid homeostasis/ euvolemia via fluid restriction and diuretics."
-  },
-  {
-   "id": "9ec715914e",
-   "type": "aside",
-   "en": "IncidenceFO may be observed in up to 60% of patients early after HCT. The exact incidence of PE is not established although it could be higher than 20%. Symptoms – Weight gain, shortness of breath, and signsnonproductive cough, moderate hypoxemia. – Crackles and rales in both lung bases. – Chest radiology with diffuse alveolar/interstitial infiltrates."
+   "id": "301cc19601",
+   "type": "p",
+   "en": "52.3.2.3 Diagnosis All of the following must be present for the diagnosis of IPS: 52.3.2.4 Pathogenesis, Incidence, Presentation, and Risk Factors 52.3.2.5 Treatment and Prognosis"
   },
   {
    "id": "d4b8f1bd47",
@@ -227,9 +261,9 @@
    "en": "1. Evidence of widespread alveolar injury:Biomarker – sTNFR1, IL-6, MCP-1, Ang2, (a) Multi-lobar infiltrates on chest radiographs or incidencesCD14, and IL-8 are elevated in CTpatients with IPS (Yanik et al. (b) Symptoms and signs of pneumonia (cough, 2008a, b, 2015). dyspnea, tachypnea, crackles/rales)– sTNRF1, IL-6, and ST-2 were most (c) Evidence of abnormal pulmonary physiologypredictive in diagnosing IPS even Increased alveolar to arterial oxygen difference; before clinical signs and symptoms need for supplemental O₂ therapywere present (Seo et al. 2017). New or increased restrictive PFT abnormality– In addition, a biomarker panel including ST2, IL-6, and sTNFR1 2. Absence of active lower respiratory tract infection could, as early as day 7, predict based upon: respiratory failure and associated (a) BAL negative for significant bacterial mortality after HCT (Rowan et al. pathogens including acid-fast bacilli, Nocardia, 2022). and Legionella species – The strict definition required to (b) BAL negative for pathogenic nonbacterial establish a diagnosis and the microorganisms increased use of RIC have Routine culture for bacteria, fungi, and AFB significantly reduced the incidence and shell vial culture for CMV of IPS from that observed in the PCR for respiratory viruses and CMV past (~25%). Cytology for CMV inclusions, fungi, and – This reduction runs in parallel of Pneumocystis jirovecii the improvement in the diagnostic (c) Other organisms/tests to also consider: methodologies to detect infectious PCR for human metapneumovirus, rhinovirus, pathogens (Seo et al. 2015; Zinter coronavirus, and HHV6 et al. 2019). PCR for Chlamydia, Mycoplasma, and – Currently, the incidence of IPS is Aspergillus spp. <10% of allo-HCT (7% after MAC Serum and BAL fluid GM for Aspergillus with ≥12 Gy TBI; 2% after RIC in species, serum beta-D-glucan adults) (Wenger et al. 2020; Sano 3. Absence of cardiac dysfunction, acute renal failure, et al. 2014). or iatrogenic fluid overload as etiology for Timing– Generally, within first 120 days pulmonary dysfunction after BMT but can be observed between days 21 and 180. – Late IPS (up to180 days post-HCT) can be observed but is rare (Thompson et al. 2017). Risk factors – Older age/Karnofsky index <90/ (from Cooke higher interval diagnosis HCT. and Yanik MAC or TBI (≥12 Gy)/HLA disparity/ Pathogenesis– The pathophysiology of IPS is 2016)GVHD prophylaxis with MTX. complex. Data generated using Acute GVHD/previous viral infection/ experimental models support IPS other malignancies than leukemia. as a process in which the lung is susceptible to cellular and soluble inflammatory effectors. These distinct but related pathways of inflammation culminate in the recruitment of immune cells to the Supportive Supplemental O₂ therapy lung leading to tissue damage and measuresNoninvasive [high-flow nasal Oen-US2en-US, CPAP] dysfunction (Cooke and Yanik or, when needed, invasive (mechanical) 2016). ventilatory support: – Recent work has also underscored – Empiric broad-spectrum antimicrobials a role for the pulmonary – Strict control of fluid balance/ microbiome and metatranscriptome hemofiltration to the development of lung inflammation after HCT (Zinter et al. 2021)."
   },
   {
-   "id": "301cc19601",
-   "type": "p",
-   "en": "52.3.2.3 Diagnosis All of the following must be present for the diagnosis of IPS: 52.3.2.4 Pathogenesis, Incidence, Presentation, and Risk Factors 52.3.2.5 Treatment and Prognosis"
+   "id": "12c342e680",
+   "type": "aside",
+   "en": "Specific Lung injury in IPS can occur through two treatmentpathways, the TNF-alfa/LPS-dependent and IL6/IL17-dependent (Tamburro et al. 2021; Cooke and Yanik 2016; Varelias et al. 2015) informing current treatment options: • Methyl-PDN ≤ 2 mg/kg/day; if not clear response, consider as soon as possible. Clinical Usually observed within the first • Anti-TNFα: etanercept 0.4 mg/kg manifestationsmonth after HCT (a median of twice weekly (maximum of 8 23 days), often during the pre- doses) + systemic steroids (2 mg/kg/ engraftment phase; however, later day). In a phase II trial in children, the onset is encountered in up to 42% of CR rate was 71%, and 1 year survival cases was 63% (Yanik et al. 2015). This The clinical manifestations are those combination has also been shown to be of all IPS. Frank hemoptysis is rare. effective in exceptional cases of late DiagnosisBased on BAL: the progressive IPS with a 42% of CR and a 2-y bloodier return of BAL fluid aliquots, survival of 62% among responders in at least three segmental bronchi, (Thompson et al. 2017). The indicating the presence of blood in the randomized study of alveoli (or 20% hemosiderin-laden etanercept + steroids vs. macrophage, although their absence steroids + placebo was terminated does not exclude the diagnosis as it prematurely due to slow accrual. In the can take 72 h to appear). limited number of patients examined, Risk factors– Higher incidence after TBI and there were no differences in response high-dose CY. rates (≈60%) at day +28. These results Differential – Classic IPS: very difficult, only do not necessarily imply that this agent diagnosis withby means of BAL. IPS usually is not effective; lack of evidence in this appears after engraftment, under-accrued trial does not equate to predominates in allo-HCT, and is lack of effectiveness (Yanik et al. less responsive to steroids, Note: 2014). Noninfectious DAH falls under • Other investigational agents such as: the “diagnostic umbrella” of IPS – MoAb anti-IL6: tocilizumab (Panoskaltsis-Mortari et al. (experimental IPS; Varelias et al. 2011). 2015). Note, IL-6 levels were – PERDS: almost impossible except found to be highest in patients not for LBA progressively bloodier. responsive to TNF blockade – DAH associated with infection: (Varelias et al. 2015) suggesting impossible without detection of that strategies of combinatorial the pathogen (Majhail et al. cytokine blockade may warrant 2006). future study (Tamburro et al. 2021). – MoAb anti-IL17: brodalumab (experimental IPS; (Varelias et al. 2015). – Strategies that protect/improve pulmonary vascular endothelial Treatment– Traditionally with high doses of integrity (Klein et al. 2023).methyl-PDN (250–500 mg q6h × 5 days EvolutionDespite the diagnosis and therapeutic followed by taper), but the overall advances, the mortality from IPS in adults response to this treatment is remains high (Wenger et al. 2020).disappointing even when combined with aminocaproic acid (ACA) (Rathi et al. 2015). Of note, two-thirds of cases were noninfectious in origin and could be classified as IPS, but TNFa inhibition was not used in this study. – When combined with high-dose PDN, inhaled, recombinant, factor VIIa has shown benefit in some (Park and Kim"
   },
   {
    "id": "16d965ecef",
@@ -248,11 +282,6 @@
    "en": "52.3.3.1 Clinical Aspects of DAH"
   },
   {
-   "id": "12c342e680",
-   "type": "aside",
-   "en": "Specific Lung injury in IPS can occur through two treatmentpathways, the TNF-alfa/LPS-dependent and IL6/IL17-dependent (Tamburro et al. 2021; Cooke and Yanik 2016; Varelias et al. 2015) informing current treatment options: • Methyl-PDN ≤ 2 mg/kg/day; if not clear response, consider as soon as possible. Clinical Usually observed within the first • Anti-TNFα: etanercept 0.4 mg/kg manifestationsmonth after HCT (a median of twice weekly (maximum of 8 23 days), often during the pre- doses) + systemic steroids (2 mg/kg/ engraftment phase; however, later day). In a phase II trial in children, the onset is encountered in up to 42% of CR rate was 71%, and 1 year survival cases was 63% (Yanik et al. 2015). This The clinical manifestations are those combination has also been shown to be of all IPS. Frank hemoptysis is rare. effective in exceptional cases of late DiagnosisBased on BAL: the progressive IPS with a 42% of CR and a 2-y bloodier return of BAL fluid aliquots, survival of 62% among responders in at least three segmental bronchi, (Thompson et al. 2017). The indicating the presence of blood in the randomized study of alveoli (or 20% hemosiderin-laden etanercept + steroids vs. macrophage, although their absence steroids + placebo was terminated does not exclude the diagnosis as it prematurely due to slow accrual. In the can take 72 h to appear). limited number of patients examined, Risk factors– Higher incidence after TBI and there were no differences in response high-dose CY. rates (≈60%) at day +28. These results Differential – Classic IPS: very difficult, only do not necessarily imply that this agent diagnosis withby means of BAL. IPS usually is not effective; lack of evidence in this appears after engraftment, under-accrued trial does not equate to predominates in allo-HCT, and is lack of effectiveness (Yanik et al. less responsive to steroids, Note: 2014). Noninfectious DAH falls under • Other investigational agents such as: the “diagnostic umbrella” of IPS – MoAb anti-IL6: tocilizumab (Panoskaltsis-Mortari et al. (experimental IPS; Varelias et al. 2011). 2015). Note, IL-6 levels were – PERDS: almost impossible except found to be highest in patients not for LBA progressively bloodier. responsive to TNF blockade – DAH associated with infection: (Varelias et al. 2015) suggesting impossible without detection of that strategies of combinatorial the pathogen (Majhail et al. cytokine blockade may warrant 2006). future study (Tamburro et al. 2021). – MoAb anti-IL17: brodalumab (experimental IPS; (Varelias et al. 2015). – Strategies that protect/improve pulmonary vascular endothelial Treatment– Traditionally with high doses of integrity (Klein et al. 2023).methyl-PDN (250–500 mg q6h × 5 days EvolutionDespite the diagnosis and therapeutic followed by taper), but the overall advances, the mortality from IPS in adults response to this treatment is remains high (Wenger et al. 2020).disappointing even when combined with aminocaproic acid (ACA) (Rathi et al. 2015). Of note, two-thirds of cases were noninfectious in origin and could be classified as IPS, but TNFa inhibition was not used in this study. – When combined with high-dose PDN, inhaled, recombinant, factor VIIa has shown benefit in some (Park and Kim"
-  },
-  {
    "id": "a459bf336c",
    "type": "p",
    "en": "52.3.3.2 Treatment and Prognosis of DAH"
@@ -267,12 +296,6 @@
    "id": "b976e89005",
    "type": "p",
    "en": "LONIPCs, when defined as occurring beyond 100 days posttransplant, occur in up to 20% of allo-HCT recipients, including a variety of clinical entities, with bronchiolitis obliterans syndrome (BOS) and diffuse interstitial lung diseases (ILD) being the most frequent (Bergeron et al. 2018). Before making the diagnosis of LONIPC, a respiratory infection must be ruled out. However, a respiratory infection (i.e., particularly viral) is often the trigger for LONIPC. Although BOS is currently recognized as the only manifestation of chronic GVHD based on epidemiological data, the question arises whether ILD may be another lung manifestation of cGVHD (Archer et al. 2023)."
-  },
-  {
-   "id": "7d9480427f",
-   "type": "h3",
-   "num": "52.4.1",
-   "en": "Bronchiolitis Obliterans Syndrome (BOS)"
   },
   {
    "id": "e769251fe9",
@@ -362,6 +385,12 @@
    ]
   },
   {
+   "id": "7d9480427f",
+   "type": "h3",
+   "num": "52.4.1",
+   "en": "Bronchiolitis Obliterans Syndrome (BOS)"
+  },
+  {
    "id": "d028bb3dbc",
    "type": "p",
    "en": "Pathogenesis, timing, incidence, clinical manifestations, diagnosis, and radiology of BOS are shown in Table 52.2."
@@ -433,32 +462,7 @@
    "en": "A distinction should be made between inflammatory ILD (OP and undetermined), which are usually sensitive to corticosteroid therapy, and PPFE, which have low inflammation and do not respond to immunosuppressive treatments, including steroids (Table 52.3)."
   },
   {
-   "id": "5e3eb10bda",
-   "type": "li",
-   "en": "• Noninfectious lung injury occurs frequently following HCT and significantly contributes to morbidity and mortality in the immediate posttransplant period and in the months and years that follow. It can be observed in 25–55% of recipients."
-  },
-  {
-   "id": "148a9ae619",
-   "type": "li",
-   "en": "• Noninfectious lung injury following HCT may be mediated by either immune or nonimmune mechanisms and could represent up to the 50% of noninfectious mortality after allo-HCT."
-  },
-  {
-   "id": "7a18d9ba69",
-   "type": "li",
-   "en": "• Most relevant noninfectious early pulmonary complications are pulmonary edema by fluid overflow, IPS, and DAH, a vascular endothelial syndrome."
-  },
-  {
-   "id": "f797701c07",
-   "type": "li",
-   "en": "• The most relevant LONIPCs are BOS and ILD including OP."
-  },
-  {
-   "id": "b34438d906",
-   "type": "li",
-   "en": "• All of them have specific diagnostic criteria, management, treatment, and prognosis."
-  },
-  {
-   "id": "0852893995",
+   "id": "e425cc544b",
    "type": "table",
    "num": "52.3",
    "en": "Table 52.3 Comparative characteristics between BOS and ILD",
@@ -470,7 +474,7 @@
     ],
     [
      "after HCT",
-     "a ILD: 15 months"
+     "ILD: 15 monthsa"
     ],
     [
      "Extrathoracic",
@@ -585,6 +589,36 @@
      "Med. 2015;191:1242–9."
     ]
    ]
+  },
+  {
+   "id": "42c4f51568",
+   "type": "aside",
+   "en": "Key Points"
+  },
+  {
+   "id": "5e3eb10bda",
+   "type": "li",
+   "en": "• Noninfectious lung injury occurs frequently following HCT and significantly contributes to morbidity and mortality in the immediate posttransplant period and in the months and years that follow. It can be observed in 25–55% of recipients."
+  },
+  {
+   "id": "148a9ae619",
+   "type": "li",
+   "en": "• Noninfectious lung injury following HCT may be mediated by either immune or nonimmune mechanisms and could represent up to the 50% of noninfectious mortality after allo-HCT."
+  },
+  {
+   "id": "7a18d9ba69",
+   "type": "li",
+   "en": "• Most relevant noninfectious early pulmonary complications are pulmonary edema by fluid overflow, IPS, and DAH, a vascular endothelial syndrome."
+  },
+  {
+   "id": "f797701c07",
+   "type": "li",
+   "en": "• The most relevant LONIPCs are BOS and ILD including OP."
+  },
+  {
+   "id": "b34438d906",
+   "type": "li",
+   "en": "• All of them have specific diagnostic criteria, management, treatment, and prognosis."
   }
  ],
  "references": [

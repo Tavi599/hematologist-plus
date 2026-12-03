@@ -95,6 +95,11 @@
    "en": "The main method to compare survival curves for two or more independent groups is the log-rank test. This test is based on the comparison of the underlying hazard functions, which express the instantaneous probability of the event at a time t among patients currently at risk. It has good properties in the situation of proportional hazards (PH, described in the next section), but it should be avoided (or considered carefully) when the survival curves cross; with converging curve alternatives like the Wilcoxon signed-rank test should be preferred."
   },
   {
+   "id": "9623f0e583",
+   "type": "figure",
+   "en": "Fig. 6.1 Probability curves of the four main outcomes ber of patients in follow-up who have not yet experienced after HCT. CIR cumulative incidence of relapse. CIR and an event. The grey zones indicate 95% confidence NRM add up to 1-RFS. Number at risk indicates the num-intervals"
+  },
+  {
    "id": "b7b91712d9",
    "type": "p",
    "en": "In the comparison of cumulative incidence curves, the main method is the Gray test. Also the log-rank test can be applied to compare groups in the case of competing risks, when the object of interest is not the cumulative probability of occurrence of the event but its instantaneous probability among the cases at risk at each time, which is called ‘cause-specific hazard’. For the interesting difference of the two approaches to the analysis of competing risks endpoints, see Dignam and Kocherginsky (2008)."
@@ -119,11 +124,6 @@
    "id": "fe6fca1111",
    "type": "p",
    "en": "For endpoints with competing risks, two methods can be used, which have a different focus: the Cox model can be used to analyse cause-specific hazards, whereas a regression model for cumulative incidence curves was proposed by Fine and Gray (1999)."
-  },
-  {
-   "id": "9623f0e583",
-   "type": "figure",
-   "en": "Fig. 6.1 Probability curves of the four main outcomes ber of patients in follow-up who have not yet experienced after HCT. CIR cumulative incidence of relapse. CIR and an event. The grey zones indicate 95% confidence NRM add up to 1-RFS. Number at risk indicates the num-intervals"
   },
   {
    "id": "db1e98e5d0",
@@ -153,6 +153,11 @@
    "en": "The methodology of multi-state models (Putter et al. 2007) has been developed to understand the interplay between different clinical events and interventions after HCT and their impact on subsequent prognosis. Their primary advantage is that sequences of events, such as HCT, DLI, GVHD and death, and competing events, such as relapse and NRM, can be modelled simultaneously (see Fig. 6.2 for an example). This is in contrast to analysing composite survival outcomes such as GVHD-free survival where all failures are combined and resolution of GVHD is not considered. Some studies applying this method that offer new insights into the outcomes after HCT are Klein et al. (2000) about current leukaemia-free survival, Iacobelli et al. (2015) about the role of second HCT and CR for MM patients and Eefting et al. (2016) about the evaluation of a TCD-based strategy incorporating DLI for AML patients."
   },
   {
+   "id": "fd4a264ac9",
+   "type": "figure",
+   "en": "Fig. 6.2 Example of a multi-state model. All patients start in state 1 (event-free after HCT). They can then proceed through the states by different routes. Each arrow indicates a possible transition"
+  },
+  {
    "id": "1f6d810d7c",
    "type": "h3",
    "num": "6.4.2",
@@ -168,11 +173,6 @@
    "type": "h3",
    "num": "6.4.3",
    "en": "Long-Term Outcomes: Relative Survival/Cure Models"
-  },
-  {
-   "id": "fd4a264ac9",
-   "type": "figure",
-   "en": "Fig. 6.2 Example of a multi-state model. All patients start in state 1 (event-free after HCT). They can then proceed through the states by different routes. Each arrow indicates a possible transition"
   },
   {
    "id": "7d05e2838e",
@@ -212,6 +212,11 @@
    "en": "If values can be imputed on the basis of observed values in the dataset, these patients can be retained in the analysis to increase precision of estimates and (under certain conditions) avoid bias. The replacement of all missing values of a variable by a single value, e.g. its mean or mode if categorical, should be avoided; instead multiple imputation (MI) can be used. MICE (White et al. 2011) is the most common approach for MI; another method to consider more suitable for Cox models is called SMC-FCS (Bartlett et al. 2015). A major advantage of MI is that it properly takes into account the uncertainty caused by the imputation in the estimates. For practical advice on when and how to use MI, see Carpenter and Smuk (2021). If data are missing not at random—meaning their values cannot be predicted from the observed variables—multiple imputation can at most decrease the bias but not fully remove it."
   },
   {
+   "id": "42c4f51568",
+   "type": "aside",
+   "en": "Key Points"
+  },
+  {
    "id": "6e388f21a4",
    "type": "li",
    "en": "• Survival and competing risk endpoints need specific methods."
@@ -230,11 +235,14 @@
    "id": "b7bf4e1cd9",
    "type": "li",
    "en": "• Including events/changes of status occurring during follow-up in an analysis requires specific (advanced) methods, like multi-state models."
+  },
+  {
+   "id": "cccef6f646",
+   "type": "aside",
+   "en": "Acknowledgements We thank Myriam Labopin, Richard Szydlo and Hein Putter for their contributions to this chapter."
   }
  ],
  "references": [
-  "Acknowledgements We thank Myriam Labopin, Richard",
-  "Szydlo and Hein Putter for their contributions to this",
   "Baart SJ, van der Palen RLF, Putter H, et al. Joint modeling of longitudinal markers and time-to-event outcomes: an application and tutorial in patients after surgical repair of transposition of the great arteries. Circ Cardiovasc Qual Outcomes. 2021;14(11):1199–207.",
   "Bartlett JW, Seaman SR, White IR, et al. Multiple imputation of covariates by fully conditional specification: accommodating the substantive model. Stat Methods Med Res. 2015;24(4):462–87.",
   "Carpenter JR, Smuk M. Missing data: a statistical framework for practice. Biom J. 2021;63(5):915–47.",

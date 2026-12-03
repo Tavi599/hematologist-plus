@@ -68,14 +68,14 @@
    "en": "The Bone Marrow Niches and Maintenance of Stemness"
   },
   {
-   "id": "54ecc52da5",
-   "type": "figure",
-   "en": "Fig. 7.1 HSC properties and BM niche components"
-  },
-  {
    "id": "54aa55af34",
    "type": "p",
    "en": "Recent years have witnessed considerable progress in our understanding of the organization and function of the bone marrow microenvironment (Fig. 7.1). HSCs establish interactions in the context of microanatomical organizations termed “niches.” Progress has been made both in understanding the heterogeneity of niches within successive hematopoietic sites and in identifying various categories of cells—either of non-hematopoietic or of hematopoietic origin—that interact with HSCs (Christodoulou et al. 2020). The various types of bone marrow niches closely associate with the neurovascular network that infiltrates the central bone marrow and the endosteal region. The nature of the signaling between these different cell populations is also increasingly deciphered and involves many pathways, with some of them unexpected at first (Calvi and Link 2015; Crane et al. 2017). Replicating some of these interactions in vitro is key to successful expansion or genetic engineering of isolated HSCs. Among the many molecular actors that govern interactions between HSCs and the various cells present in niches, the C-X-C motif chemokine 12 (CXCL12) and its most important receptor CXCR4 are of particular interest: direct or indirect modulation of this axis is clinically used to amplify the compartment of circulating stem cells that exist in low numbers under steady-state conditions (Crees et al. 2023)."
+  },
+  {
+   "id": "54ecc52da5",
+   "type": "figure",
+   "en": "Fig. 7.1 HSC properties and BM niche components"
   },
   {
    "id": "b91ebbcc1d",
@@ -105,14 +105,14 @@
    "en": "Ex vivo HSC gene therapy (GT) is based on the genetic modification of autologous HSCs to correct monogenic disorders or to provide novel features to hematopoietic cells for treating infectious diseases or cancers (Naldini 2011) (Fig. 7.2). It is now well-established that HSCs can be efficiently gene modified to continuously produce a cell progeny expressing the therapeutic gene while maintaining the ability to engraft in the long term, for at least 15 years (Cicalese et al. 2016). According to a recent meta-analysis, more than 400 patients have received hematopoietic stem and progenitor cell (HSPC) GT for the treatment of 14 genetic diseases, in the context of 55 clinical trials (Tucci et al. 2022). The potential advantages of this approach over allogeneic HCT include the lack of graft-versus-host disease (GVHD) or rejection and the possibility of engineering HSCs in order to achieve a supraphysiological level of the corrected protein (Naldini 2011; Cicalese et al. 2016; Tucci et al. 2022; Aiuti and Naldini 2016). Despite robust and consistent results in terms of long-term durability, efficacy, and safety of the treatment, there are differences in terms of gene correction in the intended populations and BM-transduced cell chimerism. The gene engineering platform, the stem cell source, the disease background, and the conditioning regimen might account for some of these distinctions."
   },
   {
-   "id": "8401bd7a97",
-   "type": "p",
-   "en": "Currently, integrating vectors derived from retroviruses represent the most efficient platform for engineering HSCs and providing permanent and heritable gene correction. γ-Retroviral vectors (RVs) have been used in many clinical applications, including GT of inherited immunodeficiencies and cancer therapy, but the use of γ-RVs is associated with risks of insertional mutagenesis due to activation of proto-oncogenes, also depending on the disease type (Cicalese et al. 2016; Tucci et al. 2022). Self-inactivating (SIN) lentiviral vectors (LVs) are currently the tools of choice for most of the HSC GT applications, given their ability to transduce nondividing cells at higher efficiency, to carry larger and more complex gene cassettes, and to display a safer insertion site (IS) pattern in human HSCs (Naldini 2011; Locatelli et al. 2022; Scala et al. 2023). The recent development of designer endonucleases has led to the advent of gene targeting approaches. In contrast to viral vectors, which can mediate only one type of gene modification (gene addition), genome editing technologies can mediate gene addition, gene disruption, gene correction, and other targeted genome modifications (Dunbar et al. 2018; Ferrari et al. 2023). These strategies have the potential to overcome vector IS genotoxicity and to handle diseases due to dominant negative mutations and have started to enter clinical trials and practices (Frangoul et al. 2021). Despite the great promises, several challenges need to be addressed, including long-term clinical safety. Primitive, slow-cycling, human BM-derived HSCs are highly resistant to ex vivo manipulations required for gene targeting, and the current efficiency of gene editing by homology-directed repair into repopulating HSCs may not be suitable for clinical applications requiring high levels of correction (Dunbar et al. 2018; Kohn 2017)."
-  },
-  {
    "id": "978df19aef",
    "type": "figure",
    "en": "Fig. 7.2 Gene correction of HSCs for cell-based therapies"
+  },
+  {
+   "id": "8401bd7a97",
+   "type": "p",
+   "en": "Currently, integrating vectors derived from retroviruses represent the most efficient platform for engineering HSCs and providing permanent and heritable gene correction. γ-Retroviral vectors (RVs) have been used in many clinical applications, including GT of inherited immunodeficiencies and cancer therapy, but the use of γ-RVs is associated with risks of insertional mutagenesis due to activation of proto-oncogenes, also depending on the disease type (Cicalese et al. 2016; Tucci et al. 2022). Self-inactivating (SIN) lentiviral vectors (LVs) are currently the tools of choice for most of the HSC GT applications, given their ability to transduce nondividing cells at higher efficiency, to carry larger and more complex gene cassettes, and to display a safer insertion site (IS) pattern in human HSCs (Naldini 2011; Locatelli et al. 2022; Scala et al. 2023). The recent development of designer endonucleases has led to the advent of gene targeting approaches. In contrast to viral vectors, which can mediate only one type of gene modification (gene addition), genome editing technologies can mediate gene addition, gene disruption, gene correction, and other targeted genome modifications (Dunbar et al. 2018; Ferrari et al. 2023). These strategies have the potential to overcome vector IS genotoxicity and to handle diseases due to dominant negative mutations and have started to enter clinical trials and practices (Frangoul et al. 2021). Despite the great promises, several challenges need to be addressed, including long-term clinical safety. Primitive, slow-cycling, human BM-derived HSCs are highly resistant to ex vivo manipulations required for gene targeting, and the current efficiency of gene editing by homology-directed repair into repopulating HSCs may not be suitable for clinical applications requiring high levels of correction (Dunbar et al. 2018; Kohn 2017)."
   },
   {
    "id": "3fde2c6363",
@@ -123,6 +123,11 @@
    "id": "4ab8e0ac22",
    "type": "p",
    "en": "Despite these progress, a collection of HSCs still present challenges under certain pathological conditions with low HSC content, heavily treated patients, or low-body-weight pediatric subjects. In vitro expansion protocols are an attractive strategy to increase the quality and/or the amount of transplantable HSCs. High-throughput screening of chemical compounds has resulted in the identification of at least two promising molecules, namely, StemRegenin1 and SR1 (Wagner Jr. et al. 2016), and the pyrimidoindole derivative UM171 (Dumont-Lagace et al. 2021; Fares et al. 2014), which are able to achieve great expansion of long-term repopulating HSCs. The ideal drug or combination has yet to be reported, although encouraging results paving the way for non-conditioned or non-genotoxic cell transplants or cellular therapies have been reported in mice (Wilkinson et al. 2019; Srikanthan et al. 2020; Omer-Javed et al. 2022)."
+  },
+  {
+   "id": "c2d7d5f2d0",
+   "type": "figure",
+   "en": "Fig. 7.3 Clonal tracking for studying the hematopoietic reconstitution dynamics upon HCT"
   },
   {
    "id": "4544006a30",
@@ -139,11 +144,6 @@
    "id": "5361bd7f43",
    "type": "p",
    "en": "In the murine setting, the finding that the vast majority of the ISs after transplantation were present in either lymphoid or myeloid cells with few ISs shared by both lineages led to the concept that murine HSCs are heterogeneous and already biased for their fate. The possibility of directly translating these models in human beings is currently under investigation (Lu et al. 2011; Yamamoto et al. 2013)."
-  },
-  {
-   "id": "c2d7d5f2d0",
-   "type": "figure",
-   "en": "Fig. 7.3 Clonal tracking for studying the hematopoietic reconstitution dynamics upon HCT"
   },
   {
    "id": "0a423810b5",

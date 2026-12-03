@@ -36,6 +36,11 @@
    "en": "The origin of hepatic HCT complications can be:"
   },
   {
+   "id": "933708ebe0",
+   "type": "aside",
+   "en": "MultifactorialSinusoidal obstruction syndrome (SOS/VOD) InfectiousBacteria (see Chap. 36), fungi (see Chap. 37), or viruses (CMV, VVZ, and ADV) (see Chap. 38) Infectious/Due to hepatotropic viruses (HBV, immuneHCV, and HEV) ImmuneAcute or chronic GVHD (see Chaps. 43 and 44) or autoimmune hepatitis ToxicDue to hepatotoxic agents used in HCT DegenerativeCirrhosis and hepatocellular carcinoma Iron overloadHemosiderosis (see Chap. 46) IschemicIschemic hepatitis Not well Cholangitis lenta, nodular establishedregenerative hyperplasia, focal nodular hyperplasia, and idiopathic hyperammonemia In bold pathologies analyzed in this chapter"
+  },
+  {
    "id": "1324cded55",
    "type": "h2",
    "num": "49.2",
@@ -51,11 +56,6 @@
    "type": "h3",
    "num": "49.2.1",
    "en": "Introduction"
-  },
-  {
-   "id": "933708ebe0",
-   "type": "aside",
-   "en": "MultifactorialSinusoidal obstruction syndrome (SOS/VOD) InfectiousBacteria (see Chap. 36), fungi (see Chap. 37), or viruses (CMV, VVZ, and ADV) (see Chap. 38) Infectious/Due to hepatotropic viruses (HBV, immuneHCV, and HEV) ImmuneAcute or chronic GVHD (see Chaps. 43 and 44) or autoimmune hepatitis ToxicDue to hepatotoxic agents used in HCT DegenerativeCirrhosis and hepatocellular carcinoma Iron overloadHemosiderosis (see Chap. 46) IschemicIschemic hepatitis Not well Cholangitis lenta, nodular establishedregenerative hyperplasia, focal nodular hyperplasia, and idiopathic hyperammonemia In bold pathologies analyzed in this chapter"
   },
   {
    "id": "636d0eefb0",
@@ -85,16 +85,16 @@
    "en": "Risk Factors"
   },
   {
+   "id": "e9ded7ff98",
+   "type": "p",
+   "en": "The accurate definition of SOS/VOD risk factors is indispensable, particularly since they are taken into account in the severity grading. Thus, it is important to classify risk factors as modifiable or unmodifiable to provide some guidance on reducing risk factors and improving patients’ management (Table 49.1)."
+  },
+  {
    "id": "e5cf95b652",
    "type": "table",
    "num": "49.1",
    "en": "Table 49.1 Unmodifiable and modifiable SOS/VOD risk factors (adults)",
    "raw_en": "Table 49.1 Unmodifiable and modifiable SOS/VOD risk factors (adults) Unmodifiable risk factors (in bold the factors with the highest relative risk) Second HCT Advanced disease (beyond second CR or relapse) Primary immunodeficiency diagnosis Genetic factors (GSTM1 polymorphism, C282Y allele, and MTHFR 677CC/1298CC haplotype) Older patient age Increased serum transaminase Karnofsky score below 90% Metabolic syndrome Female receiving norethisterone Previous use of gemtuzumab ozogamicin or inotuzumab ozogamicin Hepatotoxic drugs Iron overload (>1.000 ng/mL) Serum bilirubin > 1.5 mg/L(>26 μmol/L), Transaminase >2.5 ULN Preexisting liver disease: hepatic fibrosis, cirrhosis, and active viral hepatitis Abdominal or hepatic irradiation Modifiable risk factors and recommendable preventive measures Conditioning: High-dose (myeloablative) regimens Oral or high-dose busulfan High-dose treosulfan High-dose TBI-based regimen Donor: Unrelated donor HLA-mismatched donor GVHD prophylaxis: Sirolimus + methotrexate + tacrolimus Methotrexate + cyclosporin or tacrolimus Non T-cell-depleted transplant Nutrition: Use of parenteral nutrition HCT hematopoietic cell transplantation, CR complete remission, HLA human leukocyte antigen, TBI total body irradiation, ULN upper limit of normal, GVHD graft- versus- host disease"
-  },
-  {
-   "id": "e9ded7ff98",
-   "type": "p",
-   "en": "The accurate definition of SOS/VOD risk factors is indispensable, particularly since they are taken into account in the severity grading. Thus, it is important to classify risk factors as modifiable or unmodifiable to provide some guidance on reducing risk factors and improving patients’ management (Table 49.1)."
   },
   {
    "id": "04d36bd40e",
@@ -113,12 +113,7 @@
    "en": "While those criteria have been recently established and no data suggest they should be challenged, we would like to acknowledge that early diagnosis of SOS/VOD can remain difficult in some patients who do not fulfill all SOS/VOD criteria, despite having severe disease. This situation can lead to a delayed initiation of treatment that may have life-threatening consequences. Therefore, the EBMT has updated the previously published criteria, with the addition of a new category of probable SOS/VOD diagnosis (Mohty et al. 2023). Probable SOS/VOD would be defined by two or more of the following five criteria: hyperbilirubinemia, painful hepatomegaly, weight gain >5%, ascites, and/or ultrasound and/or elastography suggestive of SOS/VOD (Table 49.2). SOS/VOD diagnoses based on the previously published EBMT SOS/VOD criteria: association of hyperbilirubinemia with 2 of the following criteria (painful hepatomegaly, weight gain >5%, and/or ascites) will be considered as clinical SOS/VOD, and histologically or hemodynamically proven SOS/VOD will be considered proven SOS/VOD."
   },
   {
-   "id": "8017d63434",
-   "type": "p",
-   "en": "Importantly, these criteria overlap with the revised EBMT criteria for late-onset SOS/VOD; therefore, the distinction probable/clinical/proven will also be applied and the only difference for diagnosis between classical and late-onset SOS/VOD will be time of onset (up to day 21 or after day 21)."
-  },
-  {
-   "id": "13391daabb",
+   "id": "d0c80164ab",
    "type": "table",
    "num": "49.2",
    "en": "Table 49.2 SOS/VOD criteria for diagnosis (adults)",
@@ -130,9 +125,24 @@
      "Proven"
     ],
     [
-     "Two of the following criteria must be present: –Bilirubin ≥2 mg/dL –Painful hepatomegaly –Weight gain >5% –Ascites –Ultrasound and/or elastography suggestive of SOS/VOD",
-     "Bilirubin ≥2 mg/dL and two of the following criteria must be present: –Painful hepatomegaly –Weight gain >5% –Ascites",
-     "Histologically proven SOS/VOD or hemodynamically proven (HVPG ≥10 mmHg)"
+     "Two of the following criteria must be present:",
+     "Bilirubin ≥2 mg/dL and two of the following criteria must be present:",
+     "Histologically proven SOS/VOD or hemodynamically proven (HVPG"
+    ],
+    [
+     "–Bilirubin ≥2 mg/dL",
+     "–Painful hepatomegaly",
+     "≥10 mmHg)"
+    ],
+    [
+     "–Painful hepatomegaly",
+     "–Weight gain >5%",
+     ""
+    ],
+    [
+     "–Weight gain >5% –Ascites –Ultrasound and/or elastography suggestive of SOS/VOD",
+     "–Ascites",
+     ""
     ],
     [
      "",
@@ -152,6 +162,11 @@
    ]
   },
   {
+   "id": "8017d63434",
+   "type": "p",
+   "en": "Importantly, these criteria overlap with the revised EBMT criteria for late-onset SOS/VOD; therefore, the distinction probable/clinical/proven will also be applied and the only difference for diagnosis between classical and late-onset SOS/VOD will be time of onset (up to day 21 or after day 21)."
+  },
+  {
    "id": "20f2da1610",
    "type": "p",
    "en": "Diagnostic imaging techniques include hemodynamic, ultrasound, and elastography. Measurement of the hepatic venous pressure gradient (HVPG) through the jugular vein is the most accurate method to confirm the diagnosis of SOS/VOD, since an HVGP >10 mmHg has an extremely high specificity and sensitivity for SOS/VOD diagnosis in patients without previous liver disease (Carreras et al. 1993; Carreras 2015; Shulman et al. 1995; Gressens et al. 2022). However, this technique is invasive, requires experienced staff, and is not routinely available in most centers. Therefore, noninvasive techniques have been developed including ultrasound and elastography. Ultrasound can detect nonspecific abnormalities in SOS/VOD, including hepatomegaly, splenomegaly, gallbladder wall thickening, ascites, and portal venous flow abnormalities (Mahgerefteh et al. 2011; Lassau et al. 1997). A decrease in velocity or reversal of the portal venous flow is considered more specific for SOS/VOD but is inconsistent and usually occurs late in the disease (Mahgerefteh et al. 2011; Lassau et al. 1997; Brown et al. 1990). Importantly, in a study among 106 patients post-allo- HCT, including 10 (9.4%) diagnosed with SOS/VOD, a novel ultrasound scoring, HokUS- 10, was established that consisted of 10 parameters (Nishida et al. 2018). The sensitivity and specificity were 100% and 95.8%, respectively. While this score remains to be validated in a larger cohort, it can be useful for ultrasound assessment of SOS/VOD. Of note, there is a direct correlation between the hepatic arterial early acceleration index and HVPG (Tasu et al. 2002), which could be helpful for SOS/VOD diagnosis. Nevertheless, this noninvasive technique requires expertise and is not available routinely."
@@ -162,6 +177,127 @@
    "en": "Liver stiffness measurement (LSM) has been reported as a possible surrogate for portal hypertension and its complications and prompted the evaluation of this technique for the diagnosis of SOS/VOD. Two recent studies have evaluated the impact of LSM in HCT showing excellent specificity and sensitivity to early detect SOS/VOD (Colecchia et al. 2019; Debureaux et al. 2021). Additionally, LSM gradually decreased following successful specific SOS/VOD treatment. LSM can also be evaluated through magnetic resonance imaging (MRI), and increased LSM using magnetic resonance elastography was also reported in patients who developed SOS/VOD after chemotherapy treatment with oxaliplatin, further confirming the role of LSM for SOS/VOD diagnosis (Poker et al. 2022)."
   },
   {
+   "id": "75cd9d844b",
+   "type": "table",
+   "num": "49.3",
+   "en": "Table 49.3 Severity grading of SOS/VOD in adults",
+   "columns": 5,
+   "rows_en": [
+    [
+     "",
+     "a Mild",
+     "a Moderate",
+     "Severe",
+     "b Very severe—MOD"
+    ],
+    [
+     "Time since clinical",
+     ">7 days",
+     "5–7 days",
+     "≤4 days",
+     "Any time"
+    ],
+    [
+     "symptoms of SOS/VOD",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Bilirubin (mg/dL)",
+     "≥2 and<3",
+     "≥3 and<5",
+     "≥5 and<8",
+     "≥8"
+    ],
+    [
+     "Bilirubin kinetic",
+     "",
+     "",
+     "Doubling within 48 h",
+     ""
+    ],
+    [
+     "Transaminases",
+     "≤2 × normal",
+     ">2 and≤5 × normal",
+     ">5 and≤8 × normal",
+     ">8 × normal"
+    ],
+    [
+     "Weight increase",
+     "",
+     "",
+     "≥5%",
+     "≥10%"
+    ],
+    [
+     "Renal function",
+     "Baseline at",
+     "<1.5 × baseline at",
+     "≥1.5 and<2 × baseline",
+     "≥2 × baseline at"
+    ],
+    [
+     "(creatininemia)",
+     "transplant",
+     "transplant",
+     "at transplant",
+     "transplant or diagnosis of"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "MODb"
+    ],
+    [
+     "Patients belong to the category that fulfilled 2 or more criteria. If patients fulfilled 2 or more criteria in 2 different cat",
+     "",
+     "",
+     "",
+     "-"
+    ],
+    [
+     "egories, they must be classified in the most severe category between both",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "a In case of presence of 2 or more risk factors for SOS/VOD, patients should be in the upper grade",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "b Patients with multiple organ dysfunction (MOD) must be classified as very severe, and MOD is defined as",
+     "",
+     "",
+     "",
+     "≥2 organs"
+    ],
+    [
+     "from the SOFA score with a score",
+     "≥2 or an increase",
+     "≥2 or organ dysfunction for patients with underlying organ",
+     "",
+     ""
+    ],
+    [
+     "involvement",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
    "id": "22bb5537a3",
    "type": "p",
    "en": "Overall, elastography for LSM is sensitive and specific for SOS/VOD diagnosis and is relevant for inclusion in the SOS/VOD diagnostic criteria in addition to hemodynamic and/or ultrasound techniques."
@@ -170,105 +306,6 @@
    "id": "6c28dc51cc",
    "type": "p",
    "en": "The use of other imaging techniques, including computed tomography (CT) scans and MRI scans, has been investigated in SOS/VOD with no specific findings (Dignan et al. 2013)."
-  },
-  {
-   "id": "98c30d6e30",
-   "type": "table",
-   "num": "49.3",
-   "en": "Table 49.3 Severity grading of SOS/VOD in adults",
-   "columns": 8,
-   "rows_en": [
-    [
-     "",
-     "Mild",
-     "a",
-     "Moderate",
-     "a",
-     "Severe",
-     "Very severe—MOD",
-     "b"
-    ],
-    [
-     "Time since clinical symptoms of SOS/VOD",
-     ">7 days",
-     "",
-     "5–7 days",
-     "",
-     "≤4 days",
-     "Any time",
-     ""
-    ],
-    [
-     "Bilirubin (mg/dL)",
-     "≥2 and<3",
-     "",
-     "≥3 and<5",
-     "",
-     "≥5 and<8",
-     "≥8",
-     ""
-    ],
-    [
-     "Bilirubin kinetic",
-     "",
-     "",
-     "",
-     "",
-     "Doubling within 48 h",
-     "",
-     ""
-    ],
-    [
-     "Transaminases",
-     "≤2 × normal",
-     "",
-     ">2 and≤5 × normal",
-     "",
-     ">5 and≤8 × normal",
-     ">8 × normal",
-     ""
-    ],
-    [
-     "Weight increase",
-     "",
-     "",
-     "",
-     "",
-     "≥5%",
-     "≥10%",
-     ""
-    ],
-    [
-     "Renal function (creatininemia)",
-     "Baseline at transplant",
-     "",
-     "<1.5 × baseline at transplant",
-     "",
-     "≥1.5 and<2 × baseline at transplant",
-     "≥2 × baseline at transplant or diagnosis of",
-     ""
-    ],
-    [
-     "",
-     "",
-     "",
-     "",
-     "",
-     "",
-     "MODb",
-     ""
-    ],
-    [
-     "Patients belong to the category that fulfilled 2 or more criteria. If patients fulfilled 2 or more criteria in 2 different cat egories, they must be classified in the most severe category between both a In case of presence of 2 or more risk factors for SOS/VOD, patients should be in the upper grade b Patients with multiple organ dysfunction (MOD) must be classified as very severe, and MOD is defined as from the SOFA score with a score involvement",
-     "",
-     "≥2 or an increase",
-     "",
-     "≥2 or organ dysfunction for patients with underlying organ",
-     "",
-     "≥2 organs",
-     "-"
-    ]
-   ]
   },
   {
    "id": "692735b298",
@@ -324,6 +361,50 @@
    "en": "SOS/VOD in children differs in many aspects substantially from adult patients despite a similarity in the underlying pathophysiology. The primary difference is the hepatic immaturity of infants and toddlers. In part, this affects the incidence and the risk factors. There are also predisposing diseases, the clinical presentation, the diagnostic criteria, and finally the indication for prophylaxis that represent major differences in pediatric transplant physicians must be aware of optimizing their approach to one of the most prevalent and deleterious early posttransplant complications in childhood. (Table 49.4 summarizes the major differences between adults and children)."
   },
   {
+   "id": "c9100cf104",
+   "type": "table",
+   "num": "49.4",
+   "en": "Table 49.4 a",
+   "columns": 3,
+   "rows_en": [
+    [
+     "Criteria",
+     "Children",
+     "Adults"
+    ],
+    [
+     "Incidence",
+     "•Approximately 15–20% •Up to 60% in high-risk patients",
+     "•Approximately 5–10%"
+    ],
+    [
+     "Risk factors",
+     "•Additional pediatric risk factors: –Infants –Pediatric/genetic diseases with incidences above average",
+     "•Established risk factors"
+    ],
+    [
+     "Clinical presentation",
+     "•Late-onset hepatic VOD in 20% •Anicteric hepatic VOD in 30% •Hyperbilirubinemia, if present: –Is frequently preexistent –Occurs late during hepatic SOS/VOD –Hyperbilirubinemia of ≥2 mg/dL is associated with severe hepatic SOS/ VOD",
+     "•Late-onset hepatic SOS/VOD is rare •Anicteric hepatic SOS/VOD is approximately 15%"
+    ],
+    [
+     "Need for proper assessment of ascites and hepatomegaly",
+     "•High incidence of disease-related hepatomegaly and ascites pre-HCT",
+     ""
+    ],
+    [
+     "Diagnostic criteria",
+     "•Pediatric EBMT criteria •Inclusion of refractory thrombocytopenia as sensitive marker",
+     "•Adult EBMT criteria (obligatory hyperbilirubinemia ≥2 mg/dL) •Baltimore criteria (obligatory hyperbilirubinemia ≥2 mg/dL) •Seattle criteria"
+    ],
+    [
+     "a Adapted from Corbacioglu S, et al.",
+     "Bone Marrow Transplant 2018; 53:138–45",
+     ""
+    ]
+   ]
+  },
+  {
    "id": "2d1bb73ec5",
    "type": "h3",
    "num": "49.3.2",
@@ -339,11 +420,6 @@
    "type": "h3",
    "num": "49.3.3",
    "en": "Risk Factors"
-  },
-  {
-   "id": "e822ad5bce",
-   "type": "aside",
-   "en": "a Table 49.4 CriteriaChildrenAdults Incidence• Approximately 15–20%• Approximately 5–10% • Up to 60% in high-risk patients Risk factors• Additional pediatric risk factors:• Established risk factors – Infants – Pediatric/genetic diseases with incidences above average Clinical presentation• Late-onset hepatic VOD in 20%• Late-onset hepatic SOS/VOD is rare • Anicteric hepatic VOD in 30%• Anicteric hepatic SOS/VOD is • Hyperbilirubinemia, if present:approximately 15% – Is frequently preexistent – Occurs late during hepatic SOS/VOD – Hyperbilirubinemia of ≥2 mg/dL is associated with severe hepatic SOS/ VOD Need for proper assessment • High incidence of disease-related of ascites and hepatomegalyhepatomegaly and ascites pre-HCT Diagnostic criteria• Pediatric EBMT criteria• Adult EBMT criteria (obligatory • Inclusion of refractory hyperbilirubinemia ≥2 mg/dL) thrombocytopenia as sensitive marker• Baltimore criteria (obligatory hyperbilirubinemia ≥2 mg/dL) • Seattle criteria a Adapted from Corbacioglu S, et al. Bone Marrow Transplant 2018; 53:138–45"
   },
   {
    "id": "80a0955dba",
@@ -383,14 +459,16 @@
    "en": "The high incidence of anicteric SOS/VOD discourages the use of criteria that require an obligatory hyperbilirubinemia (>2 mg/dL) as in the Baltimore and adult EBMT criteria (Mohty et al. 2016). In addition, hyperbilirubinemia is a late finding, where even the 2 mg/dL threshold significantly reduces survival and early intervention with Defibrotide has been demonstrated to have a critical impact on morbidity and mortality (Corbacioglu et al. 2020; Kernan et al. 2018). The Seattle criteria, which were used in two large prospective trials (Corbacioglu et al. 2012a, b; Grupp et al. 2023) involving children and adults, omitted the obligatory 2 mg/dL and were until recently more suitable for children."
   },
   {
-   "id": "a87c11f28a",
-   "type": "aside",
-   "en": "a Table 49.5 Pediatric EBMT criteria • No limitation for time of onset of SOS/VOD • The presence of two or more of the followingb: – Otherwise unexplained weight gain on three consecutive days despite the use of diuretics or a weight gain >5% above baseline value within 72 h – Rising bilirubin from a baseline value on three consecutive days or bilirubin ≥2 mg/dL within 72 h – Hepatomegalyc (best if confirmed by imaging) above the baseline value – Ascitesc (best if confirmed by imaging) above the baseline value – Unexplained consumptive and transfusion d refractory thrombocytopenia CT computed tomography, MRI magnetic resonance imaging, US ultrasound a Adapted from Corbacioglu S, et al. Bone Marrow Transplant 2018; 53: 138–45 b With the exclusion of other potential differential diagnoses c Recommended: imaging (US, CT, or MRI) immediately before HCT to determine baseline value for both hepato- megaly and ascites d ≥1 Weight-adjusted platelet transfusion/day to maintain institutional guidelines"
-  },
-  {
    "id": "11119ab0a0",
    "type": "p",
    "en": "The pEBMT criteria introduced in 2018 (Table 49.5) intend to cover the pediatric particularities and trigger early therapeutic intervention. With that regard the obligatory bilirubin threshold was omitted reflecting the high incidence of anicteric SOS/VOD. It was replaced by a dynamic approach of rising bilirubin levels on three consecutive days. A similar approach was chosen for weight gain omitting the arbitrary 3% or 5% weight gain of the Seattle and Baltimore criteria, respectively. A baseline abdominal imaging, preferably via ultrasound, is required to verify hepatomegaly and ascites as an individual baseline, particularly important in patients with preexisting conditions."
+  },
+  {
+   "id": "cacaba8a65",
+   "type": "table",
+   "num": "49.5",
+   "en": "Table 49.5 a",
+   "raw_en": "Table 49.5 a Pediatric EBMT criteria • No limitation for time of onset of SOS/VOD • The presence of two or more of the followingb: – Otherwise unexplained weight gain on three consecutive days despite the use of diuretics or a weight gain >5% above baseline value within 72 h – Rising bilirubin from a baseline value on three consecutive days or bilirubin ≥2 mg/dL within 72 h – Hepatomegalyc (best if confirmed by imaging) above the baseline value – Ascitesc (best if confirmed by imaging) above the baseline value – Unexplained consumptive and transfusion refractory thrombocytopeniad CT computed tomography, MRI magnetic resonance imaging, US ultrasound a Adapted from Corbacioglu S, et al. Bone Marrow Transplant 2018; 53: 138–45 b With the exclusion of other potential differential diagnoses c Recommended: imaging (US, CT, or MRI) immediately before HCT to determine baseline value for both hepato- megaly and ascites d ≥1 Weight-adjusted platelet transfusion/day to maintain institutional guidelines"
   },
   {
    "id": "0613f0d41a",
@@ -722,15 +800,15 @@
    "en": "The main problem with these hepatitis is how to differentiate them from hepatic GVHD, as the pathogenesis, clinical manifestations, and biological changes are virtually identical (Dalekos et al. 2002; Ruutu and Carreras 2019) as shown in the table:"
   },
   {
+   "id": "c70bc1d6f9",
+   "type": "aside",
+   "en": "Increased Moderate to severeMinimal AST Increased MarkedNormal or GGTdecreased Type of Characteristic of Similar Ab but auto- AIH, Ab type 2 usually of AIH type antibodies(ALKM and 1 (ANA and ALC-1)ANCA) PathologyInflammatory Inflammatory infiltrate in the infiltrate, bile duct portal area, often leakage, penetrating into degeneration of lobulesthe ductal epithelium, and cholestasis CirrhosisMay be presentExceptional Steroid ExcellentVariable according resp.to severity In bold main differential data Ab autoantibodies, AIH autoimmune hepatitis, ANA anti- nuclear antibodies, ANCA anti-cytoplasm antibodies, ALKM microsomal Ab. against liver and kidney, AC1 anti- cytosol type 1"
+  },
+  {
    "id": "30ee0bd691",
    "type": "h3",
    "num": "49.5.2",
    "en": "Drug-Induced Hepatitis"
-  },
-  {
-   "id": "c70bc1d6f9",
-   "type": "aside",
-   "en": "Increased Moderate to severeMinimal AST Increased MarkedNormal or GGTdecreased Type of Characteristic of Similar Ab but auto- AIH, Ab type 2 usually of AIH type antibodies(ALKM and 1 (ANA and ALC-1)ANCA) PathologyInflammatory Inflammatory infiltrate in the infiltrate, bile duct portal area, often leakage, penetrating into degeneration of lobulesthe ductal epithelium, and cholestasis CirrhosisMay be presentExceptional Steroid ExcellentVariable according resp.to severity In bold main differential data Ab autoantibodies, AIH autoimmune hepatitis, ANA anti- nuclear antibodies, ANCA anti-cytoplasm antibodies, ALKM microsomal Ab. against liver and kidney, AC1 anti- cytosol type 1"
   },
   {
    "id": "f9a4e62941",
@@ -747,6 +825,11 @@
    "id": "ba15224694",
    "type": "p",
    "en": "Based on historical data, it can be said that evolution to cirrhosis has been described in the following cases:"
+  },
+  {
+   "id": "fca377dd41",
+   "type": "aside",
+   "en": "– HBV: progression to cirrhosis after HCT is exceptional. – HCV: a case–control study evaluated the prevalence of cirrhosis in 3721 long-term survivors of HCT. In patients who survived ≥1 year after HCT, cirrhosis (clinical or histological) was detected in 31 of the 3721 patients (1%). The median time from HCT to cirrhosis was 10 years. HCV was the etiology of cirrhosis in 25 of the 31 patients, compared to 14 of the 31 control patients (p = 0.01). In a single-center retrospective study, 96 HCV-infected patients during the HCT period were compared with a control group of 158 HCV patients without HCT (p = 0.01). The cumulative incidence of cirrhosis at 20 years of HCT was 24%, and the median time to cirrhosis was 18 years, compared to 40 years in the control group (Peffault De Latour et al. 2004). In another study, the cumulative incidence of severe liver complications in HCV-infected patients was 11.7% at 20 years in a multicenter cohort (Ljungman et al. 2012). – HEV: the incidence of progression to cirrhosis of HCTs with HEV infection is unknown, but isolated rapidly progressive cases have been reported (Swartling et al. 2020)."
   },
   {
    "id": "754289db99",
@@ -794,11 +877,6 @@
    "id": "8b9d767894",
    "type": "p",
    "en": "Nodular regenerative hyperplasia (NRH) is a form of noncirrhotic portal hypertension with small regenerative nodules in the liver (reviewed in Gilman et al. 2021). After HCT, it is occasionally seen in patients with previous SOS. Its pathogenesis is probably the consequence of changes in hepatic blood flow with atrophy of zone 3 of the acinus and hypertrophy of zone 1 (without fibrosis)."
-  },
-  {
-   "id": "fca377dd41",
-   "type": "aside",
-   "en": "– HBV: progression to cirrhosis after HCT is exceptional. – HCV: a case–control study evaluated the prevalence of cirrhosis in 3721 long-term survivors of HCT. In patients who survived ≥1 year after HCT, cirrhosis (clinical or histological) was detected in 31 of the 3721 patients (1%). The median time from HCT to cirrhosis was 10 years. HCV was the etiology of cirrhosis in 25 of the 31 patients, compared to 14 of the 31 control patients (p = 0.01). In a single-center retrospective study, 96 HCV-infected patients during the HCT period were compared with a control group of 158 HCV patients without HCT (p = 0.01). The cumulative incidence of cirrhosis at 20 years of HCT was 24%, and the median time to cirrhosis was 18 years, compared to 40 years in the control group (Peffault De Latour et al. 2004). In another study, the cumulative incidence of severe liver complications in HCV-infected patients was 11.7% at 20 years in a multicenter cohort (Ljungman et al. 2012). – HEV: the incidence of progression to cirrhosis of HCTs with HEV infection is unknown, but isolated rapidly progressive cases have been reported (Swartling et al. 2020)."
   },
   {
    "id": "6321352237",

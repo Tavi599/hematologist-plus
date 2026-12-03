@@ -35,6 +35,7 @@ import {
   splitBySize,
   tableRows,
   tidy,
+  type Line,
   type Zone,
 } from './layout'
 
@@ -188,11 +189,19 @@ function run(file: string, out: string): void {
       bold: boolean
     } | null = null
     let pendingHeading: DraftBlock | null = null
+    /**
+     * Where the open paragraph belongs in the flow: the end of the list as it
+     * stood when the paragraph's first line was read. A table or a box that is
+     * read while the paragraph is still open is pushed in the meantime, and the
+     * paragraph has to land in front of it — its own text started higher up the
+     * page.
+     */
+    let bufAt = 0
     const flush = (): void => {
       hang = null
       if (!buf) return
       const text = tidy(buf.text)
-      if (text.length > 1) blocks.push({ ...buf, text })
+      if (text.length > 1) blocks.splice(bufAt, 0, { ...buf, text })
       buf = null
     }
 
@@ -229,7 +238,90 @@ function run(file: string, out: string): void {
         ? big.filter((r) => r.size < 11.6 && !(r.size >= 11 && r.y > 520))
         : big
 
-      for (const line of columnLines(bodyRuns)) {
+      // Tables and figure captions keep their own shape even on the page where
+      // the reference list starts; whatever small type is left over there is
+      // the list itself.
+      const consumed = new Set<TextRun>()
+      const take = (zone: Zone): void => {
+        for (const g of zone.groups) for (const r of g.runs) consumed.add(r)
+      }
+      const zones = smallZones(small).flatMap((zone) =>
+        isOpen && zone.bottom < 200 ? splitZoneColumns(zone) : [zone],
+      )
+      // Where the reference list starts on this page, as a position in its
+      // reading order. A zone can reach past that heading — the "Key Points" of
+      // chapter 5 and the list below it are one zone, because no whitespace
+      // separates them, and the zone spans both columns — and such a zone is
+      // the list, not a box: reading it as a box swallowed the chapter's whole
+      // bibliography. Any run of the zone past the heading settles it.
+      const refsLine = columnLines(bodyRuns).find(
+        (l) =>
+          l.bold &&
+          l.size >= 11 &&
+          /^(references|further readings?|recommended references|suggested readings?|bibliography)$/i.test(
+            tidy(/^((?:\d+\.)+\d+)\s+(.*)$/.exec(l.text.trim())?.[2] ?? l.text),
+          ),
+      )
+      const handleZone = (zone: Zone): void => {
+        const pastRefs =
+          inRefs ||
+          (refsLine !== undefined &&
+            zone.groups.some((g) =>
+              g.runs.some((r) => {
+                if (!r.text.trim()) return false
+                const col = r.x >= COL_SPLIT ? 1 : 0
+                return col > refsLine.col || (col === refsLine.col && r.y < refsLine.y)
+              }),
+            ))
+        const block = zoneBlock(zone)
+        if (/^Open Access\s+This chapter is licensed/.test(block.text)) {
+          licence = block.text
+          take(zone)
+          return
+        }
+        if (block.type === 'table' && block.rows) {
+          blocks.push(block)
+          take(zone)
+          return
+        }
+        if (block.type === 'figure') {
+          blocks.push(block)
+          take(zone)
+          return
+        }
+        if (pastRefs) return // left for the reference parser below
+        take(zone)
+        if (
+          isOpen &&
+          block.type === 'aside' &&
+          zone.bottom < 200 &&
+          looksLikeAffiliation(block.text)
+        )
+          affiliations.push(block.text)
+        else if (block.type === 'aside' && !asideIsProse(block.text)) dropped++
+        else if (block.text.length > 2) blocks.push(block)
+      }
+
+      // The page is read in its own order: the left column from top to bottom,
+      // then the right, with every table and box of the small type in its own
+      // place in that order. Reading all the body text of a page first and its
+      // boxes afterwards put the «Timing/Monitoring» box of an autologous HCT
+      // below the heading of section 22.3, two sections further on.
+      type Item = { col: 0 | 1; y: number; line?: Line & { col: 0 | 1 }; zone?: Zone }
+      const items: Item[] = columnLines(bodyRuns).map((l) => ({ col: l.col, y: l.y, line: l }))
+      for (const zone of zones) {
+        const head = zone.groups[0]?.runs.find((r) => r.text.trim())
+        items.push({ col: head && head.x >= COL_SPLIT ? 1 : 0, y: zone.top, zone })
+      }
+      items.sort((a, b) => a.col - b.col || b.y - a.y)
+
+      for (const item of items) {
+        if (item.zone) {
+          handleZone(item.zone)
+          continue
+        }
+        const line = item.line
+        if (!line) continue
         const colLeft = COL_LEFT[line.col]
 
         if (line.bold && line.size >= 11) {
@@ -321,6 +413,7 @@ function run(file: string, out: string): void {
         // also a bullet — otherwise a whole box of key points becomes one line.
         if (!buf || buf.type !== kind || indented || bullet || gap > line.size * 2.1) {
           flush()
+          bufAt = blocks.length
           buf = { type: kind, text: line.text.trim() }
         } else {
           const join = prev && (prev.soft || /[-/]$/.test(prev.text)) ? '' : ' '
@@ -332,49 +425,9 @@ function run(file: string, out: string): void {
       // The paragraph is deliberately left open at the page break. The book
       // sets a new paragraph with a one-em indent, so a line that starts flush
       // at the top of the next page continues this one; closing the buffer here
-      // would cut almost every second paragraph in half mid-sentence. The cost
-      // is that a table of this page is emitted before the paragraph that runs
-      // past it, which is a far smaller price than a broken sentence.
-
-      // Tables and figure captions keep their own shape even on the page where
-      // the reference list starts; whatever small type is left over there is
-      // the list itself.
-      const consumed = new Set<TextRun>()
-      const take = (zone: Zone): void => {
-        for (const g of zone.groups) for (const r of g.runs) consumed.add(r)
-      }
-      const zones = smallZones(small).flatMap((zone) =>
-        isOpen && zone.bottom < 200 ? splitZoneColumns(zone) : [zone],
-      )
-      for (const zone of zones) {
-        const block = zoneBlock(zone)
-        if (/^Open Access\s+This chapter is licensed/.test(block.text)) {
-          licence = block.text
-          take(zone)
-          continue
-        }
-        if (block.type === 'table' && block.rows) {
-          blocks.push(block)
-          take(zone)
-          continue
-        }
-        if (block.type === 'figure') {
-          blocks.push(block)
-          take(zone)
-          continue
-        }
-        if (inRefs) continue // left for the reference parser below
-        take(zone)
-        if (
-          isOpen &&
-          block.type === 'aside' &&
-          zone.bottom < 200 &&
-          looksLikeAffiliation(block.text)
-        )
-          affiliations.push(block.text)
-        else if (block.type === 'aside' && !asideIsProse(block.text)) dropped++
-        else if (block.text.length > 2) blocks.push(block)
-      }
+      // would cut almost every second paragraph in half mid-sentence. Where a
+      // table is read while the paragraph is still open, the paragraph is put
+      // back in front of it by `bufAt`.
 
       if (inRefs) {
         let before: { soft: boolean; text: string } | null = null
