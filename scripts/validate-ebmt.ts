@@ -12,11 +12,14 @@
  * re-extracted differently and its Ukrainian has to be moved to the new id,
  * never silently dropped.
  *
- * It also writes the one derived file the site itself needs: `progress.json`,
- * how many blocks of each chapter are translated. The chapter list would
- * otherwise have to fetch all 94 translation files to put a mark next to a
- * chapter. It is written here, not by the import, because it depends on the
- * hand-written files and this is what every translation session runs last.
+ * It also writes the two derived files the site itself needs. `progress.json`
+ * — how many blocks of each chapter are translated — spares the chapter list
+ * fetching all 94 translation files to put a mark next to a chapter.
+ * `headings.uk.json` — the Ukrainian of every section title, by block id —
+ * is what lets the search find a section of the book by a Ukrainian word
+ * without loading the chapters. Both are written here, not by the import,
+ * because they depend on the hand-written files, and this is what every
+ * translation session runs last.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -58,8 +61,16 @@ function main(): void {
   let orphans = 0
   let tablesWithoutGrid = 0
   let gridsUntranslated = 0
+  let headingsTotal = 0
   const chaptersStarted: number[] = []
   const progress: Record<string, { blocks: number; translated: number }> = {}
+  /**
+   * Chapter number → block id → the Ukrainian of a section title, for the
+   * search of the whole book. Keyed by chapter because a block id is a hash of
+   * the English text and is unique only inside its chapter: 94 chapters open
+   * with an «Introduction», and all of them share one id.
+   */
+  const headingsUk: Record<string, Record<string, string>> = {}
 
   for (const file of chapterFiles) {
     const chapter = read(file) as {
@@ -69,6 +80,8 @@ function main(): void {
       references: string[]
     }
     const ids = new Set(chapter.blocks.map((b) => b.id))
+    const headings = chapter.blocks.filter((b) => b.type === 'h2' || b.type === 'h3')
+    headingsTotal += headings.length
     if (ids.size !== chapter.blocks.length)
       problems.push({ file, message: 'two blocks share an id; a translation would land on both' })
     if (!chapter.title_en) problems.push({ file, message: 'no title' })
@@ -81,7 +94,10 @@ function main(): void {
     progress[String(chapter.number)] = counts
 
     const ukName = file.replace('.json', '.uk.json')
-    if (!files.includes(ukName)) continue
+    if (!files.includes(ukName)) {
+      notes.push(`${file}: no translation, so its ${headings.length} section titles stay English`)
+      continue
+    }
     chaptersStarted.push(chapter.number)
     const uk = read(ukName) as {
       blocks?: Record<string, string>
@@ -101,6 +117,17 @@ function main(): void {
         })
       }
     }
+    // The search of the whole book reads the section titles from one file: a
+    // reader who remembers only the Ukrainian word would otherwise have to
+    // open the chapters one by one to find the section.
+    const chapterHeadings: Record<string, string> = {}
+    for (const heading of headings) {
+      const text = (uk.blocks ?? {})[heading.id]?.trim()
+      if (text) chapterHeadings[heading.id] = text
+      else notes.push(`${ukName}: section title ${heading.num ?? heading.id} is not translated`)
+    }
+    if (Object.keys(chapterHeadings).length) headingsUk[String(chapter.number)] = chapterHeadings
+
     for (const id of Object.keys(uk.rows ?? {}))
       if (!ids.has(id))
         problems.push({ file: ukName, message: `translated table ${id} has no English block` })
@@ -141,13 +168,16 @@ function main(): void {
         notes.push(`front.uk.json: abbreviation "${key}" is not in the book's own list`)
   }
 
-  writeProgress(progress)
+  writeDerived('progress.json', progress)
+  writeDerived('headings.uk.json', headingsUk)
 
   console.log(
     `${chapterFiles.length} chapters, ${blocks} blocks, ${translated} translated ` +
       `(${blocks ? Math.round((translated / blocks) * 100) : 0}%), ` +
       `${chaptersStarted.length} chapters started, ${tablesWithoutGrid} tables without a grid, ` +
-      `${gridsUntranslated} grids untranslated`,
+      `${gridsUntranslated} grids untranslated, ` +
+      `${Object.values(headingsUk).reduce((n, c) => n + Object.keys(c).length, 0)}/` +
+      `${headingsTotal} section titles in Ukrainian`,
   )
   if (notes.length) {
     console.log(`\n${notes.length} note(s):`)
@@ -166,13 +196,12 @@ function main(): void {
 }
 
 /**
- * Writes `progress.json` — chapter number → how many of its blocks are
- * translated — but only when it would change, so a validation run does not
- * touch the file on every invocation.
+ * Writes one of the derived files the site reads, but only when it would
+ * change, so a validation run does not touch a file on every invocation.
  */
-function writeProgress(progress: Record<string, { blocks: number; translated: number }>): void {
-  const path = `${dir}/progress.json`
-  const body = JSON.stringify(progress, null, 2) + '\n'
+function writeDerived(name: string, value: unknown): void {
+  const path = `${dir}/${name}`
+  const body = JSON.stringify(value, null, 2) + '\n'
   const current = existsSync(path) ? readFileSync(path, 'utf8') : ''
   if (body === current) return
   writeFileSync(path, body)

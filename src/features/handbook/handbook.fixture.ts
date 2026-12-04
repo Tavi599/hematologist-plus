@@ -2,6 +2,7 @@ import type {
   HandbookAbbreviation,
   HandbookBook,
   HandbookChapter,
+  HandbookHeadingTranslations,
   HandbookIndexEntry,
   HandbookPart,
   HandbookTranslation,
@@ -50,6 +51,15 @@ export const demoIndex = (): HandbookIndexEntry[] => [
     headings: [{ id: 'h13', num: '13.1', en: 'An Overview' }],
   },
 ]
+
+/**
+ * Ukrainian for the section titles, as `headings.uk.json` holds them: by
+ * chapter, because the same id stands for the «Introduction» of every chapter.
+ * Chapter 1 is left untranslated on purpose.
+ */
+export const demoHeadings = (): HandbookHeadingTranslations => ({
+  '13': { h13: 'Загальний огляд' },
+})
 
 export const demoAbbreviations = (): HandbookAbbreviation[] => [
   { abbr: 'GVHD', en: 'Graft-versus-host disease' },

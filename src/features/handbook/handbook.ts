@@ -110,6 +110,19 @@ export type HandbookProgress = z.infer<typeof handbookProgressSchema>
 export const handbookAbbreviationSchema = z.object({ abbr: z.string(), en: z.string() })
 export type HandbookAbbreviation = z.infer<typeof handbookAbbreviationSchema>
 
+/**
+ * Ukrainian for the section titles, by chapter number and then block id.
+ * Written by `npm run ebmt:validate` from the translation files, because the
+ * English index is generated from the PDF and cannot hold them. Without it the
+ * search would have to fetch all 94 translation files to find a section by a
+ * Ukrainian word. Keyed by chapter: a block id is a hash of the English text,
+ * so every chapter that opens with an «Introduction» shares one id.
+ */
+export const handbookHeadingTranslationsSchema = z
+  .record(z.string(), z.record(z.string(), z.string()))
+  .default({})
+export type HandbookHeadingTranslations = z.infer<typeof handbookHeadingTranslationsSchema>
+
 /** Ukrainian for the parts, the chapter titles and the abbreviations. */
 export const handbookFrontTranslationSchema = z.object({
   parts: z.record(z.string(), z.string()).default({}),
@@ -124,6 +137,8 @@ export interface HandbookIndex {
   chapters: HandbookIndexEntry[]
   abbreviations: HandbookAbbreviation[]
   front: HandbookFrontTranslation
+  /** Ukrainian section titles; empty in a copy of the app older than the file. */
+  headings: HandbookHeadingTranslations
   progress: HandbookProgress
 }
 
@@ -163,12 +178,13 @@ async function fetchJson(name: string, optional = false): Promise<unknown> {
 }
 
 export async function fetchHandbookIndex(): Promise<HandbookIndex> {
-  const [book, parts, chapters, abbreviations, front, progress] = await Promise.all([
+  const [book, parts, chapters, abbreviations, front, headings, progress] = await Promise.all([
     fetchJson('book.json'),
     fetchJson('parts.json'),
     fetchJson('index.json'),
     fetchJson('abbreviations.json'),
     fetchJson('front.uk.json', true),
+    fetchJson('headings.uk.json', true),
     fetchJson('progress.json', true),
   ])
   return {
@@ -177,6 +193,7 @@ export async function fetchHandbookIndex(): Promise<HandbookIndex> {
     chapters: z.array(handbookIndexEntrySchema).parse(chapters),
     abbreviations: z.array(handbookAbbreviationSchema).parse(abbreviations),
     front: handbookFrontTranslationSchema.parse(front ?? {}),
+    headings: handbookHeadingTranslationsSchema.parse(headings ?? {}),
     progress: handbookProgressSchema.parse(progress ?? {}),
   }
 }

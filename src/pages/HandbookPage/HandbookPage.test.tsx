@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   demoAbbreviations,
   demoBook,
+  demoHeadings,
   demoIndex,
   demoParts,
 } from '../../features/handbook/handbook.fixture'
@@ -22,6 +23,7 @@ function serveIndex(progress?: unknown) {
       chapters: { 13: 'Кондиціонування' },
       abbreviations: { GVHD: 'Реакція «трансплантат проти господаря»' },
     },
+    'headings.uk.json': demoHeadings(),
     ...(progress ? { 'progress.json': progress } : {}),
   }
   vi.stubGlobal(
@@ -97,6 +99,19 @@ describe('HandbookPage', () => {
     // and the result carries its Ukrainian meaning.
     expect(screen.getAllByText('GVHD').length).toBeGreaterThan(1)
     expect(screen.getAllByText('Реакція «трансплантат проти господаря»').length).toBeGreaterThan(0)
+    expect(screen.getByText(/Знайдено: 1/)).toBeInTheDocument()
+  })
+
+  it('finds a section of a chapter by its Ukrainian title', async () => {
+    serveIndex()
+    renderWithProviders(<HandbookPage />)
+    await screen.findByText('Вступ')
+
+    fireEvent.change(screen.getByLabelText('Пошук по довіднику'), {
+      target: { value: 'загальний огляд' },
+    })
+
+    expect(screen.getByText('13.1 Загальний огляд')).toBeInTheDocument()
     expect(screen.getByText(/Знайдено: 1/)).toBeInTheDocument()
   })
 

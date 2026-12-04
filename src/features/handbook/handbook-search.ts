@@ -2,11 +2,16 @@
  * Finding a place in the handbook: by chapter title, by the title of a section
  * inside a chapter, or by an abbreviation from the book's own list.
  *
- * Ninety-four chapters and 1570 section titles are far too many to walk
+ * Ninety-four chapters and 1117 section titles are far too many to walk
  * through, and the full text of the book is not loaded until a chapter is
  * opened — so this searches what the index holds, in both languages at once.
  * A reader who remembers only "GVHD", only "кондиціонування" or only "VOD"
  * gets to the right chapter without opening the parts one by one.
+ *
+ * The chapter titles and the abbreviations are translated in the front matter,
+ * the section titles in the chapters themselves — `headings.uk.json` carries
+ * them here so a section can be found by its Ukrainian name without fetching
+ * all 94 translation files.
  */
 import type { HandbookIndex } from './handbook'
 
@@ -75,13 +80,16 @@ export function searchHandbook(
       })
     }
 
+    const sections = index.headings[String(entry.number)] ?? {}
     for (const heading of entry.headings) {
-      if (!matches(heading.en, terms)) continue
+      const sectionUk = sections[heading.id] ?? ''
+      if (!matches(heading.en, terms) && !(sectionUk && matches(sectionUk, terms))) continue
+      const title = language === 'uk' && sectionUk ? sectionUk : heading.en
       hits.push({
         kind: 'section',
         chapter: entry.number,
         blockId: heading.id,
-        label: heading.num ? `${heading.num} ${heading.en}` : heading.en,
+        label: heading.num ? `${heading.num} ${title}` : title,
         context: chapterLabel(entry.number, entry.title_en),
       })
       if (hits.length > MAX_HANDBOOK_HITS * 4) break

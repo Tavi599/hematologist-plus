@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest'
 
 import type { HandbookIndex } from './handbook'
 import { findInChapter, searchHandbook } from './handbook-search'
-import { demoAbbreviations, demoBook, demoChapter, demoIndex, demoParts } from './handbook.fixture'
+import {
+  demoAbbreviations,
+  demoBook,
+  demoChapter,
+  demoHeadings,
+  demoIndex,
+  demoParts,
+} from './handbook.fixture'
 
 const index = (): HandbookIndex => ({
   book: demoBook(),
@@ -14,6 +21,7 @@ const index = (): HandbookIndex => ({
     chapters: { 13: 'Кондиціонування' },
     abbreviations: { GVHD: 'Реакція «трансплантат проти господаря»' },
   },
+  headings: demoHeadings(),
   progress: {},
 })
 
@@ -35,6 +43,23 @@ describe('searchHandbook', () => {
     const hits = searchHandbook(index(), 'overview', 'uk')
     expect(hits[0]).toMatchObject({ kind: 'section', chapter: 13, blockId: 'h13' })
     expect(hits[0]?.context).toBe('13. Кондиціонування')
+  })
+
+  it('finds a section by its Ukrainian title, which lives in the chapter, not the index', () => {
+    const hits = searchHandbook(index(), 'загальний', 'uk')
+    expect(hits[0]).toMatchObject({ kind: 'section', chapter: 13, blockId: 'h13' })
+    expect(hits[0]?.label).toBe('13.1 Загальний огляд')
+  })
+
+  it('names a section in the language being read, and in English when it has no Ukrainian', () => {
+    expect(searchHandbook(index(), 'overview', 'uk')[0]?.label).toBe('13.1 Загальний огляд')
+    expect(searchHandbook(index(), 'overview', 'en')[0]?.label).toBe('13.1 An Overview')
+    // Chapter 1 is untranslated: its section keeps the book's own words.
+    expect(searchHandbook(index(), 'introduction', 'uk')[0]?.label).toBe('1.1 Introduction')
+  })
+
+  it('finds a section by its English title even while Ukrainian is being read', () => {
+    expect(searchHandbook(index(), 'an overview', 'uk')[0]).toMatchObject({ blockId: 'h13' })
   })
 
   it('finds an abbreviation by its letters and by its meaning in either language', () => {
