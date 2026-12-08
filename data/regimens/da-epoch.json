@@ -1,5 +1,5 @@
 {
-  "$comment": "Похідна від da-epoch-r без ритуксимабу й без премедикації до нього (пухлина CD20-негативна). Дози рівня 1; решта рівнів — у списку доз кожної позиції. Варіанти циклофосфаміду для ВІЛ-асоційованих лімфом (R-EPOCH, NCCN HIVLYM-B) сюди не перенесено.",
+  "$comment": "Похідна від da-epoch-r без ритуксимабу й без премедикації до нього (пухлина CD20-негативна). Дози рівня 1; решта рівнів — у списку доз кожної позиції. Варіанти циклофосфаміду циклу 1 за CD4 для ВІЛ-асоційованих не-беркіттівських лімфом — з NCCN HIVLYM-B (там вони для EPOCH ± ритуксимаб).",
   "id": "da-epoch",
   "short_name": "DA-EPOCH",
   "name": {
@@ -216,6 +216,34 @@
         "en": "Intravenous bolus on day 5. It is the only drug of the regimen whose dose differs at all five levels."
       },
       "dose_options": [
+        {
+          "dose_value": 187.5,
+          "dose_unit": "mg_m2",
+          "notes": {
+            "uk": "ВІЛ-асоційована не-беркіттівська лімфома (PEL, плазмобластна, CD20− ДВКЛ), CD4 <50/мм³ у циклі 1: вищі дози за 187,5 мг/м² не публікувались (NCCN HIVLYM-B). Не плутати з рівнями доз за нейтрофілами.",
+            "en": "HIV-associated non-Burkitt lymphoma (PEL, plasmablastic, CD20- DLBCL), CD4 below 50/mm3 in cycle 1: doses above 187.5 mg/m2 have not been published (NCCN HIVLYM-B). Not to be confused with the neutrophil-based dose levels."
+          },
+          "source": {
+            "name": "NCCN Guidelines: B-Cell Lymphomas, HIVLYM-B (EPOCH ± ритуксимаб для ВІЛ-асоційованих не-беркіттівських лімфом, цикл 1)",
+            "url": "https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1480",
+            "version": "4.2026 від 20.05.2026",
+            "checkedOn": "2026-12-08"
+          }
+        },
+        {
+          "dose_value": 375,
+          "dose_unit": "mg_m2",
+          "notes": {
+            "uk": "ВІЛ-асоційована не-беркіттівська лімфома (PEL, плазмобластна, CD20− ДВКЛ), CD4 50–200/мм³ у циклі 1 (NCCN HIVLYM-B); при CD4 >200 — стартова доза 750 мг/м². Далі за NCCN: підвищувати на 187 мг/м² на цикл до 750 при нейтрофілах ≥0,5×10⁹/л і тромбоцитах ≥50×10⁹/л у попередньому циклі; знижувати на 187 мг/м² при нейтрофілах <0,5×10⁹/л у два непослідовні дні з проміжком щонайменше 3 дні та/або тромбоцитах <25×10⁹/л; якщо нейтрофіли <0,5×10⁹/л чи тромбоцити <25×10⁹/л трималися ≥3 дні, а циклофосфаміду в попередньому циклі не було, — знизити доксорубіцин і етопозид на 25% повної дози.",
+            "en": "HIV-associated non-Burkitt lymphoma (PEL, plasmablastic, CD20- DLBCL), CD4 50-200/mm3 in cycle 1 (NCCN HIVLYM-B); at CD4 above 200 start at 750 mg/m2. After that per NCCN: raise by 187 mg/m2 per cycle up to 750 when the previous cycle had ANC at least 0.5 and platelets at least 50 x10^9/L; lower by 187 mg/m2 for ANC below 0.5 on two nonconsecutive days at least 3 days apart and/or platelets below 25 x10^9/L; if ANC below 0.5 or platelets below 25 x10^9/L lasted 3 days or more and the previous cycle had no cyclophosphamide, lower doxorubicin and etoposide by 25% of the full dose."
+          },
+          "source": {
+            "name": "NCCN Guidelines: B-Cell Lymphomas, HIVLYM-B (EPOCH ± ритуксимаб для ВІЛ-асоційованих не-беркіттівських лімфом, цикл 1)",
+            "url": "https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1480",
+            "version": "4.2026 від 20.05.2026",
+            "checkedOn": "2026-12-08"
+          }
+        },
         {
           "dose_value": 480,
           "dose_unit": "mg_m2",

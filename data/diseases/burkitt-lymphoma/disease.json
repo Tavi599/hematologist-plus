@@ -362,8 +362,8 @@
             "en": "Burkitt lymphoma in HIV (HIVLYM-A)"
           },
           "description": {
-            "uk": "Бажано: модифіковані CODOX-M/IVAC + ритуксимаб; DA-EPOCH + ритуксимаб. Інші: HyperCVAD, що чергується з цитарабіном/метотрексатом у високих дозах, + ритуксимаб. При високому ризику й симптомному ураженні ЦНС починати з частини схеми з препаратами, що проникають у ЦНС. АРТ разом із хіміотерапією (без зидовудину, кобіцистату, ритонавіру); Г-КСФ усім; CD4 <50 — максимальна підтримка. Профілактика лізису обов’язкова.",
-            "en": "Preferred: modified CODOX-M/IVAC + rituximab; DA-EPOCH + rituximab. Other: HyperCVAD alternating with high-dose cytarabine/methotrexate + rituximab. For high-risk and symptomatic CNS disease start with the part of the regimen with CNS-penetrating drugs. ART with chemotherapy (no zidovudine, cobicistat, ritonavir); G-CSF for all; CD4 below 50 — maximize supportive care. Tumor lysis prophylaxis is mandatory."
+            "uk": "Бажано: модифіковані CODOX-M/IVAC + ритуксимаб; DA-EPOCH + ритуксимаб. Інші: HyperCVAD, що чергується з цитарабіном/метотрексатом у високих дозах, + ритуксимаб. При високому ризику й симптомному ураженні ЦНС починати з частини схеми з препаратами, що проникають у ЦНС. АРТ разом із хіміотерапією (без зидовудину, кобіцистату, ритонавіру); Г-КСФ усім; CD4 <50 — максимальна підтримка. Профілактика лізису обов’язкова. Повний алгоритм при ВІЛ (обстеження, АРТ і взаємодії, інші гістології) — окрема хвороба «ВІЛ-асоційовані В-клітинні лімфоми».",
+            "en": "Preferred: modified CODOX-M/IVAC + rituximab; DA-EPOCH + rituximab. Other: HyperCVAD alternating with high-dose cytarabine/methotrexate + rituximab. For high-risk and symptomatic CNS disease start with the part of the regimen with CNS-penetrating drugs. ART with chemotherapy (no zidovudine, cobicistat, ritonavir); G-CSF for all; CD4 below 50 — maximize supportive care. Tumor lysis prophylaxis is mandatory. The full algorithm with HIV (workup, ART and interactions, other histologies) is the disease \"HIV-related B-cell lymphomas\"."
           },
           "regimens": [
             {
@@ -381,8 +381,8 @@
             {
               "regimen_id": "da-epoch-r",
               "notes": {
-                "uk": "DA-EPOCH + ритуксимаб; цикл 1 циклофосфамід за CD4 (варіанти дози в картці)",
-                "en": "DA-EPOCH + rituximab; cycle 1 cyclophosphamide by CD4 (dose options in the card)"
+                "uk": "DA-EPOCH + ритуксимаб; дозування для Беркітта — за BURK-A. Варіанти циклофосфаміду за CD4 у картці (HIVLYM-B) NCCN дає для не-беркіттівських лімфом",
+                "en": "DA-EPOCH + rituximab; Burkitt dosing per BURK-A. The CD4-based cyclophosphamide options in the card (HIVLYM-B) are given by NCCN for non-Burkitt lymphomas"
               },
               "preference": "preferred"
             },
@@ -401,6 +401,17 @@
             {
               "regimen_id": "b-all-rituximab",
               "preference": "other"
+            }
+          ],
+          "steps": [
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Повний алгоритм — ВІЛ-асоційовані В-клітинні лімфоми",
+                "en": "Full algorithm — HIV-related B-cell lymphomas"
+              },
+              "disease": "hiv-b-cell-lymphoma"
             }
           ]
         }

@@ -1459,8 +1459,8 @@
             "en": "HIV-related B-cell lymphomas (HIVLYM-2 to HIVLYM-B)"
           },
           "description": {
-            "uk": "АРТ можна давати разом із хіміотерапією (консультація ВІЛ-спеціаліста чи фармацевта); категорично уникати зидовудину, кобіцистату й ритонавіру. АРТ поєднується з вищою частотою CR. Г-КСФ — усім. CD4 <50 — максимальна підтримувальна терапія й нагляд за цитопенією та інфекціями. ДВКЛ, HHV8-позитивна ДВКЛ NOS і первинна ексудативна лімфома (PEL): інтратекальна профілактика — за BCEL-A 3; при ВІЛ-асоційованій ДВКЛ на АРТ можлива CAR-T; R-EPOCH із корекцією (бажано) або R-CHOP; якщо CD20−, ритуксимаб не показаний; стандартний CHOP при плазмобластній лімфомі недостатній. Рецидив: як рецидивна ДВКЛ (<12 міс. — BCEL-7, >12 міс. — BCEL-8) або бортезоміб/ICE ± R (2B); плазмобластна — брентуксимаб або 2-га лінія ДВКЛ без ритуксимабу. Первинна лімфома ЦНС: високодозовий метотрексат навіть при погано контрольованому ВІЛ; лише RT, якщо системна терапія неможлива. Лімфома Беркітта при ВІЛ — див. хворобу «Лімфома Беркітта».",
-            "en": "ART can be given with chemotherapy (consult an HIV specialist or pharmacist); avoid zidovudine, cobicistat and ritonavir. ART goes with higher CR rates. G-CSF for all. CD4 below 50 — maximize supportive care and watch for cytopenias and infections. DLBCL, HHV8-positive DLBCL NOS and primary effusion lymphoma (PEL): intrathecal prophylaxis per BCEL-A 3; HIV-related DLBCL on ART is eligible for CAR-T; dose-adjusted R-EPOCH (preferred) or R-CHOP; if CD20-, rituximab is not indicated; standard CHOP is inadequate in plasmablastic lymphoma. Relapse: as relapsed DLBCL (under 12 months — BCEL-7, over 12 months — BCEL-8) or bortezomib/ICE ± R (2B); plasmablastic — brentuximab or second-line DLBCL therapy without rituximab. Primary CNS lymphoma: high-dose methotrexate even with poorly controlled HIV; RT alone if systemic therapy is not possible. Burkitt lymphoma in HIV — see the disease \"Burkitt lymphoma\"."
+            "uk": "АРТ можна давати разом із хіміотерапією (консультація ВІЛ-спеціаліста чи фармацевта); категорично уникати зидовудину, кобіцистату й ритонавіру. АРТ поєднується з вищою частотою CR. Г-КСФ — усім. CD4 <50 — максимальна підтримувальна терапія й нагляд за цитопенією та інфекціями. ДВКЛ, HHV8-позитивна ДВКЛ NOS і первинна ексудативна лімфома (PEL): інтратекальна профілактика — за BCEL-A 3; при ВІЛ-асоційованій ДВКЛ на АРТ можлива CAR-T; R-EPOCH із корекцією (бажано) або R-CHOP; якщо CD20−, ритуксимаб не показаний; стандартний CHOP при плазмобластній лімфомі недостатній. Рецидив: як рецидивна ДВКЛ (<12 міс. — BCEL-7, >12 міс. — BCEL-8) або бортезоміб/ICE ± R (2B); плазмобластна — брентуксимаб або 2-га лінія ДВКЛ без ритуксимабу. Первинна лімфома ЦНС: високодозовий метотрексат навіть при погано контрольованому ВІЛ; лише RT, якщо системна терапія неможлива. Тут — стислий підсумок; повний алгоритм (діагностика, обстеження, супровід ВІЛ, Беркітт, первинна лімфома ЦНС) — окрема хвороба «ВІЛ-асоційовані В-клітинні лімфоми».",
+            "en": "ART can be given with chemotherapy (consult an HIV specialist or pharmacist); avoid zidovudine, cobicistat and ritonavir. ART goes with higher CR rates. G-CSF for all. CD4 below 50 — maximize supportive care and watch for cytopenias and infections. DLBCL, HHV8-positive DLBCL NOS and primary effusion lymphoma (PEL): intrathecal prophylaxis per BCEL-A 3; HIV-related DLBCL on ART is eligible for CAR-T; dose-adjusted R-EPOCH (preferred) or R-CHOP; if CD20-, rituximab is not indicated; standard CHOP is inadequate in plasmablastic lymphoma. Relapse: as relapsed DLBCL (under 12 months — BCEL-7, over 12 months — BCEL-8) or bortezomib/ICE ± R (2B); plasmablastic — brentuximab or second-line DLBCL therapy without rituximab. Primary CNS lymphoma: high-dose methotrexate even with poorly controlled HIV; RT alone if systemic therapy is not possible. This is a brief summary; the full algorithm (diagnosis, workup, HIV care, Burkitt, primary CNS lymphoma) is the disease \"HIV-related B-cell lymphomas\"."
           },
           "regimens": [
             {
@@ -1533,6 +1533,15 @@
                 "uk": "Плазмобластна лімфома: розглянути HDT/ASCR у першій CR при високому ризику (aaIPI >2, перебудова MYC, делеція TP53); ISRT при локалізації",
                 "en": "Plasmablastic lymphoma: consider HDT/ASCR in first CR with high-risk disease (aaIPI above 2, MYC rearrangement, TP53 deletion); ISRT if localized"
               }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Повний алгоритм — ВІЛ-асоційовані В-клітинні лімфоми",
+                "en": "Full algorithm — HIV-related B-cell lymphomas"
+              },
+              "disease": "hiv-b-cell-lymphoma"
             }
           ]
         },

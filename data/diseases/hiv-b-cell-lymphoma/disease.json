@@ -1,0 +1,698 @@
+{
+  "id": "hiv-b-cell-lymphoma",
+  "name": {
+    "uk": "ВІЛ-асоційовані В-клітинні лімфоми",
+    "en": "HIV-related B-cell lymphomas"
+  },
+  "summary": {
+    "uk": "Агресивні В-клітинні лімфоми в людей з ВІЛ: ДВКЛ, лімфома Беркітта, HHV8-позитивна ДВКЛ, первинна випотна (PEL), плазмобластна і первинна лімфома ЦНС. Повнодозова хіміотерапія разом з АРТ і Г-КСФ; ритуксимаб — лише при CD20+.",
+    "en": "Aggressive B-cell lymphomas in people with HIV: DLBCL, Burkitt lymphoma, HHV8-positive DLBCL, primary effusion (PEL), plasmablastic and primary CNS lymphoma. Full-dose chemotherapy together with ART and G-CSF; rituximab only when CD20+."
+  },
+  "clinical_group": "lymphoma",
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "B21.2",
+      "is_primary": true
+    },
+    {
+      "system_id": "icd-10",
+      "code": "B21.1",
+      "is_primary": false
+    },
+    {
+      "system_id": "icd-10",
+      "code": "C83.3",
+      "is_primary": false
+    },
+    {
+      "system_id": "icd-10",
+      "code": "C83.7",
+      "is_primary": false
+    },
+    {
+      "system_id": "icd-10",
+      "code": "C83.8",
+      "is_primary": false
+    }
+  ],
+  "references": [
+    {
+      "kind": "nccn",
+      "url": "https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1480",
+      "version": "4.2026",
+      "updated": "2026-05-20"
+    },
+    {
+      "kind": "uptodate",
+      "url": "https://www.uptodate.com/contents/search?search=HIV-related%20lymphoma"
+    },
+    {
+      "kind": "eviq",
+      "url": "https://www.eviq.org.au/search#/?query=HIV%20lymphoma"
+    }
+  ],
+  "treatment": [
+    {
+      "key": "nccn",
+      "kind": "pathway",
+      "title": {
+        "uk": "Шляхи NCCN 4.2026 (HIVLYM-1…HIVLYM-B)",
+        "en": "NCCN 4.2026 pathways (HIVLYM-1 to HIVLYM-B)"
+      },
+      "description": {
+        "uk": "Алгоритм настанови NCCN B-cell Lymphomas 4.2026 для В-клітинних лімфом у людей з ВІЛ (HIVLYM-1…HIVLYM-B, Discussion MS-197…205). Найчастіші — ДВКЛ, лімфома Беркітта й первинна лімфома ЦНС; плазмобластна й первинна випотна (PEL) разом становлять <5%, хоча частка плазмобластної зростає. Лімфоми Ходжкіна при ВІЛ теж частіші, але це окрема настанова. Більшість підтипів тісно пов’язані з гамма-герпесвірусами: ЕБВ — у ≥90% лімфом ЦНС, ~50% Беркітта, 40–50% ДВКЛ; HHV8 (KSHV) — основа PEL. В еру АРТ прогноз наблизився до хворих без ВІЛ. Шлях визначає гістологія: Беркітт (HIVLYM-3), ДВКЛ / HHV8-позитивна ДВКЛ NOS / PEL (HIVLYM-4), плазмобластна (HIVLYM-4), первинна лімфома ЦНС (HIVLYM-3). Супровід ВІЛ — окремий вузол. Коди МКХ-10: B21.1 (ВІЛ-хвороба з проявами лімфоми Беркітта) або B21.2 (з проявами інших неходжкінських лімфом) разом з кодом гістології: C83.3 (ДВКЛ, у т. ч. плазмобластна), C83.7 (Беркітт), C83.8 (інші нефолікулярні, зокрема PEL).",
+        "en": "The NCCN B-cell Lymphomas 4.2026 algorithm for B-cell lymphomas in people with HIV (HIVLYM-1 to HIVLYM-B, Discussion MS-197 to 205). The most common are DLBCL, Burkitt lymphoma and primary CNS lymphoma; plasmablastic and primary effusion lymphoma (PEL) together make up under 5%, although the share of plasmablastic lymphoma is growing. Hodgkin lymphoma is also more common with HIV, but it has its own guideline. Most subtypes are closely tied to gamma herpesviruses: EBV in 90% or more of CNS lymphomas, about 50% of Burkitt, 40-50% of DLBCL; HHV8 (KSHV) underlies PEL. In the ART era outcomes have come close to those without HIV. The path follows the histology: Burkitt (HIVLYM-3), DLBCL / HHV8-positive DLBCL NOS / PEL (HIVLYM-4), plasmablastic (HIVLYM-4), primary CNS lymphoma (HIVLYM-3). HIV care has its own node. ICD-10: B21.1 (HIV disease resulting in Burkitt lymphoma) or B21.2 (resulting in other non-Hodgkin lymphomas) together with the histology code: C83.3 (DLBCL, plasmablastic included), C83.7 (Burkitt), C83.8 (other non-follicular, PEL among them)."
+      },
+      "regimens": [],
+      "children": [
+        {
+          "key": "nccn-dx",
+          "kind": "line",
+          "title": {
+            "uk": "Діагностика й підтип (HIVLYM-1)",
+            "en": "Diagnosis and subtype (HIVLYM-1)"
+          },
+          "description": {
+            "uk": "Головне — точно визначити підтип (ДВКЛ, Беркітт, плазмобластна, PEL). Обов’язково: імуногістохімія — CD45, CD20, CD3, CD10, BCL2, BCL6, Ki-67, CD138, каппа/лямбда, HHV8 LANA, для PEL — CD30; за потреби проточна цитометрія крові чи біоптату (каппа/лямбда, CD45, CD3, CD5, CD19, CD10, CD20). FISH на MYC; при MYC+ — FISH на BCL2 і BCL6. EBER-ISH — усім, бо ЕБВ — найчастіший онкогенний вірус цих лімфом. HHV8 можна виявити й ПЛР; він потрібен для підтвердження PEL. Орієнтири: плазмобластна — агресивна CD20-негативна, переважно щелепа й порожнина рота, ЕБВ-асоційована; PEL — пухлинні випоти в плевральній, перикардіальній чи черевній порожнині без пухлинних мас, HHV8+ (± ЕБВ), здебільшого CD20−. HGBL з MYC і BCL2/BCL6 та Беркітт з аберацією 11q трапляються при ВІЛ так само часто, як без нього.",
+            "en": "The key task is to pin down the subtype (DLBCL, Burkitt, plasmablastic, PEL). Essential: immunohistochemistry — CD45, CD20, CD3, CD10, BCL2, BCL6, Ki-67, CD138, kappa/lambda, HHV8 LANA, CD30 for PEL; flow cytometry of blood or biopsy when needed (kappa/lambda, CD45, CD3, CD5, CD19, CD10, CD20). FISH for MYC; if MYC+, FISH for BCL2 and BCL6. EBER-ISH for all, as EBV is the most common oncogenic virus in these lymphomas. HHV8 can also be found by PCR; it is needed to confirm PEL. Pointers: plasmablastic — aggressive, CD20-negative, mostly jaw and oral cavity, EBV-associated; PEL — malignant effusions in the pleural, pericardial or peritoneal cavity without tumour masses, HHV8+ (± EBV), mostly CD20-. HGBL with MYC and BCL2/BCL6 and Burkitt lymphoma with 11q aberration occur with HIV as often as without it."
+          },
+          "regimens": [],
+          "steps": [
+            {
+              "kind": "assessment",
+              "column": "treatment",
+              "label": {
+                "uk": "ІГХ із CD138, HHV8 LANA, CD30 (PEL); FISH MYC → BCL2/BCL6; EBER-ISH",
+                "en": "IHC with CD138, HHV8 LANA, CD30 (PEL); FISH MYC → BCL2/BCL6; EBER-ISH"
+              }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Обстеження (HIVLYM-2)",
+                "en": "Workup (HIVLYM-2)"
+              },
+              "target": "nccn-workup"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "MYC + BCL2/BCL6 — шляхи HGBL",
+                "en": "MYC + BCL2/BCL6 — HGBL pathways"
+              },
+              "disease": "hgbl"
+            }
+          ]
+        },
+        {
+          "key": "nccn-workup",
+          "kind": "line",
+          "title": {
+            "uk": "Обстеження (HIVLYM-2, MS-199…200)",
+            "en": "Workup (HIVLYM-2, MS-199 to 200)"
+          },
+          "description": {
+            "uk": "Обов’язково: огляд лімфатичних ділянок (кільце Вальдеєра, печінка, селезінка), загальний стан, B-симптоми, загальний аналіз крові з формулою, ЛДГ, біохімія, сечова кислота, фосфат, ПЕТ/КТ (бажано) або КТ грудної клітки, живота й таза з контрастом; кількість CD4 і вірусне навантаження ВІЛ; гепатит B (HBsAg і anti-HBc; при факторах ризику чи гепатиті B в анамнезі — ще HBeAg; позитивні → вірусне навантаження, консультація гастроентеролога); гепатит C (антитіла; позитивні → вірусне навантаження, гепатолог); ехокардіографія або MUGA перед антрациклінами; тест на вагітність. За показаннями: ендоскопія, трепанобіопсія (>1,6 см; не потрібна, якщо ПЕТ/КТ показує ураження кісток), люмбальна пункція (крім PEL), КТ шиї, рентген і сцинтиграфія кісток, МРТ головного мозку з контрастом або КТ голови, β2-мікроглобулін, ПЛР ЕБВ, електрофорез та імунофіксація білків, рівні імуноглобулінів, збереження фертильності. Беркітт зазвичай виникає при вищому CD4; лімфома ЦНС, плазмобластна й PEL — при низькому. CD4 <200 — додаткове обстеження чи профілактика опортуністичних інфекцій; хворого скерувати до ВІЛ-спеціаліста.",
+            "en": "Essential: exam of node-bearing areas (Waldeyer's ring, liver, spleen), performance status, B symptoms, complete blood count with differential, LDH, metabolic panel, uric acid, phosphate, PET/CT (preferred) or contrast CT of chest, abdomen and pelvis; CD4 count and HIV viral load; hepatitis B (HBsAg and anti-HBc; with risk factors or a history of hepatitis B, also HBeAg; positive → viral load, gastroenterologist); hepatitis C (antibody; positive → viral load, hepatologist); echocardiogram or MUGA before anthracyclines; pregnancy test. In selected cases: endoscopy, bone marrow biopsy (over 1.6 cm; not needed if PET/CT shows bone disease), lumbar puncture (except PEL), neck CT, bone films and bone scan, brain MRI with contrast or head CT, beta-2-microglobulin, EBV PCR, protein electrophoresis and immunofixation, immunoglobulin levels, fertility preservation. Burkitt usually arises at a higher CD4 count; CNS lymphoma, plasmablastic and PEL at a low one. CD4 below 200 — extra workup or prophylaxis for opportunistic infections; refer to an HIV specialist."
+          },
+          "regimens": [],
+          "steps": [
+            {
+              "kind": "assessment",
+              "column": "treatment",
+              "label": {
+                "uk": "CD4, вірусне навантаження ВІЛ, гепатити B і C, ПЕТ/КТ",
+                "en": "CD4, HIV viral load, hepatitis B and C, PET/CT"
+              }
+            },
+            {
+              "kind": "supportive",
+              "column": "treatment",
+              "label": {
+                "uk": "Супровід ВІЛ: АРТ, інфекції, взаємодії",
+                "en": "HIV care: ART, infections, interactions"
+              },
+              "target": "nccn-hiv-care"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Лімфома Беркітта",
+                "en": "Burkitt lymphoma"
+              },
+              "target": "nccn-bl"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "ДВКЛ, HHV8-позитивна ДВКЛ NOS, PEL",
+                "en": "DLBCL, HHV8-positive DLBCL NOS, PEL"
+              },
+              "target": "nccn-dlbcl"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Плазмобластна лімфома",
+                "en": "Plasmablastic lymphoma"
+              },
+              "target": "nccn-pbl"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Первинна лімфома ЦНС",
+                "en": "Primary CNS lymphoma"
+              },
+              "target": "nccn-pcnsl"
+            }
+          ]
+        },
+        {
+          "key": "nccn-hiv-care",
+          "kind": "line",
+          "title": {
+            "uk": "Супровід ВІЛ: АРТ, опортуністичні інфекції, взаємодії (HIVLYM-3/4, MS-200…203)",
+            "en": "HIV care: ART, opportunistic infections, interactions (HIVLYM-3/4, MS-200 to 203)"
+          },
+          "description": {
+            "uk": "АРТ. Можна поєднувати з хіміотерапією; сумісність схем узгоджувати з ВІЛ-спеціалістом або клінічним фармацевтом, будь-яку заміну АРТ — з інфекціоністом. Одночасна АРТ асоціюється з вищою частотою CR, тенденцією до кращої виживаності й швидшим відновленням імунітету (в AMC 034 — вищий CD4 через 6 місяців і нижче вірусне навантаження під час хіміотерапії, хоча виживаність не відрізнялася від відкладеної АРТ). Взаємодії: інгібітори протеази гальмують CYP3A4, ненуклеозидні інгібітори зворотної транскриптази його індукують — обидва змінюють метаболізм протипухлинних препаратів; якщо очікується взаємодія чи спільна токсичність, переходять на іншу АРТ. Загалом уникати зидовудину, кобіцистату й ритонавіру. Інфекції й імуносупресія: CD4 <200 — підвищений ризик супутніх опортуністичних інфекцій, потрібні додаткове обстеження або профілактика; CD4 <50 — максимальна підтримувальна терапія й щільний нагляд за цитопенією та інфекціями. Хворі на АРТ зі стійко низьким CD4 (<50–100) мають гірший прогноз і більше інфекцій — NCCN наполегливо радить не давати їм ритуксимаб. Підтримувальна терапія ритуксимабом при ВІЛ не рекомендована (в AMC 010 усі інфекційні смерті припали на фазу підтримки). Г-КСФ — усім при Беркітті та ДВКЛ / HHV8+ / PEL. Профілактика синдрому лізису пухлини обов’язкова при Беркітті; реактивація вірусів при моноклональних антитілах — за NHODG-B. Конкретних схем профілактики опортуністичних інфекцій і таблиць взаємодій ця настанова не наводить: вона відсилає до NCCN «Cancer in People with HIV», якої в довіднику ще немає.",
+            "en": "ART. It can be combined with chemotherapy; check compatibility with an HIV specialist or clinical pharmacist, and make any ART change with an infectious disease specialist. Concurrent ART goes with higher CR rates, a trend to better survival and faster immune recovery (in AMC 034 — higher CD4 at 6 months and lower viral load during chemotherapy, although survival did not differ from delayed ART). Interactions: protease inhibitors inhibit CYP3A4 and non-nucleoside reverse transcriptase inhibitors induce it — both alter the metabolism of anticancer drugs; when an interaction or shared toxicity is expected, switch to another ART. In general avoid zidovudine, cobicistat and ritonavir. Infections and immunosuppression: CD4 below 200 — higher risk of concurrent opportunistic infections, extra workup or prophylaxis is needed; CD4 below 50 — maximize supportive care and watch closely for cytopenias and infections. Patients on ART with a persistently low CD4 (below 50-100) have a worse outlook and more infections — NCCN strongly suggests leaving out rituximab for them. Rituximab maintenance is not recommended with HIV (in AMC 010 every infectious death fell in the maintenance phase). G-CSF for all in Burkitt and DLBCL / HHV8+ / PEL. Tumour lysis prophylaxis is mandatory in Burkitt; viral reactivation with monoclonal antibodies per NHODG-B. This guideline gives no specific opportunistic infection prophylaxis regimens or interaction tables: it refers to the NCCN guideline Cancer in People with HIV, which the catalog does not have yet."
+          },
+          "regimens": [],
+          "steps": [
+            {
+              "kind": "supportive",
+              "column": "treatment",
+              "label": {
+                "uk": "АРТ одночасно з хіміотерапією; без зидовудину, кобіцистату, ритонавіру",
+                "en": "ART together with chemotherapy; no zidovudine, cobicistat, ritonavir"
+              }
+            },
+            {
+              "kind": "supportive",
+              "column": "treatment",
+              "label": {
+                "uk": "Інгібітори протеази гальмують, ННІЗТ індукують CYP3A4 — узгодити з фармацевтом",
+                "en": "Protease inhibitors inhibit, NNRTIs induce CYP3A4 — check with a pharmacist"
+              }
+            },
+            {
+              "kind": "supportive",
+              "column": "treatment",
+              "label": {
+                "uk": "CD4 <200: профілактика опортуністичних інфекцій; CD4 <50: максимальна підтримка",
+                "en": "CD4 below 200: opportunistic infection prophylaxis; CD4 below 50: maximal support"
+              }
+            },
+            {
+              "kind": "supportive",
+              "column": "treatment",
+              "label": {
+                "uk": "Г-КСФ усім (Беркітт, ДВКЛ / HHV8+ / PEL); без підтримки ритуксимабом",
+                "en": "G-CSF for all (Burkitt, DLBCL / HHV8+ / PEL); no rituximab maintenance"
+              }
+            }
+          ]
+        },
+        {
+          "key": "nccn-bl",
+          "kind": "line",
+          "title": {
+            "uk": "Лімфома Беркітта (HIVLYM-3, HIVLYM-A)",
+            "en": "Burkitt lymphoma (HIVLYM-3, HIVLYM-A)"
+          },
+          "description": {
+            "uk": "Бажано: модифіковані CODOX-M/IVAC + ритуксимаб (AMC 048: низький ризик — 3 цикли R-CODOX-M, високий — R-CODOX-M, що чергується з IVAC, разом 4 цикли; інтратекальний метотрексат з IVAC) або DA-EPOCH + ритуксимаб (дозування — за BURK-A, сторінка лімфоми Беркітта). Інші: HyperCVAD, що чергується з цитарабіном і метотрексатом у високих дозах, + ритуксимаб. При високому ризику й симптомному ураженні ЦНС починати з частини схеми з препаратами, що проникають у ЦНС. Г-КСФ — усім; CD4 <50 — максимальна підтримувальна терапія; профілактика лізису пухлини обов’язкова. Прогноз (249 хворих, США і Велика Британія): 3-річні PFS 61% і OS 66%; ураження ЦНС на старті — 3-річна PFS 36% проти 69%; гірші PFS і OS також при ECOG 2–4, підвищеній ЛДГ і >1 екстранодальній ділянці. Після поправки на ці чинники CODOX-M/IVAC асоціювався з довшою PFS і OS, ніж DA-EPOCH чи HyperCVAD (ретроспективно). Рецидив — друга лінія за BURK-3 (сторінка лімфоми Беркітта).",
+            "en": "Preferred: modified CODOX-M/IVAC + rituximab (AMC 048: low risk — 3 cycles of R-CODOX-M, high risk — R-CODOX-M alternating with IVAC, 4 cycles in all; intrathecal methotrexate with IVAC) or DA-EPOCH + rituximab (dosing per BURK-A, the Burkitt lymphoma page). Other: HyperCVAD alternating with high-dose cytarabine and methotrexate, + rituximab. With high-risk and symptomatic CNS disease, start with the part of the regimen with CNS-penetrating drugs. G-CSF for all; CD4 below 50 — maximal supportive care; tumour lysis prophylaxis is mandatory. Outlook (249 patients, US and UK): 3-year PFS 61% and OS 66%; CNS disease at baseline — 3-year PFS 36% vs 69%; PFS and OS also worse with ECOG 2-4, raised LDH and more than one extranodal site. After adjusting for these, CODOX-M/IVAC went with longer PFS and OS than DA-EPOCH or HyperCVAD (retrospective). Relapse — second line per BURK-3 (the Burkitt lymphoma page)."
+          },
+          "regimens": [
+            {
+              "regimen_id": "r-codox-m",
+              "notes": {
+                "uk": "Модифіковані CODOX-M/IVAC + ритуксимаб",
+                "en": "Modified CODOX-M/IVAC + rituximab"
+              },
+              "preference": "preferred"
+            },
+            {
+              "regimen_id": "r-ivac",
+              "preference": "preferred"
+            },
+            {
+              "regimen_id": "da-epoch-r",
+              "notes": {
+                "uk": "Дозування для Беркітта — за BURK-A; варіанти циклофосфаміду за CD4 у картці (HIVLYM-B) NCCN дає для не-беркіттівських лімфом",
+                "en": "Burkitt dosing per BURK-A; the CD4-based cyclophosphamide options in the card (HIVLYM-B) are given by NCCN for non-Burkitt lymphomas"
+              },
+              "preference": "preferred"
+            },
+            {
+              "regimen_id": "hyper-cvad-a",
+              "notes": {
+                "uk": "HyperCVAD + R; блок A чергується з блоком B. Ритуксимаб NCCN тут не дозує",
+                "en": "HyperCVAD + R; course A alternates with course B. NCCN gives no rituximab dose here"
+              },
+              "preference": "other"
+            },
+            {
+              "regimen_id": "hyper-cvad-b",
+              "preference": "other"
+            }
+          ],
+          "steps": [
+            {
+              "kind": "supportive",
+              "column": "treatment",
+              "label": {
+                "uk": "Г-КСФ усім; профілактика лізису пухлини обов’язкова",
+                "en": "G-CSF for all; tumour lysis prophylaxis mandatory"
+              }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Рецидив — друга лінія BURK-3 (лімфома Беркітта)",
+                "en": "Relapse — second line BURK-3 (Burkitt lymphoma)"
+              },
+              "disease": "burkitt-lymphoma"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Рецидив: аутоТГСК, CAR-T",
+                "en": "Relapse: autologous HCT, CAR-T"
+              },
+              "target": "nccn-rr"
+            }
+          ]
+        },
+        {
+          "key": "nccn-dlbcl",
+          "kind": "line",
+          "title": {
+            "uk": "ДВКЛ, HHV8-позитивна ДВКЛ NOS, PEL (HIVLYM-4, HIVLYM-A, HIVLYM-B)",
+            "en": "DLBCL, HHV8-positive DLBCL NOS, PEL (HIVLYM-4, HIVLYM-A, HIVLYM-B)"
+          },
+          "description": {
+            "uk": "Бажано: EPOCH із корекцією доз + ритуксимаб; інші: CHOP + ритуксимаб. Якщо пухлина CD20− (так здебільшого при PEL), ритуксимаб не показаний. HHV8-позитивну ДВКЛ NOS і PEL лікують тими самими схемами, що й ДВКЛ. Г-КСФ — усім. Інтратекальна профілактика — за BCEL-A 3 (метотрексат або цитарабін при високому ризику: double hit, ≥2 екстранодальні ділянки з підвищеною ЛДГ, ураження кісткового мозку, епідуральне, яєчка, придаткових пазух). CD4 <50 — максимальна підтримувальна терапія. EPOCH ± R для не-беркіттівських лімфом, цикл 1 (HIVLYM-B): ритуксимаб 375 мг/м² у день 1 (лише CD20+); етопозид 50, доксорубіцин 10 і вінкристин 0,4 мг/м²/добу безперервною інфузією 96 годин; преднізон 60 мг/м²/добу 5 днів; циклофосфамід у день 5 за вихідним CD4: >200 — 750 мг/м², 50–200 — 375 мг/м², <50 — доз понад 187,5 мг/м² не публікували. Далі циклофосфамід коригують на 187 мг/м² за надиром нейтрофілів і тромбоцитів (до 750 мг/м²). Дані: в AMC 034 одночасний ритуксимаб дав CR 73% проти 55% при послідовному, але більше смертей від лікування при CD4 <50; в об’єднаному аналізі AMC 010/034 EPOCH-R мав кращі EFS і OS, ніж R-CHOP; смертність від лікування при CD4 <50 — 37% проти 6%. Додавання вориностату до EPOCH користі не дало. PEL: прогноз гірший, ніж у ДВКЛ чи Беркітта; шкала PEL-PS (ECOG ≥3 і гемоглобін <8 г/дл): медіана OS 10,6 року при 0 балів проти 0,8 року при 1–2; АРТ разом із хіміотерапією вкрай важлива.",
+            "en": "Preferred: dose-adjusted EPOCH + rituximab; other: CHOP + rituximab. If the tumour is CD20- (as PEL mostly is), rituximab is not indicated. HHV8-positive DLBCL NOS and PEL are treated with the same regimens as DLBCL. G-CSF for all. Intrathecal prophylaxis per BCEL-A 3 (methotrexate or cytarabine at high risk: double hit, 2 or more extranodal sites with raised LDH, marrow, epidural, testicular, paranasal sinus disease). CD4 below 50 — maximal supportive care. EPOCH ± R for non-Burkitt lymphomas, cycle 1 (HIVLYM-B): rituximab 375 mg/m2 on day 1 (CD20+ only); etoposide 50, doxorubicin 10 and vincristine 0.4 mg/m2/day as a 96-hour continuous infusion; prednisone 60 mg/m2/day for 5 days; cyclophosphamide on day 5 by baseline CD4: above 200 — 750 mg/m2, 50-200 — 375 mg/m2, below 50 — doses above 187.5 mg/m2 have not been published. After that cyclophosphamide moves in 187 mg/m2 steps by the neutrophil and platelet nadir (up to 750 mg/m2). Data: in AMC 034 concurrent rituximab gave CR 73% vs 55% sequential, but more treatment deaths at CD4 below 50; in the pooled AMC 010/034 analysis EPOCH-R had better EFS and OS than R-CHOP; treatment-related mortality at CD4 below 50 was 37% vs 6%. Adding vorinostat to EPOCH gave no benefit. PEL: a worse outlook than DLBCL or Burkitt; the PEL-PS score (ECOG 3 or more and haemoglobin below 8 g/dL): median OS 10.6 years at 0 points vs 0.8 years at 1-2; ART together with chemotherapy is essential."
+          },
+          "regimens": [
+            {
+              "regimen_id": "da-epoch-r",
+              "notes": {
+                "uk": "EPOCH із корекцією + ритуксимаб (CD20+); цикл 1 циклофосфамід за CD4 — варіанти дози в картці",
+                "en": "Dose-adjusted EPOCH + rituximab (CD20+); cycle 1 cyclophosphamide by CD4 — dose options in the card"
+              },
+              "preference": "preferred"
+            },
+            {
+              "regimen_id": "da-epoch",
+              "notes": {
+                "uk": "CD20− (здебільшого PEL): EPOCH без ритуксимабу; цикл 1 циклофосфамід за CD4 — варіанти дози в картці",
+                "en": "CD20- (mostly PEL): EPOCH without rituximab; cycle 1 cyclophosphamide by CD4 — dose options in the card"
+              },
+              "preference": "preferred"
+            },
+            {
+              "regimen_id": "r-chop-21",
+              "notes": {
+                "uk": "CHOP + ритуксимаб",
+                "en": "CHOP + rituximab"
+              },
+              "preference": "other"
+            },
+            {
+              "regimen_id": "chop-21",
+              "notes": {
+                "uk": "CD20−: CHOP без ритуксимабу",
+                "en": "CD20-: CHOP without rituximab"
+              },
+              "preference": "other"
+            },
+            {
+              "regimen_id": "methotrexate-intrathecal",
+              "notes": {
+                "uk": "Профілактика ЦНС за BCEL-A 3 при високому ризику",
+                "en": "CNS prophylaxis per BCEL-A 3 at high risk"
+              },
+              "preference": "circumstances"
+            },
+            {
+              "regimen_id": "cytarabine-intrathecal",
+              "preference": "circumstances"
+            }
+          ],
+          "steps": [
+            {
+              "kind": "supportive",
+              "column": "treatment",
+              "label": {
+                "uk": "Г-КСФ усім; CD20− — без ритуксимабу",
+                "en": "G-CSF for all; CD20- — no rituximab"
+              }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Рецидив / рефрактерність",
+                "en": "Relapse / refractory disease"
+              },
+              "target": "nccn-rr"
+            }
+          ]
+        },
+        {
+          "key": "nccn-pbl",
+          "kind": "line",
+          "title": {
+            "uk": "Плазмобластна лімфома (HIVLYM-4, HIVLYM-A)",
+            "en": "Plasmablastic lymphoma (HIVLYM-4, HIVLYM-A)"
+          },
+          "description": {
+            "uk": "Тактика стосується й ВІЛ-негативної плазмобластної лімфоми (її вважають вищим ризиком). Стандартний CHOP недостатній. Бажано: EPOCH із корекцією доз або EPOCH із корекцією + даратумумаб; інші: модифіковані CODOX-M/IVAC, HyperCVAD (усі без ритуксимабу — пухлина CD20−). Даних мало. Консолідація: у першій CR при високому ризику (aaIPI >2, перебудова MYC, делеція TP53) розглянути високодозову терапію з аутоТГСК; при локалізованому процесі — ISRT; інтратекальна профілактика — за BCEL-A 3. Важливо оптимізувати контроль ВІЛ через АРТ. Прогноз: сприятливі вік <50 років і стадія I–II, ЕБВ-позитивність (краща PFS); гірші — старший вік, ECOG ≥2, поширена стадія, підвищена ЛДГ. Розбіжність: ранні серії пов’язували CD4 >100 з кращим результатом, а велике ретроспективне дослідження (344 хворих) не знайшло прогностичного значення вихідного CD4. У Discussion згадано ретроспективні дані про безпечність EPOCH + бортезоміб у першій лінії, але в перелік схем HIVLYM-A цей варіант не внесено. Рецидив: брентуксимаб ведотин (пухлина часто CD30+; дані — описи випадків) або друга лінія ДВКЛ за BCEL-C без ритуксимабу.",
+            "en": "The approach also applies to HIV-negative plasmablastic lymphoma (regarded as higher risk). Standard CHOP is not adequate. Preferred: dose-adjusted EPOCH or dose-adjusted EPOCH + daratumumab; other: modified CODOX-M/IVAC, HyperCVAD (all without rituximab — the tumour is CD20-). Data are limited. Consolidation: in first CR with high-risk disease (aaIPI above 2, MYC rearrangement, TP53 deletion) consider high-dose therapy with autologous HCT; with localized disease, ISRT; intrathecal prophylaxis per BCEL-A 3. Optimizing HIV control with ART matters. Outlook: favourable — age under 50 and stage I-II, EBV positivity (better PFS); worse — older age, ECOG 2 or more, advanced stage, raised LDH. Discrepancy: early series tied CD4 above 100 to a better outcome, while a large retrospective study (344 patients) found no prognostic value of baseline CD4. The Discussion mentions retrospective data on the safety of EPOCH + bortezomib in first line, but HIVLYM-A does not list that option. Relapse: brentuximab vedotin (the tumour is often CD30+; data are case reports) or second-line DLBCL therapy per BCEL-C without rituximab."
+          },
+          "regimens": [
+            {
+              "regimen_id": "da-epoch",
+              "notes": {
+                "uk": "EPOCH із корекцією доз (без ритуксимабу); цикл 1 циклофосфамід за CD4 — варіанти дози в картці",
+                "en": "Dose-adjusted EPOCH (no rituximab); cycle 1 cyclophosphamide by CD4 — dose options in the card"
+              },
+              "preference": "preferred"
+            },
+            {
+              "regimen_id": "ref-pbl-epoch-dara",
+              "notes": {
+                "uk": "EPOCH + даратумумаб: доз даратумумабу NCCN не наводить",
+                "en": "EPOCH + daratumumab: NCCN gives no daratumumab doses"
+              },
+              "preference": "preferred"
+            },
+            {
+              "regimen_id": "r-codox-m",
+              "notes": {
+                "uk": "Модифіковані CODOX-M/IVAC без ритуксимабу: ритуксимаб із картки не вводити (CD20−)",
+                "en": "Modified CODOX-M/IVAC without rituximab: leave out the card's rituximab (CD20-)"
+              },
+              "preference": "other"
+            },
+            {
+              "regimen_id": "r-ivac",
+              "notes": {
+                "uk": "Без ритуксимабу (CD20−)",
+                "en": "Without rituximab (CD20-)"
+              },
+              "preference": "other"
+            },
+            {
+              "regimen_id": "hyper-cvad-a",
+              "notes": {
+                "uk": "HyperCVAD; блок A чергується з блоком B",
+                "en": "HyperCVAD; course A alternates with course B"
+              },
+              "preference": "other"
+            },
+            {
+              "regimen_id": "hyper-cvad-b",
+              "preference": "other"
+            },
+            {
+              "regimen_id": "methotrexate-intrathecal",
+              "notes": {
+                "uk": "Інтратекальна профілактика за BCEL-A 3",
+                "en": "Intrathecal prophylaxis per BCEL-A 3"
+              },
+              "preference": "circumstances"
+            },
+            {
+              "regimen_id": "cytarabine-intrathecal",
+              "preference": "circumstances"
+            }
+          ],
+          "steps": [
+            {
+              "kind": "hct",
+              "column": "treatment",
+              "label": {
+                "uk": "Перша CR, високий ризик (aaIPI >2, MYC, del TP53): розглянути аутоТГСК",
+                "en": "First CR, high risk (aaIPI above 2, MYC, del TP53): consider autologous HCT"
+              }
+            },
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Локалізований процес: консолідуюча ISRT",
+                "en": "Localized disease: consolidative ISRT"
+              }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Рецидив / рефрактерність",
+                "en": "Relapse / refractory disease"
+              },
+              "target": "nccn-rr"
+            }
+          ]
+        },
+        {
+          "key": "nccn-pcnsl",
+          "kind": "line",
+          "title": {
+            "uk": "Первинна лімфома ЦНС (HIVLYM-3, MS-198, MS-203)",
+            "en": "Primary CNS lymphoma (HIVLYM-3, MS-198, MS-203)"
+          },
+          "description": {
+            "uk": "Почати АРТ, якщо хворий її ще не отримує. Навіть при погано контрольованому ВІЛ і/або граничному загальному стані розглянути метотрексат у високих дозах. Окремих хворих у доброму стані на АРТ лікують за настановою NCCN з первинної лімфоми ЦНС (у довіднику її ще немає). Якщо системна терапія на старті неможлива — розглянути лише променеву терапію, після неї повторно оцінити придатність до системного лікування. Найкраща підтримувальна терапія. Відновлення імунітету з АРТ разом із метотрексатом чи ПТ покращує виживаність навіть у хворих з опортуністичними інфекціями в анамнезі; при ВІЛ лімфома ЦНС може бути виліковна менш інтенсивними схемами. Розбіжність акцентів: алгоритм пропонує ПТ як початкове лікування для некандидатів на системну терапію, Discussion — зберігати ПТ для тих, хто не переносить системну терапію або рефрактерний до неї. Доз метотрексату для цієї ситуації настанова не наводить — розрахункової схеми тут немає. Рецидив — за настановою з первинної лімфоми ЦНС.",
+            "en": "Start ART if the patient is not on it yet. Even with poorly controlled HIV and/or marginal performance status, consider high-dose methotrexate. Selected patients in good condition on ART are treated per the NCCN primary CNS lymphoma guideline (not yet in the catalog). If systemic therapy is not possible at presentation, consider RT alone, then reassess eligibility for systemic therapy. Best supportive care. Immune reconstitution with ART together with methotrexate or RT improves survival even in patients with prior opportunistic infections; with HIV, CNS lymphoma may be curable with less intensive regimens. Difference in emphasis: the algorithm offers RT as initial treatment for those not fit for systemic therapy, the Discussion keeps RT for those who cannot tolerate systemic therapy or are refractory to it. The guideline gives no methotrexate doses for this setting — there is no calculated regimen here. Relapse — per the primary CNS lymphoma guideline."
+          },
+          "regimens": [],
+          "steps": [
+            {
+              "kind": "supportive",
+              "column": "treatment",
+              "label": {
+                "uk": "Почати АРТ",
+                "en": "Start ART"
+              }
+            },
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Метотрексат у високих дозах — навіть при погано контрольованому ВІЛ",
+                "en": "High-dose methotrexate — even with poorly controlled HIV"
+              }
+            },
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Некандидат на системну терапію: лише ПТ, потім переоцінка",
+                "en": "Not fit for systemic therapy: RT alone, then reassess"
+              }
+            },
+            {
+              "kind": "supportive",
+              "column": "next",
+              "label": {
+                "uk": "Найкраща підтримувальна терапія",
+                "en": "Best supportive care"
+              }
+            }
+          ]
+        },
+        {
+          "key": "nccn-rr",
+          "kind": "line",
+          "title": {
+            "uk": "Рецидив / рефрактерність (HIVLYM-3/4, MS-203…205)",
+            "en": "Relapse / refractory disease (HIVLYM-3/4, MS-203 to 205)"
+          },
+          "description": {
+            "uk": "ДВКЛ, HHV8-позитивна ДВКЛ NOS, PEL: як рецидив ДВКЛ — <12 міс. BCEL-7, >12 міс. BCEL-8 (сторінка ДВКЛ) — або бортезоміб/ICE ± ритуксимаб (категорія 2B). Плазмобластна: брентуксимаб ведотин або друга лінія ДВКЛ за BCEL-C без ритуксимабу. Беркітт: друга лінія за BURK-3 (сторінка лімфоми Беркітта); у рецидиві Беркітта при ВІЛ відповідь і виживаність гірші, ніж при інших гістологіях. Найчастіші схеми другої лінії в серії AMC (88 хворих) — ICE, DA-EPOCH, ESHAP; ORR 31%, 1-річна OS 37%; первинна рефрактерність гірша за рецидив. Високодозова терапія з аутоТГСК при хіміочутливому рецидиві дає результати, близькі до хворих без ВІЛ (фаза II, 43 хворих: 2-річна OS 82%, PFS 80%, трансплантаційна смертність за рік 5%) — розглядати в кандидатів. CD19 CAR-T: хворі на ВІЛ-асоційовану ДВКЛ, які отримують АРТ, — придатні кандидати з належним контролем ВІЛ; у реєстрі AMC-113/CIBMTR (35 хворих) відповіді й 2-річна OS були нижчими, ніж без ВІЛ, PFS і смертність від лікування не відрізнялися, інфекцій більше, CRS рідше. Підтримка ритуксимабом не рекомендована.",
+            "en": "DLBCL, HHV8-positive DLBCL NOS, PEL: as relapsed DLBCL — under 12 months BCEL-7, over 12 months BCEL-8 (the DLBCL page) — or bortezomib/ICE ± rituximab (category 2B). Plasmablastic: brentuximab vedotin or second-line DLBCL therapy per BCEL-C without rituximab. Burkitt: second line per BURK-3 (the Burkitt lymphoma page); in relapsed Burkitt with HIV, response and survival are worse than in other histologies. The most used second-line regimens in the AMC series (88 patients) were ICE, DA-EPOCH and ESHAP; ORR 31%, 1-year OS 37%; primary refractory disease did worse than relapse. High-dose therapy with autologous HCT in chemosensitive relapse gives results close to patients without HIV (phase II, 43 patients: 2-year OS 82%, PFS 80%, 1-year transplant mortality 5%) — consider it in candidates. CD19 CAR-T: patients with HIV-related DLBCL on ART are suitable candidates with proper HIV control; in the AMC-113/CIBMTR registry (35 patients) response and 2-year OS were lower than without HIV, PFS and treatment-related mortality did not differ, infections were more frequent and CRS less so. Rituximab maintenance is not recommended."
+          },
+          "regimens": [
+            {
+              "regimen_id": "ref-hiv-bortezomib-ice",
+              "notes": {
+                "uk": "ДВКЛ / HHV8+ / PEL",
+                "en": "DLBCL / HHV8+ / PEL"
+              },
+              "category": "2b"
+            },
+            {
+              "regimen_id": "brentuximab-mono",
+              "notes": {
+                "uk": "Плазмобластна лімфома, рецидив",
+                "en": "Plasmablastic lymphoma, relapse"
+              }
+            },
+            {
+              "regimen_id": "ref-car-t-cd19",
+              "notes": {
+                "uk": "ВІЛ-асоційована ДВКЛ на АРТ",
+                "en": "HIV-related DLBCL on ART"
+              }
+            }
+          ],
+          "steps": [
+            {
+              "kind": "page",
+              "column": "treatment",
+              "label": {
+                "uk": "ДВКЛ / HHV8+ / PEL: як рецидив ДВКЛ (BCEL-7, BCEL-8)",
+                "en": "DLBCL / HHV8+ / PEL: as relapsed DLBCL (BCEL-7, BCEL-8)"
+              },
+              "disease": "dlbcl"
+            },
+            {
+              "kind": "page",
+              "column": "treatment",
+              "label": {
+                "uk": "Беркітт: друга лінія BURK-3",
+                "en": "Burkitt: second line BURK-3"
+              },
+              "disease": "burkitt-lymphoma"
+            },
+            {
+              "kind": "hct",
+              "column": "next",
+              "label": {
+                "uk": "Хіміочутливий рецидив: аутоТГСК у кандидатів",
+                "en": "Chemosensitive relapse: autologous HCT in candidates"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "first-line",
+      "kind": "line",
+      "title": {
+        "uk": "Перша лінія",
+        "en": "First line"
+      },
+      "description": {
+        "uk": "Повнодозова хіміотерапія разом з АРТ і Г-КСФ. Беркітт: модифіковані R-CODOX-M/IVAC або DA-EPOCH-R (бажано), R-HyperCVAD. ДВКЛ / HHV8+ / PEL: EPOCH-R із корекцією (бажано) або R-CHOP; CD20− — без ритуксимабу. Плазмобластна: EPOCH із корекцією ± даратумумаб (бажано), CODOX-M/IVAC, HyperCVAD; CHOP недостатній. Цикл 1 EPOCH для не-беркіттівських лімфом — циклофосфамід за CD4 (варіанти дози в картках DA-EPOCH-R і DA-EPOCH).",
+        "en": "Full-dose chemotherapy together with ART and G-CSF. Burkitt: modified R-CODOX-M/IVAC or DA-EPOCH-R (preferred), R-HyperCVAD. DLBCL / HHV8+ / PEL: dose-adjusted EPOCH-R (preferred) or R-CHOP; CD20- — no rituximab. Plasmablastic: dose-adjusted EPOCH ± daratumumab (preferred), CODOX-M/IVAC, HyperCVAD; CHOP is not adequate. Cycle 1 of EPOCH for non-Burkitt lymphomas — cyclophosphamide by CD4 (dose options in the DA-EPOCH-R and DA-EPOCH cards)."
+      },
+      "regimens": [
+        {
+          "regimen_id": "da-epoch-r"
+        },
+        {
+          "regimen_id": "da-epoch",
+          "notes": {
+            "uk": "CD20− (PEL, плазмобластна)",
+            "en": "CD20- (PEL, plasmablastic)"
+          }
+        },
+        {
+          "regimen_id": "r-codox-m",
+          "notes": {
+            "uk": "Беркітт; плазмобластна — без ритуксимабу",
+            "en": "Burkitt; plasmablastic — without rituximab"
+          }
+        },
+        {
+          "regimen_id": "r-ivac"
+        },
+        {
+          "regimen_id": "r-chop-21",
+          "notes": {
+            "uk": "ДВКЛ / HHV8+ / PEL (CD20+)",
+            "en": "DLBCL / HHV8+ / PEL (CD20+)"
+          }
+        },
+        {
+          "regimen_id": "chop-21",
+          "notes": {
+            "uk": "ДВКЛ / HHV8+ / PEL, CD20−; при плазмобластній недостатній",
+            "en": "DLBCL / HHV8+ / PEL, CD20-; not adequate in plasmablastic"
+          }
+        },
+        {
+          "regimen_id": "hyper-cvad-a",
+          "notes": {
+            "uk": "Беркітт (+ R, доза R не наведена) і плазмобластна",
+            "en": "Burkitt (+ R, R dose not given) and plasmablastic"
+          }
+        },
+        {
+          "regimen_id": "hyper-cvad-b"
+        },
+        {
+          "regimen_id": "ref-pbl-epoch-dara"
+        }
+      ],
+      "children": []
+    },
+    {
+      "key": "relapse",
+      "kind": "line",
+      "title": {
+        "uk": "Рецидив",
+        "en": "Relapse"
+      },
+      "description": {
+        "uk": "ДВКЛ / HHV8+ / PEL — як рецидив ДВКЛ або бортезоміб/ICE ± R (2B); плазмобластна — брентуксимаб ведотин або друга лінія без ритуксимабу; Беркітт — BURK-3. АутоТГСК при хіміочутливому рецидиві; CD19 CAR-T при ДВКЛ на АРТ.",
+        "en": "DLBCL / HHV8+ / PEL — as relapsed DLBCL or bortezomib/ICE ± R (2B); plasmablastic — brentuximab vedotin or second line without rituximab; Burkitt — BURK-3. Autologous HCT in chemosensitive relapse; CD19 CAR-T for DLBCL on ART."
+      },
+      "regimens": [
+        {
+          "regimen_id": "ref-hiv-bortezomib-ice",
+          "category": "2b"
+        },
+        {
+          "regimen_id": "brentuximab-mono",
+          "notes": {
+            "uk": "Плазмобластна",
+            "en": "Plasmablastic"
+          }
+        },
+        {
+          "regimen_id": "ref-car-t-cd19"
+        }
+      ],
+      "children": []
+    },
+    {
+      "key": "reference",
+      "kind": "reference",
+      "title": {
+        "uk": "Для ознайомлення (без розрахунку)",
+        "en": "For reference (no calculation)"
+      },
+      "regimens": [
+        {
+          "regimen_id": "ref-pbl-epoch-dara"
+        },
+        {
+          "regimen_id": "ref-hiv-bortezomib-ice"
+        },
+        {
+          "regimen_id": "ref-car-t-cd19"
+        }
+      ],
+      "children": []
+    }
+  ]
+}
