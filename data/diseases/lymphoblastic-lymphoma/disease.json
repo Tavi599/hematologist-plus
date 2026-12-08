@@ -1,0 +1,418 @@
+{
+  "id": "lymphoblastic-lymphoma",
+  "name": {
+    "uk": "Лімфобластна лімфома (В- і Т-)",
+    "en": "Lymphoblastic lymphoma (B- and T-cell)"
+  },
+  "summary": {
+    "uk": "Пухлина з клітин-попередників (лімфобластів) з переважно позакістковомозковим ураженням — та сама хвороба, що й ГЛЛ; лікують за протоколами ГЛЛ, а не лімфомними схемами.",
+    "en": "A tumour of precursor cells (lymphoblasts) with mainly extramedullary disease — the same disease as ALL; treated with ALL protocols rather than lymphoma regimens."
+  },
+  "clinical_group": "lymphoma",
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "C83.5",
+      "is_primary": true
+    }
+  ],
+  "references": [
+    {
+      "kind": "nccn",
+      "url": "https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1480",
+      "version": "4.2026",
+      "updated": "2026-05-20"
+    },
+    {
+      "kind": "other",
+      "url": "https://www.nccn.org/guidelines/category_1",
+      "label": {
+        "uk": "NCCN: гостра лімфобластна лейкемія 3.2026 (лікування ЛБЛ)",
+        "en": "NCCN: Acute Lymphoblastic Leukemia 3.2026 (treatment of LBL)"
+      },
+      "version": "3.2026",
+      "updated": "2026-09-17"
+    },
+    {
+      "kind": "uptodate",
+      "url": "https://www.uptodate.com/contents/search?search=Lymphoblastic%20lymphoma"
+    },
+    {
+      "kind": "eviq",
+      "url": "https://www.eviq.org.au/search#/?query=lymphoblastic%20lymphoma"
+    }
+  ],
+  "treatment": [
+    {
+      "key": "nccn",
+      "kind": "pathway",
+      "title": {
+        "uk": "Шляхи NCCN 4.2026 (BLAST-1) і ALL 3.2026",
+        "en": "NCCN 4.2026 pathways (BLAST-1) and ALL 3.2026"
+      },
+      "description": {
+        "uk": "Розділ BLAST настанови NCCN B-cell Lymphomas 4.2026 охоплює лише додаткову діагностику й обстеження, а по лікування відсилає до настанови NCCN з ГЛЛ (3.2026). Лімфобластна лімфома (ЛБЛ) — це дві хвороби: Т-ЛБЛ (≈90%) і В-ЛБЛ (≈10%), які є позакістковомозковими формами відповідно Т-ГЛЛ і В-ГЛЛ; ВООЗ вважає ГЛЛ і ЛБЛ однією сутністю, що різниться лише переважною локалізацією. За NCCN ALL діагноз ЛБЛ ставлять, коли процес обмежений пухлинною масою у вузлах чи поза ними, а в кістковому мозку лімфобластів немає або <20%. Хвороба складна й виліковна — лікувати бажано в центрі з досвідом. Схеми ГЛЛ мають перевагу над традиційною лімфомною терапією; лікування починати якомога швидше. ЛБЛ — фактор ризику синдрому лізису пухлини: профілактика до початку терапії. Для підлітків і молодих дорослих — окремі застереження NCCN (NHODG-B): збереження фертильності, дексразоксан як кардіопротектор у першій лінії не рекомендований у віці >18 років, молодші AYA можуть брати участь у педіатричних випробуваннях. Розбіжності джерел: (1) у Discussion NCCN ALL (MS-49) наведено й історичні результати CHOP-подібних схем, але рекомендація — схеми типу ГЛЛ (ALL-1, виноска d); (2) поріг бластів у мозку 20% — за NCCN ALL/ВООЗ, у частині педіатричних протоколів історично використовують 25%; (3) ПЕТ/КТ у BLAST-1 — «корисна в окремих випадках», тоді як NCCN ALL радить ПЕТ/КТ, якщо лімфоматозне ураження підозрюють чи підтверджено на КТ (для ЛБЛ це майже завжди).",
+        "en": "The BLAST section of the NCCN B-cell Lymphomas 4.2026 guideline covers only additional diagnostic testing and workup and refers treatment to the NCCN ALL guideline (3.2026). Lymphoblastic lymphoma (LBL) is two diseases: T-LBL (about 90%) and B-LBL (about 10%), the extramedullary forms of T-ALL and B-ALL respectively; WHO regards ALL and LBL as one entity that differs only in the main site of disease. Per NCCN ALL, LBL is diagnosed when disease is confined to a nodal or extranodal mass with no or fewer than 20% lymphoblasts in the marrow. The disease is complex and curable — treatment is best at an experienced center. ALL-type regimens are preferred over traditional lymphoma therapy; start treatment as soon as possible. LBL is a risk factor for tumour lysis syndrome: prophylaxis before therapy. For adolescents and young adults, NCCN gives separate notes (NHODG-B): fertility preservation, dexrazoxane as a cardioprotectant in first line is not recommended over 18 years, younger AYA patients may join paediatric trials. Source discrepancies: (1) the NCCN ALL Discussion (MS-49) also cites historical results of CHOP-like regimens, but the recommendation is ALL-type regimens (ALL-1, footnote d); (2) the marrow blast threshold of 20% is per NCCN ALL/WHO, some paediatric protocols historically use 25%; (3) PET/CT is \"useful in selected cases\" in BLAST-1, while NCCN ALL advises PET/CT when lymphomatous involvement is suspected or confirmed on CT (almost always in LBL)."
+      },
+      "regimens": [],
+      "children": [
+        {
+          "key": "nccn-dx",
+          "kind": "line",
+          "title": {
+            "uk": "Додаткова діагностика (BLAST-1)",
+            "en": "Additional diagnostic testing (BLAST-1)"
+          },
+          "description": {
+            "uk": "Обов’язково — імунофенотип, достатній для діагнозу: ІГХ-панель (CD45, CD19, CD20, CD79a, CD3, CD2, CD5, CD7, TdT, CD1a, CD10, циклін D1, мієлопероксидаза, лізоцим, CD34, CD4, CD8) та/або проточна цитометрія крові чи біоптату (каппа/лямбда, CD45, CD3, CD5, CD4, CD7, CD8, CD19, CD20, CD10, TdT, CD13, CD33, CD34, CD1a, цитоплазматичний CD3, CD22, мієлопероксидаза). FISH на MYC, t(9;22), t(8;14) і варіанти або ПЛР на BCR::ABL1. За потреби: додаткова ІГХ (CD22, CD4, CD8, циклін D1), молекулярне визначення перебудов генів Ig, FISH на Ph-подібний профіль. Типовий фенотип В-ЛБЛ: sIg−, CD19+, CD79a+, TdT+, CD34+, CD10 і CD20 — варіабельно. Т-ЛБЛ: sIg−, TdT+, CD2+, CD7+, цитоплазматичний CD3+, CD10− і CD19/20−; CD1a, CD4/CD8, поверхневий CD3 — варіабельно. Генетичну стратифікацію ризику В-ЛБЛ проводять як для В-ГЛЛ (ALL-2). Диференційна діагностика: бластоїдні HGBL і лімфома Беркітта (TdT і CD34 зазвичай негативні, sIg+).",
+            "en": "Essential — immunophenotyping adequate for diagnosis: an IHC panel (CD45, CD19, CD20, CD79a, CD3, CD2, CD5, CD7, TdT, CD1a, CD10, cyclin D1, myeloperoxidase, lysozyme, CD34, CD4, CD8) and/or flow cytometry of blood or the biopsy (kappa/lambda, CD45, CD3, CD5, CD4, CD7, CD8, CD19, CD20, CD10, TdT, CD13, CD33, CD34, CD1a, cytoplasmic CD3, CD22, myeloperoxidase). FISH for MYC, t(9;22), t(8;14) and variants, or PCR for BCR::ABL1. As needed: additional IHC (CD22, CD4, CD8, cyclin D1), molecular testing for Ig gene rearrangements, FISH for a Ph-like profile. Typical B-LBL: sIg-, CD19+, CD79a+, TdT+, CD34+, CD10 and CD20 variable. T-LBL: sIg-, TdT+, CD2+, CD7+, cytoplasmic CD3+, CD10- and CD19/20-; CD1a, CD4/CD8, surface CD3 variable. Genetic risk stratification of B-LBL as for B-ALL (ALL-2). Differential: blastoid HGBL and Burkitt lymphoma (TdT and CD34 usually negative, sIg+)."
+          },
+          "regimens": [],
+          "steps": [
+            {
+              "kind": "assessment",
+              "column": "treatment",
+              "label": {
+                "uk": "ІГХ та/або проточна цитометрія: В- чи Т-лінія",
+                "en": "IHC and/or flow cytometry: B or T lineage"
+              }
+            },
+            {
+              "kind": "assessment",
+              "column": "treatment",
+              "label": {
+                "uk": "FISH: MYC, t(9;22), t(8;14) або ПЛР BCR::ABL1",
+                "en": "FISH: MYC, t(9;22), t(8;14) or PCR BCR::ABL1"
+              }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Обстеження",
+                "en": "Workup"
+              },
+              "target": "nccn-workup"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Диференційна діагностика: лімфома Беркітта",
+                "en": "Differential: Burkitt lymphoma"
+              },
+              "disease": "burkitt-lymphoma"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Диференційна діагностика: бластоїдні HGBL",
+                "en": "Differential: blastoid HGBL"
+              },
+              "disease": "hgbl"
+            }
+          ]
+        },
+        {
+          "key": "nccn-workup",
+          "kind": "line",
+          "title": {
+            "uk": "Обстеження (BLAST-1)",
+            "en": "Workup (BLAST-1)"
+          },
+          "description": {
+            "uk": "Обов’язково: огляд з оцінкою лімфовузлів (зокрема кільця Вальдеєра), печінки й селезінки; загальний стан; B-симптоми; загальний аналіз крові з формулою; ЛДГ; розгорнута біохімія; сечова кислота, фосфор; КТ шиї/грудей/живота/таза з контрастом діагностичної якості; люмбальна пункція з проточною цитометрією ліквору; трепанобіопсія (одно- чи двобічна) ± аспірат з проточною цитометрією й цитогенетикою; гепатит B (HBsAg, анти-HBc; за факторів ризику — ще HBeAg; позитивний результат — вірусне навантаження, консультація гастроентеролога); ехокардіографія або MUGA перед антрациклінами чи антрацендіонами; тест на вагітність у жінок дітородного віку. В окремих випадках: β2-мікроглобулін, МРТ головного мозку з контрастом і без, ПЕТ/КТ (не затримувати через неї старт лікування), обговорення збереження фертильності (сперма, ЕКЗ, тканина яєчника чи ооцити). Ураження ЦНС стадіюють за CNS-1/2/3 (ALL-B на сторінці ГЛЛ).",
+            "en": "Essential: examination with attention to nodes (including Waldeyer's ring), liver and spleen; performance status; B symptoms; CBC with differential; LDH; comprehensive metabolic panel; uric acid, phosphate; diagnostic-quality contrast CT of neck/chest/abdomen/pelvis; lumbar puncture with CSF flow cytometry; bone marrow biopsy (uni- or bilateral) ± aspirate with flow and cytogenetics; hepatitis B (HBsAg, anti-HBc; with risk factors also HBeAg; if positive — viral load, gastroenterology consult); echocardiogram or MUGA before anthracyclines or anthracenediones; pregnancy test in women of childbearing age. In selected cases: beta-2 microglobulin, brain MRI with and without contrast, PET/CT (do not delay therapy for it), discussion of fertility preservation (sperm, IVF, ovarian tissue or oocytes). CNS status is graded CNS-1/2/3 (ALL-B on the ALL page)."
+          },
+          "regimens": [],
+          "steps": [
+            {
+              "kind": "assessment",
+              "column": "treatment",
+              "label": {
+                "uk": "Люмбальна пункція + проточна цитометрія ліквору",
+                "en": "Lumbar puncture + CSF flow cytometry"
+              }
+            },
+            {
+              "kind": "assessment",
+              "column": "treatment",
+              "label": {
+                "uk": "Трепанобіопсія ± аспірат: бластів <20% — ЛБЛ",
+                "en": "Bone marrow biopsy ± aspirate: blasts below 20% — LBL"
+              }
+            },
+            {
+              "kind": "supportive",
+              "column": "treatment",
+              "label": {
+                "uk": "Профілактика синдрому лізису пухлини",
+                "en": "Tumour lysis prophylaxis"
+              }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "В-лімфобластна лімфома",
+                "en": "B-lymphoblastic lymphoma"
+              },
+              "target": "nccn-b"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Т-лімфобластна лімфома",
+                "en": "T-lymphoblastic lymphoma"
+              },
+              "target": "nccn-t"
+            }
+          ]
+        },
+        {
+          "key": "nccn-b",
+          "kind": "line",
+          "title": {
+            "uk": "В-ЛБЛ: лікування як В-ГЛЛ (ALL-4, ALL-5)",
+            "en": "B-LBL: treated as B-ALL (ALL-4, ALL-5)"
+          },
+          "description": {
+            "uk": "Лікування — за алгоритмом В-ГЛЛ на сторінці «Гостра лімфобластна лейкемія» («Шляхи NCCN»): гілка Ph+ (ALL-4) або Ph− (ALL-5) за результатом FISH t(9;22) / ПЛР BCR::ABL1, далі вибір індукції за віком і коморбідністю, консолідація, підтримка, алоТГСК за MRD. Перевага — клінічному випробуванню. Усі схеми ГЛЛ включають профілактику ураження ЦНС. HyperCVAD (фракціонований циклофосфамід, вінкристин, доксорубіцин, дексаметазон, що чергуються з високими дозами метотрексату й цитарабіну) NCCN ALL (MS-49) називає поширеною схемою саме при ЛБЛ; eviQ 571/572 також вказує ЛБЛ серед показань до Hyper-CVAD. Відповідь пухлинних мас оцінюють за критеріями лімфоматозного ураження (див. окремий крок).",
+            "en": "Treatment follows the B-ALL algorithm on the \"Acute lymphoblastic leukemia\" page (NCCN pathways): the Ph+ (ALL-4) or Ph- (ALL-5) branch by FISH t(9;22) / PCR BCR::ABL1, then induction by age and comorbidity, consolidation, maintenance, allogeneic HCT by MRD. A clinical trial is preferred. All ALL regimens include CNS prophylaxis. NCCN ALL (MS-49) names HyperCVAD (fractionated cyclophosphamide, vincristine, doxorubicin, dexamethasone alternating with high-dose methotrexate and cytarabine) as a common regimen in LBL specifically; eviQ 571/572 also lists LBL among the indications for Hyper-CVAD. Response of tumour masses is assessed by the criteria for lymphomatous disease (see the separate step)."
+          },
+          "regimens": [
+            {
+              "regimen_id": "hyper-cvad-a-it",
+              "notes": {
+                "uk": "Частина A чергується з частиною B; для Ph+ до HyperCVAD додають ІТК — див. сторінку ГЛЛ",
+                "en": "Part A alternates with part B; in Ph+ disease a TKI is added to HyperCVAD — see the ALL page"
+              }
+            },
+            {
+              "regimen_id": "hyper-cvad-b-it"
+            },
+            {
+              "regimen_id": "pomp-maintenance",
+              "notes": {
+                "uk": "Підтримка після HyperCVAD",
+                "en": "Maintenance after HyperCVAD"
+              }
+            }
+          ],
+          "steps": [
+            {
+              "kind": "trial",
+              "column": "treatment",
+              "label": {
+                "uk": "Клінічне випробування",
+                "en": "Clinical trial"
+              },
+              "preference": "preferred"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Повний алгоритм В-ГЛЛ (Ph+ / Ph−) — сторінка ГЛЛ",
+                "en": "Full B-ALL algorithm (Ph+ / Ph-) — the ALL page"
+              },
+              "disease": "acute-lymphoblastic-leukemia"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Оцінка відповіді",
+                "en": "Response assessment"
+              },
+              "target": "nccn-response"
+            }
+          ]
+        },
+        {
+          "key": "nccn-t",
+          "kind": "line",
+          "title": {
+            "uk": "Т-ЛБЛ: лікування як Т-ГЛЛ (ALL-6)",
+            "en": "T-LBL: treated as T-ALL (ALL-6)"
+          },
+          "description": {
+            "uk": "Лікування — за алгоритмом Т-ГЛЛ на сторінці «Гостра лімфобластна лейкемія» (ALL-6, ALL-D 17–22): клінічне випробування (бажано) або мультиагентна терапія типу ГЛЛ, оцінка MRD, консолідація, далі алоТГСК або підтримка. NCCN ALL позначає Т-ГЛЛ і Т-ЛБЛ як один підтип (T-ALL/T-LBL; варіанти NOS, кортикальний, зрілий, ETP). Серед посилань NCCN до схем Т-ГЛЛ — результати COG AALL0434 саме при Т-ЛБЛ. HyperCVAD — поширена схема при ЛБЛ (MS-49). Через частий медіастинальний конгломерат оцінка відповіді на КТ/ПЕТ обов’язкова.",
+            "en": "Treatment follows the T-ALL algorithm on the \"Acute lymphoblastic leukemia\" page (ALL-6, ALL-D 17-22): a clinical trial (preferred) or ALL-type multiagent therapy, MRD assessment, consolidation, then allogeneic HCT or maintenance. NCCN ALL treats T-ALL and T-LBL as one subtype (T-ALL/T-LBL; NOS, cortical, mature, ETP variants). Among NCCN's references to the T-ALL regimens are the COG AALL0434 results in T-LBL specifically. HyperCVAD is a common regimen in LBL (MS-49). Because a mediastinal mass is common, response assessment by CT/PET is required."
+          },
+          "regimens": [
+            {
+              "regimen_id": "hyper-cvad-a-it",
+              "notes": {
+                "uk": "Частина A чергується з частиною B",
+                "en": "Part A alternates with part B"
+              }
+            },
+            {
+              "regimen_id": "hyper-cvad-b-it"
+            },
+            {
+              "regimen_id": "pomp-maintenance",
+              "notes": {
+                "uk": "Підтримка після HyperCVAD",
+                "en": "Maintenance after HyperCVAD"
+              }
+            },
+            {
+              "regimen_id": "ref-all-cog-aall0434",
+              "notes": {
+                "uk": "Без розрахунку; NCCN посилається на результати цього протоколу при Т-ЛБЛ",
+                "en": "No calculation; NCCN cites this protocol's results in T-LBL"
+              }
+            }
+          ],
+          "steps": [
+            {
+              "kind": "trial",
+              "column": "treatment",
+              "label": {
+                "uk": "Клінічне випробування",
+                "en": "Clinical trial"
+              },
+              "preference": "preferred"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Повний алгоритм Т-ГЛЛ — сторінка ГЛЛ",
+                "en": "Full T-ALL algorithm — the ALL page"
+              },
+              "disease": "acute-lymphoblastic-leukemia"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Оцінка відповіді",
+                "en": "Response assessment"
+              },
+              "target": "nccn-response"
+            }
+          ]
+        },
+        {
+          "key": "nccn-response",
+          "kind": "line",
+          "title": {
+            "uk": "Оцінка відповіді позакістковомозкового ураження (ALL-E)",
+            "en": "Response of extramedullary disease (ALL-E)"
+          },
+          "description": {
+            "uk": "За NCCN ALL (ALL-E 2): КТ шиї/грудей/живота/таза з контрастом, а ПЕТ/КТ — якщо лімфоматозне ураження підозрюють чи підтверджено на КТ. Повна ремісія — повне зникнення збільшених утворень на КТ; при початково ПЕТ-позитивній хворобі залишкова маса будь-якого розміру вважається CR, якщо вона ПЕТ-негативна. Часткова — зменшення суми добутків найбільших перпендикулярних діаметрів (SPD) більш ніж на 50%. Прогресування — збільшення SPD понад 25%. Немає відповіді — не відповідає ні PR, ні PD. Рецидив — повернення збільшених утворень після CR. Кістковий мозок і MRD оцінюють як при ГЛЛ (ALL-E, ALL-F); ліквор — за статусом CNS-1/2/3. Нагляд після лікування — як при ГЛЛ (ALL-7).",
+            "en": "Per NCCN ALL (ALL-E 2): contrast CT of neck/chest/abdomen/pelvis, and PET/CT when lymphomatous involvement is suspected or confirmed on CT. Complete remission — complete resolution of enlarged masses on CT; with initially PET-positive disease a residual mass of any size counts as CR if PET-negative. Partial — a fall of more than 50% in the sum of the products of the greatest perpendicular diameters (SPD). Progression — SPD increase over 25%. No response — meets neither PR nor PD. Relapse — return of enlarged masses after CR. Marrow and MRD are assessed as in ALL (ALL-E, ALL-F); CSF by CNS-1/2/3 status. Follow-up after therapy as in ALL (ALL-7)."
+          },
+          "regimens": [],
+          "steps": [
+            {
+              "kind": "assessment",
+              "column": "treatment",
+              "label": {
+                "uk": "КТ з контрастом ± ПЕТ/КТ; кістковий мозок і MRD",
+                "en": "Contrast CT ± PET/CT; marrow and MRD"
+              }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Рецидив / рефрактерність",
+                "en": "Relapse / refractory disease"
+              },
+              "target": "nccn-rr"
+            }
+          ]
+        },
+        {
+          "key": "nccn-rr",
+          "kind": "line",
+          "title": {
+            "uk": "Рецидив і рефрактерність (ALL-8)",
+            "en": "Relapse and refractory disease (ALL-8)"
+          },
+          "description": {
+            "uk": "Рецидив — як при ГЛЛ відповідної лінії (ALL-8, ALL-D 24–29 на сторінці ГЛЛ). За NCCN ALL (MS-49) у 40–60% дорослих з ЛБЛ виникає рецидив, тому слід розглядати інше лікування, зокрема ТГСК. Неларабін схвалений при рецидивній/рефрактерній Т-ГЛЛ або Т-ЛБЛ.",
+            "en": "Relapse is managed as in ALL of the same lineage (ALL-8, ALL-D 24-29 on the ALL page). Per NCCN ALL (MS-49), 40-60% of adults with LBL relapse, so other treatment including HCT should be considered. Nelarabine is approved for relapsed/refractory T-ALL or T-LBL."
+          },
+          "regimens": [
+            {
+              "regimen_id": "nelarabine-tall",
+              "notes": {
+                "uk": "Лише Т-ЛБЛ",
+                "en": "T-LBL only"
+              }
+            }
+          ],
+          "steps": [
+            {
+              "kind": "hct",
+              "column": "treatment",
+              "label": {
+                "uk": "Розглянути алоТГСК",
+                "en": "Consider allogeneic HCT"
+              }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "R/R В- і Т-ГЛЛ — сторінка ГЛЛ",
+                "en": "R/R B- and T-ALL — the ALL page"
+              },
+              "disease": "acute-lymphoblastic-leukemia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "first-line",
+      "kind": "line",
+      "title": {
+        "uk": "Перша лінія (схеми ГЛЛ)",
+        "en": "First line (ALL regimens)"
+      },
+      "description": {
+        "uk": "Тут — лише схеми, прямо пов’язані з ЛБЛ у джерелах (HyperCVAD: NCCN ALL MS-49, eviQ 571/572). Решта схем індукції, консолідації й підтримки — на сторінці «Гостра лімфобластна лейкемія».",
+        "en": "Only the regimens the sources tie to LBL directly (HyperCVAD: NCCN ALL MS-49, eviQ 571/572). All other induction, consolidation and maintenance regimens are on the \"Acute lymphoblastic leukemia\" page."
+      },
+      "regimens": [
+        {
+          "regimen_id": "hyper-cvad-a-it"
+        },
+        {
+          "regimen_id": "hyper-cvad-b-it"
+        },
+        {
+          "regimen_id": "pomp-maintenance"
+        }
+      ],
+      "children": []
+    },
+    {
+      "key": "relapse",
+      "kind": "line",
+      "title": {
+        "uk": "Рецидив",
+        "en": "Relapse"
+      },
+      "regimens": [
+        {
+          "regimen_id": "nelarabine-tall",
+          "notes": {
+            "uk": "Т-ЛБЛ",
+            "en": "T-LBL"
+          }
+        }
+      ],
+      "children": []
+    }
+  ]
+}
