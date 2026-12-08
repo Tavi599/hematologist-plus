@@ -1,0 +1,833 @@
+{
+  "id": "ptld",
+  "name": {
+    "uk": "Посттрансплантаційні лімфопроліферативні захворювання (ПТЛЗ)",
+    "en": "Post-transplant lymphoproliferative disorders (PTLD)"
+  },
+  "summary": {
+    "uk": "Лімфоїдні проліферації після трансплантації органа чи алоТГСК на тлі імуносупресії, часто EBV-асоційовані: від гіперплазії до лімфом. Основа — зниження імуносупресії, далі ритуксимаб, R-CHOP або EBV-специфічні Т-клітини за підтипом і відповіддю.",
+    "en": "Lymphoid proliferations after organ transplant or allogeneic HCT under immunosuppression, often EBV-associated: from hyperplasia to lymphoma. The basis is reduced immunosuppression, then rituximab, R-CHOP or EBV-specific T cells by subtype and response."
+  },
+  "clinical_group": "lymphoma",
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "D47.7",
+      "is_primary": true
+    },
+    {
+      "system_id": "icd-10",
+      "code": "C83.3",
+      "is_primary": false
+    }
+  ],
+  "references": [
+    {
+      "kind": "nccn",
+      "url": "https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1480",
+      "version": "4.2026",
+      "updated": "2026-05-20"
+    },
+    {
+      "kind": "other",
+      "url": "https://tavi599.github.io/hematologist-plus/#/handbook/45",
+      "label": {
+        "uk": "Довідник EBMT 2024, розділ 45 «Посттрансплантаційні лімфопроліферативні синдроми» (у застосунку)",
+        "en": "EBMT Handbook 2024, chapter 45 \"Posttransplant Lymphoproliferative Syndromes\" (in the app)"
+      }
+    },
+    {
+      "kind": "uptodate",
+      "url": "https://www.uptodate.com/contents/search?search=post-transplant%20lymphoproliferative%20disorders"
+    },
+    {
+      "kind": "eviq",
+      "url": "https://www.eviq.org.au/search#/?query=post-transplant%20lymphoproliferative"
+    }
+  ],
+  "treatment": [
+    {
+      "key": "nccn",
+      "kind": "pathway",
+      "title": {
+        "uk": "Шляхи NCCN 4.2026 (PTLD-1…PTLD-A)",
+        "en": "NCCN 4.2026 pathways (PTLD-1 to PTLD-A)"
+      },
+      "description": {
+        "uk": "Алгоритм настанови NCCN B-cell Lymphomas 4.2026 для посттрансплантаційних лімфопроліферативних захворювань (ПТЛЗ) — лімфоїдних проліферацій після трансплантації солідного органа чи алогенних гемопоетичних клітин, пов'язаних з імуносупресією й часто з вірусом Епштейна — Барр. Частота після трансплантації органів залежить від органа: нирка 0,8–2,5 %, печінка 1–5,5 %, серце 2–8 %, легені 3–10 %, кишечник і мультиорганна — до 20 %; після алоТГСК — від 1–3 % (споріднений сумісний донор) до понад 20 % (гаплоідентична з деплецією Т-клітин). Близько половини ПТЛЗ після трансплантації органів — пізні (понад рік) і частіше EBV-негативні. Підтипи за ICC/ВООЗ-5: неруйнівні ураження (гіперплазія), поліморфна, мономорфна (В- і Т/NK-клітинна; у ВООЗ-5 — лімфома) і ПТЛЗ типу класичної лімфоми Ходжкіна. Зниження імуносупресії — перший крок для всіх, якщо можливо; далі лікування за підтипом. Рандомізованих досліджень немає, оптимальне лікування не визначене. Ризик гіршої виживаності: старший вік, ECOG ≥2, висока ЛДГ, гіпоальбумінемія, ураження графта чи ЦНС, кілька екстранодальних вогнищ, високий IPI, трансплантація легені, недостатня відповідь на ритуксимаб. МКХ-10 (ВООЗ) окремого коду ПТЛЗ не має: неруйнівні й поліморфні форми кодують D47.7, мономорфні — за гістологією (ДВКЛ — C83.3, ПТКЛ — C84.4, ЛХ — C81.-), стан після трансплантації — додатково Z94.-; код D47.Z1 є лише в американській ICD-10-CM. Сторінка ДВКЛ подає PTLD коротко; повний розділ — тут.",
+        "en": "The NCCN B-cell Lymphomas 4.2026 algorithm for post-transplant lymphoproliferative disorders (PTLD) — lymphoid proliferations after solid organ or allogeneic haematopoietic cell transplant, related to immunosuppression and often to Epstein-Barr virus. Incidence after organ transplant depends on the organ: kidney 0.8-2.5%, liver 1-5.5%, heart 2-8%, lung 3-10%, bowel and multi-organ up to 20%; after allogeneic HCT from 1-3% (matched related donor) to over 20% (haploidentical with T-cell depletion). About half of PTLD after organ transplant are late (beyond a year) and more often EBV-negative. Subtypes by ICC/WHO5: non-destructive lesions (hyperplasia), polymorphic, monomorphic (B and T/NK-cell; lymphoma in WHO5) and classic Hodgkin lymphoma-type PTLD. Reduction of immunosuppression is the first step for all where possible; then treatment by subtype. There are no randomised trials and the optimal treatment is undefined. Worse survival: older age, ECOG 2 or more, high LDH, hypoalbuminaemia, graft or CNS involvement, several extranodal sites, high IPI, lung transplant, inadequate response to rituximab. WHO ICD-10 has no PTLD code: non-destructive and polymorphic forms are coded D47.7, monomorphic by histology (DLBCL C83.3, PTCL C84.4, Hodgkin C81.-), with Z94.- for transplant status; D47.Z1 exists only in the US ICD-10-CM. The DLBCL page gives PTLD in brief; the full section is here."
+      },
+      "regimens": [],
+      "children": [
+        {
+          "key": "nccn-dx",
+          "kind": "line",
+          "title": {
+            "uk": "Діагностика й обстеження (PTLD-1)",
+            "en": "Diagnosis and workup (PTLD-1)"
+          },
+          "description": {
+            "uk": "Діагноз — лише гістологічний: біопсія з достатнім імунофенотипуванням (CD3, В-клітинні маркери CD20/CD79a/PAX5, легкі ланцюги каппа й лямбда) і обов'язкове визначення EBV у тканині методом EBER-ISH — до половини ПТЛЗ після трансплантації солідних органів EBV-негативні. Далі — додаткові панелі за морфологією (ЛХ, ДВКЛ/Беркітт, плазмоклітинні/плазмобластні, Т-клітинні), LMP1/EBNA2 для типу латентності, проточна цитометрія біоптату на клональність, FISH на MYC/BCL2/BCL6 і перебудови генів імуноглобулінів за потреби. Обстеження: загальний стан, альбумін, історія імуносупресії, ЛДГ, електроліти, сечовина, креатинін, загальний аналіз крові, гепатит B, ПЛР EBV-ДНК у плазмі (вільна ДНК; як маркер відповіді лише при EBV+ пухлині), ПЕТ/КТ та/або КТ ОГК/ОЧП/ОМТ з контрастом, тест на вагітність. За показаннями: ехокардіографія перед антрациклінами, кістковий мозок, МРТ головного мозку, ПЛР ЦМВ, серологія EBV (первинна інфекція чи реактивація), гепатит C, електрофорез білків з імунофіксацією та/або рівні імуноглобулінів, збереження фертильності. Індолентні дрібноклітинні В-лімфоми в реципієнтів (крім EBV+ МЗЛ за ICC) до ПТЛЗ за ICC не належать; ВООЗ-5 їх включає, а EBV+ слизово-шкірну виразку вважає індолентною лімфомою.",
+            "en": "The diagnosis is histological only: a biopsy with adequate immunophenotyping (CD3, B-cell markers CD20/CD79a/PAX5, kappa and lambda light chains) and mandatory tissue EBV testing by EBER-ISH — up to half of PTLD after solid organ transplant are EBV-negative. Then extra panels by morphology (Hodgkin, DLBCL/Burkitt, plasmacytic/plasmablastic, T-cell), LMP1/EBNA2 for latency type, flow cytometry of the biopsy for clonality, FISH for MYC/BCL2/BCL6 and immunoglobulin gene rearrangements as needed. Workup: performance status, albumin, immunosuppression history, LDH, electrolytes, BUN, creatinine, CBC, hepatitis B, plasma EBV DNA PCR (cell-free DNA; a response marker only for EBV+ tumours), PET/CT and/or contrast CT chest/abdomen/pelvis, pregnancy test. When indicated: echocardiography before anthracyclines, bone marrow, brain MRI, CMV PCR, EBV serology (primary infection or reactivation), hepatitis C, protein electrophoresis with immunofixation and/or immunoglobulin levels, fertility preservation. Indolent small B-cell lymphomas in transplant recipients (except EBV+ MZL in the ICC) are not PTLD in the ICC; WHO5 includes them and counts EBV+ mucocutaneous ulcer as an indolent lymphoma."
+          },
+          "regimens": [],
+          "steps": [
+            {
+              "kind": "assessment",
+              "column": "treatment",
+              "label": {
+                "uk": "Біопсія: імунофенотип + EBER-ISH",
+                "en": "Biopsy: immunophenotype + EBER-ISH"
+              }
+            },
+            {
+              "kind": "assessment",
+              "column": "treatment",
+              "label": {
+                "uk": "ПЛР EBV-ДНК плазми, гепатит B, ПЕТ/КТ",
+                "en": "Plasma EBV DNA PCR, hepatitis B, PET/CT"
+              }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Неруйнівні ураження / гіперплазія",
+                "en": "Non-destructive lesions / hyperplasia"
+              },
+              "target": "nccn-nd"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Поліморфна ПТЛЗ (В-клітинна)",
+                "en": "Polymorphic PTLD (B-cell)"
+              },
+              "target": "nccn-poly"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Мономорфна ПТЛЗ В-клітинного типу",
+                "en": "Monomorphic PTLD, B-cell type"
+              },
+              "target": "nccn-mono-b"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Мономорфна ПТЛЗ Т/NK-клітинного типу",
+                "en": "Monomorphic PTLD, T/NK-cell type"
+              },
+              "target": "nccn-mono-t"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "ПТЛЗ типу класичної лімфоми Ходжкіна — шляхи ЛХ",
+                "en": "Classic Hodgkin lymphoma-type PTLD — Hodgkin pathways"
+              },
+              "disease": "hodgkin-lymphoma"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Первинна ПТЛЗ ЦНС (В-клітинна)",
+                "en": "Primary CNS PTLD (B-cell)"
+              },
+              "target": "nccn-cns"
+            }
+          ]
+        },
+        {
+          "key": "nccn-ris",
+          "kind": "line",
+          "title": {
+            "uk": "Зниження імуносупресії (RIS) — для всіх, якщо можливо",
+            "en": "Reduction of immunosuppression (RIS) — for all, if possible"
+          },
+          "description": {
+            "uk": "Перший крок майже при будь-якій ПТЛЗ; рішення й дозування імуносупресантів — разом із трансплантаційною командою, з контролем функції графта (ризик відторгнення). За Discussion NCCN (MS-219): дозу інгібітора кальциневрину (циклоспорин, такролімус) зменшити приблизно наполовину, антиметаболіти (азатіоприн, мікофенолату мофетил) відмінити; у тяжкому стані з поширеною, загрозливою для життя хворобою — розглянути відміну всієї імуносупресії, крім глюкокортикоїдів. Відповідь на саме зниження — від 20 до 80 %, гірша при EBV-негативній ПТЛЗ; відповідь настає рано, тому рестадіювання — через 2–4 тижні, а не як при звичайній лімфомі. Подальше відновлення імуносупресії — індивідуально, з урахуванням обсягу зниження й типу трансплантата. Розбіжність: в алгоритмі (PTLD-2) кількість «зменшити» не вказано, 50 % — лише в Discussion. Противірусні засоби: NCCN вважає їхню роль суперечливою (можлива користь при ранніх і поліморфних ураженнях), EBMT після алоТГСК їх (як і IVIG та інтерферон) не рекомендує.",
+            "en": "The first step in almost every PTLD; decisions and immunosuppressant dosing together with the transplant team, with graft function monitoring (rejection risk). Per the NCCN Discussion (MS-219): reduce the calcineurin inhibitor (ciclosporin, tacrolimus) dose by about half and stop antimetabolites (azathioprine, mycophenolate mofetil); in critical illness with extensive, life-threatening disease consider stopping all immunosuppression except glucocorticoids. Response to reduction alone is 20 to 80%, lower in EBV-negative PTLD; responses come early, so restage at 2-4 weeks rather than on the usual lymphoma schedule. Later re-escalation is individual, weighing the extent of reduction and the type of graft. Discrepancy: the algorithm (PTLD-2) gives no amount, the 50% is only in the Discussion. Antivirals: NCCN calls their role controversial (possible benefit in early and polymorphic lesions); EBMT after allogeneic HCT does not recommend them (nor IVIG or interferon)."
+          },
+          "regimens": [],
+          "steps": [
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Інгібітор кальциневрину — приблизно на 50 %",
+                "en": "Calcineurin inhibitor — by about 50%"
+              }
+            },
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Відмінити азатіоприн / мікофенолат",
+                "en": "Stop azathioprine / mycophenolate"
+              }
+            },
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Тяжкий стан: відмінити всю імуносупресію, крім глюкокортикоїдів",
+                "en": "Critically ill: stop all immunosuppression except glucocorticoids"
+              }
+            },
+            {
+              "kind": "assessment",
+              "column": "next",
+              "label": {
+                "uk": "Рестадіювання через 2–4 тижні",
+                "en": "Restage in 2-4 weeks"
+              }
+            },
+            {
+              "kind": "surveillance",
+              "column": "next",
+              "label": {
+                "uk": "Функція графта, ПЛР EBV",
+                "en": "Graft function, EBV PCR"
+              }
+            }
+          ]
+        },
+        {
+          "key": "nccn-nd",
+          "kind": "line",
+          "title": {
+            "uk": "Неруйнівні ураження (ICC) / гіперплазія (ВООЗ-5) — PTLD-2",
+            "en": "Non-destructive lesions (ICC) / hyperplasia (WHO5) — PTLD-2"
+          },
+          "description": {
+            "uk": "Плазмоцитарна гіперплазія, інфекційно-мононуклеозоподібна й флоридна фолікулярна гіперплазія; майже завжди EBV-позитивні, зазвичай у перший рік після трансплантації. Перша лінія — саме зниження імуносупресії. Повна відповідь → керувати імуносупресією, стежити за ПЛР EBV і функцією графта. Часткова відповідь, стабілізація чи прогресія → ритуксимаб із контролем ПЛР EBV (розкладу для цієї ситуації NCCN не дає; у картці — 375 мг/м² щотижня ×4 з PTLD-A).",
+            "en": "Plasmacytic hyperplasia, infectious mononucleosis-like and florid follicular hyperplasia; almost always EBV-positive, usually within the first year after transplant. First line is reduction of immunosuppression alone. Complete response → manage immunosuppression, monitor EBV PCR and graft function. Partial response, stable or progressive disease → rituximab with EBV PCR monitoring (NCCN gives no schedule for this setting; the card is 375 mg/m2 weekly x4 from PTLD-A)."
+          },
+          "regimens": [
+            {
+              "regimen_id": "rituximab-mono",
+              "notes": {
+                "uk": "Друга лінія при неповній відповіді на RIS; розклад узято з PTLD-A",
+                "en": "Second line after incomplete response to RIS; schedule taken from PTLD-A"
+              }
+            }
+          ],
+          "steps": [
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Зниження імуносупресії (RIS), якщо можливо",
+                "en": "Reduction of immunosuppression (RIS), if possible"
+              },
+              "target": "nccn-ris"
+            },
+            {
+              "kind": "surveillance",
+              "column": "next",
+              "label": {
+                "uk": "Повна відповідь: імуносупресія під контролем, ПЛР EBV, функція графта",
+                "en": "Complete response: managed immunosuppression, EBV PCR, graft function"
+              }
+            }
+          ]
+        },
+        {
+          "key": "nccn-poly",
+          "kind": "line",
+          "title": {
+            "uk": "Поліморфна ПТЛЗ В-клітинного типу (PTLD-3)",
+            "en": "Polymorphic PTLD, B-cell type (PTLD-3)"
+          },
+          "description": {
+            "uk": "Змішана проліферація імунобластів, плазматичних і середніх лімфоїдних клітин; здебільшого EBV-позитивна, найчастіший тип у дітей. Лікування залежить від поширеності: системна чи локалізована. Повна відповідь → ПЛР EBV і активне спостереження або продовження зниженої імуносупресії, якщо можливо, ± підтримувальний ритуксимаб (розкладу NCCN не наводить) з контролем функції графта. Часткова відповідь, стабілізація чи прогресія → хіміоімунотерапія (PTLD-A), клінічне дослідження або EBV-CTL, якщо хвороба EBV-залежна.",
+            "en": "A mixed proliferation of immunoblasts, plasma cells and intermediate lymphoid cells; mostly EBV-positive, the most common type in children. Treatment depends on extent: systemic or localized. Complete response → EBV PCR and active surveillance, or continued reduced immunosuppression if possible ± rituximab maintenance (NCCN gives no schedule) with graft function monitoring. Partial response, stable or progressive disease → chemoimmunotherapy (PTLD-A), a clinical trial or EBV-CTL if EBV-driven."
+          },
+          "regimens": [],
+          "children": [
+            {
+              "key": "nccn-poly-sys",
+              "kind": "group",
+              "title": {
+                "uk": "Системна",
+                "en": "Systemic"
+              },
+              "description": {
+                "uk": "Зниження імуносупресії, якщо можливо, і ритуксимаб самостійно або хіміоімунотерапія; послідовна й одночасна схеми — як при мономорфній В-клітинній ПТЛЗ.",
+                "en": "Reduce immunosuppression if possible plus rituximab alone or chemoimmunotherapy; sequential and concurrent schemes as for monomorphic B-cell PTLD."
+              },
+              "regimens": [
+                {
+                  "regimen_id": "rituximab-mono",
+                  "notes": {
+                    "uk": "Послідовна схема (PTLD-A, Trappe 2017): ритуксимаб 375 мг/м² щотижня ×4 → ПЕТ/КТ через 2–4 тижні. Самостійно — лише поетапно, у не дуже симптомних або тих, хто не витримає хіміотерапії",
+                    "en": "Sequential scheme (PTLD-A, Trappe 2017): rituximab 375 mg/m2 weekly x4 → PET/CT in 2-4 weeks. On its own only as a stepwise approach, for patients who are not highly symptomatic or cannot tolerate chemotherapy"
+                  }
+                },
+                {
+                  "regimen_id": "rituximab-q3w-ptld",
+                  "notes": {
+                    "uk": "ПЕТ негативна (5-PS 1–3) після 4 щотижневих доз: ритуксимаб 375 мг/м² раз на 3 тижні ×4",
+                    "en": "PET negative (5-PS 1-3) after 4 weekly doses: rituximab 375 mg/m2 every 3 weeks x4"
+                  }
+                },
+                {
+                  "regimen_id": "r-chop-21",
+                  "notes": {
+                    "uk": "Послідовна: ПЕТ позитивна (5-PS 4–5) після 4 доз ритуксимабу — CHOP + ритуксимаб кожні 3 тижні з Г-КСФ, 4 цикли (у картці за замовчуванням 6 — змінити на 4); 5-PS 5 через нові вогнища чи явну прогресію — як рефрактерна хвороба. Або одночасна хіміоімунотерапія CHOP + ритуксимаб",
+                    "en": "Sequential: PET positive (5-PS 4-5) after 4 rituximab doses — CHOP + rituximab every 3 weeks with G-CSF, 4 cycles (the card defaults to 6 — change to 4); 5-PS 5 from new sites or clear progression — treat as refractory. Or concurrent CHOP + rituximab"
+                  }
+                },
+                {
+                  "regimen_id": "pola-r-chp-cycle-1",
+                  "notes": {
+                    "uk": "Одночасна хіміоімунотерапія: Pola-R-CHP (IPI ≥2)",
+                    "en": "Concurrent chemoimmunotherapy: Pola-R-CHP (IPI 2 or more)"
+                  }
+                },
+                {
+                  "regimen_id": "pola-r-chp"
+                },
+                {
+                  "regimen_id": "pola-r-chp-cycle-7-8"
+                },
+                {
+                  "regimen_id": "ref-dlbcl-r-ceop-nccn",
+                  "notes": {
+                    "uk": "Кволі, що не переносять антрациклін: CEOP + R (опублікованих даних немає, застосовують у центрах NCCN)",
+                    "en": "Frail patients who cannot take an anthracycline: CEOP + R (no published data, used at NCCN centres)"
+                  }
+                },
+                {
+                  "regimen_id": "r-cvp",
+                  "notes": {
+                    "uk": "Кволі без антрацикліну: CVP + ритуксимаб (опублікованих даних немає)",
+                    "en": "Frail, no anthracycline: CVP + rituximab (no published data)"
+                  }
+                },
+                {
+                  "regimen_id": "r-gcvp",
+                  "notes": {
+                    "uk": "Кволі без антрацикліну: GCVP + ритуксимаб (опублікованих даних немає)",
+                    "en": "Frail, no anthracycline: GCVP + rituximab (no published data)"
+                  }
+                }
+              ],
+              "steps": [
+                {
+                  "kind": "other",
+                  "column": "treatment",
+                  "label": {
+                    "uk": "Зниження імуносупресії (RIS), якщо можливо",
+                    "en": "Reduction of immunosuppression (RIS), if possible"
+                  },
+                  "target": "nccn-ris"
+                }
+              ]
+            },
+            {
+              "key": "nccn-poly-loc",
+              "kind": "group",
+              "title": {
+                "uk": "Локалізована",
+                "en": "Localized"
+              },
+              "description": {
+                "uk": "Зниження імуносупресії, якщо можливо, і одне з: променева терапія на уражену ділянку (ISRT) ± ритуксимаб, хірургічне видалення ± ритуксимаб або ритуксимаб самостійно.",
+                "en": "Reduce immunosuppression if possible plus one of: involved-site radiotherapy (ISRT) ± rituximab, surgical excision ± rituximab, or rituximab alone."
+              },
+              "regimens": [
+                {
+                  "regimen_id": "rituximab-mono",
+                  "notes": {
+                    "uk": "Ритуксимаб самостійно або разом з ISRT чи операцією",
+                    "en": "Rituximab alone or with ISRT or surgery"
+                  }
+                }
+              ],
+              "steps": [
+                {
+                  "kind": "other",
+                  "column": "treatment",
+                  "label": {
+                    "uk": "Зниження імуносупресії (RIS), якщо можливо",
+                    "en": "Reduction of immunosuppression (RIS), if possible"
+                  },
+                  "target": "nccn-ris"
+                },
+                {
+                  "kind": "other",
+                  "column": "treatment",
+                  "label": {
+                    "uk": "ISRT ± ритуксимаб",
+                    "en": "ISRT ± rituximab"
+                  }
+                },
+                {
+                  "kind": "other",
+                  "column": "treatment",
+                  "label": {
+                    "uk": "Хірургічне видалення ± ритуксимаб",
+                    "en": "Surgical excision ± rituximab"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "nccn-poly-response",
+              "kind": "group",
+              "title": {
+                "uk": "Відповідь через 2–4 тижні",
+                "en": "Response at 2-4 weeks"
+              },
+              "description": {
+                "uk": "Повна відповідь — спостереження; неповна — друга лінія.",
+                "en": "Complete response — surveillance; incomplete — second line."
+              },
+              "regimens": [],
+              "steps": [
+                {
+                  "kind": "surveillance",
+                  "column": "next",
+                  "label": {
+                    "uk": "Повна відповідь: ПЛР EBV, активне спостереження або RIS ± підтримувальний ритуксимаб",
+                    "en": "Complete response: EBV PCR, active surveillance or RIS ± rituximab maintenance"
+                  }
+                },
+                {
+                  "kind": "page",
+                  "column": "next",
+                  "label": {
+                    "uk": "Часткова відповідь, стабілізація чи прогресія",
+                    "en": "Partial response, persistent or progressive disease"
+                  },
+                  "target": "nccn-poly-2l"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "nccn-poly-2l",
+          "kind": "line",
+          "title": {
+            "uk": "Поліморфна ПТЛЗ — друга лінія (PTLD-3)",
+            "en": "Polymorphic PTLD — second line (PTLD-3)"
+          },
+          "description": {
+            "uk": "Хіміоімунотерапія за PTLD-A, клінічне дослідження або EBV-специфічні цитотоксичні Т-лімфоцити, якщо хвороба EBV-залежна.",
+            "en": "Chemoimmunotherapy per PTLD-A, a clinical trial, or EBV-specific cytotoxic T lymphocytes if EBV-driven."
+          },
+          "regimens": [
+            {
+              "regimen_id": "r-chop-21",
+              "notes": {
+                "uk": "Хіміоімунотерапія: CHOP + ритуксимаб (одночасно) або послідовно після ритуксимабу — 4 цикли з Г-КСФ",
+                "en": "Chemoimmunotherapy: CHOP + rituximab (concurrent) or sequentially after rituximab — 4 cycles with G-CSF"
+              }
+            },
+            {
+              "regimen_id": "pola-r-chp-cycle-1",
+              "notes": {
+                "uk": "Pola-R-CHP (IPI ≥2)",
+                "en": "Pola-R-CHP (IPI 2 or more)"
+              }
+            },
+            {
+              "regimen_id": "pola-r-chp"
+            },
+            {
+              "regimen_id": "pola-r-chp-cycle-7-8"
+            },
+            {
+              "regimen_id": "ref-dlbcl-r-ceop-nccn",
+              "notes": {
+                "uk": "Кволі без антрацикліну",
+                "en": "Frail, no anthracycline"
+              }
+            },
+            {
+              "regimen_id": "r-cvp",
+              "notes": {
+                "uk": "Кволі без антрацикліну",
+                "en": "Frail, no anthracycline"
+              }
+            },
+            {
+              "regimen_id": "r-gcvp",
+              "notes": {
+                "uk": "Кволі без антрацикліну",
+                "en": "Frail, no anthracycline"
+              }
+            },
+            {
+              "regimen_id": "ref-ptld-ebv-ctl",
+              "notes": {
+                "uk": "Лише при EBV-залежній хворобі (EBER+); в Україні не зареєстровано",
+                "en": "Only for EBV-driven disease (EBER+); not registered in Ukraine"
+              }
+            }
+          ],
+          "steps": [
+            {
+              "kind": "trial",
+              "column": "treatment",
+              "label": {
+                "uk": "Клінічне дослідження",
+                "en": "Clinical trial"
+              }
+            }
+          ]
+        },
+        {
+          "key": "nccn-mono-b",
+          "kind": "line",
+          "title": {
+            "uk": "Мономорфна ПТЛЗ В-клітинного типу — перша лінія (PTLD-2, PTLD-A)",
+            "en": "Monomorphic PTLD, B-cell type — first line (PTLD-2, PTLD-A)"
+          },
+          "description": {
+            "uk": "Найчастіший тип ПТЛЗ, переважно ДВКЛ; рідше лімфома Беркітта, плазмоклітинні пухлини. Лікування — за гістологією: зниження імуносупресії, якщо можливо, та/або ритуксимаб самостійно (поетапний підхід для не дуже симптомних або тих, хто не витримає хіміотерапії) або хіміоімунотерапія. Послідовна схема: ритуксимаб щотижня ×4 → ПЕТ/КТ через 2–4 тижні → при негативній ПЕТ ще 4 дози раз на 3 тижні, при позитивній — R-CHOP-21 ×4 з Г-КСФ (дослідження PTLD-1: загальна відповідь 88 %, повна 70 %, 3-річна OS 70 %, летальність від лікування 8 %; профілактика пневмоцистної пневмонії). Одночасна хіміоімунотерапія: R-CHOP або Pola-R-CHP (IPI ≥2); кволим без антрацикліну — R-CEOP, R-CVP, R-GCVP (опублікованих даних немає). Схеми PTLD-A спільні з поліморфною ПТЛЗ, NCCN подає їх за алфавітом, без рангу. Профілактика синдрому лізису пухлини й реактивації вірусів (гепатит B) — як при інших В-клітинних лімфомах. Повна відповідь → спостереження за відповідним гістологічним підтипом (для ДВКЛ — сторінка ДВКЛ).",
+            "en": "The most common PTLD type, mostly DLBCL; less often Burkitt lymphoma or plasma cell tumours. Treatment follows the histology: reduce immunosuppression if possible and/or rituximab alone (a stepwise approach for patients who are not highly symptomatic or cannot tolerate chemotherapy) or chemoimmunotherapy. Sequential scheme: weekly rituximab x4 → PET/CT in 2-4 weeks → PET negative: 4 more doses every 3 weeks; PET positive: R-CHOP-21 x4 with G-CSF (PTLD-1 trial: overall response 88%, complete 70%, 3-year OS 70%, treatment-related mortality 8%; Pneumocystis prophylaxis). Concurrent chemoimmunotherapy: R-CHOP or Pola-R-CHP (IPI 2 or more); frail patients without an anthracycline — R-CEOP, R-CVP, R-GCVP (no published data). The PTLD-A regimens are shared with polymorphic PTLD; NCCN lists them alphabetically, unranked. Tumour lysis and viral reactivation (hepatitis B) prophylaxis as for other B-cell lymphomas. Complete response → follow-up for the matching histological subtype (DLBCL — the DLBCL page)."
+          },
+          "regimens": [
+            {
+              "regimen_id": "rituximab-mono",
+              "notes": {
+                "uk": "Послідовна схема (PTLD-A, Trappe 2017): ритуксимаб 375 мг/м² щотижня ×4 → ПЕТ/КТ через 2–4 тижні. Самостійно — лише поетапно, у не дуже симптомних або тих, хто не витримає хіміотерапії",
+                "en": "Sequential scheme (PTLD-A, Trappe 2017): rituximab 375 mg/m2 weekly x4 → PET/CT in 2-4 weeks. On its own only as a stepwise approach, for patients who are not highly symptomatic or cannot tolerate chemotherapy"
+              }
+            },
+            {
+              "regimen_id": "rituximab-q3w-ptld",
+              "notes": {
+                "uk": "ПЕТ негативна (5-PS 1–3) після 4 щотижневих доз: ритуксимаб 375 мг/м² раз на 3 тижні ×4",
+                "en": "PET negative (5-PS 1-3) after 4 weekly doses: rituximab 375 mg/m2 every 3 weeks x4"
+              }
+            },
+            {
+              "regimen_id": "r-chop-21",
+              "notes": {
+                "uk": "Послідовна: ПЕТ позитивна (5-PS 4–5) після 4 доз ритуксимабу — CHOP + ритуксимаб кожні 3 тижні з Г-КСФ, 4 цикли (у картці за замовчуванням 6 — змінити на 4); 5-PS 5 через нові вогнища чи явну прогресію — як рефрактерна хвороба. Або одночасна хіміоімунотерапія CHOP + ритуксимаб",
+                "en": "Sequential: PET positive (5-PS 4-5) after 4 rituximab doses — CHOP + rituximab every 3 weeks with G-CSF, 4 cycles (the card defaults to 6 — change to 4); 5-PS 5 from new sites or clear progression — treat as refractory. Or concurrent CHOP + rituximab"
+              }
+            },
+            {
+              "regimen_id": "pola-r-chp-cycle-1",
+              "notes": {
+                "uk": "Одночасна хіміоімунотерапія: Pola-R-CHP (IPI ≥2)",
+                "en": "Concurrent chemoimmunotherapy: Pola-R-CHP (IPI 2 or more)"
+              }
+            },
+            {
+              "regimen_id": "pola-r-chp"
+            },
+            {
+              "regimen_id": "pola-r-chp-cycle-7-8"
+            },
+            {
+              "regimen_id": "ref-dlbcl-r-ceop-nccn",
+              "notes": {
+                "uk": "Кволі, що не переносять антрациклін: CEOP + R (опублікованих даних немає, застосовують у центрах NCCN)",
+                "en": "Frail patients who cannot take an anthracycline: CEOP + R (no published data, used at NCCN centres)"
+              }
+            },
+            {
+              "regimen_id": "r-cvp",
+              "notes": {
+                "uk": "Кволі без антрацикліну: CVP + ритуксимаб (опублікованих даних немає)",
+                "en": "Frail, no anthracycline: CVP + rituximab (no published data)"
+              }
+            },
+            {
+              "regimen_id": "r-gcvp",
+              "notes": {
+                "uk": "Кволі без антрацикліну: GCVP + ритуксимаб (опублікованих даних немає)",
+                "en": "Frail, no anthracycline: GCVP + rituximab (no published data)"
+              }
+            }
+          ],
+          "steps": [
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Зниження імуносупресії (RIS), якщо можливо",
+                "en": "Reduction of immunosuppression (RIS), if possible"
+              },
+              "target": "nccn-ris"
+            },
+            {
+              "kind": "surveillance",
+              "column": "next",
+              "label": {
+                "uk": "Повна відповідь: спостереження за гістологічним підтипом (ДВКЛ)",
+                "en": "Complete response: follow-up for the histological subtype (DLBCL)"
+              },
+              "disease": "dlbcl"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Часткова відповідь, стабілізація чи прогресія",
+                "en": "Partial response, persistent or progressive disease"
+              },
+              "target": "nccn-mono-b-2l"
+            }
+          ]
+        },
+        {
+          "key": "nccn-mono-b-2l",
+          "kind": "line",
+          "title": {
+            "uk": "Мономорфна В-клітинна ПТЛЗ — друга лінія (PTLD-2)",
+            "en": "Monomorphic B-cell PTLD — second line (PTLD-2)"
+          },
+          "description": {
+            "uk": "Вибір залежить від першої лінії. Після самого зниження імуносупресії — ритуксимаб або хіміоімунотерапія. Після ритуксимабу в монорежимі — хіміоімунотерапія; при частковій відповіді та IPI 0–2 можна розглянути продовження ритуксимабу (дослідження PTLD-2: підшкірний ритуксимаб; NCCN розкладу не наводить). Після хіміоімунотерапії — як рецидив/рефрактерна ДВКЛ (BCEL-7, сторінка ДВКЛ). Також — клінічне дослідження або EBV-специфічні цитотоксичні Т-лімфоцити, якщо хвороба EBV-залежна. За Discussion (MS-219): повторна трансплантація органа можлива у відібраних хворих не раніше ніж через рік після контролю ПТЛЗ; аутоТГСК після трансплантації солідного органа можлива, але з високою смертністю, не пов'язаною з рецидивом (1-річна NRM 24 %); CD19 CAR-T — обмежені дані (загальна відповідь 64 %, відторгнення трансплантата в 14 %), потрібна мультидисциплінарна команда.",
+            "en": "The choice depends on the first line. After reduced immunosuppression alone — rituximab or chemoimmunotherapy. After single-agent rituximab — chemoimmunotherapy; with partial response and IPI 0-2 extended rituximab may be considered (PTLD-2 trial: subcutaneous rituximab; NCCN gives no schedule). After chemoimmunotherapy — as relapsed/refractory DLBCL (BCEL-7, the DLBCL page). Also a clinical trial or EBV-specific cytotoxic T lymphocytes if the disease is EBV-driven. Per the Discussion (MS-219): organ retransplantation is possible in selected patients no sooner than a year after PTLD control; autologous HCT after solid organ transplant is possible but carries high non-relapse mortality (1-year NRM 24%); CD19 CAR-T — limited data (overall response 64%, graft rejection in 14%), needs a multidisciplinary team."
+          },
+          "regimens": [
+            {
+              "regimen_id": "rituximab-mono",
+              "notes": {
+                "uk": "Якщо першою лінією було лише зниження імуносупресії",
+                "en": "If the first line was reduced immunosuppression only"
+              }
+            },
+            {
+              "regimen_id": "rituximab-q3w-ptld",
+              "notes": {
+                "uk": "Після ритуксимабу: часткова відповідь та IPI 0–2 — розглянути продовження ритуксимабу (розклад узято з PTLD-1, NCCN для цієї ситуації не уточнює)",
+                "en": "After rituximab: partial response and IPI 0-2 — consider extended rituximab (schedule from PTLD-1; NCCN does not specify one for this setting)"
+              }
+            },
+            {
+              "regimen_id": "r-chop-21",
+              "notes": {
+                "uk": "Після RIS чи ритуксимабу: CHOP + ритуксимаб (одночасно) або послідовно після ритуксимабу — 4 цикли з Г-КСФ",
+                "en": "After RIS or rituximab: CHOP + rituximab (concurrent) or sequentially after rituximab — 4 cycles with G-CSF"
+              }
+            },
+            {
+              "regimen_id": "pola-r-chp-cycle-1",
+              "notes": {
+                "uk": "Pola-R-CHP (IPI ≥2)",
+                "en": "Pola-R-CHP (IPI 2 or more)"
+              }
+            },
+            {
+              "regimen_id": "pola-r-chp"
+            },
+            {
+              "regimen_id": "pola-r-chp-cycle-7-8"
+            },
+            {
+              "regimen_id": "ref-dlbcl-r-ceop-nccn",
+              "notes": {
+                "uk": "Кволі без антрацикліну",
+                "en": "Frail, no anthracycline"
+              }
+            },
+            {
+              "regimen_id": "r-cvp",
+              "notes": {
+                "uk": "Кволі без антрацикліну",
+                "en": "Frail, no anthracycline"
+              }
+            },
+            {
+              "regimen_id": "r-gcvp",
+              "notes": {
+                "uk": "Кволі без антрацикліну",
+                "en": "Frail, no anthracycline"
+              }
+            },
+            {
+              "regimen_id": "ref-ptld-ebv-ctl",
+              "notes": {
+                "uk": "Лише при EBV-залежній хворобі (EBER+); в Україні не зареєстровано",
+                "en": "Only for EBV-driven disease (EBER+); not registered in Ukraine"
+              }
+            },
+            {
+              "regimen_id": "ref-car-t-cd19",
+              "notes": {
+                "uk": "Після хіміоімунотерапії, як при рецидиві ДВКЛ; при ПТЛЗ даних мало, ризик відторгнення трансплантата",
+                "en": "After chemoimmunotherapy, as in relapsed DLBCL; few PTLD data, risk of graft rejection"
+              }
+            }
+          ],
+          "steps": [
+            {
+              "kind": "trial",
+              "column": "treatment",
+              "label": {
+                "uk": "Клінічне дослідження",
+                "en": "Clinical trial"
+              }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Після хіміоімунотерапії — як рецидив ДВКЛ (BCEL-7)",
+                "en": "After chemoimmunotherapy — as relapsed DLBCL (BCEL-7)"
+              },
+              "disease": "dlbcl"
+            },
+            {
+              "kind": "other",
+              "column": "next",
+              "label": {
+                "uk": "Повторна трансплантація органа — не раніше ніж через рік після контролю ПТЛЗ",
+                "en": "Organ retransplantation — no sooner than a year after PTLD control"
+              }
+            }
+          ]
+        },
+        {
+          "key": "nccn-mono-t",
+          "kind": "line",
+          "title": {
+            "uk": "Мономорфна ПТЛЗ Т/NK-клітинного типу (PTLD-2)",
+            "en": "Monomorphic PTLD, T/NK-cell type (PTLD-2)"
+          },
+          "description": {
+            "uk": "Рідкісна, виникає пізно (медіана близько 6 років після трансплантації); найчастіше ПТКЛ NOS, далі АВКЛ і гепатоспленічна Т-клітинна лімфома. Крім зниження імуносупресії, усталеного лікування немає; високодозова хіміотерапія з аутоТГСК може не підходити. Розглянути антрациклінвмісну хіміотерапію за настановою NCCN з Т-клітинних лімфом.",
+            "en": "Rare and late (median about 6 years after transplant); most often PTCL NOS, then ALCL and hepatosplenic T-cell lymphoma. Apart from reduced immunosuppression there is no established treatment; high-dose therapy with autologous HCT may not be suitable. Consider anthracycline-based chemotherapy per the NCCN T-cell lymphoma guideline."
+          },
+          "regimens": [],
+          "steps": [
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Зниження імуносупресії (RIS), якщо можливо",
+                "en": "Reduction of immunosuppression (RIS), if possible"
+              },
+              "target": "nccn-ris"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Хіміотерапія — шляхи ПТКЛ NOS",
+                "en": "Chemotherapy — PTCL NOS pathways"
+              },
+              "disease": "ptcl-nos"
+            }
+          ]
+        },
+        {
+          "key": "nccn-cns",
+          "kind": "line",
+          "title": {
+            "uk": "Первинна ПТЛЗ ЦНС, В-клітинного типу (PTLD-A)",
+            "en": "Primary CNS PTLD, B-cell type (PTLD-A)"
+          },
+          "description": {
+            "uk": "Зниження імуносупресії і метотрексат у високих дозах + ритуксимаб. Ниркова недостатність у таких хворих часта — метотрексат з обережністю, розглянути схеми на цитарабіні. Доз NCCN не наводить — картка без розрахунку.",
+            "en": "Reduced immunosuppression and high-dose methotrexate + rituximab. Renal insufficiency is common in these patients — use methotrexate with caution and consider cytarabine-based regimens. NCCN gives no doses — a reference card without calculation."
+          },
+          "regimens": [
+            {
+              "regimen_id": "ref-ptld-cns-hd-mtx-r"
+            }
+          ],
+          "steps": [
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Зниження імуносупресії (RIS), якщо можливо",
+                "en": "Reduction of immunosuppression (RIS), if possible"
+              },
+              "target": "nccn-ris"
+            }
+          ]
+        },
+        {
+          "key": "nccn-post-hct",
+          "kind": "line",
+          "title": {
+            "uk": "ПТЛЗ після алоТГСК (довідник EBMT, розділ 45)",
+            "en": "PTLD after allogeneic HCT (EBMT handbook, chapter 45)"
+          },
+          "description": {
+            "uk": "Алгоритм NCCN побудований переважно на даних після трансплантації солідних органів (ПТЛЗ зазвичай з клітин реципієнта); після алоТГСК ПТЛЗ здебільшого донорського походження й майже завжди EBV-асоційована, ризик найвищий після гаплоідентичної ТГСК з деплецією Т-клітин, від неспорідненого донора, при застосуванні АТГ. За довідником EBMT (ECIL-6): моніторинг EBV-ДНК і превентивна терапія; при встановленій ПТЛЗ у першій лінії — ритуксимаб 375 мг/м² раз на тиждень, зниження імуносупресії (якщо можливо) і EBV-CTL, якщо доступні; у другій — EBV-CTL або DLI, хіміотерапія ± ритуксимаб; IVIG, інтерферон і противірусні засоби не рекомендовані. Відповідь на ритуксимаб видно за зниженням EBV-ДНК щонайменше на 1 log за перший тиждень. Повний текст — у довіднику EBMT застосунку, розділ 45 (посилання в джерелах цієї хвороби). Розбіжність: кількості введень ритуксимабу EBMT не фіксує (у картці — 4 щотижневі з PTLD-A NCCN).",
+            "en": "The NCCN algorithm rests mainly on data after solid organ transplant (PTLD usually of recipient origin); after allogeneic HCT, PTLD is mostly of donor origin and almost always EBV-associated, with the highest risk after haploidentical HCT with T-cell depletion, unrelated donors and ATG. Per the EBMT handbook (ECIL-6): EBV DNA monitoring and pre-emptive therapy; for established PTLD, first line is rituximab 375 mg/m2 once weekly, reduced immunosuppression (if possible) and EBV-CTL where available; second line is EBV-CTL or DLI, chemotherapy ± rituximab; IVIG, interferon and antivirals are not recommended. Response to rituximab shows as a fall in EBV DNA of at least 1 log in the first week. The full text is in the app's EBMT handbook, chapter 45 (linked in this disease's sources). Discrepancy: EBMT sets no number of rituximab doses (the card has 4 weekly doses from NCCN PTLD-A)."
+          },
+          "regimens": [
+            {
+              "regimen_id": "rituximab-mono",
+              "notes": {
+                "uk": "EBMT: 375 мг/м² щотижня; тривалість — за клінічною відповіддю й EBV-ДНК",
+                "en": "EBMT: 375 mg/m2 weekly; duration by clinical response and EBV DNA"
+              }
+            },
+            {
+              "regimen_id": "ref-ptld-ebv-ctl",
+              "notes": {
+                "uk": "EBMT: перша лінія, якщо доступні, або друга після невдачі ритуксимабу",
+                "en": "EBMT: first line where available, or second line after rituximab failure"
+              }
+            }
+          ],
+          "steps": [
+            {
+              "kind": "other",
+              "column": "treatment",
+              "label": {
+                "uk": "Зниження імуносупресії (RIS), якщо можливо",
+                "en": "Reduction of immunosuppression (RIS), if possible"
+              },
+              "target": "nccn-ris"
+            },
+            {
+              "kind": "supportive",
+              "column": "treatment",
+              "label": {
+                "uk": "Моніторинг EBV-ДНК (кількісна ПЛР)",
+                "en": "EBV DNA monitoring (quantitative PCR)"
+              }
+            },
+            {
+              "kind": "other",
+              "column": "next",
+              "label": {
+                "uk": "Друга лінія: DLI від EBV-позитивного донора або EBV-CTL; хіміотерапія ± ритуксимаб",
+                "en": "Second line: DLI from an EBV-positive donor or EBV-CTL; chemotherapy ± rituximab"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reference",
+      "kind": "reference",
+      "title": {
+        "uk": "Для ознайомлення (без розрахунку)",
+        "en": "For reference (no calculation)"
+      },
+      "regimens": [
+        {
+          "regimen_id": "ref-ptld-ebv-ctl"
+        },
+        {
+          "regimen_id": "ref-ptld-cns-hd-mtx-r"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

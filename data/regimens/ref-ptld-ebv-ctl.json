@@ -1,0 +1,72 @@
+{
+  "$comment": "Лише опис за NCCN B-cell 4.2026 (PTLD-2, PTLD-3, Discussion MS-219, MS-221) і довідником EBMT 2024, розділ 45. NCCN не дозує EBV-CTL і не називає табелеклеуцел в алгоритмі (лише в літературі до Discussion). Табелеклеуцелу в Державному реєстрі України немає (витяг від 08.12.2026).",
+  "id": "ref-ptld-ebv-ctl",
+  "short_name": "EBV-CTL / табелеклеуцел (ПТЛЗ)",
+  "name": {
+    "uk": "EBV-специфічні цитотоксичні Т-лімфоцити (EBV-CTL), зокрема табелеклеуцел, при ПТЛЗ",
+    "en": "EBV-specific cytotoxic T lymphocytes (EBV-CTL), including tabelecleucel, in PTLD"
+  },
+  "sources": [
+    {
+      "name": "NCCN Guidelines: B-Cell Lymphomas (PTLD-2, PTLD-3; Discussion MS-219, MS-221)",
+      "url": "https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1480",
+      "version": "4.2026 від 20.05.2026",
+      "checkedOn": "2026-12-08"
+    },
+    {
+      "name": "The EBMT Handbook (2024), розділ 45 «Posttransplant Lymphoproliferative Syndromes» (Styczynski, Giebel)",
+      "url": "https://doi.org/10.1007/978-3-031-44080-9_45",
+      "version": "8-ме видання, 2024",
+      "checkedOn": "2026-12-08"
+    },
+    {
+      "name": "Державний реєстр лікарських засобів України (відкриті дані, reestr.csv, drlz.com.ua)",
+      "url": "http://www.drlz.com.ua/ibp/zvity.nsf/all/zvit/$file/reestr.csv",
+      "version": "витяг від 08.12.2026: табелеклеуцелу (Tabelecleucel) немає",
+      "checkedOn": "2026-12-08"
+    }
+  ],
+  "reference": {
+    "summary": {
+      "uk": "Адоптивна клітинна терапія при EBV-асоційованій ПТЛЗ: аутологічні чи донорські EBV-специфічні Т-клітини або «готовий» алогенний продукт від стороннього донора (табелеклеуцел). За NCCN — варіант для мономорфної В-клітинної ПТЛЗ з частковою відповіддю, стійкою чи прогресивною хворобою та для поліморфної ПТЛЗ з такою самою відповіддю, якщо хвороба EBV-залежна. За EBMT (після алоТГСК) — і в першій лінії, якщо продукт доступний, і в другій після невдачі ритуксимабу.",
+      "en": "Adoptive cell therapy for EBV-associated PTLD: autologous or donor EBV-specific T cells, or an off-the-shelf allogeneic third-party product (tabelecleucel). Per NCCN, an option for monomorphic B-cell PTLD with partial response, persistent or progressive disease and for polymorphic PTLD with the same response, if the disease is EBV-driven. Per EBMT (after allogeneic HCT), both in first line where a product is available and in second line after rituximab failure."
+    },
+    "drugs": [
+      {
+        "name": {
+          "uk": "Табелеклеуцел (алогенні EBV-специфічні Т-клітини від стороннього донора)",
+          "en": "Tabelecleucel (allogeneic third-party EBV-specific T cells)"
+        }
+      },
+      {
+        "name": {
+          "uk": "Аутологічні або донорські EBV-специфічні цитотоксичні Т-лімфоцити",
+          "en": "Autologous or donor EBV-specific cytotoxic T lymphocytes"
+        }
+      }
+    ],
+    "key_info": [
+      {
+        "uk": "NCCN (MS-219): у проспективному дослідженні фази II (33 хворих, переважно після трансплантації солідних органів, усі після зниження імуносупресії) загальна відповідь 52 % (повна 42 %), загальна виживаність за 6 місяців 79 %. Після алоТГСК EBV-специфічні Т-клітини запобігали ПТЛЗ у 101 із 114 хворих і давали стійку повну відповідь у 11 із 13 з уже наявною ПТЛЗ; функціональні клітини виявляли до 9 років.",
+        "en": "NCCN (MS-219): in a prospective phase II study (33 patients, mostly after solid organ transplant, all after reduction of immunosuppression) the overall response was 52% (complete 42%), 6-month overall survival 79%. After allogeneic HCT, EBV-specific T cells prevented PTLD in 101 of 114 patients and gave a durable complete response in 11 of 13 with established PTLD; functional cells were found up to 9 years later."
+      },
+      {
+        "uk": "Розбіжність джерел: NCCN називає «готовий» алогенний продукт досліджуваним (стан у США), а табелеклеуцел згадує лише в літературі (фаза III при EBV+ ПТЛЗ після невдачі ритуксимабу чи ритуксимабу з хіміотерапією); довідник EBMT зазначає, що EMA схвалило табелеклеуцел у 2022 році.",
+        "en": "Sources differ: NCCN calls the off-the-shelf allogeneic product investigational (the US status) and names tabelecleucel only in its references (phase III in EBV+ PTLD after failure of rituximab or rituximab with chemotherapy); the EBMT handbook notes EMA approval of tabelecleucel in 2022."
+      },
+      {
+        "uk": "EBMT: відповідь на EBV-CTL — приблизно 75 % при лікуванні встановленої ПТЛЗ і понад 90 % при превентивному застосуванні; альтернатива після алоТГСК — невідібрані лімфоцити донора (DLI) від EBV-позитивного донора.",
+        "en": "EBMT: response to EBV-CTL is about 75% when treating established PTLD and above 90% when used pre-emptively; an alternative after allogeneic HCT is unselected donor lymphocytes (DLI) from an EBV-positive donor."
+      },
+      {
+        "uk": "Застосовують лише при EBV-позитивній (EBER+) хворобі; продукт добирають за HLA, тому доступний лише через спеціалізовані трансплантаційні центри або клінічні дослідження.",
+        "en": "Used only for EBV-positive (EBER+) disease; the product is HLA-matched, so it is available only through specialised transplant centres or clinical trials."
+      }
+    ],
+    "gap": {
+      "uk": "NCCN не наводить ні дози, ні розкладу EBV-CTL, а табелеклеуцел в Україні не зареєстрований — розрахунку немає. Дозування клітинного продукту — за інструкцією виробника чи протоколом дослідження в центрі, що його надає.",
+      "en": "NCCN gives no EBV-CTL dose or schedule, and tabelecleucel is not registered in Ukraine — no calculation. Dosing of the cell product follows the manufacturer's label or the trial protocol at the centre that supplies it."
+    },
+    "availability": "unavailable"
+  }
+}

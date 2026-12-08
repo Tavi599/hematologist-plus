@@ -51,8 +51,8 @@
         "en": "NCCN 4.2026 pathways (BCEL, PMBL, HGBL, HTBCEL, HIVLYM, PTLD)"
       },
       "description": {
-        "uk": "Алгоритм настанови NCCN для ДВКЛ та споріднених агресивних В-клітинних лімфом, версія 4.2026. Підтипи в межах цього алгоритму: ДВКЛ NOS (GCB і не-GCB), FL 3B/фолікулярна великоклітинна, внутрішньосудинна, ДВКЛ при хронічному запаленні, фібрин-асоційована, EBV+, T-клітинна/гістіоцит-багата, ВККЛ з перебудовою IRF4/MUM1, HGBL (коротко; повний розділ — окрема хвороба HGBL), первинна шкірна leg type, ALK+ ВККЛ, медіастинальна «сіра зона», ПМВКЛ; окремо — ДВКЛ ЦНС і трансформація ХЛЛ (Ріхтер) за настановами NCCN з ЦНС і ХЛЛ. Дози схем — у картках; NCCN дозує тут лише R-EPOCH для ВІЛ, метотрексат для профілактики ЦНС і ритуксимаб при PTLD. Гепатит B — тест перед лікуванням; тест на ВІЛ за показаннями; ехокардіографія перед антрациклінами; профілактика лізису пухлини.",
-        "en": "The NCCN algorithm for DLBCL and related aggressive B-cell lymphomas, version 4.2026. Subtypes covered: DLBCL NOS (GCB and non-GCB), FL 3B / follicular large B-cell, intravascular, chronic-inflammation DLBCL, fibrin-associated, EBV+, T-cell/histiocyte-rich, LBCL with IRF4/MUM1 rearrangement, HGBL (in brief; the full section is the separate HGBL disease), primary cutaneous leg type, ALK+ LBCL, mediastinal gray zone, PMBL; CNS DLBCL and Richter transformation of CLL are in the NCCN CNS and CLL guidelines. Regimen doses are in the cards; here NCCN doses only HIV R-EPOCH, CNS-prophylaxis methotrexate and rituximab in PTLD. Test for hepatitis B before treatment; HIV testing when indicated; echocardiography before anthracyclines; tumor lysis prophylaxis."
+        "uk": "Алгоритм настанови NCCN для ДВКЛ та споріднених агресивних В-клітинних лімфом, версія 4.2026. Підтипи в межах цього алгоритму: ДВКЛ NOS (GCB і не-GCB), FL 3B/фолікулярна великоклітинна, внутрішньосудинна, ДВКЛ при хронічному запаленні, фібрин-асоційована, EBV+, T-клітинна/гістіоцит-багата, ВККЛ з перебудовою IRF4/MUM1, HGBL (коротко; повний розділ — окрема хвороба HGBL), PTLD (коротко; повний розділ — окрема хвороба ПТЛЗ), первинна шкірна leg type, ALK+ ВККЛ, медіастинальна «сіра зона», ПМВКЛ; окремо — ДВКЛ ЦНС і трансформація ХЛЛ (Ріхтер) за настановами NCCN з ЦНС і ХЛЛ. Дози схем — у картках; NCCN дозує тут лише R-EPOCH для ВІЛ, метотрексат для профілактики ЦНС і ритуксимаб при PTLD. Гепатит B — тест перед лікуванням; тест на ВІЛ за показаннями; ехокардіографія перед антрациклінами; профілактика лізису пухлини.",
+        "en": "The NCCN algorithm for DLBCL and related aggressive B-cell lymphomas, version 4.2026. Subtypes covered: DLBCL NOS (GCB and non-GCB), FL 3B / follicular large B-cell, intravascular, chronic-inflammation DLBCL, fibrin-associated, EBV+, T-cell/histiocyte-rich, LBCL with IRF4/MUM1 rearrangement, HGBL (in brief; the full section is the separate HGBL disease), PTLD (in brief; the full section is the separate PTLD disease), primary cutaneous leg type, ALK+ LBCL, mediastinal gray zone, PMBL; CNS DLBCL and Richter transformation of CLL are in the NCCN CNS and CLL guidelines. Regimen doses are in the cards; here NCCN doses only HIV R-EPOCH, CNS-prophylaxis methotrexate and rituximab in PTLD. Test for hepatitis B before treatment; HIV testing when indicated; echocardiography before anthracyclines; tumor lysis prophylaxis."
       },
       "regimens": [],
       "children": [
@@ -1544,10 +1544,21 @@
             "en": "Post-transplant lymphoproliferative disorders (PTLD-2 to PTLD-A)"
           },
           "description": {
-            "uk": "Усі: обстеження ЕБВ (ПЛР вільної ДНК, EBER), гепатит B, ПЕТ/КТ. Першим кроком, якщо можливо, — зниження імуносупресії (RIS; узгоджується з трансплантаційною командою): зменшити інгібітори кальциневрину, скасувати антиметаболіти (азатіоприн, мікофенолат), у тяжких — усю неглюкокортикоїдну імуносупресію. Реакція на RIS змінна; рестадіювання через 2–4 тижні. ПЛР EBV-ДНК як маркер відповіді лише при EBV+.",
-            "en": "All: EBV evaluation (cell-free DNA PCR, EBER), hepatitis B, PET/CT. The first step, where possible, is to reduce immunosuppression (RIS; coordinated with the transplant team): lower calcineurin inhibitors, stop antimetabolites (azathioprine, mycophenolate), in critical illness all non-glucocorticoid immunosuppression. The response to RIS is variable; restage in 2-4 weeks. EBV DNA PCR is a response marker only if EBV+."
+            "uk": "Усі: обстеження ЕБВ (ПЛР вільної ДНК, EBER), гепатит B, ПЕТ/КТ. Першим кроком, якщо можливо, — зниження імуносупресії (RIS; узгоджується з трансплантаційною командою): зменшити інгібітори кальциневрину, скасувати антиметаболіти (азатіоприн, мікофенолат), у тяжких — усю неглюкокортикоїдну імуносупресію. Реакція на RIS змінна; рестадіювання через 2–4 тижні. ПЛР EBV-ДНК як маркер відповіді лише при EBV+. Тут — коротко; повний розділ (друга лінія, Т/NK-тип, ПТЛЗ після алоТГСК, EBV-CTL) — окрема хвороба ПТЛЗ.",
+            "en": "All: EBV evaluation (cell-free DNA PCR, EBER), hepatitis B, PET/CT. The first step, where possible, is to reduce immunosuppression (RIS; coordinated with the transplant team): lower calcineurin inhibitors, stop antimetabolites (azathioprine, mycophenolate), in critical illness all non-glucocorticoid immunosuppression. The response to RIS is variable; restage in 2-4 weeks. EBV DNA PCR is a response marker only if EBV+. This is a brief version; the full section (second line, T/NK type, PTLD after allogeneic HCT, EBV-CTL) is the separate PTLD disease."
           },
           "regimens": [],
+          "steps": [
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Окрема сторінка: посттрансплантаційні лімфопроліферативні захворювання (ПТЛЗ)",
+                "en": "Separate page: post-transplant lymphoproliferative disorders (PTLD)"
+              },
+              "disease": "ptld"
+            }
+          ],
           "children": [
             {
               "key": "nccn-ptld-nd",

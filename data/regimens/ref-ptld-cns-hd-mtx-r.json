@@ -1,0 +1,71 @@
+{
+  "$comment": "Лише опис за NCCN B-cell 4.2026 (PTLD-A, примітка d; Discussion MS-218) і довідником EBMT 2024, розділ 45: доз для первинної ПТЛЗ ЦНС NCCN не наводить.",
+  "id": "ref-ptld-cns-hd-mtx-r",
+  "short_name": "HD-MTX + R (ПТЛЗ ЦНС)",
+  "name": {
+    "uk": "Високодозовий метотрексат + ритуксимаб при первинній ПТЛЗ ЦНС (В-клітинного типу)",
+    "en": "High-dose methotrexate + rituximab in primary CNS PTLD (B-cell type)"
+  },
+  "sources": [
+    {
+      "name": "NCCN Guidelines: B-Cell Lymphomas (PTLD-A; Discussion MS-218)",
+      "url": "https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1480",
+      "version": "4.2026 від 20.05.2026",
+      "checkedOn": "2026-12-08"
+    },
+    {
+      "name": "The EBMT Handbook (2024), розділ 45 «Posttransplant Lymphoproliferative Syndromes» (Styczynski, Giebel)",
+      "url": "https://doi.org/10.1007/978-3-031-44080-9_45",
+      "version": "8-ме видання, 2024",
+      "checkedOn": "2026-12-08"
+    }
+  ],
+  "reference": {
+    "summary": {
+      "uk": "Єдина схема NCCN для первинної ПТЛЗ ЦНС В-клітинного типу — метотрексат у високих дозах разом із ритуксимабом, на тлі зниження імуносупресії. Хворі після трансплантації часто мають ниркову недостатність, тому метотрексат у високих дозах — з обережністю; NCCN радить розглянути схеми на основі цитарабіну.",
+      "en": "The only NCCN regimen for primary CNS PTLD of B-cell type is high-dose methotrexate with rituximab, alongside reduced immunosuppression. Transplant recipients often have renal insufficiency, so high-dose methotrexate needs caution; NCCN advises considering cytarabine-based regimens."
+    },
+    "drugs": [
+      {
+        "name": {
+          "uk": "Метотрексат",
+          "en": "Methotrexate"
+        },
+        "drug_id": "methotrexate"
+      },
+      {
+        "name": {
+          "uk": "Ритуксимаб",
+          "en": "Rituximab"
+        },
+        "drug_id": "rituximab"
+      },
+      {
+        "name": {
+          "uk": "Цитарабін (альтернатива при нирковій недостатності)",
+          "en": "Cytarabine (alternative in renal insufficiency)"
+        },
+        "drug_id": "cytarabine"
+      }
+    ],
+    "key_info": [
+      {
+        "uk": "NCCN (MS-218): у ретроспективному багатоцентровому аналізі 84 хворих із первинною ПТЛЗ ЦНС імуносупресію знижували в 93 %; далі — метотрексат у високих дозах (48 %), цитарабін у високих дозах (33 %), опромінення всього головного мозку (24 %) та/або ритуксимаб (44 %). Загальна відповідь 60 %, 3-річна PFS 32 %, OS 43 %. У меншій серії (14 хворих) зниження імуносупресії + опромінення мозку + системний ритуксимаб були ефективними, але токсичнішими.",
+        "en": "NCCN (MS-218): in a retrospective multicentre analysis of 84 patients with primary CNS PTLD, immunosuppression was reduced in 93%; further therapy was high-dose methotrexate (48%), high-dose cytarabine (33%), whole-brain radiotherapy (24%) and/or rituximab (44%). Overall response 60%, 3-year PFS 32%, OS 43%. In a smaller series (14 patients) reduced immunosuppression + whole-brain radiotherapy + systemic rituximab was effective but more toxic."
+      },
+      {
+        "uk": "EBMT (після алоТГСК): стандарту немає; варіанти — ритуксимаб системно чи інтратекально, EBV-CTL, променева терапія, хіміотерапія ± ритуксимаб за протоколами первинної лімфоми ЦНС (метотрексат у високих дозах ± цитарабін).",
+        "en": "EBMT (after allogeneic HCT): there is no standard; options are rituximab systemically or intrathecally, EBV-CTL, radiotherapy, and chemotherapy ± rituximab per primary CNS lymphoma protocols (high-dose methotrexate ± cytarabine)."
+      },
+      {
+        "uk": "Розбіжність у довіднику: на сторінці ДВКЛ (вузол PTLD ЦНС) прив'язано розрахункову схему «HD-MTX (ЦНС)» — це доза профілактики ЦНС, а не лікування первинної ПТЛЗ ЦНС.",
+        "en": "Discrepancy in the catalog: the DLBCL page (CNS PTLD node) links the calculated \"HD-MTX (CNS)\" regimen — that is a CNS-prophylaxis dose, not treatment of primary CNS PTLD."
+      }
+    ],
+    "gap": {
+      "uk": "NCCN не дозує метотрексат і ритуксимаб для ПТЛЗ ЦНС і не називає конкретної схеми на цитарабіні — розрахунку немає. Дози — за протоколом первинної лімфоми ЦНС, з поправкою на кліренс креатиніну, і рішенням лікаря разом із трансплантаційною командою.",
+      "en": "NCCN gives no methotrexate or rituximab doses for CNS PTLD and names no specific cytarabine regimen — no calculation. Doses per a primary CNS lymphoma protocol, adjusted to creatinine clearance, and the physician's decision together with the transplant team."
+    },
+    "availability": "registered"
+  }
+}
