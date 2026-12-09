@@ -14,7 +14,11 @@ export interface CatalogIssue {
  * Validates rows against the row schemas and checks what the database would reject
  * (references, uniqueness) plus gaps that block a full calculation (warnings).
  */
-export function checkCatalog(rows: SyncRows): CatalogIssue[] {
+export function checkCatalog(
+  rows: SyncRows,
+  /** Chapters of the EBMT handbook a step may open; left out, the chapter is not checked. */
+  handbookChapters?: ReadonlySet<number>,
+): CatalogIssue[] {
   const issues: CatalogIssue[] = []
   const error = (table: string, id: string, message: string) =>
     issues.push({ severity: 'error', table, id, message })
@@ -542,6 +546,27 @@ export function checkCatalog(rows: SyncRows): CatalogIssue[] {
     }
     if (hasCycle(node.id, nodes)) error('treatment_nodes', node.id, 'parent chain forms a cycle')
     for (const step of node.steps) {
+      if (
+        step.handbook_chapter !== undefined &&
+        handbookChapters !== undefined &&
+        !handbookChapters.has(step.handbook_chapter)
+      ) {
+        error(
+          'treatment_nodes',
+          node.id,
+          `steps.handbook_chapter ${step.handbook_chapter} is not a chapter of the handbook`,
+        )
+      }
+      if (
+        step.handbook_chapter !== undefined &&
+        (step.disease_id !== undefined || step.target_id !== null)
+      ) {
+        error(
+          'treatment_nodes',
+          node.id,
+          'a step opens a handbook chapter and another page at once',
+        )
+      }
       if (step.disease_id === undefined) continue
       if (!diseases.has(step.disease_id)) {
         missing('treatment_nodes', node.id, 'steps.disease_id', 'diseases', step.disease_id)

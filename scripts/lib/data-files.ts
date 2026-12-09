@@ -250,6 +250,8 @@ const pathwayStepFileSchema = z.strictObject({
   target: keySchema.nullable().default(null),
   /** Id of another disease whose pathway the step opens. */
   disease: idSchema.nullable().default(null),
+  /** Number of the EBMT handbook chapter the step opens. */
+  handbook: z.number().int().positive().nullable().default(null),
   preference: recommendationPreferenceSchema.nullable().default(null),
   category: evidenceCategorySchema.nullable().default(null),
   notes: optionalLocalized,

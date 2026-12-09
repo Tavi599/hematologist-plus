@@ -194,6 +194,11 @@ export const pathwayStepRowSchema = z.object({
    * on every other step, so the rows already in the database do not change.
    */
   disease_id: idSchema.optional().catch(undefined),
+  /**
+   * A chapter of the EBMT handbook the step opens (`#/handbook/<n>`). Absent on every other step,
+   * like `disease_id`, so stored rows do not change.
+   */
+  handbook_chapter: z.number().int().positive().optional().catch(undefined),
   preference: recommendationPreferenceSchema.nullable().default(null).catch(null),
   category: evidenceCategorySchema.nullable().default(null).catch(null),
   notes: localizedTextSchema.nullable().default(null),

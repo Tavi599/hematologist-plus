@@ -6,6 +6,7 @@
  *   npm run data:validate -- --content <dir>  reads article text from a private checkout
  */
 import { checkCatalog } from './lib/check-catalog'
+import { handbookChapters } from './lib/handbook-chapters'
 import { parseArgs } from './lib/env'
 import { flattenDataSet } from './lib/flatten'
 import { contentOptions, loadDataDir } from './lib/load-data'
@@ -16,7 +17,7 @@ const dir = options.get('dir') ?? 'data'
 
 const { data, issues: fileIssues } = loadDataDir(dir, contentOptions(options, dir))
 const rows = flattenDataSet(data)
-const catalogIssues = checkCatalog(rows)
+const catalogIssues = checkCatalog(rows, handbookChapters())
 
 printFileIssues(fileIssues)
 printCatalogIssues(catalogIssues)

@@ -252,7 +252,18 @@ function StepView({ step, onGo }: { step: PathwayStep; onGo: (targetId: string) 
         </Text>
       )}
       <Group gap={4} wrap="wrap" align="flex-start">
-        {step.disease_id !== undefined ? (
+        {step.handbook_chapter !== undefined ? (
+          // A chapter of the EBMT handbook in the app: a real link, like another disease.
+          <Anchor
+            component={Link}
+            to={routes.handbookChapter(step.handbook_chapter)}
+            size="sm"
+            ta="left"
+            title={t('pathway.go', { title: label })}
+          >
+            {label} →
+          </Anchor>
+        ) : step.disease_id !== undefined ? (
           // Another disease's pathway: a real link, so it opens in a new tab as well.
           <Anchor
             component={Link}

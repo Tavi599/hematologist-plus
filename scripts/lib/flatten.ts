@@ -153,11 +153,13 @@ function flattenTreatment(
       title: node.title,
       description: node.description,
       sort_order: index,
-      steps: node.steps.map(({ target, disease, ...step }) => ({
+      steps: node.steps.map(({ target, disease, handbook, ...step }) => ({
         ...step,
         target_id: target === null ? null : childId(diseaseId, target),
         // Only a step that leads to another disease carries the key: the others stay as stored.
         ...(disease === null ? {} : { disease_id: disease }),
+        // The same for a step that opens a handbook chapter.
+        ...(handbook === null ? {} : { handbook_chapter: handbook }),
       })),
     })
     node.regimens.forEach((link, linkIndex) => {

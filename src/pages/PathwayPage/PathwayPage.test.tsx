@@ -164,6 +164,27 @@ describe('PathwayPage', () => {
     )
   })
 
+  it('links a step to a chapter of the EBMT handbook', async () => {
+    const rows = withPathway()
+    rows.treatment_nodes
+      .find((entry) => entry.id === 'dlbcl.p1-row')!
+      .steps.push({
+        kind: 'page',
+        column: 'next',
+        label: text('Довідник EBMT, розділ 45'),
+        target_id: null,
+        handbook_chapter: 45,
+        preference: null,
+        category: null,
+        notes: null,
+      })
+    render(rows)
+    expect(await screen.findByRole('link', { name: /Довідник EBMT, розділ 45 →/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining('/handbook/45'),
+    )
+  })
+
   it('says so when the disease has no pathway', async () => {
     render(demoCatalog())
     expect(await screen.findByText('Для цієї хвороби шляхів настанови немає.')).toBeInTheDocument()

@@ -248,6 +248,32 @@ describe('a guideline pathway', () => {
     expect(messages).toContain('steps.disease_id "dlbcl" does not exist in diseases')
   })
 
+  it('keeps a handbook chapter only on the step that opens one, and checks the chapter', () => {
+    const parsed = diseaseFileSchema.parse(
+      disease([
+        step,
+        { kind: 'page', column: 'next', label: text, handbook: 45 },
+        { kind: 'page', column: 'next', label: text, handbook: 999 },
+      ]),
+    )
+    const rows = flattenDataSet({
+      hospitals: [],
+      classificationSystems: [],
+      drugs: [],
+      regimens: [],
+      diseases: [{ ...parsed, article: null }],
+    })
+    const [inner, chapter, unknown] = rows.treatment_nodes.find(
+      (node) => node.id === 'aml.induction',
+    )!.steps
+    expect(inner).not.toHaveProperty('handbook_chapter')
+    expect(chapter).toMatchObject({ target_id: null, handbook_chapter: 45 })
+    expect(unknown).toMatchObject({ handbook_chapter: 999 })
+    const messages = checkCatalog(rows, new Set([1, 45])).map((issue) => issue.message)
+    expect(messages).toContain('steps.handbook_chapter 999 is not a chapter of the handbook')
+    expect(messages).not.toContain('steps.handbook_chapter 45 is not a chapter of the handbook')
+  })
+
   it('refuses an arrow into nothing and a pathway that is not at the top', () => {
     const issues = (value: object) =>
       (diseaseFileSchema.safeParse(value).error?.issues ?? []).map((issue) => issue.message)

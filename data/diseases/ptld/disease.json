@@ -29,14 +29,6 @@
       "updated": "2026-05-20"
     },
     {
-      "kind": "other",
-      "url": "https://tavi599.github.io/hematologist-plus/#/handbook/45",
-      "label": {
-        "uk": "Довідник EBMT 2024, розділ 45 «Посттрансплантаційні лімфопроліферативні синдроми» (у застосунку)",
-        "en": "EBMT Handbook 2024, chapter 45 \"Posttransplant Lymphoproliferative Syndromes\" (in the app)"
-      }
-    },
-    {
       "kind": "uptodate",
       "url": "https://www.uptodate.com/contents/search?search=post-transplant%20lymphoproliferative%20disorders"
     },
@@ -141,6 +133,15 @@
                 "en": "Primary CNS PTLD (B-cell)"
               },
               "target": "nccn-cns"
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "ПТЛЗ після алоТГСК (довідник EBMT)",
+                "en": "PTLD after allogeneic HCT (EBMT handbook)"
+              },
+              "target": "nccn-post-hct"
             }
           ]
         },
@@ -763,8 +764,8 @@
             "en": "PTLD after allogeneic HCT (EBMT handbook, chapter 45)"
           },
           "description": {
-            "uk": "Алгоритм NCCN побудований переважно на даних після трансплантації солідних органів (ПТЛЗ зазвичай з клітин реципієнта); після алоТГСК ПТЛЗ здебільшого донорського походження й майже завжди EBV-асоційована, ризик найвищий після гаплоідентичної ТГСК з деплецією Т-клітин, від неспорідненого донора, при застосуванні АТГ. За довідником EBMT (ECIL-6): моніторинг EBV-ДНК і превентивна терапія; при встановленій ПТЛЗ у першій лінії — ритуксимаб 375 мг/м² раз на тиждень, зниження імуносупресії (якщо можливо) і EBV-CTL, якщо доступні; у другій — EBV-CTL або DLI, хіміотерапія ± ритуксимаб; IVIG, інтерферон і противірусні засоби не рекомендовані. Відповідь на ритуксимаб видно за зниженням EBV-ДНК щонайменше на 1 log за перший тиждень. Повний текст — у довіднику EBMT застосунку, розділ 45 (посилання в джерелах цієї хвороби). Розбіжність: кількості введень ритуксимабу EBMT не фіксує (у картці — 4 щотижневі з PTLD-A NCCN).",
-            "en": "The NCCN algorithm rests mainly on data after solid organ transplant (PTLD usually of recipient origin); after allogeneic HCT, PTLD is mostly of donor origin and almost always EBV-associated, with the highest risk after haploidentical HCT with T-cell depletion, unrelated donors and ATG. Per the EBMT handbook (ECIL-6): EBV DNA monitoring and pre-emptive therapy; for established PTLD, first line is rituximab 375 mg/m2 once weekly, reduced immunosuppression (if possible) and EBV-CTL where available; second line is EBV-CTL or DLI, chemotherapy ± rituximab; IVIG, interferon and antivirals are not recommended. Response to rituximab shows as a fall in EBV DNA of at least 1 log in the first week. The full text is in the app's EBMT handbook, chapter 45 (linked in this disease's sources). Discrepancy: EBMT sets no number of rituximab doses (the card has 4 weekly doses from NCCN PTLD-A)."
+            "uk": "Алгоритм NCCN побудований переважно на даних після трансплантації солідних органів (ПТЛЗ зазвичай з клітин реципієнта); після алоТГСК ПТЛЗ здебільшого донорського походження й майже завжди EBV-асоційована, ризик найвищий після гаплоідентичної ТГСК з деплецією Т-клітин, від неспорідненого донора, при застосуванні АТГ. За довідником EBMT (ECIL-6): моніторинг EBV-ДНК і превентивна терапія; при встановленій ПТЛЗ у першій лінії — ритуксимаб 375 мг/м² раз на тиждень, зниження імуносупресії (якщо можливо) і EBV-CTL, якщо доступні; у другій — EBV-CTL або DLI, хіміотерапія ± ритуксимаб; IVIG, інтерферон і противірусні засоби не рекомендовані. Відповідь на ритуксимаб видно за зниженням EBV-ДНК щонайменше на 1 log за перший тиждень. Повний текст — у довіднику EBMT застосунку, розділ 45 (перехід — у колонці «Далі»). Розбіжність: кількості введень ритуксимабу EBMT не фіксує (у картці — 4 щотижневі з PTLD-A NCCN).",
+            "en": "The NCCN algorithm rests mainly on data after solid organ transplant (PTLD usually of recipient origin); after allogeneic HCT, PTLD is mostly of donor origin and almost always EBV-associated, with the highest risk after haploidentical HCT with T-cell depletion, unrelated donors and ATG. Per the EBMT handbook (ECIL-6): EBV DNA monitoring and pre-emptive therapy; for established PTLD, first line is rituximab 375 mg/m2 once weekly, reduced immunosuppression (if possible) and EBV-CTL where available; second line is EBV-CTL or DLI, chemotherapy ± rituximab; IVIG, interferon and antivirals are not recommended. Response to rituximab shows as a fall in EBV DNA of at least 1 log in the first week. The full text is in the app's EBMT handbook, chapter 45 (the link is in the \"Next\" column). Discrepancy: EBMT sets no number of rituximab doses (the card has 4 weekly doses from NCCN PTLD-A)."
           },
           "regimens": [
             {
@@ -807,6 +808,15 @@
                 "uk": "Друга лінія: DLI від EBV-позитивного донора або EBV-CTL; хіміотерапія ± ритуксимаб",
                 "en": "Second line: DLI from an EBV-positive donor or EBV-CTL; chemotherapy ± rituximab"
               }
+            },
+            {
+              "kind": "page",
+              "column": "next",
+              "label": {
+                "uk": "Довідник EBMT, розділ 45: посттрансплантаційні лімфопроліферативні синдроми",
+                "en": "EBMT handbook, chapter 45: posttransplant lymphoproliferative syndromes"
+              },
+              "handbook": 45
             }
           ]
         }

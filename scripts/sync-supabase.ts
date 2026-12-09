@@ -17,6 +17,7 @@ import { createClient } from '@supabase/supabase-js'
 import { createSupabaseTableFetcher } from '../src/lib/catalog'
 import { PRIVATE_TABLES, SYNC_TABLES, type SyncRows, type SyncTable } from '../src/schemas/catalog'
 import { checkCatalog } from './lib/check-catalog'
+import { handbookChapters } from './lib/handbook-chapters'
 import { diffCatalog, hasChanges, type TableDiff } from './lib/diff'
 import { loadEnv, parseArgs, requireEnv } from './lib/env'
 import { flattenDataSet } from './lib/flatten'
@@ -50,7 +51,7 @@ async function main() {
 
   const { data, issues: fileIssues } = loadDataDir(dir, content)
   const rows = flattenDataSet(data)
-  const catalogIssues = checkCatalog(rows)
+  const catalogIssues = checkCatalog(rows, handbookChapters())
   printFileIssues(fileIssues)
   printCatalogIssues(catalogIssues)
   if (fileIssues.length > 0 || catalogIssues.some((issue) => issue.severity === 'error')) {
