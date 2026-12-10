@@ -25,24 +25,34 @@
   }
 }
 
-/**
- * On a phone the navigation is wider than the screen, and a link that runs off the edge is a
- * page nobody can reach. It scrolls sideways instead — the bar itself, not the page.
- */
 .navGroup {
+  flex: 1 1 auto;
   min-width: 0;
 }
 
+/* Takes the room the header has left; MainNav decides how many links go into it. */
 .nav {
+  position: relative;
+  flex: 1 1 0;
   min-width: 0;
-  flex: 1 1 auto;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  overflow: hidden;
+}
 
-  &::-webkit-scrollbar {
-    display: none;
-  }
+/* The whole row, unseen, for its widths only. */
+.measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: max-content;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* A low window scrolls the list of sections instead of cutting its end off. */
+.dropdown {
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
 }
 
 .link {

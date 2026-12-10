@@ -1,7 +1,7 @@
 import { AppShell, Burger, Container, Group, Menu, Text } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Link, Outlet, useLocation } from 'react-router'
 
 import { GlobalSearch } from '../../features/search/GlobalSearch'
 import { routes } from '../routes'
@@ -9,6 +9,7 @@ import { LayoutToggle, PaletteMenu } from './AppearanceControls'
 import classes from './AppLayout.module.css'
 import { HistoryButtons } from './HistoryButtons'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { MainNav } from './MainNav'
 import { SessionBadge } from './SessionBadge'
 import { ThemeToggle } from './ThemeToggle'
 import { PwaUpdatePrompt } from './PwaUpdatePrompt'
@@ -41,7 +42,7 @@ export function AppLayout() {
               <Text fw={700} size="lg" visibleFrom="sm" className={classes.brand}>
                 {t('app.name')}
               </Text>
-              {/* On a phone the five sections do not fit in a row: a menu shows them all, with
+              {/* On a phone the sections do not fit in a row: a menu shows them all, with
                   the current one named beside it, instead of a bar cut off at the edge. */}
               <Menu opened={menuOpened} onChange={menu.toggle} position="bottom-start">
                 <Menu.Target>
@@ -60,7 +61,7 @@ export function AppLayout() {
                     </Text>
                   </Group>
                 </Menu.Target>
-                <Menu.Dropdown>
+                <Menu.Dropdown className={classes.dropdown}>
                   {navItems.map((item) => (
                     <Menu.Item key={item.to} component={Link} to={item.to}>
                       {item.label}
@@ -68,15 +69,7 @@ export function AppLayout() {
                   ))}
                 </Menu.Dropdown>
               </Menu>
-              <nav aria-label="main" className={classes.nav}>
-                <Group gap={4} wrap="nowrap">
-                  {navItems.map((item) => (
-                    <NavLink key={item.to} to={item.to} className={classes.link}>
-                      {item.label}
-                    </NavLink>
-                  ))}
-                </Group>
-              </nav>
+              <MainNav items={navItems} />
             </Group>
             <Group gap="xs" wrap="nowrap">
               <GlobalSearch />
