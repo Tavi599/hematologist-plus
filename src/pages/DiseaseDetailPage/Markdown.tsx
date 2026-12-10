@@ -2,17 +2,19 @@ import { Anchor, Table, Text, Title } from '@mantine/core'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
+import { highlightPlugin } from './highlight'
 import { headingId, headingText } from './headings'
 
 /**
  * Article Markdown. Tables and lists are what the articles use most, so they get Mantine styling;
  * raw HTML stays disabled (react-markdown does not render it by default).
  */
-export function Markdown({ children }: { children: string }) {
+export function Markdown({ children, highlight = '' }: { children: string; highlight?: string }) {
   return (
     <div>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
+        rehypePlugins={highlight === '' ? [] : [highlightPlugin(highlight)]}
         components={{
           // The id is what the contents scrolls to; it is derived from the heading itself,
           // exactly as the contents derives it.

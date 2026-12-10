@@ -1,0 +1,172 @@
+/* The materials of a disease, right under its name. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--mantine-spacing-xs);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-default);
+
+  &:hover {
+    background-color: var(--mantine-color-default-hover);
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--mantine-primary-color-filled);
+    background-color: var(--mantine-primary-color-light);
+  }
+}
+
+.article {
+  scroll-margin-top: 48px;
+}
+
+/* Takes the place of the treatment bar under the header once the reader is in the article. */
+.bar {
+  position: sticky;
+  top: var(--app-shell-header-offset, 48px);
+  z-index: 90;
+  margin-inline: calc(var(--mantine-spacing-sm) * -1);
+  padding: 6px var(--mantine-spacing-sm);
+  background-color: var(--mantine-color-body);
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.search {
+  flex: 1 1 160px;
+  max-width: 320px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mantine-spacing-md);
+  align-items: start;
+  margin-top: var(--mantine-spacing-sm);
+
+  & > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 62em) {
+    &:has(> nav) {
+      grid-template-columns: 250px minmax(0, 1fr);
+    }
+  }
+}
+
+@media (min-width: 62em) {
+  .toc {
+    position: sticky;
+    top: calc(var(--article-offset) + 8px);
+    max-height: calc(100vh - var(--article-offset) - 56px);
+    overflow-y: auto;
+  }
+}
+
+.tocItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--mantine-radius-sm);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.35;
+
+  &:hover {
+    background-color: var(--mantine-color-default-hover);
+  }
+
+  &[data-active] {
+    background-color: var(--mantine-primary-color-light);
+    font-weight: 600;
+  }
+
+  &[data-discrepancy] {
+    color: light-dark(var(--mantine-color-orange-9), var(--mantine-color-orange-3));
+  }
+}
+
+.count {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* The heading stays under the bar while its section is read, so it has to be opaque. */
+.section {
+  --section-bg: var(--mantine-color-default);
+  margin-bottom: 8px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--section-bg);
+  scroll-margin-top: calc(var(--article-offset) + 4px);
+
+  &[data-discrepancy] {
+    --section-bg: light-dark(var(--mantine-color-orange-0), #33270f);
+    border-color: var(--mantine-color-orange-6);
+  }
+}
+
+.summary {
+  position: sticky;
+  top: var(--article-offset);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--section-bg);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    content: '▸';
+    color: var(--mantine-primary-color-filled);
+  }
+}
+
+.section[open] > .summary {
+  border-bottom: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md) var(--mantine-radius-md) 0 0;
+
+  &::before {
+    content: '▾';
+  }
+}
+
+.body {
+  padding: 8px 16px 12px;
+
+  & ul,
+  & ol {
+    margin-block: 6px;
+    padding-inline-start: 22px;
+  }
+
+  & li {
+    margin-block: 4px;
+  }
+}
+
+.fold {
+  margin-top: 8px;
+  color: var(--mantine-color-anchor);
+  font-size: var(--mantine-font-size-sm);
+}

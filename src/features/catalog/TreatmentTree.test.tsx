@@ -38,6 +38,7 @@ describe('TreatmentTree', () => {
         summary: null,
         sort_order: 0,
         references_json: [],
+        reviewed_json: {},
         clinical_group: 'chronic-leukemia',
       },
     ]

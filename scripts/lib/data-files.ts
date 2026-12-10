@@ -8,6 +8,7 @@ import {
   rateRampSchema,
   scheduleBlockSchema,
   diseaseReferencesSchema,
+  reviewedSchema,
   doseModifiersSchema,
   doseOptionsSchema,
   renalBandsSchema,
@@ -335,6 +336,8 @@ export const diseaseFileSchema = z.strictObject({
     .default([]),
   /** Guideline pages the physician opens next; the app only links out, never copies them. */
   references: diseaseReferencesSchema.default([]),
+  /** The day each material was last checked in full against its source. */
+  reviewed: reviewedSchema.default({}),
   /** Clinical group the list of diseases is grouped by; absent means shown under "Other". */
   clinical_group: clinicalGroupSchema.nullable().default(null),
   treatment: z

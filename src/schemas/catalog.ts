@@ -12,6 +12,7 @@ import {
   doseUnitSchema,
   drugAvailabilitySchema,
   diseaseReferencesSchema,
+  reviewedSchema,
   evidenceSchema,
   referenceSchema,
   idSchema,
@@ -233,6 +234,9 @@ export const diseaseRowSchema = z.object({
    * under "Other" instead of failing the whole catalog load.
    */
   clinical_group: clinicalGroupSchema.nullable().catch(null).default(null),
+  /** Dates on the buttons of the materials; they label and decide nothing, so a kind this copy
+   *  does not know yet leaves the buttons undated instead of failing the catalog load. */
+  reviewed_json: reviewedSchema.default({}).catch({}),
 })
 
 /**

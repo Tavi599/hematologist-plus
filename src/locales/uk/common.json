@@ -687,7 +687,6 @@
     "article": "Стаття",
     "summary": "Стисло",
     "otherLanguage": "Статтю доступно лише іншою мовою.",
-    "referencesWritten": "Написано у відділенні за: {{source}}. Текст самої настанови програма не зберігає.",
     "sourceOwn": "Наша стаття",
     "contents": "Зміст",
     "conditions": "Стан пацієнта",
@@ -701,7 +700,26 @@
     "coursePhases_one": "{{count}} фаза",
     "coursePhases_few": "{{count}} фази",
     "coursePhases_many": "{{count}} фаз",
-    "coursePhases_other": "{{count}} фази"
+    "coursePhases_other": "{{count}} фази",
+    "sourceOwnShort": "Наша",
+    "materials": "Матеріали",
+    "reviewed": "Переглянуто {{date}}",
+    "materialHint": {
+      "own": "стаття відділення",
+      "nccn": "своїми словами",
+      "uptodate": "тези",
+      "pathway": "блок-схема, окрема сторінка →"
+    },
+    "sectionCount_one": "{{count}} розділ",
+    "sectionCount_few": "{{count}} розділи",
+    "sectionCount_many": "{{count}} розділів",
+    "sectionCount_other": "{{count}} розділу",
+    "aboutArticle": "Про статтю: джерела і скорочення",
+    "find": "Знайти в статті",
+    "found": "Збігів: {{hits}}, розділів: {{sections}}",
+    "foundNone": "У цій статті нічого не знайдено",
+    "itemCount": "{{count}} п.",
+    "foldSection": "Згорнути розділ"
   },
   "catalog": {
     "loading": "Завантаження довідників…",
@@ -1233,8 +1251,6 @@
   },
   "pathway": {
     "title": "Шляхи NCCN",
-    "open": "Шляхи NCCN — блок-схема",
-    "openHint": "Алгоритм настанови окремою сторінкою: група ризику → лікування → далі.",
     "back": "До сторінки хвороби",
     "none": "Для цієї хвороби шляхів настанови немає.",
     "pages": "Сторінки алгоритму",

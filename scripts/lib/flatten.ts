@@ -96,9 +96,17 @@ export function flattenDataSet(data: DataSet): SyncRows {
   }
 
   for (const disease of data.diseases) {
-    const { codes, treatment, article, references, $comment: _comment, ...diseaseRow } = disease
+    const {
+      codes,
+      treatment,
+      article,
+      references,
+      reviewed,
+      $comment: _comment,
+      ...diseaseRow
+    } = disease
     // The column is named references_json: "references" is reserved in Postgres.
-    rows.diseases.push({ ...diseaseRow, references_json: references })
+    rows.diseases.push({ ...diseaseRow, references_json: references, reviewed_json: reviewed })
     // Article text lives in its own table: the public catalog must not carry it. One row per
     // source and language; the department's own write-up keeps the id it already has.
     for (const [section, byLanguage] of Object.entries(article ?? {})) {

@@ -687,7 +687,6 @@
     "article": "Article",
     "summary": "Summary",
     "otherLanguage": "The article is available in another language only.",
-    "referencesWritten": "Written in the department from: {{source}}. The guideline's own text is not stored.",
     "sourceOwn": "Our article",
     "contents": "Contents",
     "conditions": "Patient condition",
@@ -701,7 +700,26 @@
     "coursePhases_one": "{{count}} phase",
     "coursePhases_other": "{{count}} phases",
     "coursePhases_few": "{{count}} phases",
-    "coursePhases_many": "{{count}} phases"
+    "coursePhases_many": "{{count}} phases",
+    "sourceOwnShort": "Ours",
+    "materials": "Materials",
+    "reviewed": "Reviewed {{date}}",
+    "materialHint": {
+      "own": "the department’s article",
+      "nccn": "in our own words",
+      "uptodate": "key points",
+      "pathway": "flowchart, a page of its own →"
+    },
+    "sectionCount_one": "{{count}} section",
+    "sectionCount_few": "{{count}} sections",
+    "sectionCount_many": "{{count}} sections",
+    "sectionCount_other": "{{count}} sections",
+    "aboutArticle": "About the article: sources and abbreviations",
+    "find": "Find in the article",
+    "found": "Matches: {{hits}}, sections: {{sections}}",
+    "foundNone": "Nothing found in this article",
+    "itemCount": "{{count}} items",
+    "foldSection": "Collapse the section"
   },
   "catalog": {
     "loading": "Loading reference data…",
@@ -1233,8 +1251,6 @@
   },
   "pathway": {
     "title": "NCCN pathways",
-    "open": "NCCN pathways — flowchart",
-    "openHint": "The guideline algorithm on a page of its own: risk group → treatment → next.",
     "back": "Back to the disease",
     "none": "This disease has no guideline pathways.",
     "pages": "Pages of the algorithm",

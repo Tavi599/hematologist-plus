@@ -635,6 +635,20 @@ export const ARTICLE_SECTIONS = ['own', ...REFERENCE_KINDS] as const
 export const articleSectionSchema = z.enum(ARTICLE_SECTIONS)
 export type ArticleSection = z.infer<typeof articleSectionSchema>
 
+/** What a disease page offers to read: its articles by source, and the pathway flowchart. */
+export const MATERIAL_KINDS = [...ARTICLE_SECTIONS, 'pathway'] as const
+export type MaterialKind = (typeof MATERIAL_KINDS)[number]
+
+/**
+ * The day each material was last checked in full against its source. A typo fixed later does not
+ * move the date: it would tell the reader the text was compared with the guideline when it was not.
+ */
+export const reviewedSchema = z.partialRecord(
+  z.enum(MATERIAL_KINDS),
+  z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD'),
+)
+export type Reviewed = z.infer<typeof reviewedSchema>
+
 /**
  * Where a row of the course is timed and printed.
  *   infusion    — the hourly chain of the infusion sheet; shifting one row moves the rest
