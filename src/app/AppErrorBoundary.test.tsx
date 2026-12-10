@@ -1,9 +1,10 @@
-import { act, fireEvent, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import i18n from '../lib/i18n'
 import { renderWithProviders } from '../test/render'
 import { AppErrorBoundary } from './AppErrorBoundary'
+import { AppProviders } from './AppProviders'
 
 function Boom(): never {
   throw new Error('boom')
@@ -25,6 +26,18 @@ describe('AppErrorBoundary', () => {
     expect(
       screen.getByRole('button', { name: 'Очистити збережену копію й перезавантажити' }),
     ).toBeInTheDocument()
+    consoleError.mockRestore()
+  })
+
+  it('can show its message in the app as it is mounted, not only inside a test provider', async () => {
+    await act(() => i18n.changeLanguage('uk'))
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    render(
+      <AppProviders>
+        <Boom />
+      </AppProviders>,
+    )
+    expect(screen.getByText('Щось пішло не так')).toBeInTheDocument()
     consoleError.mockRestore()
   })
 

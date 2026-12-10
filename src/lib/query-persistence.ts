@@ -67,21 +67,40 @@ export function createPersistOptions(): Omit<PersistQueryClientOptions, 'queryCl
   }
 }
 
+/** Set when the offline copy came from an older version and had columns filled in. */
+let completedOldCopy = false
+
+/** Whether the restored copy lacks columns and should be refreshed at once, not in an hour. */
+export function wasOldCopyCompleted(): boolean {
+  return completedOldCopy
+}
+
 /**
  * The stored copy was written by whatever version of the app was installed then. A column added
- * since would be missing from every row, and the running code would break on data it trusts —
- * so a copy this version cannot read is dropped and refetched instead.
+ * since would be missing from every row, and the running code would break on data it trusts.
+ * Where the schema has a default for such a column the copy is completed with it, so an offline
+ * device keeps its catalog; a copy this version cannot read is dropped and refetched instead.
  */
 export function keepOnlyReadableCatalog(data: unknown): unknown {
   if (data === null || typeof data !== 'object') return undefined
   const rows = data as Record<string, unknown>
+  const completed: Record<string, unknown[]> = {}
   for (const table of CATALOG_TABLES) {
     const value = rows[table]
     if (!Array.isArray(value)) return undefined
     // One row is enough to tell the shape apart; validating thousands on every start is not.
-    if (value.length > 0 && !catalogRowSchemas[table].safeParse(value[0]).success) return undefined
+    if (value.length === 0) continue
+    const first = catalogRowSchemas[table].safeParse(value[0])
+    if (!first.success) return undefined
+    const stored = value[0] as object
+    if (Object.keys(first.data).every((column) => column in stored)) continue
+    const parsed = value.map((row) => catalogRowSchemas[table].safeParse(row))
+    if (!parsed.every((row) => row.success)) return undefined
+    completed[table] = parsed.map((row) => row.data)
   }
-  return data
+  if (Object.keys(completed).length === 0) return data
+  completedOldCopy = true
+  return { ...rows, ...completed }
 }
 
 /**

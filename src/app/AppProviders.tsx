@@ -4,9 +4,19 @@ import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client
 import { useMemo, useState, type ReactNode } from 'react'
 
 import { usePalette } from '../lib/appearance'
-import { createPersistOptions, isIndexedDbAvailable } from '../lib/query-persistence'
+import {
+  createPersistOptions,
+  isIndexedDbAvailable,
+  wasOldCopyCompleted,
+} from '../lib/query-persistence'
+import { CATALOG_QUERY_ROOT } from '../lib/use-catalog'
+import { AppErrorBoundary } from './AppErrorBoundary'
 import { PALETTE_PRIMARY, theme } from './theme'
 
+/**
+ * The error boundary sits inside: its message is drawn with Mantine, and outside the provider it
+ * would crash in turn and leave the blank page it is there to prevent.
+ */
 export function AppProviders({ children }: { children: ReactNode }) {
   const [queryClient] = useState(
     () =>
@@ -27,11 +37,21 @@ export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <MantineProvider theme={themed} defaultColorScheme="auto">
       {persistOptions ? (
-        <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
-          {children}
+        <PersistQueryClientProvider
+          client={queryClient}
+          persistOptions={persistOptions}
+          onSuccess={() => {
+            if (wasOldCopyCompleted()) {
+              void queryClient.invalidateQueries({ queryKey: [CATALOG_QUERY_ROOT] })
+            }
+          }}
+        >
+          <AppErrorBoundary>{children}</AppErrorBoundary>
         </PersistQueryClientProvider>
       ) : (
-        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+        <QueryClientProvider client={queryClient}>
+          <AppErrorBoundary>{children}</AppErrorBoundary>
+        </QueryClientProvider>
       )}
     </MantineProvider>
   )

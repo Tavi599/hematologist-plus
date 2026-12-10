@@ -7,6 +7,7 @@ import {
   keepOnlyReadableCatalog,
   shouldPersistQuery,
   STORAGE_TIMEOUT_MS,
+  wasOldCopyCompleted,
   withStorageTimeout,
 } from './query-persistence'
 import { CATALOG_QUERY_ROOT } from './use-catalog'
@@ -65,6 +66,19 @@ describe('keepOnlyReadableCatalog', () => {
       return rest
     })
     expect(keepOnlyReadableCatalog(catalog)).toBeUndefined()
+  })
+
+  it('completes a copy that lacks a column with a default, so offline devices keep theirs', () => {
+    const catalog = demoCatalog() as unknown as Record<string, unknown[]>
+    catalog.diseases = catalog.diseases!.map((row) => {
+      const { reviewed_json: _dropped, ...rest } = row as { reviewed_json: unknown }
+      return rest
+    })
+    const restored = keepOnlyReadableCatalog(catalog) as Record<string, unknown[]>
+    expect(restored.diseases!.length).toBeGreaterThan(0)
+    for (const row of restored.diseases!) expect(row).toMatchObject({ reviewed_json: {} })
+    expect(restored.drugs).toBe(catalog.drugs)
+    expect(wasOldCopyCompleted()).toBe(true)
   })
 
   it('drops anything that is not a catalog', () => {
