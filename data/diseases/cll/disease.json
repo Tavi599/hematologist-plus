@@ -34,8 +34,8 @@
   ],
   "reviewed": {
     "own": "2026-10-03",
-    "nccn": "2026-10-23",
-    "pathway": "2026-10-23"
+    "nccn": "2026-12-11",
+    "pathway": "2026-12-11"
   },
   "treatment": [
     {
@@ -1856,7 +1856,7 @@
             "en": "Histologic (Richter) transformation (HT-1 to HT-4, HT-A)"
           },
           "description": {
-            "uk": "Підозра: швидке прогресування, нова B-симптоматика, зростання ЛДГ, ПЕТ/КТ із вузлом SUV ≥5 або вищим, ніж в інших осередках. Діагноз — ексцизійна чи інцизійна біопсія (тонкоголкова недостатня). ДВВКЛ: суцільні пласти великих B-клітин поза центрами проліферації. Клональний зв'язок із ХЛЛ встановлюють NGS чи ПЛР Ig, але початок лікування не затримують. Прискорений ХЛЛ і ХЛЛ із пролімфоцитами >15% — не трансформація Ріхтера. Перед антрациклінами — МУГА/ЕхоКГ.",
+            "uk": "Підозра: швидке прогресування, нова B-симптоматика, зростання ЛДГ, ПЕТ/КТ із вузлом SUV ≥5 або вищим, ніж в інших осередках. Діагноз — ексцизійна чи інцизійна біопсія (тонкоголкова недостатня). ДВКЛ: суцільні пласти великих B-клітин поза центрами проліферації. Клональний зв'язок із ХЛЛ встановлюють NGS чи ПЛР Ig, але початок лікування не затримують. Прискорений ХЛЛ і ХЛЛ із пролімфоцитами >15% — не трансформація Ріхтера. Перед антрациклінами — МУГА/ЕхоКГ.",
             "en": "Suspect with fast progression, new B symptoms, rising LDH, or a PET/CT node with SUV of 5 or more or higher than the rest of the disease. Diagnosis is by excisional or incisional biopsy (needle aspiration alone is inadequate). DLBCL: sheets of large B cells outside proliferation centres. Clonal relation to the CLL is tested by NGS or Ig PCR, but starting treatment is not delayed. Accelerated CLL and CLL with over 15% prolymphocytes are not Richter. MUGA or echocardiography before anthracyclines."
           },
           "children": [
@@ -1864,7 +1864,7 @@
               "key": "nccn-rt-untreated",
               "kind": "group",
               "title": {
-                "uk": "ДВВКЛ: нелікований ХЛЛ або клонально неспоріднений",
+                "uk": "ДВКЛ: нелікований ХЛЛ або клонально неспоріднений",
                 "en": "DLBCL: untreated CLL or clonally unrelated"
               },
               "regimens": [
@@ -1894,8 +1894,8 @@
                   "kind": "trial",
                   "column": "treatment",
                   "label": {
-                    "uk": "Клінічне дослідження — бажано на будь-якій лінії",
-                    "en": "Clinical trial is preferred on every line"
+                    "uk": "Клінічне дослідження",
+                    "en": "Clinical trial"
                   }
                 },
                 {
@@ -1953,7 +1953,7 @@
               "key": "nccn-rt-treated",
               "kind": "group",
               "title": {
-                "uk": "ДВВКЛ: раніше лікований ХЛЛ і клонально споріднений (або зв'язок невідомий)",
+                "uk": "ДВКЛ: раніше лікований ХЛЛ і клонально споріднений (або зв'язок невідомий)",
                 "en": "DLBCL: previously treated CLL, clonally related or relation unknown"
               },
               "description": {
@@ -2086,8 +2086,8 @@
                   "kind": "trial",
                   "column": "treatment",
                   "label": {
-                    "uk": "Клінічне дослідження — бажано на будь-якій лінії",
-                    "en": "Clinical trial is preferred on every line"
+                    "uk": "Клінічне дослідження",
+                    "en": "Clinical trial"
                   }
                 }
               ]
