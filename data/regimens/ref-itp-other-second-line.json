@@ -17,7 +17,7 @@
       "name": "UpToDate: Second-line and subsequent therapies for immune thrombocytopenia (ITP) in adults (парафраз)",
       "url": "https://www.uptodate.com/contents/second-line-and-subsequent-therapies-for-immune-thrombocytopenia-itp-in-adults",
       "version": "оновлено 29.07.2026",
-      "checkedOn": "2026-10-25"
+      "checkedOn": "2026-12-10"
     }
   ],
   "short_name": "Інші (ІТП)",
@@ -27,8 +27,8 @@
   },
   "reference": {
     "summary": {
-      "uk": "ASH 2026 (реком. 2b): якщо ТПО-агоніст і ритуксимаб не підходять чи відхилені, — інгібітор BTK, мофетилу мікофенолат або інгібітор SYK (фостаматиніб — окрема схема). Решта — резерв.",
-      "en": "ASH 2026 (rec. 2b): if a TPO agonist and rituximab are unsuitable or declined - a BTK inhibitor, mycophenolate mofetil or a SYK inhibitor (fostamatinib has its own regimen). The rest is a reserve."
+      "uk": "ASH 2026 (реком. 2b): якщо ТПО-агоніст і ритуксимаб не підходять чи відхилені, — інгібітор BTK, мофетилу мікофенолат або інгібітор SYK (фостаматиніб — окрема схема). UpToDate: коли попередні засоби неефективні, погано переносяться чи недоступні, вибір серед наведених нижче засобів індивідуальний, і рішення має ухвалювати гематолог із досвідом лікування ІТП.",
+      "en": "ASH 2026 (rec. 2b): if a TPO agonist and rituximab are unsuitable or declined - a BTK inhibitor, mycophenolate mofetil or a SYK inhibitor (fostamatinib has its own regimen). UpToDate: when earlier therapies are ineffective, poorly tolerated or unavailable, the choice among the agents below is individual and should involve a hematologist experienced in ITP."
     },
     "drugs": [
       {
@@ -40,9 +40,17 @@
       },
       {
         "name": {
-          "uk": "Інгібітор BTK (препарат у зведенні ASH 2026 не названо)",
-          "en": "A BTK inhibitor (the drug is not named in the ASH 2026 summary)"
-        }
+          "uk": "Рилзабрутиніб (інгібітор BTK)",
+          "en": "Rilzabrutinib (BTK inhibitor)"
+        },
+        "drug_id": "rilzabrutinib"
+      },
+      {
+        "name": {
+          "uk": "Азатіоприн",
+          "en": "Azathioprine"
+        },
+        "drug_id": "azathioprine"
       },
       {
         "name": {
@@ -53,15 +61,51 @@
       },
       {
         "name": {
+          "uk": "Дапсон",
+          "en": "Dapsone"
+        },
+        "drug_id": "dapsone"
+      },
+      {
+        "name": {
           "uk": "Циклоспорин А",
           "en": "Ciclosporin A"
-        }
+        },
+        "drug_id": "ciclosporin"
       }
     ],
     "key_info": [
       {
-        "uk": "Циклоспорин А: 2,5–3 мг/кг на добу (Provan 2019); для мофетилу, азатіоприну, даназолу, дапсону, циклофосфаміду Provan 2019 доз не наводить.",
-        "en": "Ciclosporin A: 2.5-3 mg/kg a day (Provan 2019); for mycophenolate, azathioprine, danazol, dapsone, cyclophosphamide Provan 2019 gives no doses."
+        "uk": "Мофетилу мікофенолат (UpToDate): стандартна доза в дослідженні — 1 г на добу; відповідь у 24 з 46 хворих (52%), у 15 тромбоцити понад 100×10⁹/л.",
+        "en": "Mycophenolate mofetil (UpToDate): the standard dose in the study was 1 g a day; response in 24 of 46 patients (52%), platelets above 100×10⁹/L in 15."
+      },
+      {
+        "uk": "Рилзабрутиніб (UpToDate): початкова доза 400 мг двічі на добу всередину, незалежно від їжі. Білірубін і трансамінази визначають до початку і періодично під час лікування; хворого попереджають про підвищений ризик інфекцій. У дослідженні LUNA3 початкова відповідь — 64% проти 32% на плацебо.",
+        "en": "Rilzabrutinib (UpToDate): starting dose 400 mg twice a day by mouth, with or without food. Bilirubin and transaminases are checked at baseline and periodically during therapy; the patient is warned of a higher infection risk. In LUNA3 the initial response was 64% vs 32% with placebo."
+      },
+      {
+        "uk": "Азатіоприн (UpToDate): звичайна початкова доза 100 мг на добу (відповідь у 48% із 93 хворих); в іншій серії — 150 мг на добу всередину, і відповіді часом доводилося чекати кілька місяців. Перед початком лікування всім хворим визначають тіопуринметилтрансферазу (ТПМТ).",
+        "en": "Azathioprine (UpToDate): the usual starting dose is 100 mg a day (response in 48% of 93 patients); another series used 150 mg a day by mouth, and a response sometimes took several months. TPMT is tested in every patient before starting."
+      },
+      {
+        "uk": "Даназол (UpToDate): початкова доза 600 мг на добу всередину, відповідь до 72% у неконтрольованих серіях; при хронічній рефрактерній ІТП ефективність невідома і може бути обмеженою. У жінок може спричинити гірсутизм.",
+        "en": "Danazol (UpToDate): starting dose 600 mg a day by mouth, response up to 72% in uncontrolled series; efficacy in chronic refractory ITP is unknown and may be limited. May cause hirsutism in women."
+      },
+      {
+        "uk": "Дапсон (UpToDate): 100 мг на добу; вищі дози відповіді не покращували. У рандомізованому дослідженні 2025 р. відповідь 22% проти 9% на плацебо, а 78% хворих припинили прийом (через побічні дії чи неефективність). Можливі метгемоглобінемія та оксидативна гемолітична анемія.",
+        "en": "Dapsone (UpToDate): 100 mg a day; higher doses did not improve response. In a 2025 randomized trial the response was 22% vs 9% with placebo, and 78% of patients stopped it (adverse events or lack of efficacy). Methemoglobinemia and oxidative hemolytic anemia may occur."
+      },
+      {
+        "uk": "Циклоспорин А: 2,5–3 мг/кг на добу (Provan 2019; та сама доза в схемі TT4). UpToDate відносить циклоспорин, вінкристин і циклофосфамід до засобів, які застосовували в крайніх випадках.",
+        "en": "Ciclosporin A: 2.5-3 mg/kg a day (Provan 2019; the same dose in the TT4 regimen). UpToDate lists ciclosporin, vincristine and cyclophosphamide among agents used in extreme circumstances."
+      },
+      {
+        "uk": "Схема TT4 (UpToDate), чотири тижні: дексаметазон 40 мг на добу всередину в дні 1–4, циклоспорин 2,5–3 мг/кг на добу всередину в дні 1–28, ритуксимаб 100 мг у дні 7, 14, 21 і 28.",
+        "en": "TT4 regimen (UpToDate), four weeks: dexamethasone 40 mg a day by mouth on days 1-4, ciclosporin 2.5-3 mg/kg a day by mouth on days 1-28, rituximab 100 mg on days 7, 14, 21 and 28."
+      },
+      {
+        "uk": "Глюкокортикоїди (UpToDate): тривалого безперервного чи переривчастого прийому зазвичай уникають; виняток — хворий, у якого безпечний рівень тромбоцитів тримається на дуже низькій дозі (наприклад, преднізолон не більше 5 мг на добу або 5–10 мг через день). ВВІГ — засіб порятунку, а не постійне лікування.",
+        "en": "Glucocorticoids (UpToDate): long-term continuous or intermittent use is generally avoided; the exception is a patient who keeps a safe platelet count on a very low dose (eg, prednisone 5 mg a day or less, or 5-10 mg every other day). IVIG is a rescue therapy, not ongoing treatment."
       },
       {
         "uk": "Вінкристин 1–2 мг щотижня 2–4 тижні або вінбластин 10 мг 1–3 тижні — лише в невідкладних випадках, не для хронічного застосування (Provan 2019).",
@@ -73,8 +117,8 @@
       }
     ],
     "gap": {
-      "uk": "Розділ UpToDate «Other therapies» у цій сесії не читався; повний текст ASH 2026 із дозами BTK-інгібітора недоступний (є лише зведення). Без розрахунку.",
-      "en": "The UpToDate section \"Other therapies\" was not read in this session; the full ASH 2026 text with a BTK inhibitor dose was not available (only the summary). Not calculated."
+      "uk": "Дози UpToDate — це початкові дози з досліджень і серій випадків, а не схеми з днями курсу; повний текст ASH 2026 недоступний (є лише зведення). Даназол, дапсон і рилзабрутиніб в Україні не зареєстровані. Без розрахунку.",
+      "en": "The UpToDate doses are starting doses from trials and case series, not regimens with course days; the full ASH 2026 text is not available (only the summary). Danazol, dapsone and rilzabrutinib are not registered in Ukraine. Not calculated."
     },
     "availability": "unknown"
   }
