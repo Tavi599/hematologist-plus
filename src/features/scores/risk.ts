@@ -2076,13 +2076,16 @@ const pink: Score = {
   ],
 }
 
-const atlPi: Score = {
-  id: 'atl-pi',
+const atllModifiedPi: Score = {
+  id: 'atll-modified-pi',
   section: 'risk',
-  title: t('ATL-PI (ATLL, гострий і лімфомний типи)', 'ATL-PI (ATLL, acute and lymphoma types)'),
+  title: t(
+    'Модифікований індекс агресивного ATLL (вік до 70 років)',
+    'Modified index for aggressive ATLL (age under 70)',
+  ),
   purpose: t(
-    'Прогностичний індекс гострого й лімфомного типів Т-клітинного лейкозу/лімфоми дорослих',
-    'Prognostic index of the acute and lymphoma types of adult T-cell leukaemia/lymphoma',
+    'Прогноз гострого й лімфомного типів Т-клітинного лейкозу/лімфоми дорослих у хворих до 70 років',
+    'Prognosis of the acute and lymphoma types of adult T-cell leukaemia/lymphoma in patients under 70',
   ),
   fields: [
     check('acute', 'Гострий тип ATLL', 'Acute ATLL subtype'),
@@ -2105,8 +2108,8 @@ const atlPi: Score = {
     {
       ...NCCN_TCELL,
       checked: t(
-        'ATLL-C: п’ять чинників, групи 0–1, 2–3, 4–5. Модифікований індекс для віку до 70 років (стадія, ECOG, вік, альбумін, sIL-2R) тут не рахується',
-        'ATLL-C: five factors, groups 0–1, 2–3, 4–5. The modified index for ages under 70 (stage, ECOG, age, albumin, sIL-2R) is not calculated here',
+        'ATLL-C: п’ять чинників, групи 0–1, 2–3, 4–5 (Fuji, Haematologica 2017). Інший індекс, ATL-PI (стадія, ECOG, вік, альбумін, sIL-2R), тут не рахується: NCCN дає групи до 6 балів, але не пише, скільки балів важить кожен чинник',
+        'ATLL-C: five factors, groups 0–1, 2–3, 4–5 (Fuji, Haematologica 2017). The other index, ATL-PI (stage, ECOG, age, albumin, sIL-2R), is not calculated here: NCCN gives groups of up to 6 points but not the weight of each factor',
       ),
     },
   ],
@@ -2141,7 +2144,7 @@ export const RISK_SCORES: Score[] = [
   pit,
   tcellScore,
   pink,
-  atlPi,
+  atllModifiedPi,
   hctCi,
   mascc,
 ]
