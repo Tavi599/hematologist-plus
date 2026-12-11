@@ -34,8 +34,8 @@
   ],
   "reviewed": {
     "own": "2026-09-19",
-    "nccn": "2026-10-24",
-    "pathway": "2026-10-24",
+    "nccn": "2026-12-11",
+    "pathway": "2026-12-11",
     "uptodate": "2026-12-10"
   },
   "treatment": [
@@ -504,8 +504,8 @@
                   "kind": "page",
                   "column": "next",
                   "label": {
-                    "uk": "Немає відповіді на іметелстат чи ESA ± Г-КСФ або рецидив — шлях для ЕПО >500 мЕД/мл (MDS-6)",
-                    "en": "No response to imetelstat or ESAs ± G-CSF or relapse — the pathway for EPO above 500 mU/mL (MDS-6)"
+                    "uk": "Немає відповіді на іметелстат чи ESA ± Г-КСФ або рецидив — шлях для ЕПО >500 мЕД/мл (MDS-6) або івосиденіб (mIDH1) чи енасиденіб (mIDH2)",
+                    "en": "No response to imetelstat or ESAs ± G-CSF or relapse — the pathway for EPO above 500 mU/mL (MDS-6), or ivosidenib (mIDH1) or enasidenib (mIDH2)"
                   },
                   "target": "nccn-6-high"
                 }
@@ -574,8 +574,8 @@
                     "en": "Other recommended: ivosidenib for mIDH1 or enasidenib for mIDH2"
                   },
                   "notes": {
-                    "uk": "Неоднозначно: згідно з NCCN MDS 3.2026, MDS-5 (схема) стовпчик «Інші рекомендовані: івосиденіб/енасиденіб» стоїть праворуч від обох рядків після невдачі — ЕПО ≤500 і ЕПО >500, а стрілка до нього йде лише з рядка ЕПО >500; чи стосується він і рядка ЕПО ≤500, зі схеми однозначно не видно.",
-                    "en": "Ambiguous: in NCCN MDS 3.2026, MDS-5 (flowchart) the 'Other recommended: ivosidenib/enasidenib' column sits to the right of both after-failure rows — EPO 500 or less and above 500 — but the arrow into it comes only from the EPO above 500 row; whether it also applies to the EPO 500 or less row is not clear from the chart."
+                    "uk": "Стосується обох рядків після невдачі: ЕПО ≤500 і ЕПО >500 (MDS-5).",
+                    "en": "Applies to both after-failure rows: EPO 500 or less and above 500 (MDS-5)."
                   },
                   "target": "nccn-lower-failure",
                   "preference": "other"
@@ -788,8 +788,7 @@
                         "uk": "Якщо не застосовували раніше; не для MDS-5q.",
                         "en": "If not used before; not for MDS-5q."
                       },
-                      "preference": "preferred",
-                      "category": "1"
+                      "preference": "preferred"
                     },
                     {
                       "regimen_id": "azacitidine-mono",
