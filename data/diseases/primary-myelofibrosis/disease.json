@@ -41,8 +41,8 @@
     }
   ],
   "reviewed": {
-    "nccn": "2026-10-24",
-    "pathway": "2026-10-24",
+    "nccn": "2026-12-11",
+    "pathway": "2026-12-11",
     "uptodate": "2026-12-10"
   },
   "treatment": [
@@ -443,14 +443,6 @@
                     "en": "Allogeneic HCT (MF-C)"
                   },
                   "target": "nccn-mf-hct"
-                },
-                {
-                  "kind": "surveillance",
-                  "column": "next",
-                  "label": {
-                    "uk": "Відповідь: продовжити лікування й стежити за прогресуванням",
-                    "en": "Response: continue treatment and monitor for progression"
-                  }
                 }
               ]
             },
@@ -506,15 +498,6 @@
                     "en": "Anaemia (MF-3)"
                   },
                   "target": "nccn-mf-anemia"
-                },
-                {
-                  "kind": "page",
-                  "column": "next",
-                  "label": {
-                    "uk": "Невдача: альтернативний JAK-інгібітор",
-                    "en": "Failure: an alternative JAK inhibitor"
-                  },
-                  "target": "nccn-mf-higher-fail"
                 }
               ]
             },
