@@ -30,6 +30,8 @@ import {
   type Fact,
 } from './classes'
 import { findComplications } from './complications'
+import { findEbmt } from './ebmt'
+import { EbmtBlock } from './EbmtBlock'
 import { ComplicationsBlock } from './ComplicationsBlock'
 import { findResistance } from './resistance'
 import { ResistanceBlock } from './ResistanceBlock'
@@ -309,6 +311,7 @@ export function AntibacterialsReference({
       <TdmBlock key={`t-${needle === ''}`} needle={needle} catalog={catalog} />
       <ResistanceBlock key={`r-${needle === ''}`} needle={needle} catalog={catalog} />
       <ComplicationsBlock key={`c-${needle === ''}`} needle={needle} catalog={catalog} />
+      <EbmtBlock key={`e-${needle === ''}`} needle={needle} catalog={catalog} />
       {needle === '' && (
         <Fold title={t('antibacterials.spectrum.title')}>
           <SpectrumTable />
@@ -328,7 +331,8 @@ export function AntibacterialsReference({
         findProphylaxis(needle).length === 0 &&
         findTdm(needle).length === 0 &&
         findResistance(needle).length === 0 &&
-        findComplications(needle).length === 0 && (
+        findComplications(needle).length === 0 &&
+        findEbmt(needle).length === 0 && (
           <Text size="sm" c="dimmed">
             {t('antibacterials.searchNone')}
           </Text>
