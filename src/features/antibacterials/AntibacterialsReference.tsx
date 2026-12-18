@@ -31,6 +31,8 @@ import {
 } from './classes'
 import { findComplications } from './complications'
 import { findEbmt } from './ebmt'
+import { findEucast } from './eucast'
+import { EucastBlock } from './EucastBlock'
 import { EbmtBlock } from './EbmtBlock'
 import { ComplicationsBlock } from './ComplicationsBlock'
 import { findResistance } from './resistance'
@@ -312,6 +314,7 @@ export function AntibacterialsReference({
       <ResistanceBlock key={`r-${needle === ''}`} needle={needle} catalog={catalog} />
       <ComplicationsBlock key={`c-${needle === ''}`} needle={needle} catalog={catalog} />
       <EbmtBlock key={`e-${needle === ''}`} needle={needle} catalog={catalog} />
+      <EucastBlock key={`u-${needle === ''}`} needle={needle} catalog={catalog} />
       {needle === '' && (
         <Fold title={t('antibacterials.spectrum.title')}>
           <SpectrumTable />
@@ -332,7 +335,8 @@ export function AntibacterialsReference({
         findTdm(needle).length === 0 &&
         findResistance(needle).length === 0 &&
         findComplications(needle).length === 0 &&
-        findEbmt(needle).length === 0 && (
+        findEbmt(needle).length === 0 &&
+        findEucast(needle).length === 0 && (
           <Text size="sm" c="dimmed">
             {t('antibacterials.searchNone')}
           </Text>

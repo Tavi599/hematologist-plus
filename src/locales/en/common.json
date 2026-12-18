@@ -1114,6 +1114,19 @@
         "discrepancy": "Sources differ"
       }
     },
+    "eucast": {
+      "title": "Reading the antibiogram (EUCAST)",
+      "hint": "Cut out of EUCAST documents: S/I/R definitions, the Area of Technical Uncertainty (ATU), expected resistant phenotypes (no testing), expert rules for Enterobacterales, staphylococci and enterococci, and the dosages breakpoints are based on. Rule numbers and evidence grades (A–C) are EUCAST’s. The dose table is not dosing guidance.",
+      "inCatalog": "In the catalog",
+      "topic": {
+        "meaning": "What it means",
+        "lab": "What the laboratory reports",
+        "clinical": "What it means for treatment",
+        "dose": "Doses from the EUCAST table",
+        "caveat": "Caveat",
+        "discrepancy": "Sources differ"
+      }
+    },
     "ebmt": {
       "title": "Bacterial infections after HCT (EBMT)",
       "hint": "An adaptation of chapters 35 (Neutropenic Fever) and 36 (Bacterial Infections) of the EBMT Handbook translated in the app: briefly, by period, pathogen, syndrome and prophylaxis. Every point links to its paragraph of the translation in the EBMT Handbook section, with the full text and references. Doses only where the handbook states them.",
