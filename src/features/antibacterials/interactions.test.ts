@@ -47,6 +47,7 @@ describe('antibacterial interactions', () => {
     expect(findInteractions('')).toBe(INTERACTIONS)
     expect(findInteractions('вальпро').map((row) => row.id)).toEqual(['carbapenems-valproate'])
     expect(findInteractions('венетоклакс').length).toBeGreaterThanOrEqual(2)
+    expect(findInteractions('бозутиніб').length).toBeGreaterThanOrEqual(3)
     expect(findInteractions('такого слова немає')).toEqual([])
   })
 })

@@ -116,6 +116,53 @@ const GENTAMICIN = label(
   'РП UA/7273/01/01, наказ МОЗ №155 від 09.02.2026',
 )
 
+/** Labels of targeted haematological drugs, read on 2026-12-18. */
+const labelOn = (trade: string, file: string, version: string): InteractionSource => ({
+  ...label(trade, file, version),
+  checkedOn: '2026-12-18',
+})
+
+const CALQUENCE = labelOn(
+  'Калквенс (акалабрутиніб)',
+  '312A15A56249A01842258E7C003B7370/$file/UA191380201_9147.mht',
+  'РП UA/19138/02/01, версія реєстру від 11.09.2026',
+)
+const XOSPATA = labelOn(
+  'Ксоспата (гільтеритиніб)',
+  '00F2DC5CAD88C14742258DA1004B2763/$file/UA201180101_ED7C.mht',
+  'РП UA/20118/01/01, версія реєстру від 09.02.2026',
+)
+const JAKAVI = labelOn(
+  'Джакаві (руксолітиніб)',
+  '16A4F0CF388A952D42258E9C0033E35C/$file/UA134560101_E06F.mht',
+  'РП UA/13456/01/01, версія реєстру від 14.10.2026',
+)
+const GLIVEC = labelOn(
+  'Глівек (іматиніб)',
+  '0ED874CC56DDF1E042258E9C0035AE18/$file/UA94690101_898C.mht',
+  'РП UA/9469/01/01, версія реєстру від 15.12.2026',
+)
+const DASATINIB = labelOn(
+  'Дазатиніб',
+  '32BB35326C0BDB2D42258E2000396125/$file/UA213440101_C124.mht',
+  'РП UA/21344/01/01, версія реєстру від 19.06.2026',
+)
+const NILOTINIB = labelOn(
+  'Нілотиніб',
+  '323BA211AACB1D5A42258E05004878E0/$file/UA203760101_AC75.mht',
+  'РП UA/20376/01/01, версія реєстру від 21.05.2026',
+)
+const BOSULIF = labelOn(
+  'Бозуліф (бозутиніб)',
+  '6AE2C2C83DCD503C42258E2C0037B2A4/$file/UA172450101_AAE9.mht',
+  'РП UA/17245/01/01, версія реєстру від 29.06.2026',
+)
+const SCEMBLIX = labelOn(
+  'Семблікс (асцимініб)',
+  'CCFBE3E38D2D1A53C2258D310055D6CA/$file/UA205790101_98EF.mht',
+  'РП UA/20579/01/01, версія реєстру від 15.10.2025',
+)
+
 const AMINOGLYCOSIDES = ['gentamicin', 'amikacin', 'tobramycin']
 const MACROLIDES = ['clarithromycin', 'erythromycin', 'azithromycin']
 const FLUOROQUINOLONES = ['ciprofloxacin', 'levofloxacin', 'moxifloxacin']
@@ -146,6 +193,95 @@ export const INTERACTIONS: Interaction[] = [
     action: 'Уникати поєднання з потужними й помірними індукторами CYP3A4',
     sources: [IMBRUVICA],
     classId: 'rifamycins',
+  },
+  {
+    id: 'clarithromycin-acalabrutinib',
+    antibacterial: 'Кларитроміцин',
+    antibacterialIds: ['clarithromycin'],
+    partner: 'Акалабрутиніб',
+    partnerIds: ['acalabrutinib'],
+    effect:
+      'Сильний інгібітор CYP3A/P-gp: з ітраконазолом Cmax акалабрутинібу зростала в 3,9 раза, AUC — у 5 разів. Помірні інгібітори CYP3A (в інструкції — флуконазол, ізавуконазол) — у 1,4–2 раза',
+    action:
+      'Сильних інгібіторів уникати; на короткий курс кларитроміцину — тимчасово припинити акалабрутиніб. З помірними інгібіторами доза не змінюється, стежити за побічними реакціями',
+    sources: [CALQUENCE],
+    classId: 'clindamycin-macrolides',
+  },
+  {
+    id: 'rifampicin-acalabrutinib-gilteritinib',
+    antibacterial: 'Рифампіцин',
+    antibacterialIds: ['rifampicin'],
+    partner: 'Акалабрутиніб, гільтеритиніб',
+    partnerIds: ['acalabrutinib', 'gilteritinib'],
+    effect:
+      'Сильний індуктор CYP3A (і P-gp): акалабрутиніб — Cmax −68 %, AUC −77 %; гільтеритиніб — Cmax −27 %, AUC −70 %',
+    action: 'Уникати поєднання з обома',
+    sources: [CALQUENCE, XOSPATA],
+    classId: 'rifamycins',
+  },
+  {
+    id: 'cyp3a-inhibitors-ruxolitinib',
+    antibacterial: 'Кларитроміцин; еритроміцин, ципрофлоксацин',
+    antibacterialIds: ['clarithromycin', 'erythromycin', 'ciprofloxacin'],
+    partner: 'Руксолітиніб',
+    partnerIds: ['ruxolitinib'],
+    effect:
+      'Сильні інгібітори CYP3A4 (серед них кларитроміцин): з кетоконазолом Cmax руксолітинібу +33 %, AUC +91 %. Легкі чи помірні (ципрофлоксацин, еритроміцин): з еритроміцином Cmax +8 %, AUC +27 %',
+    action:
+      'Із сильним інгібітором — стандартну дозу зменшити приблизно на 50 % (двічі на добу), загальний аналіз крові приблизно двічі на тиждень. З легкими чи помірними — без корекції дози, але на початку пильно стежити за цитопеніями',
+    sources: [JAKAVI],
+    classId: 'clindamycin-macrolides',
+  },
+  {
+    id: 'rifampicin-ruxolitinib',
+    antibacterial: 'Рифампіцин, рифабутин',
+    antibacterialIds: ['rifampicin'],
+    partner: 'Руксолітиніб',
+    partnerIds: ['ruxolitinib'],
+    effect:
+      'Індуктори CYP3A4: після рифампіцину AUC руксолітинібу на 70 % нижча, але експозиція активних метаболітів і фармакодинаміка майже не змінились',
+    action:
+      'Ретельний нагляд, дозу титрувати за безпекою й ефективністю; на початку окремим пацієнтам може знадобитися вища доза',
+    sources: [JAKAVI],
+    classId: 'rifamycins',
+  },
+  {
+    id: 'cyp3a-inhibitors-bcr-abl',
+    antibacterial: 'Кларитроміцин, еритроміцин, ципрофлоксацин',
+    antibacterialIds: ['clarithromycin', 'erythromycin', 'ciprofloxacin'],
+    partner: 'Інгібітори BCR-ABL: бозутиніб, нілотиніб, дазатиніб, іматиніб',
+    partnerIds: ['bosutinib', 'nilotinib', 'dasatinib', 'imatinib'],
+    effect:
+      'Ростуть концентрації: бозутиніб з кетоконазолом — Cmax ×5,2, AUC ×8,6; нілотиніб — біодоступність ×3; дазатиніб (еритроміцин і кларитроміцин названо потужними інгібіторами); іматиніб з кетоконазолом — Cmax +26 %, AUC +40 %',
+    action:
+      'Бозутиніб: уникати і сильних (кларитроміцин), і помірних (ципрофлоксацин, еритроміцин) інгібіторів; якщо потрібні — перерва чи зниження дози бозутинібу. Нілотиніб: сильних (кларитроміцин) уникати, шукати альтернативу. Дазатиніб: потужні інгібітори систематично не приймати. Іматиніб: з обережністю',
+    sources: [BOSULIF, NILOTINIB, DASATINIB, GLIVEC],
+    classId: 'clindamycin-macrolides',
+  },
+  {
+    id: 'rifampicin-bcr-abl',
+    antibacterial: 'Рифампіцин',
+    antibacterialIds: ['rifampicin'],
+    partner: 'Інгібітори BCR-ABL: бозутиніб, дазатиніб, нілотиніб, іматиніб, асцимініб',
+    partnerIds: ['bosutinib', 'dasatinib', 'nilotinib', 'imatinib', 'asciminib'],
+    effect:
+      'Бозутиніб — Cmax і AUC до 14 % і 6 % від вихідних; дазатиніб — AUC −82 %; нілотиніб — AUC −80 %; іматиніб — Cmax −54 %, AUC −74 %; асцимініб — AUC лише −15 %',
+    action:
+      'Бозутиніб: уникати сильних і помірних індукторів, підвищення дози не компенсує. Дазатиніб, нілотиніб: не поєднувати, обрати засіб з меншою індукцією. Іматиніб: уникати. Асцимініб: з обережністю з потужними індукторами',
+    sources: [BOSULIF, DASATINIB, NILOTINIB, GLIVEC, SCEMBLIX],
+    classId: 'rifamycins',
+  },
+  {
+    id: 'qt-macrolides-fluoroquinolones-bcr-abl',
+    antibacterial: 'Кларитроміцин, моксифлоксацин',
+    antibacterialIds: ['clarithromycin', 'moxifloxacin'],
+    partner: 'Нілотиніб, бозутиніб, асцимініб',
+    partnerIds: ['nilotinib', 'bosutinib', 'asciminib'],
+    effect:
+      'Сумація подовження інтервалу QT і ризику torsades de pointes (кларитроміцин і моксифлоксацин прямо названо в інструкціях)',
+    action: 'Нілотиніб: QT-подовжувальних засобів уникати. Бозутиніб і асцимініб: з обережністю',
+    sources: [NILOTINIB, BOSULIF, SCEMBLIX],
+    classId: 'fluoroquinolones',
   },
   {
     id: 'rifampicin-calcineurin',
