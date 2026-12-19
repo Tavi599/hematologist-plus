@@ -431,17 +431,6 @@ export function checkCatalog(
         'long article with fewer than two headings: no contents is built for it',
       )
     }
-    const seenIds = new Set<string>()
-    for (const heading of headings) {
-      if (seenIds.has(heading.id)) {
-        warning(
-          'disease_articles',
-          article.id,
-          `two headings called "${heading.text}": the contents leads to the first one`,
-        )
-      }
-      seenIds.add(heading.id)
-    }
   }
   for (const [key, languages] of articleLanguages) {
     if (languages.length === 1) {

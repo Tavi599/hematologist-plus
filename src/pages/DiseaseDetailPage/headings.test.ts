@@ -3,6 +3,21 @@ import { describe, expect, it } from 'vitest'
 import { articleHeadings, headingId, headingText } from './headings'
 
 describe('articleHeadings', () => {
+  it('gives a repeated heading its own id', () => {
+    const markdown = [
+      '## Глюкокортикоїди',
+      '### Вибір препарату',
+      '## ТПО-агоністи',
+      '### Вибір препарату',
+    ].join('\n')
+    expect(articleHeadings(markdown).map((heading) => heading.id)).toEqual([
+      'глюкокортикоїди',
+      'вибір-препарату',
+      'тпо-агоністи',
+      'вибір-препарату-2',
+    ])
+  })
+
   it('reads the headings of an article in the order they are written', () => {
     const markdown = [
       '# Діагностика',

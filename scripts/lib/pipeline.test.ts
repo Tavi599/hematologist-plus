@@ -601,10 +601,9 @@ describe('checkCatalog', () => {
 ${'текст '.repeat(400)}
 # Діагностика
 ще`
+    // Two headings with one name are fine: each gets its own id, so nothing to report.
     const messages = checkCatalog(rows).map((issue) => issue.message)
-    expect(messages).toContain(
-      'two headings called "Діагностика": the contents leads to the first one',
-    )
+    expect(messages.some((message) => message.includes('Діагностика'))).toBe(false)
 
     article.body = 'текст '.repeat(400)
     expect(checkCatalog(rows).map((issue) => issue.message)).toContain(

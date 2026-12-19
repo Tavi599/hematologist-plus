@@ -231,7 +231,9 @@ const FoldingSection = memo(
           )}
         </summary>
         <div className={classes.body}>
-          <Markdown highlight={query}>{part.body}</Markdown>
+          <Markdown highlight={query} idPrefix={part.id}>
+            {part.body}
+          </Markdown>
           {!searching && (
             <UnstyledButton
               className={classes.fold}

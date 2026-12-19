@@ -19,6 +19,7 @@ const FENCE = /^\s*(```|~~~)/
 
 export function articleHeadings(markdown: string): Heading[] {
   const headings: Heading[] = []
+  const nextId = headingIds()
   let fenced = false
 
   for (const line of markdown.split('\n')) {
@@ -31,10 +32,7 @@ export function articleHeadings(markdown: string): Heading[] {
     if (!match) continue
 
     const text = match[2]!.trim()
-    // Two sections written with the same heading share an id, and the contents takes the reader
-    // to the first of them. An article does not usually have two, and a wrong anchor is a worse
-    // answer than the obvious one.
-    headings.push({ level: match[1]!.length, text, id: headingId(text) })
+    headings.push({ level: match[1]!.length, text, id: nextId(text) })
   }
   return headings
 }
@@ -52,6 +50,21 @@ export function headingId(text: string): string {
       .replace(/\s+/g, '-')
       .replace(/[^\p{L}\p{N}-]/gu, '') || 'section'
   )
+}
+
+/**
+ * Ids for the headings of one text, in the order they are written: a heading repeated later on
+ * (two subsections called «Вибір препарату» under different drugs) gets `-2`, `-3`, so that each
+ * one is reached on its own instead of every link landing on the first.
+ */
+export function headingIds(): (text: string) => string {
+  const used = new Map<string, number>()
+  return (text) => {
+    const base = headingId(text)
+    const seen = (used.get(base) ?? 0) + 1
+    used.set(base, seen)
+    return seen === 1 ? base : `${base}-${seen}`
+  }
 }
 
 /** The text of a rendered heading, whatever React handed its children as. */

@@ -3,13 +3,29 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
 import { highlightPlugin } from './highlight'
-import { headingId, headingText } from './headings'
+import { headingIds, headingText } from './headings'
 
 /**
  * Article Markdown. Tables and lists are what the articles use most, so they get Mantine styling;
  * raw HTML stays disabled (react-markdown does not render it by default).
  */
-export function Markdown({ children, highlight = '' }: { children: string; highlight?: string }) {
+export function Markdown({
+  children,
+  highlight = '',
+  idPrefix,
+}: {
+  children: string
+  highlight?: string
+  /** Set when the text is one part of a page, so its heading ids do not repeat another part's. */
+  idPrefix?: string
+}) {
+  // A fresh count on every render: react-markdown renders the headings in the order written, so
+  // a repeated heading gets the same `-2` the contents gives it.
+  const nextId = headingIds()
+  const id = (text: unknown) => {
+    const own = nextId(headingText(text))
+    return idPrefix === undefined ? own : `${idPrefix}-${own}`
+  }
   return (
     <div>
       <ReactMarkdown
@@ -17,19 +33,19 @@ export function Markdown({ children, highlight = '' }: { children: string; highl
         rehypePlugins={highlight === '' ? [] : [highlightPlugin(highlight)]}
         components={{
           // The id is what the contents scrolls to; it is derived from the heading itself,
-          // exactly as the contents derives it.
+          // exactly as the contents derives it, and stays unique on the page.
           h1: ({ children: text }) => (
-            <Title order={2} size="h3" id={headingId(headingText(text))}>
+            <Title order={2} size="h3" id={id(text)}>
               {text}
             </Title>
           ),
           h2: ({ children: text }) => (
-            <Title order={3} size="h4" id={headingId(headingText(text))}>
+            <Title order={3} size="h4" id={id(text)}>
               {text}
             </Title>
           ),
           h3: ({ children: text }) => (
-            <Title order={4} size="h5" id={headingId(headingText(text))}>
+            <Title order={4} size="h5" id={id(text)}>
               {text}
             </Title>
           ),
