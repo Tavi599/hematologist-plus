@@ -420,16 +420,17 @@ describe('CalculatorPage', { timeout: 60_000 }, () => {
     await act(async () => fireEvent.click(antiviral))
     expect(within(table()).queryByText('ДЕМО Ацикловір')).not.toBeInTheDocument()
   })
-  it('brings the course back after the page is left, with no name kept on the device', async () => {
+  it('brings the course back after the page is left, with no name kept once that is switched off', async () => {
     const first = renderWithProviders(<CalculatorPage />, REGIMEN_ROUTE)
     await screen.findByRole('combobox', { name: 'Схема' })
     await fillPatient()
+    await act(async () => fireEvent.click(consentSwitch()))
     await act(async () => {
       fireEvent.change(screen.getByLabelText(/Прізвище/), { target: { value: 'Петренко І. І.' } })
       fireEvent.change(screen.getByLabelText('Цикл №'), { target: { value: '3' } })
     })
 
-    // Nothing that names the patient is written to the device until the physician allows it.
+    // Switched off, nothing that names the patient is written to the device.
     const stored = () => window.localStorage.getItem('hp.courseDraft') ?? ''
     expect(stored()).not.toContain('Петренко')
     expect(stored()).toContain('r-chop-21')
@@ -468,15 +469,11 @@ describe('CalculatorPage', { timeout: 60_000 }, () => {
     expect(within(table).getByText('ДЕМО Ритуксимаб')).toBeInTheDocument()
   })
 
-  it('keeps the name too once the physician allows it', async () => {
+  it('keeps the name by default', async () => {
     const first = renderWithProviders(<CalculatorPage />, REGIMEN_ROUTE)
     await screen.findByRole('combobox', { name: 'Схема' })
     await fillPatient()
-    const consent = screen
-      .getByText('Зберігати ПІБ, № історії хвороби і дату народження')
-      .closest('.mantine-Switch-root')!
-      .querySelector('input')!
-    await act(async () => fireEvent.click(consent))
+    expect(consentSwitch()).toBeChecked()
     await act(async () =>
       fireEvent.change(screen.getByLabelText(/Прізвище/), { target: { value: 'Петренко І. І.' } }),
     )
@@ -535,3 +532,10 @@ describe('CalculatorPage', { timeout: 60_000 }, () => {
     expect(screen.getByLabelText('Вага, кг')).toHaveValue('80')
   })
 })
+
+function consentSwitch(): HTMLInputElement {
+  return screen
+    .getByText('Зберігати ПІБ, № історії хвороби і дату народження')
+    .closest('.mantine-Switch-root')!
+    .querySelector('input')!
+}

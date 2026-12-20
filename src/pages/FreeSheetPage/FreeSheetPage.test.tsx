@@ -35,7 +35,8 @@ describe('FreeSheetPage', () => {
   })
 
   it('shows the name of a sheet handed over from the library, kept off the device', async () => {
-    // The doctor has not let names into the draft: the name comes in memory only.
+    // The doctor has switched names out of the draft: the name comes in memory only.
+    window.localStorage.setItem('hp.courseDraft.personal', '0')
     handFreeSheet({ ...initialFreeSheet(), fullName: 'Амєлін Костянтин Вікторович' }, false)
     renderWithProviders(<FreeSheetPage />)
     expect(await screen.findByDisplayValue('Амєлін Костянтин Вікторович')).toBeInTheDocument()

@@ -80,7 +80,10 @@ describe('course draft', () => {
     expect(restored.drugPercent).toEqual({ 'r-chop-21.vincristine': 75 })
   })
 
-  it('remembers the consent itself', () => {
+  it('keeps the name by default, and remembers when it is switched off', () => {
+    window.localStorage.clear()
+    expect(personalInDraft()).toBe(true)
+    setPersonalInDraft(false)
     expect(personalInDraft()).toBe(false)
     setPersonalInDraft(true)
     expect(personalInDraft()).toBe(true)

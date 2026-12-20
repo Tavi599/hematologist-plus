@@ -21,10 +21,14 @@ const CONSENT_KEY = 'hp.courseDraft.personal'
 /** Fields that name the patient; kept in the draft only with consent. */
 export const PERSONAL_FIELDS = ['fullName', 'recordNumber', 'birthDate'] as const
 
-/** Whether the physician allowed the patient's name and record number into the draft. */
+/**
+ * Whether the patient's name, record number and birth date go into the draft. On unless the
+ * physician switched it off on this device: a course reopened without its name was the usual
+ * surprise, and the draft stays on this device only and is gone after seven days.
+ */
 export function personalInDraft(): boolean {
   try {
-    return window.localStorage.getItem(CONSENT_KEY) === '1'
+    return window.localStorage.getItem(CONSENT_KEY) !== '0'
   } catch {
     return false
   }
