@@ -225,9 +225,11 @@ describe('buildCourseSheets', () => {
       expect(pageFill(sheet)).toBeGreaterThan(0.9)
       expect(sheet.onePage).toBe(true)
     }
-    // The inpatient sheet carries the printed stamp of form №003-4/о, so fewer order lines fit
-    // on it — the blank follows the page it is printed on, not a number fixed in the code.
-    expect(day!.rows.length).toBeGreaterThan(ward.rows.length)
+    // The inpatient sheet carries the printed stamp of form №003-4/о, so its heading takes more
+    // of the page — the blank follows the page it is printed on, not a number fixed in the code.
+    const heading = (sheet: XlsxSheet, rows: number) =>
+      sheet.heights!.slice(0, rows).reduce((sum, height) => sum + height, 0)
+    expect(heading(ward, 6)).toBeGreaterThan(heading(day!, 4))
     // Every order has a ruled line, and there are empty ones left over to write into by hand.
     const written = orders(day!, 4).filter((line) => line !== '').length
     expect(written).toBeGreaterThan(0)
@@ -266,10 +268,84 @@ describe('buildCourseSheets', () => {
     expect(hour.format!.wrap).toBeFalsy()
     expect(date.format!.wrap).toBeFalsy()
     expect(date.format!.align).toBe('center')
-    // The long printed headings of form No 003-4/o are set in the smaller type for the same reason.
+    // The long printed headings of form No 003-4/o are set in the smaller type, and the one longer
+    // than its column wraps onto a second line the row is made deep enough for.
     const record = built.at(-1)!.rows[2]![0] as XlsxCell
-    expect(record.format!.wrap).toBeFalsy()
     expect(record.format!.font!.size).toBe(10)
+    expect(record.format!.wrap).toBe(true)
+    expect(built.at(-1)!.heights![2]).toBeGreaterThanOrEqual(2 * 10 * 1.5)
+  })
+
+  it('makes the rows deep enough for a long name and the whole stamp of the form', () => {
+    const built = sheets({
+      patient: {
+        fullName: 'Амєлін-Кривошеєнко Кирило Вікторович',
+        recordNumber: '123/26',
+        birthDate: '',
+        ageYears: 60,
+        sex: 'male',
+        heightCm: 180,
+        weightKg: 80,
+        serumCreatinine: 88.4,
+        creatinineUnit: 'umol_l',
+        bilirubinUmolL: null,
+      },
+    })
+    const [day] = built
+    // Three lines of 13-point bold over the two rows of the name.
+    expect(day!.heights![0]! + day!.heights![1]!).toBeGreaterThanOrEqual(3 * 13 * 1.5)
+    // Four lines of the form's designation at ten points.
+    expect(built.at(-1)!.heights![0]).toBeGreaterThanOrEqual(4 * 10 * 1.5)
+  })
+
+  it('makes an order deeper instead of cutting it off or setting it unreadably small', () => {
+    const base = buildCourseItems(indexCatalog(demoCatalog()), 'r-chop-21')
+    const course = calculateCourse(
+      { ageYears: 60, sex: 'male', heightCm: 180, weightKg: 80 },
+      base.map((item) => item.courseDrug),
+      { startDateIso: '2026-09-21' },
+    )
+    const long =
+      'NaCl 0,9% 1000 мл + KCl 4% 40 мл + MgSO4 25% 4 мл + глюкоза 5% 400 мл + інсулін 4 ОД'
+    const [day] = buildCourseSheets({
+      items: base,
+      course,
+      startDateIso: '2026-09-21',
+      patient: {
+        fullName: '',
+        recordNumber: '',
+        birthDate: '',
+        ageYears: 60,
+        sex: 'male',
+        heightCm: 180,
+        weightKg: 80,
+        serumCreatinine: null,
+        creatinineUnit: 'umol_l',
+        bilirubinUmolL: null,
+      },
+      regimenName: 'R-CHOP-21',
+      cycleNumber: 1,
+      header: emptyHeader(),
+      language: 'uk',
+      t,
+      manualRows: [
+        {
+          id: 'm1',
+          what: long,
+          how: 'в/в крап. 150 мл/год',
+          days: [1],
+          hour: 9,
+          block: 'infusion',
+          before: true,
+        },
+      ],
+    } as unknown as CourseSheetsInput)
+    const at = day!.rows.findIndex((row) => text(row[0] ?? null) === long)
+    expect(at).toBeGreaterThan(0)
+    const cell = day!.rows[at]![0] as XlsxCell
+    expect(cell.format!.font!.size).toBeGreaterThanOrEqual(11)
+    // Four lines at eleven points do not fit the standard 46.5 points of two ruled rows.
+    expect(day!.heights![at]! + day!.heights![at + 1]!).toBeGreaterThan(46.5)
   })
 
   it('runs a course with more orders than the blank has lines onto a second page', () => {

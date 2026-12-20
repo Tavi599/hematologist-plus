@@ -161,8 +161,6 @@ type XlsxLineSet = Required<XlsxBox>
 const THIN: XlsxLineSet = { left: 'thin', right: 'thin', top: 'thin', bottom: 'thin' }
 
 const ORDER_SIZE = 12
-/** Below this the blank stops being readable at arm's length; a longer order is simply cut. */
-const SMALLEST_SIZE = 8
 const ARIAL_12 = { size: ORDER_SIZE }
 const ARIAL_10 = { size: 10 }
 /**
@@ -173,9 +171,13 @@ const ARIAL_10 = { size: 10 }
  */
 const HEADER_FORMAT: XlsxFormat = { font: ARIAL_12, box: THIN, valign: 'center' }
 /** The same, for the long printed headings of form №003-4/о, which need the smaller type. */
+const LABEL_SIZE = 10
 const LABEL_FORMAT: XlsxFormat = { font: ARIAL_10, box: THIN, valign: 'center' }
+/** The same, for a label longer than its cell: the row is made deep enough for it to wrap. */
+const WRAPPED_LABEL_FORMAT: XlsxFormat = { ...LABEL_FORMAT, wrap: true }
+const NAME_SIZE = 13
 const NAME_FORMAT: XlsxFormat = {
-  font: { size: 13, bold: true },
+  font: { size: NAME_SIZE, bold: true },
   box: THIN,
   valign: 'top',
   wrap: true,
@@ -254,8 +256,13 @@ function daySheet(input: CourseSheetsInput, day: SheetDay): XlsxSheet {
     ...spread('', 24, HEADER_FORMAT),
   ])
   merges.push('A1:A2', 'C1:O1', 'P1:Z1', 'C2:Z2')
-  // Two rows deep, so a long patient name has a second line to wrap onto.
-  heights.push(17, 17)
+  // Two rows deep, so a long patient name has a second line to wrap onto; deeper still when even
+  // two lines are not enough for it.
+  const nameRow = Math.max(
+    17,
+    textHeight(BLANK.patient + (patient.fullName || ''), ORDER_WIDTH, NAME_SIZE, true) / 2,
+  )
+  heights.push(nameRow, nameRow)
 
   // Row 3: the measurements the nurse checks a dose against.
   rows.push([
@@ -283,7 +290,7 @@ function daySheet(input: CourseSheetsInput, day: SheetDay): XlsxSheet {
     ...dayOrders(input, day),
     ...manualOrders(input, day, 'after'),
   ]
-  const ruled = appendBands(
+  const fits = appendBands(
     rows,
     merges,
     heights,
@@ -312,7 +319,7 @@ function daySheet(input: CourseSheetsInput, day: SheetDay): XlsxSheet {
     heights,
     rows,
     merges,
-    onePage: orders.length <= ruled,
+    onePage: fits,
   }
 }
 
@@ -486,23 +493,40 @@ function wardSheet(
   ])
   merges.push('A1:F1', 'Q1:Z1')
   // Four printed lines of the form's designation at ten points, and the stamp beside it: the box
-  // is ruled to hold them whole, down to the order the form was approved by.
-  heights.push(62)
+  // is ruled to hold both whole, down to the order the form was approved by — a long name of the
+  // institution wraps and makes it deeper.
+  heights.push(
+    Math.max(
+      textHeight(stampLines(header), ORDER_WIDTH + HOW_WIDTH + 4 * GRID_WIDTH, LABEL_SIZE),
+      textHeight(BLANK.wardForm, 10 * GRID_WIDTH, LABEL_SIZE),
+    ),
+  )
 
   rows.push([{ value: BLANK.wardHeading, format: TITLE_FORMAT }, ...spread('', 25, TITLE_FORMAT)])
   merges.push(`A2:${lastColumn}2`)
   heights.push(18)
 
   rows.push([
-    { value: BLANK.wardRecord, format: LABEL_FORMAT },
-    { value: patient.recordNumber || null, format: LABEL_FORMAT },
-    ...spread(BLANK.wardPatient, 3, LABEL_FORMAT),
-    ...spread(patient.fullName || '', 16, LABEL_FORMAT),
-    ...spread(BLANK.wardRoom, 3, LABEL_FORMAT),
-    ...spread('', 2, LABEL_FORMAT),
+    { value: BLANK.wardRecord, format: WRAPPED_LABEL_FORMAT },
+    { value: patient.recordNumber || null, format: WRAPPED_LABEL_FORMAT },
+    ...spread(BLANK.wardPatient, 3, WRAPPED_LABEL_FORMAT),
+    ...spread(patient.fullName || '', 16, WRAPPED_LABEL_FORMAT),
+    ...spread(BLANK.wardRoom, 3, WRAPPED_LABEL_FORMAT),
+    ...spread('', 2, WRAPPED_LABEL_FORMAT),
   ])
   merges.push('C3:E3', 'F3:U3', 'V3:X3', 'Y3:Z3')
-  heights.push(15)
+  // «Номер медичної карти стаціонарного пацієнта:» is longer than its column: it wraps onto a
+  // second line instead of running under the number, and the row is as deep as its longest cell.
+  heights.push(
+    Math.max(
+      15,
+      textHeight(BLANK.wardRecord, ORDER_WIDTH, LABEL_SIZE),
+      textHeight(patient.recordNumber || '', HOW_WIDTH, LABEL_SIZE),
+      textHeight(BLANK.wardPatient, 3 * GRID_WIDTH, LABEL_SIZE),
+      textHeight(patient.fullName || '', 16 * GRID_WIDTH, LABEL_SIZE),
+      textHeight(BLANK.wardRoom, 3 * GRID_WIDTH, LABEL_SIZE),
+    ),
+  )
 
   rows.push([{ value: BLANK.wardMode, format: LABEL_FORMAT }, ...spread('', 25, LABEL_FORMAT)])
   merges.push(`B4:${lastColumn}4`)
@@ -551,7 +575,7 @@ function wardSheet(
       }),
     })),
   ]
-  const ruled = appendBands(rows, merges, heights, widths, bands)
+  const fits = appendBands(rows, merges, heights, widths, bands)
 
   rows.push([{ value: null, format: NOTE_FORMAT }, ...spread('', 25, NOTE_FORMAT)])
   merges.push(`A${rows.length}:${lastColumn}${rows.length}`)
@@ -564,7 +588,7 @@ function wardSheet(
     heights,
     rows,
     merges,
-    onePage: bands.length <= ruled,
+    onePage: fits,
   }
 }
 
@@ -582,9 +606,12 @@ interface Band {
 
 /**
  * Each order takes two ruled rows: the prescription is written across both, the mark goes in the
- * upper one and the lower one is left for the nurse to sign the administration off in. The blank
- * is ruled to the foot of the page — a short course does not leave a strip of bare paper under
- * the table, and the ward has empty lines to write a new order into by hand.
+ * upper one and the lower one is left for the nurse to sign the administration off in. An order
+ * too long for the two rows at a readable size makes them deeper rather than being cut off. The
+ * blank is ruled to the foot of the page — a short course does not leave a strip of bare paper
+ * under the table, and the ward has empty lines to write a new order into by hand.
+ *
+ * Returns whether the orders fit on one page.
  */
 function appendBands(
   rows: XlsxInput[][],
@@ -592,12 +619,24 @@ function appendBands(
   heights: number[],
   widths: number[],
   bands: Band[],
-): number {
+): boolean {
   const width = widths.length - ORDER_COLUMNS
-  const ruled = blankBands(widths, heights)
-  const count = Math.max(ruled, bands.length)
+  const bandHeights = bands.map((band) =>
+    Math.max(
+      BAND_HEIGHT,
+      orderHeight(band.what, ORDER_WIDTH),
+      // A rising rate takes the lower row: the route has only the upper one.
+      band.note ? orderHeight(band.how, HOW_WIDTH) * 2 : orderHeight(band.how, HOW_WIDTH),
+    ),
+  )
+  const heading = heights.reduce((sum, height) => sum + height, 0)
+  const room = pagePoints(widths) - heading - NOTE_HEIGHT
+  const used = bandHeights.reduce((sum, height) => sum + height, 0)
+  const blank = Math.max(0, Math.floor((room - used) / BAND_HEIGHT))
+  const count = bands.length === 0 ? Math.max(1, blank) : bands.length + blank
   for (let index = 0; index < count; index++) {
     const band = bands[index]
+    const rowHeight = (bandHeights[index] ?? BAND_HEIGHT) / 2
     const top = rows.length + 1
     rows.push([
       { value: band?.what ?? null, format: orderFormat(false, band?.what ?? '', ORDER_WIDTH) },
@@ -619,7 +658,7 @@ function appendBands(
         `A${top}:A${top + 1}`,
         `B${top + 1}:${columnName(ORDER_COLUMNS + width - 1)}${top + 1}`,
       )
-      heights.push(BAND_ROW_HEIGHT, BAND_ROW_HEIGHT)
+      heights.push(rowHeight, rowHeight)
       continue
     }
     rows.push([
@@ -633,16 +672,9 @@ function appendBands(
       })),
     ])
     merges.push(`A${top}:A${top + 1}`, `B${top}:B${top + 1}`)
-    heights.push(BAND_ROW_HEIGHT, BAND_ROW_HEIGHT)
+    heights.push(rowHeight, rowHeight)
   }
-  return ruled
-}
-
-/** How many order lines are left on the page once the heading and the note box have their share. */
-function blankBands(widths: number[], headingHeights: number[]): number {
-  const heading = headingHeights.reduce((sum, height) => sum + height, 0)
-  const room = pagePoints(widths) - heading - NOTE_HEIGHT
-  return Math.max(1, Math.floor(room / BAND_HEIGHT))
+  return used <= room
 }
 
 /** How many points of a sheet's own height go on one printed page, at the scale Excel prints it. */
@@ -875,34 +907,63 @@ function orderFormat(groupEnd: boolean, text: string, widthUnits: number): XlsxF
 }
 
 /**
- * Type small enough for the whole order to be read. An order is written across two ruled rows and
- * Excel does not grow them: whatever does not fit is simply cut off, and an order cut off in the
- * middle is worse than one set a point or two smaller. A line written out by hand can be much
- * longer than a calculated one — a bag with three additions in it, a rate and a condition — so
- * the size follows the text.
+ * Type small enough for the whole order to be read in its two ruled rows. Below the department's
+ * 11 points the order is not set smaller: the rows grow instead (`orderHeight`), since an order cut
+ * off in the middle, or set too small to read at arm's length, is worse than a deeper line.
  */
 function fittingSize(text: string, widthUnits: number): number {
-  const lines = text.split('\n')
-  const linesNeeded = (size: number) =>
-    lines.reduce(
-      (sum, line) => sum + Math.max(1, Math.ceil(line.length / charsPerLine(size, widthUnits))),
-      0,
-    )
-  const sizes = [ORDER_SIZE, 11, 10, 9, SMALLEST_SIZE]
-  return sizes.find((size) => linesNeeded(size) <= linesPerBand(size)) ?? SMALLEST_SIZE
+  return (
+    ORDER_SIZES.find((size) => textHeight(text, widthUnits, size) <= BAND_HEIGHT) ??
+    ORDER_SIZES[ORDER_SIZES.length - 1]!
+  )
+}
+
+const ORDER_SIZES = [ORDER_SIZE, 11]
+
+/** The depth an order needs at the size it is set in. */
+function orderHeight(text: string, widthUnits: number): number {
+  return text === '' ? 0 : textHeight(text, widthUnits, fittingSize(text, widthUnits))
+}
+
+/**
+ * How far apart Excel sets the lines of wrapped text, per point of type, and the room it leaves
+ * above the first. Measured off sheets printed from Excel: Arial 12 runs at about 18.5 points a
+ * line, Arial 10 at about 16, so the plain 1.2 of typesetting cuts the last line of a cell off.
+ */
+const LINE_PITCH = 1.6
+const CELL_PADDING = 4
+
+/** The height a cell needs to show the text whole, wrapped at word boundaries. */
+function textHeight(text: string, widthUnits: number, size: number, bold = false): number {
+  return wrappedLines(text, charsPerLine(size, widthUnits, bold)) * size * LINE_PITCH + CELL_PADDING
+}
+
+/** How many lines the text takes when wrapped at word boundaries, as Excel wraps it. */
+export function wrappedLines(text: string, perLine: number): number {
+  return text.split('\n').reduce((sum, paragraph) => {
+    let lines = 1
+    let used = 0
+    for (const word of paragraph.split(' ').filter((part) => part !== '')) {
+      if (used > 0 && used + 1 + word.length <= perLine) {
+        used += 1 + word.length
+        continue
+      }
+      if (used > 0) lines++
+      // A word longer than the line is broken across as many lines as it needs.
+      lines += Math.ceil(word.length / perLine) - 1
+      used = word.length % perLine || perLine
+    }
+    return sum + lines
+  }, 0)
 }
 
 /**
  * How many characters of a given size fit across a column. A column is measured in characters of
- * the workbook's own font, which is 11 point, so a larger type fits proportionally fewer.
+ * the workbook's own font, which is 11 point, so a larger type fits proportionally fewer; bold
+ * type is about a tenth wider.
  */
-function charsPerLine(size: number, widthUnits: number): number {
-  return Math.max(1, Math.floor((widthUnits * 11) / size))
-}
-
-/** How many lines of a given size fit the two ruled rows an order is written across. */
-function linesPerBand(size: number): number {
-  return Math.max(1, Math.floor(BAND_HEIGHT / (size * 1.25)))
+function charsPerLine(size: number, widthUnits: number, bold = false): number {
+  return Math.max(1, Math.floor((widthUnits * 11) / size / (bold ? 1.2 : 1)))
 }
 
 /** The rising rate across the lower row of an order: one line, set small enough to fit. */
