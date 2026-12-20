@@ -11,6 +11,7 @@ import { HandbookChapterPage } from '../pages/HandbookChapterPage/HandbookChapte
 import { HandbookPage } from '../pages/HandbookPage/HandbookPage'
 import { NeedPage } from '../pages/NeedPage/NeedPage'
 import { NotFoundPage } from '../pages/NotFoundPage/NotFoundPage'
+import { LibraryPage } from '../pages/LibraryPage/LibraryPage'
 import { ProposalsPage } from '../pages/ProposalsPage/ProposalsPage'
 import { ScoresPage } from '../pages/ScoresPage/ScoresPage'
 import { SourcesPage } from '../pages/SourcesPage/SourcesPage'
@@ -35,6 +36,7 @@ export function App() {
         <Route path={`${routes.handbook}/:number`} element={<HandbookChapterPage />} />
         <Route path={routes.sources} element={<SourcesPage />} />
         <Route path={routes.proposals} element={<ProposalsPage />} />
+        <Route path={routes.library} element={<LibraryPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

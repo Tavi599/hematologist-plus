@@ -30,6 +30,7 @@ import {
 } from './common'
 import { printFormsRowSchema } from './print-forms'
 import { proposalRowSchema } from './proposals'
+import { sheetExampleRowSchema } from './sheet-examples'
 
 const migrations = import.meta.glob<string>('/supabase/migrations/*.sql', {
   query: '?raw',
@@ -95,6 +96,21 @@ describe('database schema', () => {
       'create policy "Admin decides" on public.proposals for update to authenticated\n  using (public.is_admin()) with check (public.is_admin());',
     )
     expect(Object.keys(proposalRowSchema.shape)).toEqual(tables.get('proposals'))
+  })
+
+  it('lets a colleague add sheet examples only as themselves, shared with the department', () => {
+    expect(sql).toContain(
+      'create policy "Write own example" on public.sheet_examples for insert to authenticated with check (\n  author_id = (select auth.uid())\n);',
+    )
+    expect(sql).toContain(
+      'create policy "Read signed in" on public.sheet_examples for select to authenticated using (true);',
+    )
+    // The files: a private bucket, each colleague writing into their own folder only.
+    expect(sql).toMatch(
+      /insert into storage\.buckets[\s\S]*'sheet-examples',\s*'sheet-examples',\s*false/,
+    )
+    expect(sql).toContain('(storage.foldername(name))[1] = (select auth.uid())::text')
+    expect(Object.keys(sheetExampleRowSchema.shape)).toEqual(tables.get('sheet_examples'))
   })
 
   it.each(PRIVATE_TABLES)('%s is readable only with a session', (table) => {

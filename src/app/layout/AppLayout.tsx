@@ -23,6 +23,7 @@ export function AppLayout() {
     { to: routes.calculator, label: t('nav.calculator') },
     { to: routes.freeSheet, label: t('nav.freeSheet') },
     { to: routes.need, label: t('nav.need') },
+    { to: routes.library, label: t('nav.library') },
     { to: routes.diseases, label: t('nav.diseases') },
     { to: routes.scores, label: t('nav.scores') },
     { to: routes.antibacterials, label: t('nav.antibacterials') },

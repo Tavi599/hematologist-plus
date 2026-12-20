@@ -17,7 +17,8 @@
     "scores": "Scores",
     "antibacterials": "Antibacterial therapy",
     "antifungalsAntivirals": "Antifungals and antivirals",
-    "handbook": "EBMT Handbook"
+    "handbook": "EBMT Handbook",
+    "library": "Library"
   },
   "language": {
     "label": "Language",
@@ -1433,6 +1434,52 @@
     "layoutName": {
       "table": "table",
       "tiles": "tiles"
+    }
+  },
+  "library": {
+    "title": "Sheet library",
+    "intro": "Finished prescription sheets, already corrected by hand: an Excel file or a Google Sheet. Every signed-in colleague sees the library; the file downloads as it was added, and its orders can be opened in the free sheet and changed.",
+    "signInReason": "Sign in with a department account to use the library.",
+    "addTitle": "Add an example",
+    "authorHint": "Your account is recorded as the author: {{email}}.",
+    "source": "Source",
+    "fromFile": "Excel file",
+    "fromGoogle": "Google Sheet",
+    "file": ".xlsx file",
+    "googleLink": "Google Sheets link",
+    "googleHint": "The sheet must be shared with anyone who has the link. Otherwise download it (File → Download → .xlsx) and add it as a file.",
+    "courseName": "Course name",
+    "patientName": "Patient name",
+    "note": "Note",
+    "add": "Add to the library",
+    "saved": "Added to the library.",
+    "list": "Examples",
+    "search": "Search: course, drug, patient, note",
+    "empty": "The library is empty so far.",
+    "nothingFound": "Nothing found.",
+    "tabs_one": "{{count}} tab",
+    "tabs_few": "{{count}} tabs",
+    "tabs_many": "{{count}} tabs",
+    "tabs_other": "{{count}} tabs",
+    "orders_one": "{{count}} order",
+    "orders_few": "{{count}} orders",
+    "orders_many": "{{count}} orders",
+    "orders_other": "{{count}} orders",
+    "author": "Author",
+    "download": "Download .xlsx",
+    "openFreeSheet": "Open in the free sheet",
+    "preview": "Preview",
+    "hidePreview": "Hide",
+    "delete": "Delete",
+    "confirmDelete": "Delete “{{name}}” from the library? The file is removed for everyone.",
+    "replaceFreeSheet": "The free sheet already holds a sheet. Replace it with this example?",
+    "noOrders": "No order lines found — the file can still be downloaded as is.",
+    "errors": {
+      "tooLarge": "The file is larger than 10 MB.",
+      "notXlsx": "This is not an .xlsx file, or it could not be read.",
+      "googleLink": "This is not a Google Sheets link.",
+      "googleFetch": "Google did not return the sheet — usually it is not shared by link. Download it as .xlsx (File → Download) and add it as a file.",
+      "failed": "The example could not be saved."
     }
   }
 }

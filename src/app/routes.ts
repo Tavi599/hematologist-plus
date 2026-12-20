@@ -5,6 +5,7 @@ export const routes = {
   diseases: '/diseases',
   sources: '/sources',
   proposals: '/proposals',
+  library: '/library',
   scores: '/scores',
   antibacterials: '/antibacterials',
   antifungalsAntivirals: '/antifungals-antivirals',
