@@ -6,7 +6,7 @@ import { emptyHeader } from '../features/calculator/header'
 import { indexCatalog } from './catalog-index'
 import { demoCatalog } from './catalog.fixture'
 import { buildCourseItems } from './course-input'
-import { exampleText, exampleToManualRows, parseExample } from './sheet-example-parse'
+import { diffVersions, exampleText, exampleToManualRows, parseExample } from './sheet-example-parse'
 import { buildXlsx } from './xlsx-writer'
 import { readXlsx, XlsxReadError } from './xlsx-reader'
 
@@ -133,5 +133,29 @@ describe('parseExample', () => {
     expect(exampleToManualRows(parsed)).toEqual([
       expect.objectContaining({ what: 'Ондансетрон 8 мг', hour: 10, days: [1, 2] }),
     ])
+  })
+})
+
+describe('diffVersions', () => {
+  it('lists the order lines only one of two versions has', () => {
+    const sheet = (what: string) => ({
+      version: 1 as const,
+      startDate: null,
+      sheets: [
+        {
+          name: 'д1',
+          kind: 'infusion' as const,
+          date: null,
+          orders: [
+            { what: 'NaCl 0,9% 1000 мл', how: 'в/в', hours: [9], days: [1] },
+            { what, how: 'в/в', hours: [11], days: [1] },
+          ],
+        },
+      ],
+    })
+    const { removed, added } = diffVersions(sheet('Преднізолон 100 мг'), sheet('Преднізолон 90 мг'))
+    expect(removed).toEqual(['д1: Преднізолон 100 мг — в/в (д1 11:00)'])
+    expect(added).toEqual(['д1: Преднізолон 90 мг — в/в (д1 11:00)'])
+    expect(diffVersions(null, null)).toEqual({ removed: [], added: [] })
   })
 })

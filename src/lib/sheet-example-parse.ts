@@ -194,3 +194,32 @@ export function exampleText(example: ParsedExample | null): string {
     .flatMap((sheet) => [sheet.name, ...sheet.orders.map((order) => `${order.what} ${order.how}`)])
     .join('\n')
 }
+
+/** Every order of an example as one line: its sheet, what, how, and its hours or days. */
+function orderLines(example: ParsedExample | null): string[] {
+  if (!example) return []
+  return example.sheets.flatMap((sheet) =>
+    sheet.orders.map((order) => {
+      const when =
+        sheet.kind === 'infusion'
+          ? `д${order.days.join(',')} ${order.hours.map((hour) => `${hour}:00`).join(', ')}`
+          : `д${order.days.join(',')}`
+      return `${sheet.name}: ${order.what.replace(/\n/g, ' / ')} — ${order.how.replace(/\n/g, ' / ')} (${when})`
+    }),
+  )
+}
+
+/** The order lines only the earlier version has, and those only the later one has. */
+export function diffVersions(
+  before: ParsedExample | null,
+  after: ParsedExample | null,
+): { removed: string[]; added: string[] } {
+  const was = orderLines(before)
+  const now = orderLines(after)
+  const wasSet = new Set(was)
+  const nowSet = new Set(now)
+  return {
+    removed: [...new Set(was.filter((line) => !nowSet.has(line)))],
+    added: [...new Set(now.filter((line) => !wasSet.has(line)))],
+  }
+}

@@ -54,9 +54,36 @@ export const sheetExampleRowSchema = z.object({
   source_url: z.string().nullable(),
   // A row a later version cannot read is still listed and downloadable, just not previewed.
   parsed: parsedExampleSchema.nullable().catch(null),
+  /** The example this row is a version of: the id of its first version. */
+  example_id: z.uuid(),
+  /** 1 for the first upload, then one more with every update; earlier versions are kept. */
+  version: z.number().int().positive(),
 })
 
 export type SheetExample = z.infer<typeof sheetExampleRowSchema>
+
+/** An example with all its versions, the latest first. */
+export interface SheetExampleHistory {
+  exampleId: string
+  latest: SheetExample
+  versions: SheetExample[]
+}
+
+/** Rows of the table gathered into examples, the most recently changed first. */
+export function groupVersions(rows: SheetExample[]): SheetExampleHistory[] {
+  const byExample = new Map<string, SheetExample[]>()
+  for (const row of rows) {
+    const list = byExample.get(row.example_id) ?? []
+    list.push(row)
+    byExample.set(row.example_id, list)
+  }
+  return [...byExample.entries()]
+    .map(([exampleId, versions]) => {
+      versions.sort((a, b) => b.version - a.version)
+      return { exampleId, latest: versions[0]!, versions }
+    })
+    .sort((a, b) => b.latest.created_at.localeCompare(a.latest.created_at))
+}
 
 /** What the upload form sends; the file, the author and the rest come from elsewhere. */
 export const sheetExampleDraftSchema = z.object({

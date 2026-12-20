@@ -4,9 +4,10 @@ import {
   Button,
   Card,
   Collapse,
-  FileInput,
+  CloseButton,
   Group,
   SegmentedControl,
+  Select,
   Stack,
   Table,
   Text,
@@ -14,7 +15,7 @@ import {
   TextInput,
   Title,
 } from '@mantine/core'
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState, type DragEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
@@ -27,7 +28,7 @@ import { formatDate } from '../../lib/format'
 import { initialFreeSheet, loadFreeSheet, saveFreeSheet } from '../../lib/free-sheet-draft'
 import { currentLanguage, type DynamicTranslate } from '../../lib/i18n'
 import { useIsAdmin } from '../../lib/proposals'
-import { exampleText, exampleToManualRows } from '../../lib/sheet-example-parse'
+import { diffVersions, exampleText, exampleToManualRows } from '../../lib/sheet-example-parse'
 import {
   downloadSheetExample,
   fetchGoogleSheet,
@@ -37,7 +38,14 @@ import {
   useSheetExamples,
 } from '../../lib/sheet-examples'
 import { clockOfHour } from '../../lib/row-plan'
-import { sheetExampleDraftSchema, type SheetExample } from '../../schemas/sheet-examples'
+import {
+  groupVersions,
+  sheetExampleDraftSchema,
+  type ParsedOrder,
+  type ParsedSheet,
+  type SheetExample,
+  type SheetExampleHistory,
+} from '../../schemas/sheet-examples'
 
 /**
  * The department's library of finished sheets: an .xlsx corrected by hand, or a Google Sheets
@@ -69,28 +77,40 @@ function SignedIn({ user }: { user: SessionUser }) {
   const examples = useSheetExamples(user)
   const isAdmin = useIsAdmin(user).data ?? false
   const [query, setQuery] = useState('')
+  // The example the form is set to update, when «Оновити» was pressed on its card.
+  const [updating, setUpdating] = useState<string | null>(null)
+  const form = useRef<HTMLDivElement>(null)
 
+  const histories = useMemo(() => groupVersions(examples.data ?? []), [examples.data])
   const shown = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-    if (words.length === 0) return examples.data ?? []
-    return (examples.data ?? []).filter((example) => {
-      const haystack = [
-        example.course_name,
-        example.patient_name ?? '',
-        example.note ?? '',
-        example.author_email,
-        example.file_name,
-        exampleText(example.parsed),
-      ]
+    if (words.length === 0) return histories
+    return histories.filter((history) => {
+      const haystack = history.versions
+        .flatMap((example) => [
+          example.course_name,
+          example.patient_name ?? '',
+          example.note ?? '',
+          example.author_email,
+          example.file_name,
+          exampleText(example.parsed),
+        ])
         .join('\n')
         .toLowerCase()
       return words.every((word) => haystack.includes(word))
     })
-  }, [examples.data, query])
+  }, [histories, query])
 
   return (
     <>
-      <UploadForm user={user} />
+      <div ref={form}>
+        <UploadForm
+          user={user}
+          histories={histories}
+          updating={updating}
+          onUpdating={setUpdating}
+        />
+      </div>
       <Stack gap="sm">
         <Group justify="space-between" align="flex-end" wrap="wrap">
           <Title order={2} size="h4">
@@ -108,11 +128,18 @@ function SignedIn({ user }: { user: SessionUser }) {
         {examples.data && shown.length === 0 && (
           <Text c="dimmed">{t(query ? 'library.nothingFound' : 'library.empty')}</Text>
         )}
-        {shown.map((example) => (
+        {shown.map((history) => (
           <ExampleCard
-            key={example.id}
-            example={example}
-            canDelete={isAdmin || example.author_id === user.id}
+            key={history.exampleId}
+            history={history}
+            canDelete={
+              isAdmin ||
+              history.versions.find((version) => version.version === 1)?.author_id === user.id
+            }
+            onUpdate={() => {
+              setUpdating(history.exampleId)
+              form.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }}
           />
         ))}
       </Stack>
@@ -122,10 +149,25 @@ function SignedIn({ user }: { user: SessionUser }) {
 
 type Source = 'file' | 'google'
 
-function UploadForm({ user }: { user: SessionUser }) {
+type Mode = 'new' | 'update'
+
+function UploadForm({
+  user,
+  histories,
+  updating,
+  onUpdating,
+}: {
+  user: SessionUser
+  histories: SheetExampleHistory[]
+  /** The example a new version is made of; null for a new example. */
+  updating: string | null
+  onUpdating: (exampleId: string | null) => void
+}) {
   const { t } = useTranslation()
   const tu = t as unknown as DynamicTranslate
   const create = useCreateSheetExample(user)
+  const mode: Mode = updating === null ? 'new' : 'update'
+  const target = histories.find((history) => history.exampleId === updating)
   const [source, setSource] = useState<Source>('file')
   const [file, setFile] = useState<File | null>(null)
   const [link, setLink] = useState('')
@@ -135,9 +177,66 @@ function UploadForm({ user }: { user: SessionUser }) {
   const [problem, setProblem] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [saved, setSaved] = useState(false)
+  const [dragging, setDragging] = useState(false)
+
+  // An update starts from what the example says now; every field can still be changed.
+  const [filledFrom, setFilledFrom] = useState<string | null>(null)
+  if (target && filledFrom !== target.latest.id) {
+    setFilledFrom(target.latest.id)
+    setCourseName(target.latest.course_name)
+    setPatientName(target.latest.patient_name ?? '')
+    setNote(target.latest.note ?? '')
+  }
+  const chooseMode = (next: Mode) => {
+    setSaved(false)
+    if (next === 'new') {
+      onUpdating(null)
+      setFilledFrom(null)
+      setCourseName('')
+      setPatientName('')
+      setNote('')
+    } else if (histories[0]) {
+      onUpdating(histories[0].exampleId)
+    }
+  }
+
+  const pick = (next: File) => {
+    setProblem(null)
+    setSaved(false)
+    if (!/\.xlsx$/i.test(next.name)) {
+      setProblem(t('library.errors.notXlsx'))
+      return
+    }
+    setSource('file')
+    setFile(next)
+    // The course is usually named in the file name: offered, not forced.
+    if (courseName === '') setCourseName(next.name.replace(/\.xlsx$/i, ''))
+  }
+
+  // A file dropped anywhere on the form is taken, so the target need not be aimed at.
+  const dragProps = {
+    onDragOver: (event: DragEvent) => {
+      if (!event.dataTransfer.types.includes('Files')) return
+      event.preventDefault()
+      event.dataTransfer.dropEffect = 'copy'
+      setDragging(true)
+    },
+    onDragLeave: (event: DragEvent) => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false)
+    },
+    onDrop: (event: DragEvent) => {
+      event.preventDefault()
+      setDragging(false)
+      const dropped = event.dataTransfer.files[0]
+      if (dropped) pick(dropped)
+    },
+  }
 
   const draft = sheetExampleDraftSchema.safeParse({ courseName, patientName, note })
-  const ready = draft.success && (source === 'file' ? file !== null : link.trim() !== '')
+  const ready =
+    draft.success &&
+    (mode === 'new' || target !== undefined) &&
+    (source === 'file' ? file !== null : link.trim() !== '')
 
   const submit = async () => {
     if (!draft.success) return
@@ -156,7 +255,10 @@ function UploadForm({ user }: { user: SessionUser }) {
         bytes,
         fileName,
         sourceUrl: source === 'google' ? link.trim() : null,
+        ...(mode === 'update' && target ? { update: target } : {}),
       })
+      onUpdating(null)
+      setFilledFrom(null)
       setFile(null)
       setLink('')
       setCourseName('')
@@ -175,7 +277,7 @@ function UploadForm({ user }: { user: SessionUser }) {
   }
 
   return (
-    <Card withBorder component="section">
+    <Card withBorder component="section" {...dragProps}>
       <Stack gap="sm">
         <Title order={2} size="h4">
           {t('library.addTitle')}
@@ -183,6 +285,36 @@ function UploadForm({ user }: { user: SessionUser }) {
         <Text size="xs" c="dimmed">
           {t('library.authorHint', { email: user.email })}
         </Text>
+        <SegmentedControl
+          w="fit-content"
+          value={mode}
+          onChange={(value) => chooseMode(value as Mode)}
+          data={[
+            { value: 'new', label: t('library.modeNew') },
+            { value: 'update', label: t('library.modeUpdate'), disabled: histories.length === 0 },
+          ]}
+          aria-label={t('library.mode')}
+        />
+        {mode === 'update' && (
+          <Select
+            label={t('library.updateWhich')}
+            description={t('library.updateHint')}
+            searchable
+            allowDeselect={false}
+            data={histories.map((history) => ({
+              value: history.exampleId,
+              label: [
+                history.latest.course_name,
+                history.latest.patient_name,
+                t('library.versionShort', { version: history.latest.version }),
+              ]
+                .filter(Boolean)
+                .join(' · '),
+            }))}
+            value={updating}
+            onChange={(value) => onUpdating(value)}
+          />
+        )}
         <SegmentedControl
           w="fit-content"
           value={source}
@@ -194,17 +326,7 @@ function UploadForm({ user }: { user: SessionUser }) {
           aria-label={t('library.source')}
         />
         {source === 'file' ? (
-          <FileInput
-            label={t('library.file')}
-            accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            value={file}
-            onChange={(next) => {
-              setFile(next)
-              // The course is usually named in the file name: offered, not forced.
-              if (next && courseName === '') setCourseName(next.name.replace(/\.xlsx$/i, ''))
-            }}
-            clearable
-          />
+          <DropZone file={file} dragging={dragging} onFile={pick} onClear={() => setFile(null)} />
         ) : (
           <TextInput
             label={t('library.googleLink')}
@@ -238,7 +360,7 @@ function UploadForm({ user }: { user: SessionUser }) {
         {saved && <Alert color="green">{t('library.saved')}</Alert>}
         <Group>
           <Button onClick={() => void submit()} disabled={!ready} loading={busy}>
-            {t('library.add')}
+            {t(mode === 'update' ? 'library.addVersion' : 'library.add')}
           </Button>
         </Group>
       </Stack>
@@ -246,15 +368,101 @@ function UploadForm({ user }: { user: SessionUser }) {
   )
 }
 
-function ExampleCard({ example, canDelete }: { example: SheetExample; canDelete: boolean }) {
+/**
+ * Where a file is dropped from the folder it lies in, or picked with the system dialog on a click
+ * (or Enter) — the folder need not be looked for again.
+ */
+function DropZone({
+  file,
+  dragging,
+  onFile,
+  onClear,
+}: {
+  file: File | null
+  dragging: boolean
+  onFile: (file: File) => void
+  onClear: () => void
+}) {
+  const { t } = useTranslation()
+  const input = useRef<HTMLInputElement>(null)
+  const browse = () => input.current?.click()
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      aria-label={t('library.dropHint')}
+      onClick={browse}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          browse()
+        }
+      }}
+      style={{
+        border: `2px dashed var(--mantine-color-${dragging ? 'blue-5' : 'default-border'})`,
+        borderRadius: 'var(--mantine-radius-md)',
+        background: dragging ? 'var(--mantine-color-blue-light)' : undefined,
+        padding: 'var(--mantine-spacing-lg)',
+        textAlign: 'center',
+        cursor: 'pointer',
+      }}
+    >
+      <input
+        ref={input}
+        type="file"
+        hidden
+        accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        onChange={(event) => {
+          const chosen = event.currentTarget.files?.[0]
+          if (chosen) onFile(chosen)
+          event.currentTarget.value = ''
+        }}
+      />
+      {file ? (
+        <Group justify="center" gap="xs" wrap="nowrap">
+          <Text fw={500}>{file.name}</Text>
+          <CloseButton
+            size="sm"
+            aria-label={t('library.clearFile')}
+            onClick={(event) => {
+              event.stopPropagation()
+              onClear()
+            }}
+          />
+        </Group>
+      ) : (
+        <Text>{t(dragging ? 'library.dropNow' : 'library.dropHint')}</Text>
+      )}
+      <Text size="xs" c="dimmed" mt={4}>
+        {t('library.dropSub')}
+      </Text>
+    </div>
+  )
+}
+
+function ExampleCard({
+  history,
+  canDelete,
+  onUpdate,
+}: {
+  history: SheetExampleHistory
+  canDelete: boolean
+  onUpdate: () => void
+}) {
   const { t } = useTranslation()
   const language = currentLanguage()
   const navigate = useNavigate()
   const remove = useDeleteSheetExample()
   const [open, setOpen] = useState(false)
+  const [changes, setChanges] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
+  // Any version can be looked at, downloaded and opened: the latest unless another is picked.
+  const [chosen, setChosen] = useState<string | null>(null)
+  const example = history.versions.find((version) => version.id === chosen) ?? history.latest
+  const previous = history.versions.find((version) => version.version === example.version - 1)
   const parsed = example.parsed
   const orders = parsed?.sheets.reduce((sum, sheet) => sum + sheet.orders.length, 0) ?? 0
+  const isLatest = example.id === history.latest.id
 
   const openAsFreeSheet = () => {
     if (!parsed) return
@@ -276,15 +484,44 @@ function ExampleCard({ example, canDelete }: { example: SheetExample; canDelete:
       <Stack gap="xs">
         <Group justify="space-between" wrap="wrap" gap="xs">
           <Text fw={600}>{example.course_name}</Text>
-          {parsed && (
-            <Group gap={4}>
-              <Badge variant="light">{t('library.tabs', { count: parsed.sheets.length })}</Badge>
-              <Badge variant="light" color="gray">
-                {t('library.orders', { count: orders })}
-              </Badge>
-            </Group>
-          )}
+          <Group gap={4}>
+            <Badge color={isLatest ? 'blue' : 'orange'}>
+              {t(isLatest ? 'library.versionLatest' : 'library.versionOld', {
+                version: example.version,
+              })}
+            </Badge>
+            {parsed && (
+              <>
+                <Badge variant="light">{t('library.tabs', { count: parsed.sheets.length })}</Badge>
+                <Badge variant="light" color="gray">
+                  {t('library.orders', { count: orders })}
+                </Badge>
+              </>
+            )}
+          </Group>
         </Group>
+        {history.versions.length > 1 && (
+          <Select
+            size="xs"
+            w={420}
+            maw="100%"
+            label={t('library.versions', { count: history.versions.length })}
+            allowDeselect={false}
+            data={history.versions.map((version) => ({
+              value: version.id,
+              label: [
+                t('library.versionShort', { version: version.version }),
+                formatDate(version.created_at.slice(0, 10), language),
+                version.author_email,
+              ].join(' · '),
+            }))}
+            value={example.id}
+            onChange={(value) => {
+              setChosen(value)
+              setChanges(false)
+            }}
+          />
+        )}
         {example.patient_name && (
           <Text size="sm">
             {t('library.patientName')}: {example.patient_name}
@@ -320,6 +557,16 @@ function ExampleCard({ example, canDelete }: { example: SheetExample; canDelete:
               {t(open ? 'library.hidePreview' : 'library.preview')}
             </Button>
           )}
+          {previous && (
+            <Button size="xs" variant="subtle" onClick={() => setChanges((value) => !value)}>
+              {t(changes ? 'library.hideChanges' : 'library.changes', {
+                version: previous.version,
+              })}
+            </Button>
+          )}
+          <Button size="xs" variant="subtle" onClick={onUpdate}>
+            {t('library.update')}
+          </Button>
           {canDelete && (
             <Button
               size="xs"
@@ -327,8 +574,15 @@ function ExampleCard({ example, canDelete }: { example: SheetExample; canDelete:
               color="red"
               loading={remove.isPending}
               onClick={() => {
-                if (window.confirm(t('library.confirmDelete', { name: example.course_name }))) {
-                  remove.mutate(example)
+                if (
+                  window.confirm(
+                    t('library.confirmDelete', {
+                      name: history.latest.course_name,
+                      count: history.versions.length,
+                    }),
+                  )
+                ) {
+                  remove.mutate(history)
                 }
               }}
             >
@@ -336,6 +590,11 @@ function ExampleCard({ example, canDelete }: { example: SheetExample; canDelete:
             </Button>
           )}
         </Group>
+        {previous && (
+          <Collapse expanded={changes}>
+            <VersionChanges before={previous} after={example} />
+          </Collapse>
+        )}
         {parsed && (
           <Collapse expanded={open}>
             <Stack gap="sm">
@@ -358,9 +617,7 @@ function ExampleCard({ example, canDelete }: { example: SheetExample; canDelete:
                               <Table.Td style={{ whiteSpace: 'pre-wrap' }}>{order.what}</Table.Td>
                               <Table.Td>{order.how}</Table.Td>
                               <Table.Td>
-                                {sheet.kind === 'infusion'
-                                  ? order.hours.map(clockOfHour).join(', ')
-                                  : `${t('calculator.plan.daysShort')} ${formatDays(order.days)}`}
+                                {orderWhen(sheet.kind, order, t('calculator.plan.daysShort'))}
                               </Table.Td>
                             </Table.Tr>
                           ))}
@@ -375,5 +632,54 @@ function ExampleCard({ example, canDelete }: { example: SheetExample; canDelete:
         )}
       </Stack>
     </Card>
+  )
+}
+
+/** The hours of an hourly sheet's order, or the days of an inpatient one, after «Дні». */
+function orderWhen(kind: ParsedSheet['kind'], order: ParsedOrder, daysLabel: string): string {
+  return kind === 'infusion'
+    ? order.hours.map(clockOfHour).join(', ')
+    : `${daysLabel} ${formatDays(order.days)}`
+}
+
+/**
+ * What one version changed against the one before it, line by line: the orders written only in
+ * the earlier one, and those written only in the later one, with their sheet, day and hours.
+ */
+function VersionChanges({ before, after }: { before: SheetExample; after: SheetExample }) {
+  const { t } = useTranslation()
+  const { removed, added } = diffVersions(before.parsed, after.parsed)
+  const fields = (
+    [
+      ['courseName', before.course_name, after.course_name],
+      ['patientName', before.patient_name ?? '', after.patient_name ?? ''],
+      ['note', before.note ?? '', after.note ?? ''],
+    ] as const
+  ).filter(([, was, now]) => was !== now)
+  if (removed.length === 0 && added.length === 0 && fields.length === 0) {
+    return (
+      <Text size="xs" c="dimmed">
+        {t('library.noChanges')}
+      </Text>
+    )
+  }
+  return (
+    <Stack gap={4}>
+      {fields.map(([field, was, now]) => (
+        <Text key={field} size="xs">
+          {t(`library.${field}`)}: <s>{was || '—'}</s> → <b>{now || '—'}</b>
+        </Text>
+      ))}
+      {removed.map((line) => (
+        <Text key={`-${line}`} size="xs" c="red.7" style={{ whiteSpace: 'pre-wrap' }}>
+          − {line}
+        </Text>
+      ))}
+      {added.map((line) => (
+        <Text key={`+${line}`} size="xs" c="green.7" style={{ whiteSpace: 'pre-wrap' }}>
+          + {line}
+        </Text>
+      ))}
+    </Stack>
   )
 }

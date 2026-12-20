@@ -111,6 +111,10 @@ describe('database schema', () => {
     )
     expect(sql).toContain('(storage.foldername(name))[1] = (select auth.uid())::text')
     expect(Object.keys(sheetExampleRowSchema.shape)).toEqual(tables.get('sheet_examples'))
+    // A version is history: never edited in place, and the next one can never take its number.
+    expect(sql).toContain('drop policy "Edit own example" on public.sheet_examples;')
+    expect(sql).toContain('revoke update on public.sheet_examples from authenticated;')
+    expect(sql).toContain('unique (example_id, version)')
   })
 
   it.each(PRIVATE_TABLES)('%s is readable only with a session', (table) => {

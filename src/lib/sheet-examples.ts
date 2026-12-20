@@ -5,6 +5,7 @@ import {
   sheetExampleRowSchema,
   type SheetExample,
   type SheetExampleDraft,
+  type SheetExampleHistory,
 } from '../schemas/sheet-examples'
 import type { SessionUser } from './auth'
 import { saveFile } from './save-file'
@@ -41,6 +42,7 @@ export function useSheetExamples(user: SessionUser | null) {
         .from('sheet_examples')
         .select('*')
         .order('created_at', { ascending: false })
+        .order('version', { ascending: false })
       if (error) throw new Error(error.message)
       return data.map((row) => sheetExampleRowSchema.parse(row))
     },
@@ -51,6 +53,8 @@ export interface SheetExampleUpload extends SheetExampleDraft {
   bytes: Uint8Array
   fileName: string
   sourceUrl: string | null
+  /** The example this is a new version of; absent for a new example. Its versions stay. */
+  update?: SheetExampleHistory
 }
 
 /** Reads the workbook first: a file that is not one is refused before anything is uploaded. */
@@ -77,7 +81,12 @@ export function useCreateSheetExample(user: SessionUser | null) {
           contentType: XLSX_MEDIA_TYPE,
         })
       if (stored.error) throw new Error(stored.error.message)
+      // A new example is its own first version; an update is the next version of the old one.
+      const id = crypto.randomUUID()
       const { error } = await supabase.from('sheet_examples').insert({
+        id,
+        example_id: upload.update?.exampleId ?? id,
+        version: upload.update ? upload.update.latest.version + 1 : 1,
         author_id: user.id,
         author_email: user.email,
         course_name: upload.courseName.trim(),
@@ -99,15 +108,24 @@ export function useCreateSheetExample(user: SessionUser | null) {
   })
 }
 
-/** Its author or the owner of the project; for anyone else the policy removes nothing. */
+/**
+ * The whole example, every version of it: by whoever started it or the owner of the project; for
+ * anyone else the policies remove nothing. The files go first, while the rows naming them exist.
+ */
 export function useDeleteSheetExample() {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: async (example: SheetExample) => {
+    mutationFn: async (history: SheetExampleHistory) => {
       if (!supabase) throw new Error('Supabase is not configured')
-      const { error } = await supabase.from('sheet_examples').delete().eq('id', example.id)
+      const files = await supabase.storage
+        .from(BUCKET)
+        .remove(history.versions.map((version) => version.file_path))
+      if (files.error) throw new Error(files.error.message)
+      const { error } = await supabase
+        .from('sheet_examples')
+        .delete()
+        .eq('example_id', history.exampleId)
       if (error) throw new Error(error.message)
-      await supabase.storage.from(BUCKET).remove([example.file_path])
     },
     onSuccess: () => client.invalidateQueries({ queryKey: [SHEET_EXAMPLES_QUERY_ROOT] }),
   })
