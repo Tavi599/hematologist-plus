@@ -767,6 +767,74 @@ describe('route switch', () => {
     const [kept] = buildCourseItemsFrom(withAlternative(), [sc()], {}, {}, {}, { aza: 'oral' })
     expect(kept!.item.route).toBe('subcutaneous')
   })
+
+  /** A drug the catalog has tablets and ampoules of, with no label alternatives written down. */
+  const tabletsAndAmpoules = () => {
+    const catalog = demoCatalog()
+    const template = catalog.drugs.find((drug) => drug.id === 'vincristine')!
+    catalog.drugs.push({
+      ...template,
+      id: 'prednisolone',
+      max_single_dose_amount: null,
+      route_alternatives: null,
+    })
+    const vial = catalog.drug_presentations.find((row) => row.drug_id === 'vincristine')!
+    catalog.drug_presentations.push(
+      {
+        ...vial,
+        id: 'prednisolone.t',
+        drug_id: 'prednisolone',
+        form: 'tablet',
+        strength_amount: 5,
+      },
+      {
+        ...vial,
+        id: 'prednisolone.a',
+        drug_id: 'prednisolone',
+        form: 'ampoule',
+        strength_amount: 30,
+      },
+    )
+    return indexCatalog(catalog)
+  }
+  const oralPrednisolone = () =>
+    customCourseItem({
+      id: 'pred',
+      drugId: 'prednisolone',
+      doseValue: 40,
+      doseUnit: 'mg_m2',
+      days: [1, 2, 3, 4, 5],
+      route: 'oral',
+      sortOrder: 0,
+    })
+
+  it('moves a tablet to IV by its ampoules when the label names no alternative', () => {
+    const catalog = tabletsAndAmpoules()
+    const [built] = buildCourseItemsFrom(catalog, [oralPrednisolone()])
+    // No dilution in the catalog: a push, not a drip.
+    expect(built!.routeChoices).toEqual(['oral', 'iv_bolus'])
+    const [iv] = buildCourseItemsFrom(
+      catalog,
+      [oralPrednisolone()],
+      {},
+      {},
+      {},
+      { pred: 'iv_bolus' },
+    )
+    expect(iv!.item).toMatchObject({ route: 'iv_bolus', dose_value: 40 })
+    expect(iv!.item.block).not.toBe('ward')
+    expect(iv!.protocolRoute).toBe('oral')
+    // A route its packs do not reach is ignored.
+    const [kept] = buildCourseItemsFrom(
+      catalog,
+      [oralPrednisolone()],
+      {},
+      {},
+      {},
+      { pred: 'iv_infusion' },
+    )
+    expect(kept!.item.route).toBe('oral')
+  })
 })
 
 describe('renal ranges of a regimen item', () => {

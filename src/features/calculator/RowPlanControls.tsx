@@ -46,7 +46,8 @@ export function RowPlanControls({
   result: CourseDrugResult | undefined
   course: CourseResult | null
   plan: RowPlan | undefined
-  /** The frequency and the days are the physician's: support, a drug added by hand, a copy. */
+  /** The frequency is the physician's: support, a drug added by hand, a copy. The days are
+   *  everyone's to move; a protocol drug moved is marked. */
   free: boolean
   enabled: boolean
   sheetChanged: boolean
@@ -64,6 +65,8 @@ export function RowPlanControls({
   const perDay = result?.administrationsPerDay ?? item.item.administrations_per_day
   const wardMode: WardMode = plan?.wardMode ?? 'count'
   const pinned = (plan?.hours?.length ?? 0) > 0
+  // A protocol drug moved to other days: the sheet then says something the regimen did not.
+  const daysChanged = !free && (plan?.days?.length ?? 0) > 0
   const hours = pinned
     ? plan!.hours!
     : ward
@@ -154,20 +157,23 @@ export function RowPlanControls({
         </Group>
       )}
 
-      {free && (
-        <DaysInput
-          days={item.item.days}
-          disabled={!enabled}
-          label={`${t('calculator.plan.days')}: ${name}`}
-          onChange={(days) => onPlan({ days })}
-        />
+      <DaysInput
+        days={item.item.days}
+        disabled={!enabled}
+        label={`${t('calculator.plan.days')}: ${name}`}
+        onChange={(days) => onPlan({ days })}
+      />
+      {daysChanged && (
+        <Badge size="xs" variant="light" color="blue">
+          {t('calculator.plan.daysChanged')}
+        </Badge>
       )}
 
-      {free && (
-        <Button size="compact-xs" variant="subtle" disabled={!enabled} onClick={onVariant}>
-          {t('calculator.plan.variant')}
-        </Button>
-      )}
+      {/* A copy of the row with settings of its own: a protocol drug given IV on day 1 and by
+          mouth after it is two rows of one drug. */}
+      <Button size="compact-xs" variant="subtle" disabled={!enabled} onClick={onVariant}>
+        {t('calculator.plan.variant')}
+      </Button>
 
       {overlap && overlap.length > 0 && (
         <Text size="xs" c="orange.8">

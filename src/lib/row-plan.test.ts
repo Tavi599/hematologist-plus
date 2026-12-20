@@ -141,14 +141,15 @@ describe('applyPlans', () => {
     expect(hours!.courseDrug.startsMin).toBeUndefined()
   })
 
-  it('gives the support on the days typed, and a cytostatic on its own', () => {
+  it('gives every row, a cytostatic too, on the days typed', () => {
     const [support, main] = applyPlans(
       [row('r.ondansetron'), row('r.etoposide', { role: 'main', block: 'infusion' })],
       { 'r.ondansetron': { days: [1, 4] }, 'r.etoposide': { days: [9] } },
       [],
     )
     expect(support!.courseDrug.days).toEqual([1, 4])
-    expect(main!.courseDrug.days).toEqual([1, 2, 3])
+    expect(main!.courseDrug.days).toEqual([9])
+    expect(main!.item.days).toEqual([9])
   })
 
   it('schedules the hours chosen and moves nothing else', () => {

@@ -210,29 +210,54 @@ export function routeChoicesOf(drug: Drug, route: Route): RouteAlternative | nul
 }
 
 /**
- * The routes on offer for a row: the label's alternatives the department has a pack for — no
- * switch to a route whose vials or tablets it cannot count. Fewer than two means no switch.
+ * The routes on offer for a row. Where the label names routes at the same dose, those the
+ * department has a pack for — no switch to a route whose vials or tablets it cannot count. A drug
+ * whose label alternatives are not in the catalog still goes by the packs it comes in: tablets
+ * by mouth, ampoules and vials IV (a drip only where the catalog says how to dilute it). Fewer
+ * than two means no switch.
  */
-function availableRoutes(catalog: CatalogIndex, drug: Drug, protocolRoute: Route): Route[] {
+export function availableRoutes(catalog: CatalogIndex, drug: Drug, protocolRoute: Route): Route[] {
   const packs = catalog.presentationsByDrug.get(drug.id) ?? []
-  const routes = (routeChoicesOf(drug, protocolRoute)?.routes ?? []).filter(
-    (route) =>
-      route === protocolRoute ||
-      packs.length === 0 ||
-      packs.some((pack) => fitsRoute(pack.form, route)),
-  )
-  return routes.length > 1 ? routes : []
+  const labelled = routeChoicesOf(drug, protocolRoute)?.routes
+  if (labelled) {
+    const routes = labelled.filter(
+      (route) =>
+        route === protocolRoute ||
+        packs.length === 0 ||
+        packs.some((pack) => fitsRoute(pack.form, route)),
+    )
+    return routes.length > 1 ? routes : []
+  }
+  // Only between by mouth and IV: an intrathecal or a subcutaneous order is never reached from a pack.
+  if (!PACK_SWITCH_ROUTES.has(protocolRoute)) return []
+  const oral = packs.some((pack) => ORAL_FORMS.has(pack.form))
+  const parenteral = packs.some((pack) => PARENTERAL_FORMS.has(pack.form))
+  const drip = (catalog.infusionParamsByDrug.get(drug.id) ?? []).length > 0
+  const routes = new Set<Route>([protocolRoute])
+  if (oral) routes.add('oral')
+  if (parenteral) routes.add('iv_bolus')
+  if (parenteral && drip) routes.add('iv_infusion')
+  return routes.size > 1 ? [...routes] : []
 }
+
+/** Routes a row may be moved between by its packs when the label names no alternative. */
+const PACK_SWITCH_ROUTES = new Set<Route>(['oral', 'iv_bolus', 'iv_infusion'])
 
 /**
  * The row given by another route the label allows at the same dose. The dose stays; what
  * belongs to the old route goes — an infusion's bag and duration — and an infusion reached by
  * the switch takes the dilution the drug's alternative names, unless the catalog has its own.
  */
-export function applyRoute(item: RegimenItem, drug: Drug, route: Route | undefined): RegimenItem {
+export function applyRoute(
+  item: RegimenItem,
+  drug: Drug,
+  route: Route | undefined,
+  /** Routes the row may take by its packs, when the label names none (`availableRoutes`). */
+  byPacks: Route[] = [],
+): RegimenItem {
   if (route === undefined || route === item.route) return item
   const alternative = routeChoicesOf(drug, item.route)
-  if (!alternative?.routes.includes(route)) return item
+  if (!(alternative ? alternative.routes.includes(route) : byPacks.includes(route))) return item
   const block =
     route === 'oral'
       ? 'ward'
@@ -252,7 +277,7 @@ export function applyRoute(item: RegimenItem, drug: Drug, route: Route | undefin
       infusion_params_id: null,
     }
   }
-  const infusion = alternative.infusion
+  const infusion = alternative?.infusion
   return {
     ...item,
     route,
@@ -565,7 +590,9 @@ export function buildCourseItemsFrom(
   )
   const items = protocolItems.map((item) => {
     const drug = catalog.drugs.get(item.drug_id)
-    const routed = drug ? applyRoute(item, drug, chosenRoutes?.[item.id]) : item
+    const routed = drug
+      ? applyRoute(item, drug, chosenRoutes?.[item.id], availableRoutes(catalog, drug, item.route))
+      : item
     return applyAdministrationMode(routed, administrationModes?.[item.id] ?? PROTOCOL_MODE)
   })
   const anchorItem = protocolItems.find(

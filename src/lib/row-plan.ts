@@ -115,7 +115,9 @@ export function applyPlans(
     const plan = plans[entry.item.id]
     if (plan === undefined) return entry
     const free = isFreeRow(entry.item, customIds)
-    const days = free && plan.days && plan.days.length > 0 ? plan.days : entry.item.days
+    // The days are the physician's on every row: a protocol drug moved a day, or given on fewer
+    // days, is still the course; the deviation is listed where the course is printed.
+    const days = plan.days && plan.days.length > 0 ? plan.days : entry.item.days
     const hours = plan.hours && plan.hours.length > 0 ? inSheetOrder(plan.hours) : null
     const ward = entry.item.block === 'ward'
 
