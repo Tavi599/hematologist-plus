@@ -53,6 +53,28 @@ export function saveFreeSheet(state: FreeSheetState, personal: boolean): boolean
 }
 
 /** The sheet kept on this device, or null when there is none this version can read. */
+/**
+ * A sheet handed over from another page (a library example), kept in memory only. The draft on the
+ * device may not hold the patient's name — that is the doctor's choice — so the name travels here,
+ * and the free sheet shows it once without writing it anywhere.
+ */
+let handed: FreeSheetState | null = null
+
+/** Opens the free sheet with this state: written as a draft, the name passed on in memory. */
+export function handFreeSheet(state: FreeSheetState, personal: boolean): boolean {
+  handed = state
+  return saveFreeSheet(state, personal)
+}
+
+/** The sheet handed over, if any; taken once, then gone. */
+export function takeHandedFreeSheet(): FreeSheetState | null {
+  return handed
+}
+
+export function clearHandedFreeSheet(): void {
+  handed = null
+}
+
 export function loadFreeSheet(now = new Date()): FreeSheetState | null {
   try {
     const raw = window.localStorage.getItem(DRAFT_KEY)

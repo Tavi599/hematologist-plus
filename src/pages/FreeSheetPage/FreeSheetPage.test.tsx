@@ -2,7 +2,12 @@ import { act, fireEvent, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { demoCatalog } from '../../lib/catalog.fixture'
-import { loadFreeSheet, saveFreeSheet, initialFreeSheet } from '../../lib/free-sheet-draft'
+import {
+  handFreeSheet,
+  initialFreeSheet,
+  loadFreeSheet,
+  saveFreeSheet,
+} from '../../lib/free-sheet-draft'
 import i18n from '../../lib/i18n'
 import { renderWithProviders } from '../../test/render'
 import { FreeSheetPage } from './FreeSheetPage'
@@ -27,6 +32,14 @@ describe('FreeSheetPage', () => {
     saved.saveFile.mockReset()
     source.fetchTable.mockReset()
     source.fetchTable.mockImplementation(async (table: keyof typeof catalog) => catalog[table])
+  })
+
+  it('shows the name of a sheet handed over from the library, kept off the device', async () => {
+    // The doctor has not let names into the draft: the name comes in memory only.
+    handFreeSheet({ ...initialFreeSheet(), fullName: 'Амєлін Костянтин Вікторович' }, false)
+    renderWithProviders(<FreeSheetPage />)
+    expect(await screen.findByDisplayValue('Амєлін Костянтин Вікторович')).toBeInTheDocument()
+    expect(window.localStorage.getItem('hp.freeSheetDraft') ?? '').not.toContain('Амєлін')
   })
 
   it('makes a sheet from a drug of the catalog, with no regimen and no measurement', async () => {

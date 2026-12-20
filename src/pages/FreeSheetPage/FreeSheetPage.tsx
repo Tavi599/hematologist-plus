@@ -1,5 +1,5 @@
 import { Card, Stack, Switch, Text, TextInput, Title } from '@mantine/core'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CatalogGate } from '../../features/catalog/CatalogGate'
@@ -10,7 +10,13 @@ import { ManualRowsEditor } from '../../features/calculator/ManualRows'
 import { SaveFolderCard } from '../../features/calculator/SaveFolder'
 import type { CatalogIndex } from '../../lib/catalog-index'
 import { personalInDraft, setPersonalInDraft } from '../../lib/course-draft'
-import { initialFreeSheet, loadFreeSheet, saveFreeSheet } from '../../lib/free-sheet-draft'
+import {
+  clearHandedFreeSheet,
+  initialFreeSheet,
+  loadFreeSheet,
+  saveFreeSheet,
+  takeHandedFreeSheet,
+} from '../../lib/free-sheet-draft'
 import type { FreeSheetState } from '../../schemas/free-sheet'
 import { emptyPatientForm, patientFormSchema } from '../../schemas/patient'
 import classes from '../NeedPage/NeedPage.module.css'
@@ -35,7 +41,11 @@ export function FreeSheetPage() {
 
 function FreeSheet({ catalog }: { catalog: CatalogIndex }) {
   const { t } = useTranslation()
-  const [sheet, setSheet] = useState<FreeSheetState>(() => loadFreeSheet() ?? initialFreeSheet())
+  const [sheet, setSheet] = useState<FreeSheetState>(
+    () => takeHandedFreeSheet() ?? loadFreeSheet() ?? initialFreeSheet(),
+  )
+  // Read once (twice under StrictMode, hence not cleared in the initializer itself).
+  useEffect(() => clearHandedFreeSheet(), [])
   const [personal, setPersonal] = useState(() => personalInDraft())
   const [kept, setKept] = useState(true)
   // Kept on the device as it is written, as the calculator keeps its course.

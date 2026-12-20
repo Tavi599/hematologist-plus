@@ -13,6 +13,11 @@
   min-width: 0;
 }
 
+/* In the sticky column a card keeps its full height; the column scrolls instead of squeezing it. */
+.layout > .aside > * {
+  flex-shrink: 0;
+}
+
 .results {
   min-width: 0;
 }

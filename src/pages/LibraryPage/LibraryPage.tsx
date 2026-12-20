@@ -25,7 +25,7 @@ import { formatDays } from '../../features/calculator/parse-days'
 import { useSessionUser, type SessionUser } from '../../lib/auth'
 import { personalInDraft } from '../../lib/course-draft'
 import { formatDate } from '../../lib/format'
-import { initialFreeSheet, loadFreeSheet, saveFreeSheet } from '../../lib/free-sheet-draft'
+import { initialFreeSheet, loadFreeSheet, handFreeSheet } from '../../lib/free-sheet-draft'
 import { currentLanguage, type DynamicTranslate } from '../../lib/i18n'
 import { useIsAdmin } from '../../lib/proposals'
 import { diffVersions, exampleText, exampleToManualRows } from '../../lib/sheet-example-parse'
@@ -467,7 +467,7 @@ function ExampleCard({
   const openAsFreeSheet = () => {
     if (!parsed) return
     if (loadFreeSheet() !== null && !window.confirm(t('library.replaceFreeSheet'))) return
-    saveFreeSheet(
+    handFreeSheet(
       {
         ...initialFreeSheet(),
         fullName: example.patient_name ?? '',
