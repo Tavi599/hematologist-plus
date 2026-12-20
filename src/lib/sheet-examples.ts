@@ -133,6 +133,36 @@ export function useDeleteSheetExample() {
 }
 
 /**
+ * Removes one version of an example: its file first, while the row still names it, then the row.
+ * The other versions stay; the last one goes only with the whole example.
+ */
+export function useDeleteSheetExampleVersion() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: async (example: SheetExample) => {
+      if (!supabase) throw new Error('Supabase is not configured')
+      const { data, error } = await supabase
+        .from('sheet_examples')
+        .select('id')
+        .eq('id', example.id)
+      if (error) throw new Error(error.message)
+      if (data.length === 0) return
+      const files = await supabase.storage.from(BUCKET).remove([example.file_path])
+      if (files.error) throw new Error(files.error.message)
+      const removed = await supabase
+        .from('sheet_examples')
+        .delete()
+        .eq('id', example.id)
+        .select('id')
+      if (removed.error) throw new Error(removed.error.message)
+      // A row the policy keeps from this user comes back as nothing removed, not as an error.
+      if (removed.data.length === 0) throw new SheetExampleError('notAllowed')
+    },
+    onSuccess: () => client.invalidateQueries({ queryKey: [SHEET_EXAMPLES_QUERY_ROOT] }),
+  })
+}
+
+/**
  * Corrects the course name, patient and note of one version. The file and what was read from it
  * stay as uploaded; the database lets nothing else be changed.
  */

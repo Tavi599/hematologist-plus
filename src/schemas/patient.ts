@@ -42,7 +42,14 @@ export const patientFormSchema = z.object({
   /** Identification, used only for the printed sheets. */
   fullName: z.string().trim(),
   recordNumber: z.string().trim(),
-  birthDate: z.union([z.literal(''), z.string().regex(DATE_PATTERN)]),
+  /** A real birth date or nothing: a year still being typed (0001, 0019, 0195…) is not one. */
+  birthDate: z.union([
+    z.literal(''),
+    z
+      .string()
+      .regex(DATE_PATTERN)
+      .refine((value) => ageFromBirthDate(value) !== null),
+  ]),
   ageYears: optionalNumber(...PATIENT_LIMITS.ageYears),
   /** No default: it changes the creatinine clearance, so it is chosen, never assumed. */
   sex: z.enum(['male', 'female']).nullable(),
@@ -86,10 +93,19 @@ export function emptyPatientForm(): PatientFormValues {
   }
 }
 
-/** Full years between a birth date and a reference date; null for malformed input. */
+/** The earliest birth year taken as real: anything before is a year still being typed. */
+const EARLIEST_BIRTH_YEAR = 1900
+
+/**
+ * Full years between a birth date and a reference date; null for malformed input, a date in the
+ * future, or a year before 1900. The last matters: a date field reports a value at every keystroke
+ * of the year — 0001-05-12, 0019-05-12, 0195-05-12 — and an age of 2025 years taken from such a
+ * half-typed year is outside the form's limits and stops the sheets from being made.
+ */
 export function ageFromBirthDate(birthDate: string, today = new Date()): number | null {
   if (!DATE_PATTERN.test(birthDate)) return null
   const [year, month, day] = birthDate.split('-').map(Number) as [number, number, number]
+  if (year < EARLIEST_BIRTH_YEAR) return null
   const birth = new Date(Date.UTC(year, month - 1, day))
   if (Number.isNaN(birth.getTime()) || birth.getUTCDate() !== day) return null
 

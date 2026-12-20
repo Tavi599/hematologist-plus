@@ -62,6 +62,7 @@ export function PatientForm({
     // intentionally not memoized by the React Compiler.
     // oxlint-disable-next-line react/incompatible-library
     const subscription = watch((values, { name }) => {
+      // The age follows a whole birth date; a year still being typed is left alone.
       if (name === 'birthDate' && typeof values.birthDate === 'string') {
         const age = ageFromBirthDate(values.birthDate)
         if (age !== null) setValue('ageYears', age, { shouldValidate: true })
@@ -70,6 +71,10 @@ export function PatientForm({
     })
     return () => subscription.unsubscribe()
   }, [getValues, watch, setValue, trigger])
+
+  // While a whole birth date is given the age is counted from it and cannot be typed over; once
+  // the date is cleared the age can be typed again.
+  const ageFromDate = ageFromBirthDate(watch('birthDate'))
 
   const invalid = (field: keyof PatientFormValues) =>
     formState.errors[field] ? problem(field) : null
@@ -116,7 +121,10 @@ export function PatientForm({
             render={({ field }) => (
               <NumberInput
                 {...field}
+                value={ageFromDate ?? field.value}
                 label={t('calculator.patient.ageYears')}
+                description={ageFromDate === null ? undefined : t('calculator.patient.ageFromDate')}
+                disabled={ageFromDate !== null}
                 min={0}
                 max={130}
                 error={invalid('ageYears')}

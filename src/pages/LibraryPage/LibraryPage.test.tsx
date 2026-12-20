@@ -10,6 +10,7 @@ const state = vi.hoisted(() => ({
   rows: [] as unknown[],
   mutateAsync: null as unknown as (upload: unknown) => Promise<void>,
   saveDetails: null as unknown as (change: unknown) => Promise<void>,
+  removeVersion: null as unknown as (example: unknown) => void,
 }))
 
 vi.mock('../../lib/auth', () => ({
@@ -26,6 +27,7 @@ vi.mock('../../lib/sheet-examples', () => ({
   useSheetExamples: () => ({ data: state.rows, isError: false, error: null }),
   useCreateSheetExample: () => ({ mutateAsync: state.mutateAsync }),
   useDeleteSheetExample: () => ({ mutate: vi.fn(), isPending: false }),
+  useDeleteSheetExampleVersion: () => ({ mutate: state.removeVersion, isPending: false }),
   useUpdateSheetExampleDetails: () => ({ mutateAsync: state.saveDetails, isPending: false }),
   downloadSheetExample: vi.fn(),
   fetchGoogleSheet: vi.fn(),
@@ -47,6 +49,7 @@ describe('LibraryPage', () => {
     state.rows = []
     state.mutateAsync = vi.fn(async () => {})
     state.saveDetails = vi.fn(async () => {})
+    state.removeVersion = vi.fn()
   })
 
   it('asks for a sign-in before the library is shown', () => {
@@ -118,6 +121,17 @@ describe('LibraryPage', () => {
     state.rows = [version(1, 'Амєлін', 'перша')]
     renderWithProviders(<LibraryPage />)
     expect(screen.queryByRole('button', { name: 'Змінити опис' })).not.toBeInTheDocument()
+  })
+
+  it('removes the version shown on its own, the others kept', () => {
+    state.user = { id: AUTHOR, email: 'doctor@example.com' }
+    state.rows = [version(1, 'Амєлін К.В.', 'перша'), version(2, 'Амєлін К.В.', 'друга')]
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    renderWithProviders(<LibraryPage />)
+
+    expect(screen.getByRole('button', { name: 'Видалити весь приклад' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Видалити версію 2' }))
+    expect(vi.mocked(state.removeVersion).mock.calls[0]![0]).toMatchObject({ version: 2 })
   })
 
   it('shows every version of an example, the earlier one marked, and what changed', () => {

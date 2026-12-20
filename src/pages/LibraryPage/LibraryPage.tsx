@@ -37,6 +37,7 @@ import {
   useDeleteSheetExample,
   useSheetExamples,
   useUpdateSheetExampleDetails,
+  useDeleteSheetExampleVersion,
 } from '../../lib/sheet-examples'
 import { clockOfHour } from '../../lib/row-plan'
 import {
@@ -133,14 +134,9 @@ function SignedIn({ user }: { user: SessionUser }) {
           <ExampleCard
             key={history.exampleId}
             history={history}
-            canDelete={
-              isAdmin ||
-              history.versions.find((version) => version.version === 1)?.author_id === user.id
-            }
+            canDelete={isAdmin || starter(history) === user.id}
             canEdit={(example) =>
-              isAdmin ||
-              example.author_id === user.id ||
-              history.versions.find((version) => version.version === 1)?.author_id === user.id
+              isAdmin || example.author_id === user.id || starter(history) === user.id
             }
             onUpdate={() => {
               setUpdating(history.exampleId)
@@ -151,6 +147,14 @@ function SignedIn({ user }: { user: SessionUser }) {
       </Stack>
     </>
   )
+}
+
+/**
+ * Who looks after an example: the author of its earliest version that remains (version 1 until
+ * that is removed). The database grants the same.
+ */
+function starter(history: SheetExampleHistory): string | undefined {
+  return history.versions.at(-1)?.author_id
 }
 
 type Source = 'file' | 'google'
@@ -459,9 +463,11 @@ function ExampleCard({
   onUpdate: () => void
 }) {
   const { t } = useTranslation()
+  const tu = t as unknown as DynamicTranslate
   const language = currentLanguage()
   const navigate = useNavigate()
   const remove = useDeleteSheetExample()
+  const removeVersion = useDeleteSheetExampleVersion()
   const [open, setOpen] = useState(false)
   const [changes, setChanges] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
@@ -589,6 +595,41 @@ function ExampleCard({
           <Button size="xs" variant="subtle" onClick={onUpdate}>
             {t('library.update')}
           </Button>
+          {history.versions.length > 1 && canEdit(example) && (
+            <Button
+              size="xs"
+              variant="subtle"
+              color="red"
+              loading={removeVersion.isPending}
+              onClick={() => {
+                if (
+                  window.confirm(
+                    t('library.confirmDeleteVersion', {
+                      version: example.version,
+                      name: example.course_name,
+                    }),
+                  )
+                ) {
+                  setProblem(null)
+                  removeVersion.mutate(example, {
+                    onSuccess: () => {
+                      setChosen(null)
+                      setChanges(false)
+                      setEditing(false)
+                    },
+                    onError: (cause) =>
+                      setProblem(
+                        cause instanceof SheetExampleError
+                          ? tu(`library.errors.${cause.code}`)
+                          : cause.message,
+                      ),
+                  })
+                }
+              }}
+            >
+              {t('library.deleteVersion', { version: example.version })}
+            </Button>
+          )}
           {canDelete && (
             <Button
               size="xs"
@@ -608,7 +649,7 @@ function ExampleCard({
                 }
               }}
             >
-              {t('library.delete')}
+              {t(history.versions.length > 1 ? 'library.deleteAll' : 'library.delete')}
             </Button>
           )}
         </Group>

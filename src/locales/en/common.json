@@ -75,7 +75,8 @@
         "actual": "actual, {{crcl}} mL/min",
         "adjusted": "adjusted {{kg}} kg, {{crcl}} mL/min",
         "hint": "BMI {{bmi}} kg/m². Which weight to use in Cockcroft-Gault with obesity is unresolved (UpToDate): most use the actual one, the GOG the adjusted one (IBW + 0.4 × (actual − IBW)) from a BMI of 25. The chosen weight goes into the clearance, the renal corrections and carboplatin."
-      }
+      },
+      "ageFromDate": "from the birth date"
     },
     "course": {
       "title": "Course",
@@ -1507,6 +1508,9 @@
     "editDetails": "Edit details",
     "saveDetails": "Save",
     "cancel": "Cancel",
-    "editHint": "Only this version's course name, patient and note change; the file stays as it was uploaded."
+    "editHint": "Only this version's course name, patient and note change; the file stays as it was uploaded.",
+    "deleteVersion": "Delete version {{version}}",
+    "deleteAll": "Delete the whole example",
+    "confirmDeleteVersion": "Delete version {{version}} of “{{name}}”? The other versions stay. This version's file is removed for everyone."
   }
 }

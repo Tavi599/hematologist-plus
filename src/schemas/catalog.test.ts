@@ -120,6 +120,8 @@ describe('database schema', () => {
       'grant update (course_name, patient_name, note) on public.sheet_examples to authenticated;',
     )
     expect(sql).toContain('create policy "Edit example details" on public.sheet_examples')
+    // One version can go on its own; the earliest one that remains then carries its starter's say.
+    expect(sql).toContain('select min(earliest.version) from public.sheet_examples earliest')
   })
 
   it.each(PRIVATE_TABLES)('%s is readable only with a session', (table) => {
