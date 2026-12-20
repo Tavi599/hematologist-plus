@@ -36,6 +36,7 @@ import {
   useCreateSheetExample,
   useDeleteSheetExample,
   useSheetExamples,
+  useUpdateSheetExampleDetails,
 } from '../../lib/sheet-examples'
 import { clockOfHour } from '../../lib/row-plan'
 import {
@@ -134,6 +135,11 @@ function SignedIn({ user }: { user: SessionUser }) {
             history={history}
             canDelete={
               isAdmin ||
+              history.versions.find((version) => version.version === 1)?.author_id === user.id
+            }
+            canEdit={(example) =>
+              isAdmin ||
+              example.author_id === user.id ||
               history.versions.find((version) => version.version === 1)?.author_id === user.id
             }
             onUpdate={() => {
@@ -443,10 +449,13 @@ function DropZone({
 function ExampleCard({
   history,
   canDelete,
+  canEdit,
   onUpdate,
 }: {
   history: SheetExampleHistory
   canDelete: boolean
+  /** Whether this user may correct the course name, patient and note of a version. */
+  canEdit: (example: SheetExample) => boolean
   onUpdate: () => void
 }) {
   const { t } = useTranslation()
@@ -456,6 +465,7 @@ function ExampleCard({
   const [open, setOpen] = useState(false)
   const [changes, setChanges] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
+  const [editing, setEditing] = useState(false)
   // Any version can be looked at, downloaded and opened: the latest unless another is picked.
   const [chosen, setChosen] = useState<string | null>(null)
   const example = history.versions.find((version) => version.id === chosen) ?? history.latest
@@ -519,18 +529,25 @@ function ExampleCard({
             onChange={(value) => {
               setChosen(value)
               setChanges(false)
+              setEditing(false)
             }}
           />
         )}
-        {example.patient_name && (
-          <Text size="sm">
-            {t('library.patientName')}: {example.patient_name}
-          </Text>
-        )}
-        {example.note && (
-          <Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>
-            {example.note}
-          </Text>
+        {editing ? (
+          <DetailsForm key={example.id} example={example} onDone={() => setEditing(false)} />
+        ) : (
+          <>
+            {example.patient_name && (
+              <Text size="sm">
+                {t('library.patientName')}: {example.patient_name}
+              </Text>
+            )}
+            {example.note && (
+              <Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>
+                {example.note}
+              </Text>
+            )}
+          </>
         )}
         <Text size="xs" c="dimmed">
           {t('library.author')}: {example.author_email} ·{' '}
@@ -562,6 +579,11 @@ function ExampleCard({
               {t(changes ? 'library.hideChanges' : 'library.changes', {
                 version: previous.version,
               })}
+            </Button>
+          )}
+          {canEdit(example) && !editing && (
+            <Button size="xs" variant="subtle" onClick={() => setEditing(true)}>
+              {t('library.editDetails')}
             </Button>
           )}
           <Button size="xs" variant="subtle" onClick={onUpdate}>
@@ -680,6 +702,78 @@ function VersionChanges({ before, after }: { before: SheetExample; after: SheetE
           + {line}
         </Text>
       ))}
+    </Stack>
+  )
+}
+
+/** Corrects the course name, patient and note of one version; its file stays as uploaded. */
+function DetailsForm({ example, onDone }: { example: SheetExample; onDone: () => void }) {
+  const { t } = useTranslation()
+  const tu = t as unknown as DynamicTranslate
+  const save = useUpdateSheetExampleDetails()
+  const [courseName, setCourseName] = useState(example.course_name)
+  const [patientName, setPatientName] = useState(example.patient_name ?? '')
+  const [note, setNote] = useState(example.note ?? '')
+  const [problem, setProblem] = useState<string | null>(null)
+  const draft = sheetExampleDraftSchema.safeParse({ courseName, patientName, note })
+
+  const submit = async () => {
+    if (!draft.success) return
+    setProblem(null)
+    try {
+      await save.mutateAsync({ id: example.id, draft: draft.data })
+      onDone()
+    } catch (cause) {
+      setProblem(
+        cause instanceof SheetExampleError
+          ? tu(`library.errors.${cause.code}`)
+          : (cause as Error).message,
+      )
+    }
+  }
+
+  return (
+    <Stack gap="xs">
+      <TextInput
+        size="xs"
+        label={t('library.courseName')}
+        required
+        maxLength={200}
+        value={courseName}
+        onChange={(event) => setCourseName(event.currentTarget.value)}
+      />
+      <TextInput
+        size="xs"
+        label={t('library.patientName')}
+        maxLength={200}
+        value={patientName}
+        onChange={(event) => setPatientName(event.currentTarget.value)}
+      />
+      <Textarea
+        size="xs"
+        label={t('library.note')}
+        rows={2}
+        maxLength={5000}
+        value={note}
+        onChange={(event) => setNote(event.currentTarget.value)}
+      />
+      <Text size="xs" c="dimmed">
+        {t('library.editHint')}
+      </Text>
+      {problem && <Alert color="red">{problem}</Alert>}
+      <Group gap="xs">
+        <Button
+          size="xs"
+          onClick={() => void submit()}
+          disabled={!draft.success}
+          loading={save.isPending}
+        >
+          {t('library.saveDetails')}
+        </Button>
+        <Button size="xs" variant="subtle" onClick={onDone}>
+          {t('library.cancel')}
+        </Button>
+      </Group>
     </Stack>
   )
 }

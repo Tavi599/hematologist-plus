@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import i18n from '../../lib/i18n'
@@ -9,6 +9,7 @@ const state = vi.hoisted(() => ({
   user: null as { id: string; email: string } | null,
   rows: [] as unknown[],
   mutateAsync: null as unknown as (upload: unknown) => Promise<void>,
+  saveDetails: null as unknown as (change: unknown) => Promise<void>,
 }))
 
 vi.mock('../../lib/auth', () => ({
@@ -25,6 +26,7 @@ vi.mock('../../lib/sheet-examples', () => ({
   useSheetExamples: () => ({ data: state.rows, isError: false, error: null }),
   useCreateSheetExample: () => ({ mutateAsync: state.mutateAsync }),
   useDeleteSheetExample: () => ({ mutate: vi.fn(), isPending: false }),
+  useUpdateSheetExampleDetails: () => ({ mutateAsync: state.saveDetails, isPending: false }),
   downloadSheetExample: vi.fn(),
   fetchGoogleSheet: vi.fn(),
   SheetExampleError: class extends Error {},
@@ -44,6 +46,7 @@ describe('LibraryPage', () => {
     state.user = null
     state.rows = []
     state.mutateAsync = vi.fn(async () => {})
+    state.saveDetails = vi.fn(async () => {})
   })
 
   it('asks for a sign-in before the library is shown', () => {
@@ -90,6 +93,31 @@ describe('LibraryPage', () => {
     }
     expect(upload.update.exampleId).toBe(EXAMPLE)
     expect(upload.update.latest.version).toBe(2)
+  })
+
+  it('corrects the patient and note of a saved version without a new file', async () => {
+    state.user = { id: AUTHOR, email: 'doctor@example.com' }
+    state.rows = [version(1, 'Амєлін', 'перша')]
+    renderWithProviders(<LibraryPage />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Змінити опис' }))
+    const card = screen.getByText('Зберегти').closest('div.mantine-Stack-root') as HTMLElement
+    fireEvent.change(within(card).getByLabelText('ПІБ'), {
+      target: { value: 'Амєлін Костянтин Вікторович' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Зберегти' }))
+    await waitFor(() => expect(state.saveDetails).toHaveBeenCalledTimes(1))
+    expect(vi.mocked(state.saveDetails).mock.calls[0]![0]).toEqual({
+      id: '33333333-3333-4333-8333-333333333331',
+      draft: { courseName: 'R-CHOP-21', patientName: 'Амєлін Костянтин Вікторович', note: 'перша' },
+    })
+  })
+
+  it('offers no correction of a version to a colleague who neither made it nor started it', () => {
+    state.user = { id: '44444444-4444-4444-8444-444444444444', email: 'colleague@example.com' }
+    state.rows = [version(1, 'Амєлін', 'перша')]
+    renderWithProviders(<LibraryPage />)
+    expect(screen.queryByRole('button', { name: 'Змінити опис' })).not.toBeInTheDocument()
   })
 
   it('shows every version of an example, the earlier one marked, and what changed', () => {

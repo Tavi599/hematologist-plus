@@ -22,7 +22,8 @@ import { readXlsx } from './xlsx-reader'
 export const SHEET_EXAMPLES_QUERY_ROOT = 'sheet-examples'
 const BUCKET = 'sheet-examples'
 
-export type SheetExampleErrorCode = 'tooLarge' | 'notXlsx' | 'googleLink' | 'googleFetch' | 'failed'
+export type SheetExampleErrorCode =
+  'tooLarge' | 'notXlsx' | 'googleLink' | 'googleFetch' | 'failed' | 'notAllowed'
 
 export class SheetExampleError extends Error {
   readonly code: SheetExampleErrorCode
@@ -126,6 +127,32 @@ export function useDeleteSheetExample() {
         .delete()
         .eq('example_id', history.exampleId)
       if (error) throw new Error(error.message)
+    },
+    onSuccess: () => client.invalidateQueries({ queryKey: [SHEET_EXAMPLES_QUERY_ROOT] }),
+  })
+}
+
+/**
+ * Corrects the course name, patient and note of one version. The file and what was read from it
+ * stay as uploaded; the database lets nothing else be changed.
+ */
+export function useUpdateSheetExampleDetails() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ id, draft }: { id: string; draft: SheetExampleDraft }) => {
+      if (!supabase) throw new Error('Supabase is not configured')
+      const { data, error } = await supabase
+        .from('sheet_examples')
+        .update({
+          course_name: draft.courseName,
+          patient_name: draft.patientName === '' ? null : draft.patientName,
+          note: draft.note === '' ? null : draft.note,
+        })
+        .eq('id', id)
+        .select('id')
+      if (error) throw new Error(error.message)
+      // A row the policy hides from the update comes back as nothing changed, not as an error.
+      if (data.length === 0) throw new SheetExampleError('notAllowed')
     },
     onSuccess: () => client.invalidateQueries({ queryKey: [SHEET_EXAMPLES_QUERY_ROOT] }),
   })

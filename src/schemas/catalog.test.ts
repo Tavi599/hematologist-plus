@@ -115,6 +115,11 @@ describe('database schema', () => {
     expect(sql).toContain('drop policy "Edit own example" on public.sheet_examples;')
     expect(sql).toContain('revoke update on public.sheet_examples from authenticated;')
     expect(sql).toContain('unique (example_id, version)')
+    // Only the details can be corrected later: never the file, the parsed sheets or the version.
+    expect(sql).toContain(
+      'grant update (course_name, patient_name, note) on public.sheet_examples to authenticated;',
+    )
+    expect(sql).toContain('create policy "Edit example details" on public.sheet_examples')
   })
 
   it.each(PRIVATE_TABLES)('%s is readable only with a session', (table) => {
