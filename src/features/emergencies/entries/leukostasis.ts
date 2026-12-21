@@ -830,6 +830,10 @@ const entry: Emergency = {
   ],
   links: [
     {
+      label: text('Синдром лізису пухлини', 'Tumour lysis syndrome'),
+      to: routes.emergency('tumor-lysis'),
+    },
+    {
       label: text('Гостра мієлоїдна лейкемія', 'Acute myeloid leukaemia'),
       to: routes.disease('aml'),
     },

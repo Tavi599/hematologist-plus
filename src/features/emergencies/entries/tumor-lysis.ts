@@ -46,14 +46,14 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Найбільший ризик — при лімфомі та лейкозі Беркітта, гострому лімфобластному лейкозі та інших пухлинах, що швидко ростуть, мають велику масу або дуже чутливі до лікування. Синдром описано і після самих лише глюкокортикоїдів, ритуксимабу, венетоклаксу, CAR-T-клітин, біспецифічних антитіл та променевої терапії.',
+        'Найбільший ризик — при лімфомі та лейкемії Беркітта, гострій лімфобластній лейкемії та інших пухлинах, що швидко ростуть, мають велику масу або дуже чутливі до лікування. Синдром описано і після самих лише глюкокортикоїдів, ритуксимабу, венетоклаксу, CAR-T-клітин, біспецифічних антитіл та променевої терапії.',
         'The risk is highest in Burkitt lymphoma and leukaemia, acute lymphoblastic leukaemia and other tumours that grow fast, are bulky or respond very well to treatment. It has also followed glucocorticoids alone, rituximab, venetoclax, CAR T cells, bispecific antibodies and radiotherapy.',
       ),
       sources: ['utd-definition', 'utd-treatment'],
     },
     {
       text: text(
-        'При агресивній лімфомі чи гострому лейкозі нирки можуть відмовити ще до лікування. Тоді сечова кислота висока, а фосфат часто нормальний, тому нормальний фосфат не заперечує діагнозу.',
+        'При агресивній лімфомі чи гострій лейкемії нирки можуть відмовити ще до лікування. Тоді сечова кислота висока, а фосфат часто нормальний, тому нормальний фосфат не заперечує діагнозу.',
         'In aggressive lymphoma or acute leukaemia the kidneys can fail before any treatment. Uric acid is then high while phosphate is often normal, so a normal phosphate does not rule the diagnosis out.',
       ),
       sources: ['utd-definition'],
@@ -297,7 +297,7 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Якщо при лейкозі лейкоцити дуже високі, а гемоглобін низький, вливайте рідину обережно: велика кількість рідини ще більше розбавить кров і посилить анемію.',
+            'Якщо при лейкемії лейкоцити дуже високі, а гемоглобін низький, вливайте рідину обережно: велика кількість рідини ще більше розбавить кров і посилить анемію.',
             'Be careful when a leukaemic white cell count is high and haemoglobin low: a lot of fluid dilutes the blood further and worsens the anaemia.',
           ),
           sources: ['bsh'],
@@ -679,7 +679,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Починайте протипухлинне лікування у відділенні інтенсивної терапії або там, звідки туди можна швидко перевести, якщо в пацієнта лейкоз Беркітта чи поширена лімфома Беркітта, порушена функція нирок, є інші тяжкі хвороби або сечова кислота, калій чи фосфат підвищені ще до лікування.',
+        'Починайте протипухлинне лікування у відділенні інтенсивної терапії або там, звідки туди можна швидко перевести, якщо в пацієнта лейкемія Беркітта чи поширена лімфома Беркітта, порушена функція нирок, є інші тяжкі хвороби або сечова кислота, калій чи фосфат підвищені ще до лікування.',
         'Start anticancer treatment in intensive care, or where a quick transfer there is possible, if the patient has Burkitt leukaemia or advanced Burkitt lymphoma, impaired kidneys, other serious illness, or a uric acid, potassium or phosphate that is high before treatment.',
       ),
       sources: ['utd-treatment'],
@@ -788,21 +788,21 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Високий ризик: лейкоз Беркітта; лімфома Беркітта й лімфобластна лімфома III–IV стадії або з лактатдегідрогеназою (ЛДГ) удвічі вищою за верхню межу норми чи більше; гострий лімфобластний лейкоз із лейкоцитами від 100 × 10⁹/л або з ЛДГ, удвічі вищою за верхню межу норми чи більше; гострий мієлоїдний лейкоз із лейкоцитами від 100 × 10⁹/л; агресивні лімфоми з великою масою пухлини та високою ЛДГ.',
+        'Високий ризик: лейкемія Беркітта; лімфома Беркітта й лімфобластна лімфома III–IV стадії або з лактатдегідрогеназою (ЛДГ) удвічі вищою за верхню межу норми чи більше; гостра лімфобластна лейкемія із лейкоцитами від 100 × 10⁹/л або з ЛДГ, удвічі вищою за верхню межу норми чи більше; гостра мієлоїдна лейкемія із лейкоцитами від 100 × 10⁹/л; агресивні лімфоми з великою масою пухлини та високою ЛДГ.',
         'High risk: Burkitt leukaemia; Burkitt and lymphoblastic lymphoma of stage III–IV or with lactate dehydrogenase (LDH) at least twice the upper limit of normal; acute lymphoblastic leukaemia with white cells from 100 × 10⁹/L or the same LDH; acute myeloid leukaemia with white cells from 100 × 10⁹/L; aggressive lymphomas with bulky disease and a high LDH.',
       ),
       sources: ['utd-treatment', 'utd-definition'],
     },
     {
       text: text(
-        'Середній ризик: гострий мієлоїдний лейкоз із лейкоцитами 25–100 × 10⁹/л, а також із нижчими лейкоцитами, якщо ЛДГ удвічі вища за верхню межу норми чи більше; гострий лімфобластний лейкоз із лейкоцитами до 100 × 10⁹/л і нижчою ЛДГ; рання лімфома Беркітта або лімфобластна лімфома з нижчою ЛДГ; агресивні лімфоми з підвищеною ЛДГ без великої маси; плазмоклітинний лейкоз.',
+        'Середній ризик: гостра мієлоїдна лейкемія із лейкоцитами 25–100 × 10⁹/л, а також із нижчими лейкоцитами, якщо ЛДГ удвічі вища за верхню межу норми чи більше; гостра лімфобластна лейкемія із лейкоцитами до 100 × 10⁹/л і нижчою ЛДГ; рання лімфома Беркітта або лімфобластна лімфома з нижчою ЛДГ; агресивні лімфоми з підвищеною ЛДГ без великої маси; плазмоклітинна лейкемія.',
         'Intermediate risk: acute myeloid leukaemia with white cells 25–100 × 10⁹/L, or fewer if LDH is at least twice the upper limit of normal; acute lymphoblastic leukaemia with white cells below 100 × 10⁹/L and a lower LDH; early Burkitt or lymphoblastic lymphoma with a lower LDH; aggressive lymphomas with raised LDH without bulk; plasma cell leukaemia.',
       ),
       sources: ['utd-treatment', 'utd-definition'],
     },
     {
       text: text(
-        'Низький ризик: множинна мієлома, хронічний мієлоїдний лейкоз, лімфома Ходжкіна, індолентні лімфоми, гострий мієлоїдний лейкоз із лейкоцитами до 25 × 10⁹/л і ЛДГ менш ніж удвічі вищою за верхню межу норми.',
+        'Низький ризик: множинна мієлома, хронічна мієлоїдна лейкемія, лімфома Ходжкіна, індолентні лімфоми, гостра мієлоїдна лейкемія із лейкоцитами до 25 × 10⁹/л і ЛДГ менш ніж удвічі вищою за верхню межу норми.',
         'Low risk: multiple myeloma, chronic myeloid leukaemia, Hodgkin lymphoma, indolent lymphomas, acute myeloid leukaemia with white cells below 25 × 10⁹/L and LDH less than twice the upper limit of normal.',
       ),
       sources: ['utd-treatment', 'utd-definition'],
@@ -840,7 +840,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Велику масу пухлини безпечніше зменшувати поступово. Передфаза глюкокортикоїдами може знизити ризик при дифузній великоклітинній лімфомі та гострому лімфобластному лейкозі. При гострому мієлоїдному лейкозі користі такої підготовки не показано.',
+        'Велику масу пухлини безпечніше зменшувати поступово. Передфаза глюкокортикоїдами може знизити ризик при дифузній великоклітинній лімфомі та гострій лімфобластній лейкемії. При гострій мієлоїдній лейкемії користі такої підготовки не показано.',
         'It is safer to reduce a large tumour mass step by step. A glucocorticoid prephase may lower the risk in diffuse large B-cell lymphoma and acute lymphoblastic leukaemia. In acute myeloid leukaemia no benefit has been shown.',
       ),
       grade: 'BSH 2C',
@@ -848,7 +848,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Венетоклакс при хронічному лімфолейкозі: дозу підвищують щотижня — 20, 50, 100, 200, 400 мг на добу. До початку оцініть масу пухлини, зокрема на комп’ютерній томографії, і виправте відхилення в аналізах. Пацієнт п’є 1,5–2 л води щодня, починаючи за 2 дні до першої дози, а алопуринол починає за 2–3 дні.',
+        'Венетоклакс при хронічній лімфоцитарній лейкемії: дозу підвищують щотижня — 20, 50, 100, 200, 400 мг на добу. До початку оцініть масу пухлини, зокрема на комп’ютерній томографії, і виправте відхилення в аналізах. Пацієнт п’є 1,5–2 л води щодня, починаючи за 2 дні до першої дози, а алопуринол починає за 2–3 дні.',
         'Venetoclax in chronic lymphocytic leukaemia: the dose goes up weekly — 20, 50, 100, 200, 400 mg a day. Before the start assess the tumour burden, including by CT, and correct any abnormal results. The patient drinks 1.5–2 L of water daily from 2 days before the first dose and starts allopurinol 2–3 days before it.',
       ),
       sources: ['venclyxto'],
@@ -876,21 +876,21 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Якщо при хронічному лімфолейкозі на венетоклаксі з’явилися симптоми або лабораторні ознаки лізису, пропустіть дозу наступного дня. Коли аналізи виправилися за 24–48 годин після останньої дози, поверніться до тієї самої; якщо на це пішло більше 48 годин або синдром був клінічним, почніть знову з меншої.',
+        'Якщо при хронічній лімфоцитарній лейкемії на венетоклаксі з’явилися симптоми або лабораторні ознаки лізису, пропустіть дозу наступного дня. Коли аналізи виправилися за 24–48 годин після останньої дози, поверніться до тієї самої; якщо на це пішло більше 48 годин або синдром був клінічним, почніть знову з меншої.',
         'If symptoms or laboratory signs of lysis appear on venetoclax in chronic lymphocytic leukaemia, withhold the next day’s dose. If the results recover within 24–48 hours of the last dose, resume the same one; if it took more than 48 hours or the syndrome was clinical, restart at a lower dose.',
       ),
       sources: ['venclyxto'],
     },
     {
       text: text(
-        'Венетоклакс при гострому мієлоїдному лейкозі: спершу знизьте лейкоцити до менш ніж 25 × 10⁹/л. Дозу підвищують за 3 дні — 100, 200, 400 мг. Аналізи беруть до прийому, через 6–8 годин після кожної нової дози та через 24 години після досягнення остаточної.',
+        'Венетоклакс при гострій мієлоїдній лейкемії: спершу знизьте лейкоцити до менш ніж 25 × 10⁹/л. Дозу підвищують за 3 дні — 100, 200, 400 мг. Аналізи беруть до прийому, через 6–8 годин після кожної нової дози та через 24 години після досягнення остаточної.',
         'Venetoclax in acute myeloid leukaemia: first bring white cells below 25 × 10⁹/L. The dose goes up over 3 days — 100, 200, 400 mg. Bloods are taken before the dose, 6–8 hours after each new dose and 24 hours after the final one is reached.',
       ),
       sources: ['venclyxto'],
     },
     {
       text: text(
-        'Сильні інгібітори CYP3A, наприклад вориконазол чи позаконазол, підвищують рівень венетоклаксу й ризик лізису. При хронічному лімфолейкозі їх не можна поєднувати, доки дозу підвищують. При гострому мієлоїдному лейкозі дозу венетоклаксу різко зменшують: 10, 20, 50 мг у перші три дні, далі не більше 100 мг.',
+        'Сильні інгібітори CYP3A, наприклад вориконазол чи позаконазол, підвищують рівень венетоклаксу й ризик лізису. При хронічній лімфоцитарній лейкемії їх не можна поєднувати, доки дозу підвищують. При гострій мієлоїдній лейкемії дозу венетоклаксу різко зменшують: 10, 20, 50 мг у перші три дні, далі не більше 100 мг.',
         'Strong CYP3A inhibitors such as voriconazole or posaconazole raise venetoclax levels and the risk of lysis. In chronic lymphocytic leukaemia they are contraindicated while the dose is going up. In acute myeloid leukaemia venetoclax is cut sharply: 10, 20, 50 mg on the first three days, then no more than 100 mg.',
       ),
       sources: ['venclyxto'],
@@ -942,7 +942,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'При гострому мієлоїдному лейкозі з лейкоцитами до 100 × 10⁹/л британська настанова всіх відносить до середнього ризику, а UpToDate виділяє й групу низького.',
+        'При гострій мієлоїдній лейкемії з лейкоцитами до 100 × 10⁹/л британська настанова всіх відносить до середнього ризику, а UpToDate виділяє й групу низького.',
         'In acute myeloid leukaemia with white cells below 100 × 10⁹/L the British guideline places everyone at intermediate risk, while UpToDate also has a low-risk group.',
       ),
       sources: ['bsh', 'utd-treatment'],

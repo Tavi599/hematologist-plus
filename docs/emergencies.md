@@ -58,3 +58,5 @@ young doctor, close to the original, no overuse of abbreviations.
   strength ("recommended", "may be considered", "avoid") and conditions as the source. Do not
   soften, sharpen, generalise or add what it does not say; do not drop a condition for brevity.
   Close in meaning is not a copy: the sentences are ours, as under "Sources".
+- **One word for one thing across the entries:** «лейкемія», not «лейкоз»; «хіміотерапія», not
+  «хімієтерапія»; «хворий» or «пацієнт», one of them within an entry.

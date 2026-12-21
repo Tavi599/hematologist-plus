@@ -47,3 +47,29 @@
 .sources li {
   scroll-margin-top: 60px;
 }
+
+.drugs {
+  margin: 0;
+}
+
+.drug {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) 1fr;
+  gap: 2px 16px;
+  padding: 8px 0;
+}
+
+.drug:not(:last-child) {
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.drug dd {
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 48em) {
+  .drug {
+    grid-template-columns: 1fr;
+  }
+}

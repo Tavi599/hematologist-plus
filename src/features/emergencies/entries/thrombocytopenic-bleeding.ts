@@ -15,7 +15,7 @@ const entry: Emergency = {
     'Severe bleeding with a low platelet count',
   ),
   summary: text(
-    'Тяжка або небезпечна для життя кровотеча в дорослого, у якого кістковий мозок не виробляє достатньо тромбоцитів: після хімієтерапії, при лейкемії, після трансплантації. Швидко підняти тромбоцити може лише їх переливання, тому його замовляють одразу, а решту причин кровотечі шукають і усувають паралельно.',
+    'Тяжка або небезпечна для життя кровотеча в дорослого, у якого кістковий мозок не виробляє достатньо тромбоцитів: після хіміотерапії, при лейкемії, після трансплантації. Швидко підняти тромбоцити може лише їх переливання, тому його замовляють одразу, а решту причин кровотечі шукають і усувають паралельно.',
     'Severe or life-threatening bleeding in an adult whose marrow does not make enough platelets: after chemotherapy, in leukaemia, after transplantation. Only a transfusion raises the platelet count quickly, so it is ordered at once, while the other causes of bleeding are looked for and corrected in parallel.',
   ),
   keywords: [
@@ -596,7 +596,7 @@ const entry: Emergency = {
         '1 g (about 15 mg/kg) IV slowly every 6–8 hours. Alternatively 1 g over 10 minutes, then 1 g over the next 8 hours. Usually no longer than 3 days. No faster than 100 mg/min.',
       ),
       note: text(
-        'Другий варіант і межа в 3 дні описані для критичної кровотечі при імунній тромбоцитопенії; окремої дози для тромбоцитопенії після хімієтерапії джерела не дають. Якщо нирки працюють погано: креатинін 120–249 мкмоль/л — 10 мг/кг кожні 12 годин, 250–500 — 10 мг/кг раз на добу, понад 500 — 5 мг/кг раз на добу. Протипоказання: гострий тромбоз, дисеміноване внутрішньосудинне згортання (ДВЗ; крім явного переважання фібринолізу з тяжкою кровотечею), судоми в анамнезі. Лише у вену: введення в спинномозковий канал протипоказане. Уникайте поєднання з концентратом протромбінового комплексу; з третиноїном теж не радять.',
+        'Другий варіант і межа в 3 дні описані для критичної кровотечі при імунній тромбоцитопенії; окремої дози для тромбоцитопенії після хіміотерапії джерела не дають. Якщо нирки працюють погано: креатинін 120–249 мкмоль/л — 10 мг/кг кожні 12 годин, 250–500 — 10 мг/кг раз на добу, понад 500 — 5 мг/кг раз на добу. Протипоказання: гострий тромбоз, дисеміноване внутрішньосудинне згортання (ДВЗ; крім явного переважання фібринолізу з тяжкою кровотечею), судоми в анамнезі. Лише у вену: введення в спинномозковий канал протипоказане. Уникайте поєднання з концентратом протромбінового комплексу; з третиноїном теж не радять.',
         'The second option and the 3-day limit are described for critical bleeding in immune thrombocytopenia; the sources give no separate dose for thrombocytopenia after chemotherapy. In kidney impairment: creatinine 120–249 µmol/L, 10 mg/kg every 12 hours; 250–500, 10 mg/kg once a day; above 500, 5 mg/kg once a day. Contraindications: acute thrombosis, disseminated intravascular coagulation (DIC; unless fibrinolysis clearly predominates with severe bleeding), a history of seizures. Into a vein only: injection into the spinal canal is contraindicated. Avoid combining it with prothrombin complex concentrate; tretinoin is not advised with it either.',
       ),
       sources: ['smpc-txa', 'lex-txa'],
@@ -712,7 +712,7 @@ const entry: Emergency = {
       name: text('Рекомбінантний фактор VIIa', 'Recombinant factor VIIa'),
       dose: null,
       note: text(
-        'Для кровотечі при тромбоцитопенії після хімієтерапії прочитані джерела дози не дають, а застосування — поза показаннями.',
+        'Для кровотечі при тромбоцитопенії після хіміотерапії прочитані джерела дози не дають, а застосування — поза показаннями.',
         'The sources read give no dose for bleeding in thrombocytopenia after chemotherapy, and the use is off label.',
       ),
       sources: ['utd-ref', 'utd-7a'],
@@ -771,7 +771,7 @@ const entry: Emergency = {
   ],
   prevention: [
     point(
-      'Після хімієтерапії та алогенної трансплантації, якщо кровотечі немає, переливайте одну дозу тромбоцитів при рівні нижче 10 × 10⁹/л.',
+      'Після хіміотерапії та алогенної трансплантації, якщо кровотечі немає, переливайте одну дозу тромбоцитів при рівні нижче 10 × 10⁹/л.',
       'After chemotherapy and allogeneic transplantation, in a patient who is not bleeding, give one dose of platelets when the count is below 10 × 10⁹/L.',
       ['utd-plt', 'aabb', 'bsh'],
       'UpToDate 2B, BSH 1B',

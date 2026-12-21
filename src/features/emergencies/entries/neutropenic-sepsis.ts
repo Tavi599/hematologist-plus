@@ -301,7 +301,7 @@ const entry: Emergency = {
             },
             {
               text: text(
-                'Нестабільному хворому з гострим лейкозом або після трансплантації, який отримував флуконазол, можна додати ехінокандин (наприклад, каспофунгін), доки немає результату посіву.',
+                'Нестабільному хворому з гострою лейкемією або після трансплантації, який отримував флуконазол, можна додати ехінокандин (наприклад, каспофунгін), доки немає результату посіву.',
                 'In an unstable patient with acute leukaemia or after a transplant who was on fluconazole, an echinocandin (such as caspofungin) may be added until the cultures are back.',
               ),
               sources: ['utd-fn'],

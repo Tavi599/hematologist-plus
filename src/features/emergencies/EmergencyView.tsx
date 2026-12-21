@@ -1,15 +1,4 @@
-import {
-  Anchor,
-  Badge,
-  Card,
-  Group,
-  List,
-  SimpleGrid,
-  Stack,
-  Table,
-  Text,
-  Title,
-} from '@mantine/core'
+import { Anchor, Badge, Card, Group, List, SimpleGrid, Stack, Text, Title } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -55,6 +44,7 @@ function SourceMarks({ ids, all }: { ids: readonly string[]; all: readonly Emerg
 
 function Points({ points, all }: { points: readonly Point[]; all: readonly EmergencySource[] }) {
   const language = currentLanguage()
+  if (points.length === 0) return null
   return (
     <List size="sm" spacing={4}>
       {points.map((point) => (
@@ -162,13 +152,11 @@ function DrugRow({ drug, all }: { drug: EmergencyDrug; all: readonly EmergencySo
   const { t } = useTranslation()
   const language = currentLanguage()
   return (
-    <Table.Tr>
-      <Table.Td style={{ verticalAlign: 'top' }}>
-        <Text size="sm" fw={600}>
-          {drug.name[language]}
-        </Text>
-      </Table.Td>
-      <Table.Td>
+    <div className={classes.drug}>
+      <Text component="dt" size="sm" fw={600}>
+        {drug.name[language]}
+      </Text>
+      <dd>
         {drug.dose === null ? (
           <Text size="sm" c="dimmed">
             {t('emergencies.noDose')}
@@ -194,8 +182,8 @@ function DrugRow({ drug, all }: { drug: EmergencyDrug; all: readonly EmergencySo
             </Anchor>
           )}
         </Group>
-      </Table.Td>
-    </Table.Tr>
+      </dd>
+    </div>
   )
 }
 
@@ -251,15 +239,12 @@ export function EmergencyView({ entry }: { entry: Emergency }) {
           <Title order={2} size="h4" mb={6}>
             {t('emergencies.section.drugs')}
           </Title>
-          <Table.ScrollContainer minWidth={420}>
-            <Table striped verticalSpacing={6}>
-              <Table.Tbody>
-                {entry.drugs.map((drug) => (
-                  <DrugRow key={drug.name.en} drug={drug} all={all} />
-                ))}
-              </Table.Tbody>
-            </Table>
-          </Table.ScrollContainer>
+          {/* Not a table: on a phone the dose goes under the name instead of off the screen. */}
+          <dl className={classes.drugs}>
+            {entry.drugs.map((drug) => (
+              <DrugRow key={drug.name.en} drug={drug} all={all} />
+            ))}
+          </dl>
         </Card>
       )}
 
