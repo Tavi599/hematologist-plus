@@ -8,6 +8,7 @@ import {
   Select,
   SimpleGrid,
   Stack,
+  Switch,
   Text,
   TextInput,
   Title,
@@ -34,6 +35,8 @@ export interface CourseSettingsValue {
   bsaM2: number | null
   /** Which cycle of the regimen this is; the first infusion of an antibody is the slow one. */
   cycleNumber: number
+  /** «Антитіла в день 0»: off unless the physician wants it. */
+  dayZero: boolean
 }
 
 /**
@@ -57,10 +60,13 @@ export function CourseSettings({
   catalog,
   value,
   onChange,
+  dayZeroOffered = false,
 }: {
   catalog: CatalogIndex
   value: CourseSettingsValue
   onChange: (value: CourseSettingsValue) => void
+  /** Whether the course has an antibody on day 1 that can be given on day 0. */
+  dayZeroOffered?: boolean
 }) {
   const { t } = useTranslation()
   const language = currentLanguage()
@@ -238,6 +244,14 @@ export function CourseSettings({
             />
           )}
         </SimpleGrid>
+        {(dayZeroOffered || value.dayZero) && (
+          <Switch
+            checked={value.dayZero}
+            onChange={(event) => patch({ dayZero: event.currentTarget.checked })}
+            label={t('calculator.course.dayZero')}
+            description={t('calculator.course.dayZeroHint')}
+          />
+        )}
       </Stack>
     </Card>
   )

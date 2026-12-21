@@ -36,6 +36,8 @@ export interface CourseState {
     bsaVariant: BsaSource
     bsaM2: number | null
     cycleNumber: number
+    /** «Антитіла в день 0»: the antibody and what goes with it a day before the cytostatics. */
+    dayZero: boolean
   }
   /** Drugs the physician added to the course by hand. */
   customItems: RegimenItem[]
@@ -80,6 +82,7 @@ export function initialCourseState(): CourseState {
       bsaVariant: 'actual',
       bsaM2: null,
       cycleNumber: 1,
+      dayZero: false,
     },
     customItems: [],
     disabledIds: [],

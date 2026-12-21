@@ -107,7 +107,9 @@
       "modes": "{{course}} schedule",
       "modesHint": "Pick the schedule: replacement for antibody deficiency, immunomodulatory for autoimmune conditions, HLH and others. Doses and days can be changed in the table below.",
       "phasesHint": "The phase follows the cycle number; maintenance or consolidation is chosen here.",
-      "phaseSwitched": "Cycle {{cycle}}: the «{{phase}}» phase is open."
+      "phaseSwitched": "Cycle {{cycle}}: the «{{phase}}» phase is open.",
+      "dayZero": "Antibodies on day 0",
+      "dayZeroHint": "The day-1 antibody (rituximab, obinutuzumab, brentuximab, pembrolizumab and the like) and its premedication go a day earlier, on a «d0» sheet of their own. The cytostatics keep their days; hydration is given on day 0 and with the cytostatics; prophylaxis (allopurinol, aciclovir and the like) starts on day 0."
     },
     "draft": {
       "title": "Course draft",
@@ -512,7 +514,8 @@
         "variant": "a separate copy of the row added",
         "custom": "drug added by the physician",
         "mesna": "mesna added",
-        "infusionStart": "the course opens with infusion {{start}}"
+        "infusionStart": "the course opens with infusion {{start}}",
+        "dayZero": "Antibodies on day 0"
       }
     },
     "printCheck": {

@@ -469,6 +469,28 @@ describe('CalculatorPage', { timeout: 60_000 }, () => {
     expect(within(table).getByText('ДЕМО Ритуксимаб')).toBeInTheDocument()
   })
 
+  it('gives the antibody and its premedication on day 0 when switched on, the cytostatics on day 1', async () => {
+    renderWithProviders(<CalculatorPage />, REGIMEN_ROUTE)
+    await screen.findByRole('combobox', { name: 'Схема' })
+    await fillPatient()
+    const dayZero = screen
+      .getByText('Антитіла в день 0')
+      .closest('.mantine-Switch-root')!
+      .querySelector('input')!
+    // Off by default: the protocol is printed as it is written.
+    expect(dayZero).not.toBeChecked()
+    await act(async () => fireEvent.click(dayZero))
+
+    await act(async () => fireEvent.click(screen.getByRole('tab', { name: 'Графік введень' })))
+    const day0 = await screen.findByRole('table', { name: 'День 0' })
+    const day1 = screen.getByRole('table', { name: 'День 1' })
+    expect(within(day0).getByText('ДЕМО Ритуксимаб')).toBeInTheDocument()
+    expect(within(day0).queryByText('ДЕМО Доксорубіцин')).not.toBeInTheDocument()
+    expect(within(day1).getByText('ДЕМО Доксорубіцин')).toBeInTheDocument()
+    expect(within(day1).queryByText('ДЕМО Ритуксимаб')).not.toBeInTheDocument()
+    expect(screen.getByText('Відхилення від схеми: 1')).toBeInTheDocument()
+  })
+
   it('keeps the name by default', async () => {
     const first = renderWithProviders(<CalculatorPage />, REGIMEN_ROUTE)
     await screen.findByRole('combobox', { name: 'Схема' })

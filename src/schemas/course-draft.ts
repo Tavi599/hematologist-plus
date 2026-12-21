@@ -104,6 +104,8 @@ export const courseStateSchema: z.ZodType<CourseState> = z.object({
     bsaVariant: z.enum(['actual', 'capped', 'entered']),
     bsaM2: z.number().positive().nullable(),
     cycleNumber: z.number().int().positive(),
+    // A course kept before day 0 existed is given as its protocol writes it.
+    dayZero: z.boolean().default(false),
   }),
   customItems: z.array(regimenItemRowSchema),
   disabledIds: z.array(z.string()),

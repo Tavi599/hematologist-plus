@@ -34,6 +34,7 @@ export type DeviationKind =
   | 'custom'
   | 'mesna'
   | 'infusionStart'
+  | 'dayZero'
 
 /** Values of the line this deviation is written as; raw, so the UI translates and formats them. */
 export type DeviationValues = Record<string, string | number>
@@ -168,8 +169,14 @@ export function collectDeviations(
     add('infusionStart', drugId, localize(entry.drug.name, language), { start })
   }
 
+  // The antibodies given a day before the cytostatics: a change of the whole course.
+  if (state.courseSettings.dayZero) add('dayZero', DAY_ZERO_ID, null, {})
+
   return list
 }
+
+/** What the day-0 deviation is taken back by: it belongs to the course, not to a row. */
+const DAY_ZERO_ID = 'course'
 
 function omit<T>(record: Record<string, T>, key: string): Record<string, T> {
   const { [key]: _removed, ...rest } = record
@@ -245,6 +252,8 @@ export function revertDeviation(state: CourseState, deviation: Deviation): Cours
       return { ...state, mesnaFor: without(state.mesnaFor, id) }
     case 'infusionStart':
       return { ...state, infusionStart: omit(state.infusionStart, id) }
+    case 'dayZero':
+      return { ...state, courseSettings: { ...state.courseSettings, dayZero: false } }
     default:
       return state
   }

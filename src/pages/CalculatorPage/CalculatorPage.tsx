@@ -1,4 +1,5 @@
 import { Alert, Card, Group, SegmentedControl, Stack, Tabs, Text, Title } from '@mantine/core'
+import { canGiveOnDayZero, onDayZero } from '../../lib/day-zero'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
@@ -93,6 +94,11 @@ import { localize } from '../../lib/localized'
 import type { RegimenItem } from '../../schemas/catalog'
 import { patientFormIssues, patientFormSchema, type PatientInput } from '../../schemas/patient'
 import classes from './CalculatorPage.module.css'
+
+/** The course as written, or with its antibodies on day 0 when the physician switched that on. */
+function withDayZero(items: CourseItem[], on: boolean, startDateIso: string): CourseItem[] {
+  return on ? onDayZero(items, startDateIso) : items
+}
 
 export function CalculatorPage() {
   const { t } = useTranslation()
@@ -356,31 +362,35 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
         applyBlockChoices(
           applyDurationChoices(
             applyBagChoices(
-              [
-                ...ownItems,
-                ...buildCourseItemsFrom(
-                  catalog,
-                  withVariants(
-                    standardSupportRows(
-                      catalog,
-                      ownItems,
-                      regimenId === null
-                        ? null
-                        : (catalog.regimens.get(regimenId)?.cycle_length_days ?? null),
-                      courseSettings.startDate,
-                      support,
-                      thromboAgent,
-                      antiviralAgent,
-                      gastroAgent,
+              withDayZero(
+                [
+                  ...ownItems,
+                  ...buildCourseItemsFrom(
+                    catalog,
+                    withVariants(
+                      standardSupportRows(
+                        catalog,
+                        ownItems,
+                        regimenId === null
+                          ? null
+                          : (catalog.regimens.get(regimenId)?.cycle_length_days ?? null),
+                        courseSettings.startDate,
+                        support,
+                        thromboAgent,
+                        antiviralAgent,
+                        gastroAgent,
+                      ),
+                      variants,
                     ),
-                    variants,
+                    chosenDoses,
+                    chosenModifiers,
+                    administrationModes,
+                    chosenRoutes,
                   ),
-                  chosenDoses,
-                  chosenModifiers,
-                  administrationModes,
-                  chosenRoutes,
-                ),
-              ],
+                ],
+                courseSettings.dayZero,
+                courseSettings.startDate,
+              ),
               chosenBags,
             ),
             chosenDurations,
@@ -402,6 +412,7 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
       chosenDurations,
       regimenId,
       courseSettings.startDate,
+      courseSettings.dayZero,
       support,
       thromboAgent,
       antiviralAgent,
@@ -414,6 +425,7 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
 
   // Days a drug is given on by two of its rows at once: said under both, not forbidden.
   const overlaps = useMemo(() => overlappingDays(baseItems, disabledIds), [baseItems, disabledIds])
+  const dayZeroOffered = useMemo(() => canGiveOnDayZero(ownItems), [ownItems])
 
   const onSupport = (category: SupportCategory, on: boolean) => {
     setSupport((current) => ({ ...current, [category]: on }))
@@ -728,7 +740,12 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
       <aside className={classes.inputs}>
         <Stack gap="sm">
           <PatientForm key={formKey} initialValues={patientForm} onChange={set.patientForm} />
-          <CourseSettings catalog={catalog} value={settings} onChange={updateSettings} />
+          <CourseSettings
+            catalog={catalog}
+            value={settings}
+            onChange={updateSettings}
+            dayZeroOffered={dayZeroOffered}
+          />
           <CourseDraft
             personal={personal}
             onPersonal={(allowed) => {
