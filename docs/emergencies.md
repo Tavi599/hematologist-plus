@@ -37,3 +37,24 @@ session.** UpToDate, read in the physician's own Chrome session, is the first so
 - Ukrainian availability matters: where the first choice is not registered or hard to get, say so
   in `remarks`, with the State Register as the source, and give the alternative the source names.
 - Units as in Ukraine (mmol/L, µmol/L), with the American ones in brackets when the source uses them.
+
+## Language
+
+Asked for by the physician on 2026-12-21: not clumsy, as clear as possible even to an intern or a
+young doctor, close to the original, no overuse of abbreviations.
+
+- **Reader: an intern alone on a night shift.** Every point is a whole sentence that can be acted on
+  without looking anything up: what to do, with what, how much, how fast, and what to expect.
+- **Say why** in half a sentence where the reason is not obvious ("rasburicase breaks uric acid down
+  in the test tube too, so the sample goes to the laboratory on ice").
+- **Natural Ukrainian**, the way a senior colleague explains it aloud. No calques of English word
+  order, no chains of nouns, no telegraphic fragments joined by dashes and slashes. One thought to
+  a sentence. Reread the finished text as a whole and rewrite whatever sounds translated.
+- **Abbreviations only when they help.** Write the full words. An abbreviation is kept only if it
+  is used several times on the page or stands on a laboratory form; at its first use in each
+  section it follows the full name: «синдром лізису пухлини (СЛП)». In titles, step headings and
+  branch conditions use full words. Units (мг, мл, ммоль/л) and names of regimens stay as they are.
+- **Close to the original in meaning:** the same recommendations, order of steps, thresholds, doses,
+  strength ("recommended", "may be considered", "avoid") and conditions as the source. Do not
+  soften, sharpen, generalise or add what it does not say; do not drop a condition for brevity.
+  Close in meaning is not a copy: the sentences are ours, as under "Sources".
