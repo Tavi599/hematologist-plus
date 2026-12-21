@@ -59,8 +59,8 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Ознаки того, що органам бракує крові: сплутаність або збудження, холодна чи мармурова шкіра, капіляри наповнюються довше ніж 3 секунди, сечі менше ніж 0,5 мл/кг за годину.',
-        'Signs that the organs are short of blood: confusion or restlessness, cold or mottled skin, capillary refill longer than 3 seconds, urine output below 0.5 mL/kg per hour.',
+        'Ознаки того, що органам бракує крові: сплутаність або збудження, холодна чи мармурова шкіра, після натискання на палець колір повертається довше ніж за 3 секунди, сечі виділяється менше ніж 0,5 мл/кг за годину.',
+        'Signs that the organs are short of blood: confusion or restlessness, cold or mottled skin, colour returning to a pressed fingertip in more than 3 seconds, urine output below 0.5 mL/kg per hour.',
       ),
       sources: ['utd-sepsis', 'utd-def'],
     },
@@ -73,7 +73,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Хворого з нейтропенією та ознаками інфекції щодня оглядайте саме на сепсис.',
+        'Якщо у хворого з нейтропенією є ознаки інфекції, щодня перевіряйте, чи не розвивається в нього сепсис.',
         'A neutropenic patient with signs of infection is checked for sepsis every day.',
       ),
       grade: 'AIII',
@@ -83,15 +83,15 @@ const entry: Emergency = {
   criteria: [
     {
       text: text(
-        'Сепсис — це інфекція разом із наростанням на 2 бали або більше за шкалою SOFA, яка оцінює роботу органів.',
-        'Sepsis is an infection with a rise of 2 points or more on the SOFA score, which rates organ function.',
+        'Про сепсис говорять, коли на тлі інфекції оцінка за шкалою органної недостатності SOFA зросла щонайменше на 2 бали.',
+        'Sepsis means an infection during which the organ failure score, SOFA, has risen by at least 2 points.',
       ),
       sources: ['utd-def', 'agiho'],
     },
     {
       text: text(
-        'Септичний шок — це сепсис, при якому після достатнього введення рідини вазопресори все ще потрібні, щоб утримати середній артеріальний тиск 65 мм рт. ст., а лактат перевищує 2 ммоль/л.',
-        'Septic shock is sepsis in which, after adequate fluid, vasopressors are still needed to keep the mean arterial pressure at 65 mmHg and lactate is above 2 mmol/L.',
+        'Про септичний шок говорять, коли рідини введено достатньо, але середній артеріальний тиск не вдається утримати на рівні 65 мм рт. ст. без вазопресорів (препаратів, що звужують судини), а лактат перевищує 2 ммоль/л.',
+        'Septic shock means that enough fluid has been given, yet a mean arterial pressure of 65 mmHg cannot be kept without vasopressors (drugs that narrow the vessels), and lactate is above 2 mmol/L.',
       ),
       sources: ['utd-def'],
     },
@@ -104,15 +104,15 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Для виявлення сепсису в стаціонарі рекомендують шкалу NEWS, NEWS2, MEWS або критерії SIRS, а не коротку шкалу qSOFA. Низький бал qSOFA не є підставою відкладати лікування.',
-        'To screen for sepsis in hospital, NEWS, NEWS2, MEWS or SIRS is recommended rather than the short qSOFA. A low qSOFA is no reason to delay treatment.',
+        'Щоб вчасно помітити сепсис у стаціонарі, рекомендують шкали раннього попередження (NEWS, NEWS2 або MEWS) чи критерії системної запальної відповіді (SIRS), а не скорочену шкалу qSOFA. Низький бал за qSOFA не дає підстав відкладати лікування.',
+        'To notice sepsis in time in hospital, an early warning score (NEWS, NEWS2 or MEWS) or the systemic inflammatory response criteria (SIRS) are recommended rather than the shortened qSOFA. A low qSOFA is no reason to delay treatment.',
       ),
       sources: ['ssc', 'agiho'],
     },
     {
       text: text(
-        'Рефрактерний септичний шок: лактат лишається вищим за 2 ммоль/л або капіляри наповнюються повільно, введення рідини вже не допомагає, а норадреналіну (чи рівноцінної дози інших вазопресорів) потрібно понад 0,5 мкг/кг за хвилину.',
-        'Refractory septic shock: lactate stays above 2 mmol/L or capillary refill stays slow, fluid no longer helps, and more than 0.5 mcg/kg per minute of norepinephrine (or its equivalent in other vasopressors) is needed.',
+        'Шок вважають рефрактерним (стійким до лікування), якщо лактат лишається вищим за 2 ммоль/л або капіляри наповнюються повільно, рідина вже не допомагає, а норадреналіну (чи рівноцінної дози інших вазопресорів) потрібно понад 0,5 мкг/кг за хвилину.',
+        'Shock is called refractory (resistant to treatment) when lactate stays above 2 mmol/L or capillary refill stays slow, fluid no longer helps, and more than 0.5 mcg/kg per minute of norepinephrine (or its equivalent in other vasopressors) is needed.',
       ),
       sources: ['utd-def'],
     },
@@ -127,8 +127,8 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Визначте лактат. Рівень понад 2 ммоль/л свідчить про тяжкість стану, 4 ммоль/л і вище відповідає шоку, навіть якщо тиск ще тримається.',
-        'Measure lactate. A level above 2 mmol/L reflects severity; 4 mmol/L or more is consistent with shock even while the blood pressure still holds.',
+        'Визначте лактат. Рівень понад 2 ммоль/л свідчить про тяжкість стану, а 4 ммоль/л і вище може означати шок, навіть якщо тиск ще тримається.',
+        'Measure lactate. A level above 2 mmol/L reflects severity; 4 mmol/L or more may mean shock even while the blood pressure still holds.',
       ),
       sources: ['utd-sepsis', 'utd-def'],
     },
@@ -173,8 +173,8 @@ const entry: Emergency = {
       actions: [
         {
           text: text(
-            'Виміряйте тиск, пульс, частоту дихання, сатурацію й температуру, оцініть свідомість і наповнення капілярів. Під’єднайте монітор і почніть облік сечі.',
-            'Measure blood pressure, pulse, breathing rate, oxygen saturation and temperature; check consciousness and capillary refill. Attach a monitor and start recording urine output.',
+            'Виміряйте тиск, пульс, частоту дихання, сатурацію й температуру, оцініть свідомість. Натисніть на кінчик пальця на кілька секунд і порахуйте, за скільки повернеться колір: у нормі не довше ніж за 3 секунди. Під’єднайте монітор і почніть вимірювати кількість сечі.',
+            'Measure blood pressure, pulse, breathing rate, oxygen saturation and temperature; check consciousness. Press a fingertip for several seconds and count how long the colour takes to return: normally no more than 3 seconds. Attach a monitor and start recording urine output.',
           ),
           sources: ['utd-sepsis'],
         },
@@ -187,8 +187,8 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Залучайте реаніматолога рано, ще у відділенні. Якщо картина неясна, хворого з нейтропенією краще перевести до реанімації раніше, ніж пізніше.',
-            'Bring in the intensivist early, while the patient is still on the ward. When the picture is unclear, a neutropenic patient should go to intensive care early.',
+            'Покличте реаніматолога рано, поки хворий ще у відділенні. Якщо картина неясна, хворого з нейтропенією слід перевести до реанімації, не чекаючи, поки йому погіршає.',
+            'Bring in the intensivist early, while the patient is still on the ward. When the picture is unclear, a neutropenic patient should go to intensive care early rather than after getting worse.',
           ),
           grade: 'AIIht · AIIr',
           sources: ['agiho'],
@@ -232,15 +232,15 @@ const entry: Emergency = {
       actions: [
         {
           text: text(
-            'Нестабільному хворому потрібен бета-лактам, активний проти синьогнійної палички, разом із ванкоміцином. Спершу введіть бета-лактам, потім ванкоміцин.',
-            'An unstable patient needs a beta-lactam active against Pseudomonas together with vancomycin. Give the beta-lactam first, then the vancomycin.',
+            'Нестабільним вважайте хворого з низьким тиском, частим пульсом чи диханням, холодною шкірою, малою кількістю сечі або сплутаністю. Йому потрібні бета-лактам, активний проти синьогнійної палички, і ванкоміцин; бета-лактам вводьте першим.',
+            'Unstable means low blood pressure, a fast pulse or breathing, cool skin, little urine or confusion. Such a patient needs a beta-lactam active against Pseudomonas and vancomycin; give the beta-lactam first.',
           ),
           sources: ['utd-fn', 'utd-sepsis'],
         },
         {
           text: text(
-            'Перша доза має бути повною, бо після великого об’єму рідини концентрація антибіотика в крові нижча. Подальші дози змініть за функцією нирок.',
-            'Make the first dose a full one, because a large fluid volume lowers the antibiotic level in the blood. Adjust the later doses to kidney function.',
+            'Перша доза має бути повною, бо після великого об’єму рідини концентрація антибіотика в крові нижча. Наступні дози зменшують, якщо функція нирок знижена.',
+            'Make the first dose a full one, because a large fluid volume lowers the antibiotic level in the blood. Later doses are reduced if kidney function is impaired.',
           ),
           sources: ['utd-sepsis', 'utd-fn'],
         },
@@ -278,8 +278,8 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'Оберіть меропенем або іміпенем і скоригуйте дозу. Так можна обійтися без аміноглікозиду, який шкодить ниркам.',
-                'Choose meropenem or imipenem and adjust the dose. This avoids an aminoglycoside, which harms the kidneys.',
+                'Оберіть меропенем або іміпенем і зменште дозу відповідно до кліренсу креатиніну (для меропенему її порахує калькулятор). Так можна обійтися без аміноглікозиду, який шкодить ниркам.',
+                'Choose meropenem or imipenem and reduce the dose to the creatinine clearance (the calculator does it for meropenem). This avoids an aminoglycoside, which harms the kidneys.',
               ),
               sources: ['utd-fn'],
             },
@@ -294,8 +294,8 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'Вузлики в легенях, некроз на піднебінні чи в пазухах, набряк навколо ока: додайте препарат, активний проти плісеневих грибів. Якщо хворий досі приймав для профілактики азол, активний проти плісені, перейдіть на ліпосомальний амфотерицин B.',
-                'Lung nodules, necrosis of the palate or sinuses, swelling around the eye: add a drug active against moulds. If the patient has been on a mould-active azole for prophylaxis, switch to liposomal amphotericin B.',
+                'Вузлики в легенях, некроз на піднебінні чи в пазухах, набряк навколо ока: додайте препарат, активний проти плісеневих грибів. Якщо хворий досі приймав для профілактики азол, активний проти плісені (вориконазол, позаконазол), перейдіть на ліпосомальний амфотерицин B.',
+                'Lung nodules, necrosis of the palate or sinuses, swelling around the eye: add a drug active against moulds. If the patient has been on a mould-active azole (voriconazole, posaconazole) for prophylaxis, switch to liposomal amphotericin B.',
               ),
               sources: ['utd-fn'],
             },
@@ -359,8 +359,8 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'Почніть норадреналін. Якщо хворий у вкрай тяжкому стані, з мармуровою шкірою чи ціанозом, його можна вводити одночасно з рідиною.',
-                'Start norepinephrine. If the patient is extremely unwell, with mottled skin or cyanosis, it may run together with the fluid.',
+                'Почніть вводити норадреналін: він звужує судини й піднімає тиск. Якщо хворий у вкрай тяжкому стані, з мармуровою шкірою чи ціанозом, його можна вводити одночасно з рідиною.',
+                'Start norepinephrine, which narrows the vessels and raises the pressure. If the patient is extremely unwell, with mottled skin or cyanosis, it may run together with the fluid.',
               ),
               sources: ['utd-sepsis'],
             },
@@ -375,8 +375,8 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'Зупиніть введення рідини та перейдіть до вазопресорів. Після антрациклінів перевірте, чи немає серцевої недостатності.',
-                'Stop the fluid and go on to vasopressors. After anthracyclines check for heart failure.',
+                'Зупиніть введення рідини та перейдіть до препаратів, що звужують судини. Після антрациклінів перевірте, чи немає серцевої недостатності.',
+                'Stop the fluid and go on to drugs that narrow the vessels. After anthracyclines check for heart failure.',
               ),
               sources: ['utd-sepsis', 'agiho'],
             },
@@ -398,10 +398,17 @@ const entry: Emergency = {
       actions: [
         {
           text: text(
-            'Почніть з 0,05–0,15 мкг/кг за хвилину (приблизно 5–15 мкг за хвилину) і підбирайте швидкість так, щоб середній артеріальний тиск був близько 65 мм рт. ст. Хворому від 65 років достатньо 60–65 мм рт. ст.',
-            'Start at 0.05–0.15 mcg/kg per minute (about 5–15 mcg per minute) and adjust the rate to a mean arterial pressure of about 65 mmHg. At 65 years or older, 60–65 mmHg is enough.',
+            'Почніть з 0,05–0,15 мкг/кг за хвилину (приблизно 5–15 мкг за хвилину) і підбирайте швидкість так, щоб середній артеріальний тиск був близько 65 мм рт. ст. Для хворого від 65 років радять 60–65 мм рт. ст.',
+            'Start at 0.05–0.15 mcg/kg per minute (about 5–15 mcg per minute) and adjust the rate to a mean arterial pressure of about 65 mmHg. At 65 years or older, 60–65 mmHg is suggested.',
           ),
           sources: ['utd-vaso', 'ssc'],
+        },
+        {
+          text: text(
+            'Середній артеріальний тиск рахують так: до систолічного додайте два діастолічних і поділіть на 3. Наприклад, 90/50 мм рт. ст. дає приблизно 63.',
+            'To get the mean arterial pressure, add twice the diastolic to the systolic and divide by 3. For example, 90/50 mmHg gives about 63.',
+          ),
+          sources: ['utd-sepsis'],
         },
         {
           text: text(
@@ -420,8 +427,8 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'Додайте вазопресин 0,03 одиниці за хвилину, лише в центральний катетер. Єдиної порогової дози норадреналіну для цього немає: ранній і пізній початок дали однакову смертність.',
-                'Add vasopressin 0.03 units per minute, through a central line only. No single norepinephrine threshold applies: early and late starts gave the same mortality.',
+                'Додайте вазопресин 0,03 одиниці за хвилину. Вводьте його в центральний катетер: якщо він потрапить під шкіру, місцевої протиотрути немає. Точної дози норадреналіну, за якої його слід додавати, не встановлено.',
+                'Add vasopressin 0.03 units per minute. Give it through a central line: if it leaks under the skin there is no local antidote. The norepinephrine dose at which to add it has not been established.',
               ),
               sources: ['utd-vaso', 'utd-sepsis'],
             },
@@ -479,8 +486,8 @@ const entry: Emergency = {
       actions: [
         {
           text: text(
-            'Призначте гідрокортизон 50 мг внутрішньовенно кожні 6 годин або 100 мг кожні 8 годин. Він прискорює вихід із шоку; вплив на смертність менш певний.',
-            'Give hydrocortisone 50 mg intravenously every 6 hours or 100 mg every 8 hours. It speeds recovery from shock; the effect on mortality is less certain.',
+            'Радять додати гідрокортизон: 50 мг внутрішньовенно кожні 6 годин або 100 мг кожні 8 годин. Він прискорює вихід із шоку, а чи знижує смертність, відомо менш певно.',
+            'Adding hydrocortisone is suggested: 50 mg intravenously every 6 hours or 100 mg every 8 hours. It speeds recovery from shock; whether it lowers mortality is less certain.',
           ),
           sources: ['utd-steroid', 'ssc'],
         },
@@ -660,7 +667,7 @@ const entry: Emergency = {
       name: text('Меропенем', 'Meropenem'),
       dose: text('1 г внутрішньовенно кожні 8 годин', '1 g intravenously every 8 hours'),
       note: text(
-        '2 г кожні 8 годин — лише при ожирінні, інфекції центральної нервової системи, екстракорпоральній оксигенації або кліренсі креатиніну від 130 мл/хв. При зниженій функції нирок дозу зменшують.',
+        '2 г кожні 8 годин — лише при ожирінні, інфекції центральної нервової системи, екстракорпоральній оксигенації крові або кліренсі креатиніну від 130 мл/хв. При зниженій функції нирок дозу зменшують.',
         '2 g every 8 hours only with obesity, central nervous system infection, extracorporeal oxygenation or a creatinine clearance of 130 mL/min or more. The dose is reduced in kidney impairment.',
       ),
       sources: ['utd-fn'],
@@ -687,7 +694,7 @@ const entry: Emergency = {
         'First dose 20–35 mg/kg of actual body weight, no more than 3000 mg, nearer the upper end in the critically ill. Then usually 15–20 mg/kg every 8–12 hours',
       ),
       note: text(
-        'Наступні дози підбирають за рівнем у крові та функцією нирок. Якщо раніше висівали ентерокок, стійкий до ванкоміцину, а в крові грампозитивні коки, замість нього дають лінезолід. Калькулятор рахує першу дозу за інструкцією, 25–30 мг/кг.',
+        'Наступні дози підбирають за рівнем у крові та функцією нирок. Якщо раніше висівали ентерокок, стійкий до ванкоміцину, а в крові грампозитивні коки, замість ванкоміцину дають лінезолід. Калькулятор рахує першу дозу за інструкцією, 25–30 мг/кг.',
         'Later doses follow the blood level and kidney function. If a vancomycin-resistant enterococcus was grown before and the blood now shows Gram-positive cocci, linezolid is given instead. The calculator uses the label’s first dose, 25–30 mg/kg.',
       ),
       sources: ['utd-fn'],
@@ -732,7 +739,7 @@ const entry: Emergency = {
         '70 mg intravenously on day 1, then 50 mg once a day',
       ),
       note: text(
-        'Для підозри на кандиду, стійку до флуконазолу.',
+        'При підозрі на кандиду, стійку до флуконазолу.',
         'For suspected Candida resistant to fluconazole.',
       ),
       sources: ['utd-fn'],
@@ -743,7 +750,7 @@ const entry: Emergency = {
       name: text('Амфотерицин B ліпосомальний', 'Liposomal amphotericin B'),
       dose: text('3–5 мг/кг внутрішньовенно раз на добу', '3–5 mg/kg intravenously once a day'),
       note: text(
-        'Для підозри на плісеневі гриби, особливо якщо хворий отримував азол, активний проти плісені. Калькулятор рахує 3 мг/кг.',
+        'При підозрі на плісеневі гриби, особливо якщо хворий отримував азол, активний проти плісені. Калькулятор рахує 3 мг/кг.',
         'For suspected mould, above all after a mould-active azole. The calculator uses 3 mg/kg.',
       ),
       sources: ['utd-fn'],
@@ -781,7 +788,7 @@ const entry: Emergency = {
         'Start at 0.01–0.2 mcg/kg per minute; usual range 0.01–0.5 mcg/kg per minute',
       ),
       note: text(
-        'Сам підвищує лактат, тому лактат тимчасово перестає показувати, чи допомагає лікування. Може спричинити аритмію та ішемію.',
+        'Цей препарат сам підвищує лактат, тому на початку за лактатом не можна судити, чи допомагає лікування. Може спричинити аритмію та ішемію.',
         'It raises lactate by itself, so for a time lactate no longer shows whether treatment works. It can cause arrhythmia and ischaemia.',
       ),
       sources: ['utd-vaso'],
@@ -834,8 +841,8 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Не затримуйте переведення: якщо реанімація потрібна, хворий має потрапити туди протягом 6 годин. Нейтропенія є доводом за раннє переведення, а не проти нього.',
-        'Do not delay the transfer: a patient who needs intensive care should be there within 6 hours. Neutropenia speaks for early transfer, not against it.',
+        'Не затримуйте переведення: якщо реанімація потрібна, хворому бажано потрапити туди протягом 6 годин. Нейтропенія є доводом за раннє переведення, а не проти нього.',
+        'Do not delay the transfer: a patient who needs intensive care should ideally be there within 6 hours. Neutropenia speaks for early transfer, not against it.',
       ),
       sources: ['ssc', 'agiho'],
     },
@@ -894,15 +901,15 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Не вводьте бікарбонат лише для того, щоб підняти тиск. Його розглядають, коли pH 7,2 або нижчий і водночас є гостре ушкодження нирок 2–3 стадії.',
-        'Do not give bicarbonate just to raise the blood pressure. It is considered when pH is 7.2 or lower together with stage 2–3 acute kidney injury.',
+        'Радять не вводити бікарбонат лише для того, щоб підняти тиск. Його пропонують, коли pH 7,2 або нижчий і водночас є гостре ушкодження нирок 2–3 стадії.',
+        'Giving bicarbonate just to raise the blood pressure is suggested against. It is suggested when pH is 7.2 or lower together with stage 2–3 acute kidney injury.',
       ),
       sources: ['ssc'],
     },
     {
       text: text(
-        'Не використовуйте неінвазивну вентиляцію, якщо співвідношення PaO₂/FiO₂ нижче 150 мм рт. ст.: зволікання з інтубацією збільшує смертність.',
-        'Do not use non-invasive ventilation when PaO₂/FiO₂ is below 150 mmHg: a delayed intubation raises mortality.',
+        'Не використовуйте неінвазивну вентиляцію, якщо тиск кисню в артеріальній крові, поділений на його частку у вдихуваному повітрі (PaO₂/FiO₂), нижчий за 150 мм рт. ст.: зволікання з інтубацією збільшує смертність.',
+        'Do not use non-invasive ventilation when the arterial oxygen pressure divided by the inspired oxygen fraction (PaO₂/FiO₂) is below 150 mmHg: a delayed intubation raises mortality.',
       ),
       grade: 'DIIt',
       sources: ['agiho'],
