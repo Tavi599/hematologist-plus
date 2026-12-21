@@ -74,7 +74,7 @@ const entry: Emergency = {
   criteria: [
     {
       text: text(
-        'Гіперлейкоцитоз визначають за аналізом крові: лейкоцитів понад 100 × 10⁹/л у хворого на лейкемію, байдуже, є симптоми чи ні. У деяких публікаціях межею беруть 50 × 10⁹/л.',
+        'Гіперлейкоцитоз визначають за аналізом крові: лейкоцитів понад 100 × 10⁹/л у хворого на лейкемію, незалежно від того, чи є симптоми. У деяких публікаціях межею беруть 50 × 10⁹/л.',
         'Hyperleukocytosis is a laboratory finding: a white cell count above 100 × 10⁹/L in a patient with leukaemia, with or without symptoms. Some publications draw the line at 50 × 10⁹/L.',
       ),
       sources: ['utd', 'eln'],
@@ -88,7 +88,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Гостра мієлоїдна лейкемія: лейкостаз можливий при лейкоцитах понад 100 × 10⁹/л, а якщо бластів багато — і при меншій кількості. Тому число, нижче за 100 × 10⁹/л, лейкостазу не виключає.',
+        'Гостра мієлоїдна лейкемія: лейкостаз можливий при лейкоцитах понад 100 × 10⁹/л, а якщо бластів багато — і при меншій кількості. Тому лейкостаз не можна виключити лише через те, що лейкоцитів менше ніж 100 × 10⁹/л.',
         'Acute myeloid leukaemia: leukostasis can occur above 100 × 10⁹/L and, when the share of blasts is high, below it too. So a count under 100 × 10⁹/L does not rule leukostasis out.',
       ),
       sources: ['utd', 'asfa'],
@@ -132,8 +132,8 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Калій визначайте у плазмі з гепарином або в цільній крові, а не в сироватці. Коли кров згортається в пробірці, бласти віддають калій, і результат стає хибно високим (псевдогіперкаліємія).',
-        'Measure potassium in heparinised plasma or whole blood, not in serum. As the blood clots in the tube the blasts release potassium and the result is falsely high (pseudohyperkalaemia).',
+        'Кров на калій візьміть у пробірку з гепарином: його треба визначати у плазмі або цільній крові, а не в сироватці. Коли кров згортається в пробірці, бласти віддають калій, і результат стає хибно високим (псевдогіперкаліємія).',
+        'Take the potassium sample into a heparin tube: it should be measured in plasma or whole blood, not in serum. As the blood clots in the tube the blasts release potassium and the result is falsely high (pseudohyperkalaemia).',
       ),
       sources: ['utd'],
     },
@@ -201,8 +201,8 @@ const entry: Emergency = {
       actions: [
         {
           text: text(
-            'Почніть внутрішньовенну гідратацію: 2–3 л/м² на добу, без калію й кальцію в розчинах. Діурез тримайте 80–100 мл/м² на годину. Стежте, чи немає перевантаження рідиною.',
-            'Start intravenous fluids: 2–3 L/m² a day, with no potassium or calcium in them. Keep the urine output at 80–100 mL/m² an hour. Watch for fluid overload.',
+            'Почніть вводити рідину у вену, 2–3 л/м² на добу, щоб нирки встигали виводити продукти розпаду клітин. Калію й кальцію в розчинах не має бути, бо під час розпаду пухлини калій і фосфат у крові зростають, а кальцій із фосфатом випадає в осад. Діурез тримайте 80–100 мл/м² на годину. Стежте, чи немає перевантаження рідиною.',
+            'Start intravenous fluids, 2–3 L/m² a day, so that the kidneys can clear the products of cell breakdown. The fluids must contain no potassium or calcium: as the tumour breaks down, potassium and phosphate rise, and calcium precipitates with phosphate. Keep the urine output at 80–100 mL/m² an hour. Watch for fluid overload.',
           ),
           sources: ['utd-tls'],
         },
@@ -222,15 +222,15 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Не переливайте еритроцити, якщо анемія не дає симптомів: вони підвищують в’язкість крові й можуть спровокувати лейкостаз. Якщо без переливання не обійтися, введіть одну дозу повільно, за кілька годин, або зробіть це під час лейкаферезу.',
-            'Do not transfuse red cells if the anaemia causes no symptoms: they make the blood more viscous and can set leukostasis off. If a transfusion is unavoidable, give a single unit slowly over several hours, or during leukapheresis.',
+            'Якщо анемія не дає симптомів, по змозі не переливайте еритроцити, доки лейкоцити суттєво не знизяться: переливання підвищує в’язкість крові й може спровокувати лейкостаз. Якщо анемія має симптоми і переливати треба, введіть одну дозу повільно, за кілька годин, або зробіть це під час лейкаферезу.',
+            'If the anaemia causes no symptoms, avoid transfusing red cells whenever possible until the white cell count is well down: a transfusion makes the blood more viscous and can set leukostasis off. If the anaemia is symptomatic and a transfusion is needed, give a single unit slowly over several hours, or during leukapheresis.',
           ),
           sources: ['utd', 'eln'],
         },
         {
           text: text(
-            'Якщо при дисемінованому внутрішньосудинному згортанні почалася серйозна кровотеча, а тромбоцитів менше ніж 50 × 10⁹/л, перелийте тромбоцити. При фібриногені нижче 1 г/л (100 мг/дл) дайте кріопреципітат, щоб підняти його вище цієї межі. Якщо фібриноген вищий, а протромбіновий чи тромбопластиновий час і далі значно подовжений, перелийте свіжозаморожену плазму.',
-            'If disseminated intravascular coagulation causes serious bleeding and the platelets are below 50 × 10⁹/L, transfuse platelets. With fibrinogen below 1 g/L (100 mg/dL) give cryoprecipitate to bring it above that level. If fibrinogen is higher but the prothrombin or thromboplastin time stays markedly prolonged, give fresh frozen plasma.',
+            'Якщо при дисемінованому внутрішньосудинному згортанні почалася серйозна кровотеча, а тромбоцитів менше ніж 50 × 10⁹/л, перелийте тромбоцити. При фібриногені нижче 1 г/л (100 мг/дл) можна дати кріопреципітат, щоб підняти його вище цієї межі. Якщо фібриноген вищий, а протромбіновий чи тромбопластиновий час і далі значно подовжений, можна перелити свіжозаморожену плазму.',
+            'If disseminated intravascular coagulation causes serious bleeding and the platelets are below 50 × 10⁹/L, transfuse platelets. With fibrinogen below 1 g/L (100 mg/dL) cryoprecipitate can be given to bring it above that level. If fibrinogen is higher but the prothrombin or thromboplastin time stays markedly prolonged, fresh frozen plasma can be given.',
           ),
           sources: ['utd-dic'],
         },
@@ -253,8 +253,8 @@ const entry: Emergency = {
       actions: [
         {
           text: text(
-            'Поки тип лейкемії остаточно не встановлено, лейкоцити можна знижувати неспецифічно, наприклад гідроксикарбамідом. Лікування самої лейкемії починають після цього.',
-            'Until the type of leukaemia is settled, the count can be lowered non-specifically, for example with hydroxycarbamide. Treatment of the leukaemia itself follows.',
+            'Поки тип лейкемії остаточно не встановлено, лейкоцити можна знижувати препаратом, який діє незалежно від типу, наприклад гідроксикарбамідом. Коли тип відомий, переходять до лікування саме цієї лейкемії.',
+            'Until the type of leukaemia is settled, the count can be lowered with a drug that works whatever the type, for example hydroxycarbamide. Once the type is known, treatment for that leukaemia follows.',
           ),
           sources: ['asfa'],
         },
@@ -268,8 +268,8 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'Лейкаферез не робіть: він може спричинити смертельну кровотечу.',
-                'Do not use leukapheresis: it can precipitate a fatal bleed.',
+                'Не робіть лейкаферез, тобто апаратне видалення лейкоцитів із крові: при цій лейкемії він може спричинити смертельну кровотечу.',
+                'Do not use leukapheresis (removing white cells from the blood by machine): in this leukaemia it can precipitate a fatal bleed.',
               ),
               sources: ['utd', 'eln-apl'],
             },
@@ -320,8 +320,8 @@ const entry: Emergency = {
       actions: [
         {
           text: text(
-            'Найважливіше — швидко почати хіміотерапію. Додавати до неї лейкаферез UpToDate не радить: його дія коротка, а користь не доведено.',
-            'What matters most is starting chemotherapy quickly. UpToDate suggests against adding leukapheresis to it: the effect is short-lived and the benefit unproven.',
+            'Найважливіше — швидко почати хіміотерапію. Додавати до неї лейкаферез, тобто видаляти лейкоцити з крові апаратом, UpToDate не радить: його дія коротка, а користь не доведено.',
+            'What matters most is starting chemotherapy quickly. UpToDate suggests against adding leukapheresis, the removal of white cells by machine: the effect is short-lived and the benefit unproven.',
           ),
           grade: 'UpToDate 2C',
           sources: ['utd'],
@@ -330,20 +330,20 @@ const entry: Emergency = {
       branches: [
         {
           condition: text(
-            'Хворий витримає інтенсивну індукцію вже зараз',
-            'Fit for intensive induction right now',
+            'Хворий витримає інтенсивну індукційну хіміотерапію вже зараз',
+            'Fit for intensive induction chemotherapy right now',
           ),
           actions: [
             {
               text: text(
-                'Починайте індукцію: антрациклін і цитарабін тривалою інфузією. Вона суттєво знижує лейкоцити за 24 години, і швидшого способу немає.',
-                'Start induction: an anthracycline with infusional cytarabine. It lowers the count substantially within 24 hours, and nothing works faster.',
+                'Одразу починайте індукційну хіміотерапію: антрациклін (наприклад, даунорубіцин) і цитарабін тривалою інфузією. Вона суттєво знижує лейкоцити за 24 години, і швидшого способу немає.',
+                'Start induction chemotherapy at once: an anthracycline (daunorubicin, for example) with infusional cytarabine. It lowers the count substantially within 24 hours, and nothing works faster.',
               ),
               sources: ['utd'],
             },
             {
               text: text(
-                'Замінювати індукцію самим гідроксикарбамідом не радять. Його можна дати перед нею або разом із нею.',
+                'Давати замість неї лише гідроксикарбамід не радять. Його можна дати перед нею або разом із нею.',
                 'Hydroxycarbamide alone is not advised in its place. It can be given before induction or together with it.',
               ),
               sources: ['utd'],
@@ -353,7 +353,7 @@ const entry: Emergency = {
         },
         {
           condition: text(
-            'Є симптоми лейкостазу, але індукцію зараз почати не можна',
+            'Є симптоми лейкостазу, але індукційну хіміотерапію зараз почати не можна',
             'Leukostasis symptoms, but induction cannot start now',
           ),
           actions: [
@@ -367,8 +367,8 @@ const entry: Emergency = {
             },
             {
               text: text(
-                'Якщо хворий не може приймати гідроксикарбамід всередину, дайте цитарабін, загалом 1–2 г за одне або два введення, або антрациклін.',
-                'If the patient cannot take hydroxycarbamide by mouth, give cytarabine, 1–2 g in total in one or two doses, or an anthracycline.',
+                'Якщо хворий не може приймати гідроксикарбамід всередину, замість нього можна дати цитарабін, загалом 1–2 г за одне або два введення, або антрациклін.',
+                'If the patient cannot take hydroxycarbamide by mouth, cytarabine, 1–2 g in total in one or two doses, or an anthracycline can be given instead.',
               ),
               sources: ['utd'],
             },
@@ -384,14 +384,14 @@ const entry: Emergency = {
         },
         {
           condition: text(
-            'Симптомів немає, а індукцію зараз почати не можна',
+            'Симптомів немає, а індукційну хіміотерапію зараз почати не можна',
             'No symptoms, and induction cannot start now',
           ),
           actions: [
             {
               text: text(
-                'Дайте гідроксикарбамід у тій самій дозі, або цитарабін, загалом 1–2 г за одне або два введення, або обидва препарати.',
-                'Give hydroxycarbamide at the same dose, or cytarabine 1–2 g in total in one or two doses, or both.',
+                'Дайте гідроксикарбамід 2–4 г всередину кожні 12–24 години (50–100 мг/кг на добу), або цитарабін, загалом 1–2 г за одне або два введення, або обидва препарати.',
+                'Give hydroxycarbamide 2–4 g by mouth every 12–24 hours (50–100 mg/kg a day), or cytarabine 1–2 g in total in one or two doses, or both.',
               ),
               sources: ['utd'],
             },
@@ -428,8 +428,8 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'Головні загрози — синдром лізису пухлини, порушення згортання й низькі тромбоцити, тож крок 2 обов’язковий. Починайте індукцію: профілактичний лейкаферез не має переваг над нею.',
-                'The main threats are tumour lysis syndrome, coagulopathy and low platelets, so step 2 is mandatory. Start induction: prophylactic leukapheresis has no advantage over it.',
+                'Головні загрози — синдром лізису пухлини, порушення згортання й низькі тромбоцити, тому не пропускайте крок 2. Починайте індукційну хіміотерапію: лейкаферез для профілактики не має переваг над нею.',
+                'The main threats are tumour lysis syndrome, coagulopathy and low platelets, so do not skip step 2. Start induction chemotherapy: prophylactic leukapheresis has no advantage over it.',
               ),
               sources: ['utd', 'asfa'],
             },
@@ -570,7 +570,7 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Щойно стан дозволить, переходьте до основного лікування лейкемії. Без хіміотерапії лейкоцити після лейкаферезу зазвичай знову зростають.',
+            'Щойно стан хворого дозволить, переходьте до основного лікування лейкемії. Без хіміотерапії лейкоцити після лейкаферезу зазвичай знову зростають.',
             'As soon as the patient’s condition allows, move on to the definitive treatment of the leukaemia. Without chemotherapy the count usually rebounds after leukapheresis.',
           ),
           sources: ['utd'],
@@ -582,11 +582,11 @@ const entry: Emergency = {
     {
       name: text('Гідроксикарбамід (гідроксисечовина)', 'Hydroxycarbamide (hydroxyurea)'),
       dose: text(
-        'UpToDate: 2–4 г всередину кожні 12–24 години, тобто 50–100 мг/кг на добу. ELN 2022: до 50–60 мг/кг на добу. Лейкоцити зазвичай зменшуються щонайменше вдвічі за 24–48 годин.',
-        'UpToDate: 2–4 g by mouth every 12–24 hours, that is 50–100 mg/kg a day. ELN 2022: up to 50–60 mg/kg a day. The count usually falls by at least half in 24–48 hours.',
+        'UpToDate: 2–4 г всередину кожні 12–24 години, тобто 50–100 мг/кг на добу. Європейська мережа з лейкемії (ELN, 2022): до 50–60 мг/кг на добу. Лейкоцити зазвичай зменшуються щонайменше вдвічі за 24–48 годин.',
+        'UpToDate: 2–4 g by mouth every 12–24 hours, that is 50–100 mg/kg a day. European LeukemiaNet (ELN, 2022): up to 50–60 mg/kg a day. The count usually falls by at least half in 24–48 hours.',
       ),
       note: text(
-        'Дозу рахуйте на фактичну або ідеальну масу тіла, залежно від того, яка менша. При кліренсі креатиніну нижче 60 мл/хв інструкція велить зменшити дозу вдвічі. Капсули ковтають цілими. Понад 4 г на добу кілька днів поспіль — ризик глибокого пригнічення кісткового мозку й виразок у роті. Препарат може хибно завищувати сечову кислоту, сечовину й лактат в аналізах.',
+        'Дозу рахуйте на фактичну масу тіла або на ідеальну, якщо вона менша. При кліренсі креатиніну нижче 60 мл/хв інструкція велить зменшити дозу вдвічі. Капсули ковтають цілими. Понад 4 г на добу кілька днів поспіль — ризик глибокого пригнічення кісткового мозку й виразок у роті. Препарат може хибно завищувати сечову кислоту, сечовину й лактат в аналізах.',
         'Base the dose on actual or ideal body weight, whichever is less. With a creatinine clearance below 60 mL/min the label halves the dose. Swallow the capsules whole. More than 4 g a day for several days risks severe myelosuppression and mouth ulcers. The drug can falsely raise uric acid, urea and lactate results.',
       ),
       sources: ['utd', 'eln', 'hydrea'],
@@ -598,8 +598,8 @@ const entry: Emergency = {
         'Cytarabine, short course to lower the count',
       ),
       dose: text(
-        'UpToDate: загалом 1–2 г за одне або два введення. NCCN: 0,5–2 г.',
-        'UpToDate: 1–2 g in total in one or two doses. NCCN: 0.5–2 g.',
+        'UpToDate: загалом 1–2 г за одне або два введення. Американська настанова NCCN: 0,5–2 г.',
+        'UpToDate: 1–2 g in total in one or two doses. The US guideline NCCN: 0.5–2 g.',
       ),
       note: text(
         'Для хворих, які не можуть приймати гідроксикарбамід або яким він не допоміг, і для тих, кому індукцію поки не можна почати. Доза вказана в грамах на людину, а не на м². Швидкості введення ці джерела не дають.',
@@ -696,8 +696,8 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Опромінення голови низькою дозою при неврологічних симптомах застосовують лише в деяких центрах. Чи дає воно щось понад саму хіміотерапію, не досліджували. Дози UpToDate не наводить.',
-        'Low-dose cranial irradiation for neurological symptoms is used only in some centres. Whether it adds anything to chemotherapy alone has not been studied. UpToDate gives no dose.',
+        'Опромінення голови низькою дозою при неврологічних симптомах застосовують лише в деяких центрах. Його результатів ніхто не порівнював із результатами самої хіміотерапії. Дози UpToDate не наводить.',
+        'Low-dose cranial irradiation for neurological symptoms is used only in some centres. Its results have not been compared with those of chemotherapy alone. UpToDate gives no dose.',
       ),
       sources: ['utd'],
     },
@@ -720,8 +720,8 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Не переливайте еритроцити лише тому, що гемоглобін низький, і не переливайте їх швидко.',
-        'Do not transfuse red cells just because the haemoglobin is low, and do not transfuse them fast.',
+        'Не переливайте еритроцити лише через низький гемоглобін, якщо хворий не має симптомів анемії. Якщо переливаєте, не робіть цього швидко.',
+        'Do not transfuse red cells for a low haemoglobin alone when the patient has no symptoms of anaemia. If you do transfuse, do not do it fast.',
       ),
       sources: ['utd', 'eln'],
     },
@@ -780,8 +780,8 @@ const entry: Emergency = {
   remarks: [
     {
       text: text(
-        'Доза й ціль гідроксикарбаміду різняться. UpToDate: 50–100 мг/кг на добу, доки лейкоцитів не стане 50 × 10⁹/л або менше. ELN 2022: до 50–60 мг/кг на добу, щоб їх стало менше ніж 25 × 10⁹/л, передусім перед лікуванням азацитидином, децитабіном чи венетоклаксом.',
-        'The hydroxycarbamide dose and target differ. UpToDate: 50–100 mg/kg a day until the count is 50 × 10⁹/L or less. ELN 2022: up to 50–60 mg/kg a day to bring it below 25 × 10⁹/L, above all before azacitidine, decitabine or venetoclax.',
+        'Джерела дають різну дозу гідроксикарбаміду й різну мету. UpToDate радить 50–100 мг/кг на добу, доки лейкоцитів не стане 50 × 10⁹/л або менше. Європейська мережа з лейкемії (ELN, 2022) пише про дозу до 50–60 мг/кг на добу, щоб їх стало менше ніж 25 × 10⁹/л, передусім перед лікуванням азацитидином, децитабіном чи венетоклаксом.',
+        'The hydroxycarbamide dose and target differ. UpToDate: 50–100 mg/kg a day until the count is 50 × 10⁹/L or less. European LeukemiaNet (ELN, 2022): up to 50–60 mg/kg a day to bring it below 25 × 10⁹/L, above all before azacitidine, decitabine or venetoclax.',
       ),
       sources: ['utd', 'eln'],
     },
@@ -794,15 +794,15 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Місце лейкаферезу джерела бачать по-різному. UpToDate лишає його для хворих із симптомами, які не можуть одразу почати індукцію. ELN 2022 допускає його паралельно з хіміотерапією при лейкостазі. Американське товариство аферезу (ASFA, 2026) відносить його до категорії III, рівень 2B: оптимальну роль не встановлено, рішення приймають індивідуально.',
+        'Джерела по-різному вказують, кому потрібен лейкаферез. UpToDate лишає його для хворих із симптомами, які не можуть одразу почати індукцію. ELN 2022 допускає його паралельно з хіміотерапією при лейкостазі. Американське товариство аферезу (ASFA, 2026) відносить його до категорії III, рівень 2B: оптимальну роль не встановлено, рішення приймають індивідуально.',
         'The sources place leukapheresis differently. UpToDate keeps it for symptomatic patients who cannot start induction promptly. ELN 2022 allows it in parallel with chemotherapy in leukostasis. The American Society for Apheresis (ASFA, 2026) puts it in category III, grade 2B: its optimum role is not established and the decision is individual.',
       ),
       sources: ['utd', 'eln', 'asfa'],
     },
     {
       text: text(
-        'При гострій промієлоцитарній лейкемії UpToDate й ELN радять лейкаферезу не робити. NCCN теж не рекомендує його як звичайний захід, але допускає з обережністю, коли лейкостаз загрожує життю, а інше не допомогло.',
-        'In acute promyelocytic leukaemia UpToDate and ELN advise against leukapheresis. NCCN does not recommend it routinely either, but allows it with caution when leukostasis threatens life and other measures have failed.',
+        'При гострій промієлоцитарній лейкемії UpToDate й ELN радять лейкаферезу не робити. Національна онкологічна мережа США (NCCN) теж не рекомендує його як звичайний захід, але допускає з обережністю, коли лейкостаз загрожує життю, а інше не допомогло.',
+        'In acute promyelocytic leukaemia UpToDate and ELN advise against leukapheresis. The US National Comprehensive Cancer Network (NCCN) does not recommend it routinely either, but allows it with caution when leukostasis threatens life and other measures have failed.',
       ),
       sources: ['utd', 'eln-apl', 'nccn-aml'],
     },
@@ -822,7 +822,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Зменшення дози гідроксикарбаміду вдвічі при хворих нирках узято з інструкції Hydrea, де йдеться про початкову дозу 15 мг/кг на добу. Окремого правила для високих доз при лейкостазі прочитані джерела не дають.',
+        'Правило зменшувати гідроксикарбамід удвічі при порушеній функції нирок узято з інструкції до препарату Hydrea, де йдеться про початкову дозу 15 мг/кг на добу. Окремого правила для високих доз при лейкостазі прочитані джерела не дають.',
         'Halving the hydroxycarbamide dose in kidney disease comes from the Hydrea label, which speaks of a starting dose of 15 mg/kg a day. The sources read give no separate rule for the high doses used in leukostasis.',
       ),
       sources: ['hydrea', 'utd'],
