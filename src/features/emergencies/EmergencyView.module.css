@@ -1,0 +1,49 @@
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.step {
+  position: relative;
+  /* The header is fixed: a jump must not leave the step under it. */
+  scroll-margin-top: 60px;
+}
+
+.step:focus {
+  outline: none;
+}
+
+.step:not(:last-child)::after {
+  content: '↓';
+  position: absolute;
+  bottom: -23px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  line-height: 22px;
+  color: var(--mantine-color-dimmed);
+}
+
+.branch {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+  padding: 8px 10px;
+}
+
+.danger {
+  border-left: 3px solid var(--mantine-color-red-6);
+}
+
+.sources {
+  margin: 0;
+  padding-left: 22px;
+  font-size: var(--mantine-font-size-xs);
+}
+
+.sources li {
+  scroll-margin-top: 60px;
+}

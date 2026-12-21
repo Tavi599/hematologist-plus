@@ -22,6 +22,7 @@ export function AppLayout() {
   const navItems = [
     { to: routes.calculator, label: t('nav.calculator') },
     { to: routes.freeSheet, label: t('nav.freeSheet') },
+    { to: routes.emergencies, label: t('nav.emergencies') },
     { to: routes.need, label: t('nav.need') },
     { to: routes.library, label: t('nav.library') },
     { to: routes.diseases, label: t('nav.diseases') },

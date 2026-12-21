@@ -7,6 +7,8 @@ import { FreeSheetPage } from '../pages/FreeSheetPage/FreeSheetPage'
 import { DiseaseDetailPage } from '../pages/DiseaseDetailPage/DiseaseDetailPage'
 import { PathwayPage } from '../pages/PathwayPage/PathwayPage'
 import { DiseasesPage } from '../pages/DiseasesPage/DiseasesPage'
+import { EmergenciesPage } from '../pages/EmergenciesPage/EmergenciesPage'
+import { EmergencyPage } from '../pages/EmergencyPage/EmergencyPage'
 import { HandbookChapterPage } from '../pages/HandbookChapterPage/HandbookChapterPage'
 import { HandbookPage } from '../pages/HandbookPage/HandbookPage'
 import { NeedPage } from '../pages/NeedPage/NeedPage'
@@ -29,6 +31,8 @@ export function App() {
         <Route path={routes.diseases} element={<DiseasesPage />} />
         <Route path={`${routes.diseases}/:slug`} element={<DiseaseDetailPage />} />
         <Route path={`${routes.diseases}/:slug/pathways`} element={<PathwayPage />} />
+        <Route path={routes.emergencies} element={<EmergenciesPage />} />
+        <Route path={`${routes.emergencies}/:id`} element={<EmergencyPage />} />
         <Route path={routes.scores} element={<ScoresPage />} />
         <Route path={routes.antibacterials} element={<AntibacterialsPage />} />
         <Route path={routes.antifungalsAntivirals} element={<AntifungalsAntiviralsPage />} />

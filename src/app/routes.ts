@@ -3,6 +3,7 @@ export const routes = {
   freeSheet: '/free-sheet',
   need: '/need',
   diseases: '/diseases',
+  emergencies: '/emergencies',
   sources: '/sources',
   proposals: '/proposals',
   library: '/library',
@@ -11,6 +12,7 @@ export const routes = {
   antifungalsAntivirals: '/antifungals-antivirals',
   handbook: '/handbook',
   disease: (slug: string) => `/diseases/${encodeURIComponent(slug)}`,
+  emergency: (id: string) => `/emergencies/${encodeURIComponent(id)}`,
   pathways: (slug: string) => `/diseases/${encodeURIComponent(slug)}/pathways`,
   handbookChapter: (number: number) => `/handbook/${number}`,
 } as const

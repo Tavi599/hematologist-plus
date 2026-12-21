@@ -1,0 +1,39 @@
+# Emergencies: how to write an entry
+
+Agreed 2026-12-21 with the physician: a separate section with the emergencies most common in
+haemato-oncology, each with its information and an algorithm of actions. **One emergency, one
+session.** UpToDate, read in the physician's own Chrome session, is the first source.
+
+## What to do
+
+1. Write `src/features/emergencies/entries/<id>.ts` with `export default` of an `Emergency`
+   (`../types`). `<id>` is kebab-case and equals the `id` field. Nothing else has to be registered:
+   the list, the route `#/emergencies/<id>` and the global search pick the file up.
+2. Touch no shared file. Several sessions write entries at the same time.
+3. `registry.test.ts` checks the entry: both languages, a source on every point and dose, arrows
+   that land on a step, drugs and courses that exist in `data/`.
+
+## Sources
+
+- UpToDate first, through Claude in Chrome (the physician is signed in there). Read the whole
+  topic, and the topics it sends to for the doses. Never enter a password or get past a CAPTCHA: if
+  the page asks to sign in, stop and tell the physician.
+- Then the current guideline of a society (BSH, ESMO, ASCO, ASTCT, EHA…) and the drug's label, to
+  check the thresholds and doses. NCCN is read under the limits in `CLAUDE.md`.
+- The repository is **public**. Paraphrase in our own words in both languages; never copy or
+  translate sentences, tables or figures of UpToDate or NCCN. Thresholds and doses are facts and
+  are kept exact. No patient data.
+- `updatedOn` is the date the topic itself states ("last updated"), `checkedOn` the day it was read.
+
+## Content rules
+
+- Never invent a dose, threshold or grade. A source gives none: `dose: null`, or leave the grade
+  out. Sources disagree: put both values with their sources into `remarks`.
+- Adults. Doses with unit, route, rate and interval; renal and hepatic limits in `note`.
+- The algorithm is what is read at the bedside: 4–8 steps, each a short imperative, with the time
+  the source sets. Forks go into `branches`, with `next` when they lead to a step.
+- `drugId` when `data/drugs/` has the drug; `regimenId` when the calculator has the course. A drug
+  the catalog lacks is reported to the physician; adding it is a separate task, not this one.
+- Ukrainian availability matters: where the first choice is not registered or hard to get, say so
+  in `remarks`, with the State Register as the source, and give the alternative the source names.
+- Units as in Ukraine (mmol/L, µmol/L), with the American ones in brackets when the source uses them.

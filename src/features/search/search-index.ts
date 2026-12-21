@@ -2,6 +2,7 @@ import { routes } from '../../app/routes'
 import { ICD10_SYSTEM_ID, type CatalogIndex } from '../../lib/catalog-index'
 import type { Language } from '../../lib/i18n'
 import { localize, type LocalizedText } from '../../lib/localized'
+import { EMERGENCIES } from '../emergencies/registry'
 
 /**
  * One index over the whole catalog, searched from the header: the name of a regimen, a drug in a
@@ -13,7 +14,7 @@ import { localize, type LocalizedText } from '../../lib/localized'
  * built from the catalog already in memory, so it answers offline like the rest of the app.
  */
 
-export type SearchKind = 'regimen' | 'disease' | 'drug'
+export type SearchKind = 'emergency' | 'regimen' | 'disease' | 'drug'
 
 export interface SearchEntry {
   /** Unique within the index: a drug appears once per disease it is used in. */
@@ -69,6 +70,21 @@ export function buildSearchIndex(catalog: CatalogIndex, language: Language): Sea
     return disease === undefined ? id : localize(disease.name, language)
   }
   const diseasesOf = diseasesByRegimen(catalog)
+
+  for (const emergency of EMERGENCIES) {
+    const title = emergency.title[language]
+    entries.push({
+      key: `emergency:${emergency.id}`,
+      kind: 'emergency',
+      title,
+      subtitle: emergency.summary[language],
+      to: routes.emergency(emergency.id),
+      name: normalize(title),
+      haystack: normalize(
+        [emergency.title.uk, emergency.title.en, ...emergency.keywords].join(' | '),
+      ),
+    })
+  }
 
   for (const disease of catalog.diseases.values()) {
     const codes = (catalog.codesByDisease.get(disease.id) ?? []).filter(
@@ -169,6 +185,7 @@ export function searchCatalog(
 ): Record<SearchKind, { shown: SearchEntry[]; total: number }> {
   const q = normalize(query)
   const empty = (): Record<SearchKind, { shown: SearchEntry[]; total: number }> => ({
+    emergency: { shown: [], total: 0 },
     regimen: { shown: [], total: 0 },
     disease: { shown: [], total: 0 },
     drug: { shown: [], total: 0 },

@@ -9,7 +9,7 @@ import { useCatalog } from '../../lib/use-catalog'
 import classes from './GlobalSearch.module.css'
 import { buildSearchIndex, searchCatalog, type SearchEntry, type SearchKind } from './search-index'
 
-const KINDS: SearchKind[] = ['regimen', 'disease', 'drug']
+const KINDS: SearchKind[] = ['emergency', 'regimen', 'disease', 'drug']
 
 function SearchIcon() {
   return (

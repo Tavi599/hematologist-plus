@@ -15,6 +15,8 @@ Core features:
 
 User-facing pages: calculator (input → calculation → print), the free sheet (`#/free-sheet`: hand-written lines only, no regimen and no measurements, printed on the same blanks) and diseases (list → article → treatment hierarchy → regimen → "Calculate"). A guideline algorithm (`treatment_nodes.kind = 'pathway'`) is not in the tree but on its own page `#/diseases/<id>/pathways`: risk group → ranked treatment → next, with clickable arrows (`src/pages/PathwayPage`, layout in `src/features/pathways/pathway.ts`).
 
+Emergencies (`#/emergencies`, one page per emergency): static content in the app, no database. One emergency is one file in `src/features/emergencies/entries/<id>.ts`, picked up by `import.meta.glob` — adding one touches no shared file. How to write one: [docs/emergencies.md](docs/emergencies.md).
+
 Full agreed requirements and open questions: [docs/requirements.md](docs/requirements.md). Read it before changing schema, calculation rules or print forms, and update it when a decision changes.
 
 Staged development plan: [docs/development-plan.md](docs/development-plan.md). Check which stage is current before starting work; mark tasks done there.

@@ -18,7 +18,8 @@
     "antibacterials": "Antibacterial therapy",
     "antifungalsAntivirals": "Antifungals and antivirals",
     "handbook": "EBMT Handbook",
-    "library": "Library"
+    "library": "Library",
+    "emergencies": "Emergencies"
   },
   "language": {
     "label": "Language",
@@ -634,7 +635,8 @@
     "kind": {
       "regimen": "Regimens",
       "disease": "Diseases",
-      "drug": "Drugs"
+      "drug": "Drugs",
+      "emergency": "Emergencies"
     }
   },
   "diseases": {
@@ -1515,5 +1517,38 @@
     "deleteVersion": "Delete version {{version}}",
     "deleteAll": "Delete the whole example",
     "confirmDeleteVersion": "Delete version {{version}} of “{{name}}”? The other versions stay. This version's file is removed for everyone."
+  },
+  "emergencies": {
+    "title": "Emergencies",
+    "lead": "The conditions that most often threaten life in haemato-oncology: when to suspect them, what to do step by step, the doses and when to call intensive care. Each point carries the number of its source; the decision is the physician's.",
+    "search": "Name or abbreviation",
+    "none": "Nothing found.",
+    "unknown": "There is no such emergency in the list.",
+    "febrileHint": "Risk, first-line antibiotics, what to do at 96 h, antifungal therapy.",
+    "step": "step {{number}}",
+    "noDose": "no dose: the sources read give none",
+    "updatedOn": "updated {{date}}",
+    "checkedOn": "checked {{date}}",
+    "group": {
+      "metabolic": "Metabolic",
+      "infection": "Infection",
+      "blood": "Blood and coagulation",
+      "mass-effect": "Compression and obstruction",
+      "therapy": "Complications of treatment",
+      "transfusion": "Transfusion"
+    },
+    "section": {
+      "suspect": "When to suspect",
+      "workup": "Order at once",
+      "algorithm": "Algorithm",
+      "escalate": "When to call for help",
+      "avoid": "What not to do",
+      "drugs": "Drugs and doses",
+      "criteria": "Criteria and severity",
+      "monitoring": "Monitoring",
+      "prevention": "Prevention",
+      "remarks": "Discrepancies and availability",
+      "sources": "Sources"
+    }
   }
 }
