@@ -218,7 +218,7 @@ const entry: Emergency = {
             },
             {
               text: text(
-                'Ці ліки лише виграють час, бо калій залишається в організмі. Одночасно починайте його виводити: при тяжкому порушенні функції нирок потрібен гемодіаліз, а якщо нирки працюють — інфузія і фуросемід. Сам лише фуросемід недостатній.',
+                'Ці ліки лише дають виграш у часі, бо калій залишається в організмі. Одночасно починайте його виводити: при тяжкому порушенні функції нирок потрібен гемодіаліз, а якщо нирки працюють — інфузія і фуросемід. Сам лише фуросемід недостатній.',
                 'These drugs only buy time, because the potassium stays in the body. Start removing it in parallel: haemodialysis when kidney function is severely impaired, fluids and furosemide when the kidneys work. Furosemide alone is not enough.',
               ),
               sources: ['utd-hyperkalemia'],
@@ -234,8 +234,8 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'Частину таких пацієнтів теж лікують як невідкладну гіперкаліємію, навіть без скарг, доки пухлина розпадається. Обговоріть це з нефрологом зараз, разом із питанням про діаліз.',
-                'Some of these patients are also treated as a hyperkalaemic emergency, even without symptoms, while the tumour is breaking down. Discuss this with the nephrologist now, together with dialysis.',
+                'У частини таких пацієнтів високий калій теж лікують як невідкладний стан, навіть якщо скарг немає, адже пухлина продовжує розпадатися і калій може швидко зрости. Обговоріть це з нефрологом зараз, разом із питанням про діаліз.',
+                'In some of these patients high potassium is also treated as an emergency, even without symptoms, because the tumour goes on breaking down and potassium can climb fast. Discuss this with the nephrologist now, together with dialysis.',
               ),
               sources: ['utd-hyperkalemia', 'utd-dialysis'],
             },
@@ -297,7 +297,7 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'При високому лейкоцитозі та низькому гемоглобіні вливайте обережно: велика кількість рідини ще більше розбавить кров і посилить анемію.',
+            'Якщо при лейкозі лейкоцити дуже високі, а гемоглобін низький, вливайте рідину обережно: велика кількість рідини ще більше розбавить кров і посилить анемію.',
             'Be careful when a leukaemic white cell count is high and haemoglobin low: a lot of fluid dilutes the blood further and worsens the anaemia.',
           ),
           sources: ['bsh'],
@@ -387,7 +387,10 @@ const entry: Emergency = {
     },
     {
       id: 'phosphate-calcium',
-      title: text('Розберіться з фосфатом і кальцієм', 'Deal with phosphate and calcium'),
+      title: text(
+        'Знизьте фосфат і вирішіть, чи потрібен кальцій',
+        'Lower phosphate and decide whether calcium is needed',
+      ),
       actions: [
         {
           text: text(
@@ -398,7 +401,7 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Кальцій знижується через високий фосфат. Введений кальцій сполучається з фосфатом і випадає в осад у нирках та серці, тому вирішують симптоми, а не сама цифра.',
+            'Кальцій знижується через високий фосфат. Введений кальцій сполучається з фосфатом і випадає в осад у нирках та серці, тому рішення вводити кальцій залежить від симптомів, а не лише від цифри в аналізі.',
             'Calcium falls because phosphate is high. Calcium that is given binds phosphate and precipitates in the kidneys and heart, so symptoms decide, not the figure alone.',
           ),
           sources: ['utd-treatment', 'utd-definition'],
@@ -500,7 +503,7 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Не припиняйте гідратації, доки не нормалізуються сечова кислота й фосфат, основна маса пухлини не зменшиться, а пацієнт не матиме доброго діурезу, коли п’є сам.',
+            'Гідратацію припиняйте не раніше, ніж сечова кислота й фосфат нормалізуються, більша частина пухлини зникне, а пацієнт питиме сам і виділятиме достатньо сечі.',
             'Keep the fluids going until uric acid and phosphate are normal, most of the tumour mass has gone, and the patient passes enough urine on oral fluids.',
           ),
           sources: ['utd-treatment'],
@@ -785,7 +788,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Високий ризик: лейкоз Беркітта; лімфома Беркітта й лімфобластна лімфома III–IV стадії або з лактатдегідрогеназою (ЛДГ) удвічі вищою за верхню межу норми чи більше; гострий лімфобластний лейкоз із лейкоцитами від 100 × 10⁹/л або з такою самою ЛДГ; гострий мієлоїдний лейкоз із лейкоцитами від 100 × 10⁹/л; агресивні лімфоми з великою масою пухлини та високою ЛДГ.',
+        'Високий ризик: лейкоз Беркітта; лімфома Беркітта й лімфобластна лімфома III–IV стадії або з лактатдегідрогеназою (ЛДГ) удвічі вищою за верхню межу норми чи більше; гострий лімфобластний лейкоз із лейкоцитами від 100 × 10⁹/л або з ЛДГ, удвічі вищою за верхню межу норми чи більше; гострий мієлоїдний лейкоз із лейкоцитами від 100 × 10⁹/л; агресивні лімфоми з великою масою пухлини та високою ЛДГ.',
         'High risk: Burkitt leukaemia; Burkitt and lymphoblastic lymphoma of stage III–IV or with lactate dehydrogenase (LDH) at least twice the upper limit of normal; acute lymphoblastic leukaemia with white cells from 100 × 10⁹/L or the same LDH; acute myeloid leukaemia with white cells from 100 × 10⁹/L; aggressive lymphomas with bulky disease and a high LDH.',
       ),
       sources: ['utd-treatment', 'utd-definition'],
@@ -821,15 +824,15 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Що робити при середньому ризику: гідратація й алопуринол. UpToDate вливає рідину внутрішньовенно; за британською настановою частині пацієнтів може вистачити пити 2–3 л на добу.',
-        'What to do at intermediate risk: fluids and allopurinol. UpToDate gives the fluid intravenously; by the British guideline drinking 2–3 L a day may be enough for some patients.',
+        'Що робити при середньому ризику: забезпечити гідратацію й призначити алопуринол. UpToDate радить вводити рідину внутрішньовенно; за британською настановою частині пацієнтів достатньо пити 2–3 л на добу, але це вирішують для кожного окремо.',
+        'What to do at intermediate risk: fluids and allopurinol. UpToDate gives the fluid intravenously; by the British guideline drinking 2–3 L a day may be enough for some patients, but this is decided case by case.',
       ),
       grade: 'BSH 2C',
       sources: ['utd-treatment', 'bsh'],
     },
     {
       text: text(
-        'Що робити при низькому ризику: пити 2–3 л на добу за день до лікування, у день його початку та наступного дня і контролювати аналізи. Британська настанова радить розглянути алопуринол на перші 7 днів першого циклу; UpToDate зазвичай обходиться без нього.',
+        'Що робити при низькому ризику: пити 2–3 л на добу за день до лікування, у день його початку та наступного дня і контролювати аналізи. Британська настанова радить розглянути алопуринол на перші 7 днів першого циклу; за UpToDate він зазвичай не потрібен.',
         'What to do at low risk: drink 2–3 L a day on the day before treatment, the day it starts and the day after, and check the bloods. The British guideline says to consider allopurinol for the first 7 days of the first cycle; UpToDate generally does without it.',
       ),
       grade: 'BSH 2C',
@@ -904,7 +907,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Доза расбурикази при синдромі, що вже розвинувся: британська настанова радить 0,2 мг/кг щодня і не радить менших доз, бо їх мало вивчено. UpToDate зазвичай обмежується одним введенням, у дорослих часто 3 мг, і повторює його за рівнем сечової кислоти. За даними, які він наводить, 3 мг вистачало дорослим із сечовою кислотою до 12 мг/дл (близько 714 мкмоль/л).',
+        'Доза расбурикази при синдромі, що вже розвинувся: британська настанова радить 0,2 мг/кг щодня і не радить менших доз, бо їх мало вивчено. UpToDate зазвичай радить одне введення, у дорослих часто 3 мг, а наступне — залежно від рівня сечової кислоти. За наведеними там даними 3 мг вистачало дорослим із сечовою кислотою до 12 мг/дл (близько 714 мкмоль/л).',
         'Rasburicase dose once the syndrome has developed: the British guideline recommends 0.2 mg/kg daily and does not recommend lower doses, as they are poorly studied. UpToDate generally gives one infusion, often 3 mg in adults, and repeats it by uric acid. In the data it cites, 3 mg was enough in adults with uric acid below 12 mg/dL (about 714 µmol/L).',
       ),
       sources: ['bsh', 'utd-treatment'],
@@ -918,7 +921,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Кальцій при високому калії: стаття UpToDate про гіперкаліємію вводить 1 г за 2–3 хвилини при будь-яких відповідних змінах на електрокардіограмі. Таблиця в статті про лізис пухлини обмежує швидкість до 50–100 мг на хвилину і не вважає самих лише загострених зубців T підставою для введення.',
+        'Кальцій при високому калії: стаття UpToDate про гіперкаліємію радить вводити 1 г за 2–3 хвилини при будь-яких відповідних змінах на електрокардіограмі. Таблиця в статті про лізис пухлини обмежує швидкість до 50–100 мг на хвилину і не вважає самих лише загострених зубців T підставою для введення.',
         'Calcium for high potassium: the UpToDate topic on hyperkalaemia gives 1 g over 2–3 minutes for any electrocardiogram change consistent with it. The table in the tumour lysis topic limits the rate to 50–100 mg a minute and does not count peaked T waves alone as a reason to give it.',
       ),
       sources: ['utd-hyperkalemia', 'utd-treatment'],
@@ -946,7 +949,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Препаратів, що зв’язують калій у кишечнику (патиромер, циклосилікат натрію-цирконію), у реєстрі України немає, а полістиренсульфонат натрію зареєстровано лише як субстанцію. UpToDate вдається до полістиренсульфонату тільки в крайньому разі, бо він може спричинити некроз кишечника. Поки діаліз недоступний, калій стримують повторними введеннями інсуліну з глюкозою.',
+        'Препаратів, що зв’язують калій у кишечнику (патиромер, циклосилікат натрію-цирконію), у реєстрі України немає, а полістиренсульфонат натрію зареєстровано лише як субстанцію. UpToDate радить полістиренсульфонат тільки в крайньому разі, бо він може спричинити некроз кишечника. Поки діаліз недоступний, калій стримують повторними введеннями інсуліну з глюкозою.',
         'Drugs that bind potassium in the gut (patiromer, sodium zirconium cyclosilicate) are not in the Ukrainian register, and sodium polystyrene sulfonate is registered only as a raw substance. UpToDate uses polystyrene sulfonate only as a last resort, because it can cause bowel necrosis. Until dialysis is available, potassium is held down with repeated insulin and glucose.',
       ),
       sources: ['register', 'utd-hyperkalemia'],
