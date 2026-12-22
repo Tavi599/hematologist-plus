@@ -839,8 +839,8 @@ const entry: Emergency = {
       ['aabb', 'utd-plt'],
     ),
     point(
-      'Україна. У Державному реєстрі (дані за січень 2026 року) є протаміну сульфат, Канавіт (вітамін K₁), концентрат протромбінового комплексу (Октаплекс, Уман Комплекс), Праксбайнд (ідаруцизумаб), НовоСевен (фактор VIIa) і Фібрига; у Фібриги строк реєстрації — до 11.08.2026, чи його продовжено, не перевірено. Вікасол — це менадіон, інша речовина, ніж вітамін K₁: дози вище його не стосуються. Андексанету альфа в реєстрі немає.',
-      'Ukraine. The State Register (January 2026 data) lists protamine sulfate, Kanavit (vitamin K₁), prothrombin complex concentrate (Octaplex, Uman Complex), Praxbind (idarucizumab), NovoSeven (factor VIIa) and Fibryga; the registration of Fibryga ran until 11 August 2026, and whether it was renewed has not been checked. Vikasol is menadione, a different substance from vitamin K₁: the doses above do not apply to it. Andexanet alfa is not registered.',
+      'Україна. У Державному реєстрі (вивантаження від 21.12.2026) є протаміну сульфат, Канавіт (вітамін K₁), концентрат протромбінового комплексу (Октаплекс, Уман Комплекс), Праксбайнд (ідаруцизумаб), НовоСевен (фактор VIIa) і Фібрига (концентрат фібриногену). Вікасол — це менадіон, інша речовина, ніж вітамін K₁: дози вище його не стосуються. Андексанету альфа в реєстрі немає.',
+      'Ukraine. The State Register (extract of 21 December 2026) lists protamine sulfate, Kanavit (vitamin K₁), prothrombin complex concentrate (Octaplex, Uman Complex), Praxbind (idarucizumab), NovoSeven (factor VIIa) and Fibryga (fibrinogen concentrate). Vikasol is menadione, a different substance from vitamin K₁: the doses above do not apply to it. Andexanet alfa is not registered.',
       ['register'],
     ),
   ],
@@ -851,6 +851,13 @@ const entry: Emergency = {
         'Bleeding in immune thrombocytopenia: treated differently, see its branch on emergencies',
       ),
       to: routes.disease('immune-thrombocytopenia'),
+    },
+    {
+      label: text(
+        'Гостра промієлоцитарна лейкемія та дисеміноване внутрішньосудинне згортання: що робити одразу',
+        'Acute promyelocytic leukaemia and disseminated intravascular coagulation: what to do at once',
+      ),
+      to: routes.emergency('apl-coagulopathy'),
     },
     {
       label: text('Гостра промієлоцитарна лейкемія', 'Acute promyelocytic leukaemia'),
@@ -1024,8 +1031,8 @@ const entry: Emergency = {
       id: 'register',
       name: 'Державний реєстр лікарських засобів України, відкриті дані (data.gov.ua)',
       url: 'https://data.gov.ua/dataset/fded13b8-4e2c-4c48-bf14-65d0e3106463',
-      updatedOn: '2026-01-21',
-      checkedOn: '2026-12-21',
+      updatedOn: '2026-12-21',
+      checkedOn: '2026-12-22',
     },
   ],
 }

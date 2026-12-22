@@ -937,7 +937,7 @@ const entry: Emergency = {
       to: routes.disease('dlbcl'),
     },
     {
-      label: text('Лімфома Годжкіна', 'Hodgkin lymphoma'),
+      label: text('Лімфома Ходжкіна', 'Hodgkin lymphoma'),
       to: routes.disease('hodgkin-lymphoma'),
     },
     {

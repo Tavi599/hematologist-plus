@@ -838,6 +838,13 @@ const entry: Emergency = {
       to: routes.disease('aml'),
     },
     {
+      label: text(
+        'Гостра промієлоцитарна лейкемія та дисеміноване внутрішньосудинне згортання: що робити одразу',
+        'Acute promyelocytic leukaemia and disseminated intravascular coagulation: what to do at once',
+      ),
+      to: routes.emergency('apl-coagulopathy'),
+    },
+    {
       label: text('Гостра промієлоцитарна лейкемія', 'Acute promyelocytic leukaemia'),
       to: routes.disease('apl'),
     },
