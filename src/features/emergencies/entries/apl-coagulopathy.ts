@@ -891,6 +891,17 @@ const entry: Emergency = {
       ),
       to: routes.disease('apl'),
     },
+    {
+      label: text('Диференціаційний синдром', 'Differentiation syndrome'),
+      to: routes.emergency('differentiation-syndrome'),
+    },
+    {
+      label: text(
+        'Тромботична мікроангіопатія та тромботична тромбоцитопенічна пурпура',
+        'Thrombotic microangiopathy and thrombotic thrombocytopenic purpura',
+      ),
+      to: routes.emergency('thrombotic-microangiopathy'),
+    },
   ],
   sources: [
     {

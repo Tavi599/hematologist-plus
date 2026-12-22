@@ -868,6 +868,13 @@ const entry: Emergency = {
       label: text('Гостра промієлоцитарна лейкемія', 'Acute promyelocytic leukaemia'),
       to: routes.disease('apl'),
     },
+    {
+      label: text(
+        'Тромботична мікроангіопатія та тромботична тромбоцитопенічна пурпура',
+        'Thrombotic microangiopathy and thrombotic thrombocytopenic purpura',
+      ),
+      to: routes.emergency('thrombotic-microangiopathy'),
+    },
   ],
   sources: [
     {

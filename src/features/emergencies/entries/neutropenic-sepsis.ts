@@ -1,3 +1,4 @@
+import { routes } from '../../../app/routes'
 import { text, type Emergency } from '../types'
 
 /**
@@ -1026,6 +1027,10 @@ const entry: Emergency = {
         'Febrile neutropenia: risk, first line, what next',
       ),
       to: '/diseases?section=febrile-neutropenia',
+    },
+    {
+      label: text('Нейтропенічний ентероколіт', 'Neutropenic enterocolitis'),
+      to: routes.emergency('neutropenic-enterocolitis'),
     },
   ],
   sources: [

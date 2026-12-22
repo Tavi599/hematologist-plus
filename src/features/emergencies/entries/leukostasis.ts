@@ -848,6 +848,17 @@ const entry: Emergency = {
       label: text('Гостра промієлоцитарна лейкемія', 'Acute promyelocytic leukaemia'),
       to: routes.disease('apl'),
     },
+    {
+      label: text('Диференціаційний синдром', 'Differentiation syndrome'),
+      to: routes.emergency('differentiation-syndrome'),
+    },
+    {
+      label: text(
+        'Синдром гіперв’язкості при моноклональному білку',
+        'Hyperviscosity syndrome from a monoclonal protein',
+      ),
+      to: routes.emergency('hyperviscosity'),
+    },
   ],
   sources: [
     {

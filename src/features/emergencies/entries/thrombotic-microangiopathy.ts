@@ -20,7 +20,7 @@ const entry: Emergency = {
     'Thrombotic microangiopathy and thrombotic thrombocytopenic purpura',
   ),
   summary: text(
-    'Анемія й низькі тромбоцити з уламками еритроцитів у мазку означають, що в дрібних судинах утворюються тромби. Найнебезпечніша причина — імунна тромботична тромбоцитопенічна пурпура: без лікування помирають до 90 % хворих. Тому кров на ADAMTS13 беруть одразу, а плазмообмін і глюкокортикоїд починають, не чекаючи результату.',
+    'Анемія й низькі тромбоцити з уламками еритроцитів у мазку означають, що в дрібних судинах утворюються тромби. Найнебезпечніша причина — імунна тромботична тромбоцитопенічна пурпура: без лікування помирають до 90 % хворих. Тому кров на ADAMTS13 беруть одразу, а плазмаферез і глюкокортикоїд починають, не чекаючи результату.',
     'Anaemia and a low platelet count with red cell fragments on the film mean that clots are forming in the small vessels. The most dangerous cause is immune thrombotic thrombocytopenic purpura: untreated, up to 90% of patients die. So the ADAMTS13 sample is taken at once, and plasma exchange and a glucocorticoid are started without waiting for the result.',
   ),
   keywords: [
@@ -114,7 +114,7 @@ const entry: Emergency = {
       ['utd-ttp-dx', 'utd-dx'],
     ),
     point(
-      'Приклад. Жінка 38 років без раку й трансплантацій. Тромбоцити 12 × 10⁹/л (1 бал), ретикулоцити 6 % (1), раку немає (1), трансплантації не було (1), середній об’єм еритроцита 93 фл (0), міжнародне нормалізоване відношення 1,1 (1), креатинін 95 мкмоль/л (1). Разом 6 балів: імовірність висока, готуйте плазмообмін.',
+      'Приклад. Жінка 38 років без раку й трансплантацій. Тромбоцити 12 × 10⁹/л (1 бал), ретикулоцити 6 % (1), раку немає (1), трансплантації не було (1), середній об’єм еритроцита 93 фл (0), міжнародне нормалізоване відношення 1,1 (1), креатинін 95 мкмоль/л (1). Разом 6 балів: імовірність висока, готуйте плазмаферез.',
       'Example. A woman of 38 with no cancer and no transplant. Platelets 12 × 10⁹/L (1 point), reticulocytes 6% (1), no cancer (1), no transplant (1), mean red cell volume 93 fL (0), international normalised ratio 1.1 (1), creatinine 95 µmol/L (1). The total is 6: the probability is high, so prepare for plasma exchange.',
       ['utd-ttp-dx'],
     ),
@@ -131,7 +131,7 @@ const entry: Emergency = {
   ],
   workup: [
     point(
-      'Пробірка на активність ADAMTS13 та антитіла (інгібітор) до нього. Її беруть до переливання плазми й до плазмообміну, бо донорська плазма містить цей фермент. Якщо момент пропущено, однаково візьміть: після першого сеансу низька активність зазвичай ще видна.',
+      'Пробірка на активність ADAMTS13 та антитіла (інгібітор) до нього. Її беруть до переливання плазми й до плазмаферезу, бо донорська плазма містить цей фермент. Якщо момент пропущено, однаково візьміть: після першого сеансу низька активність зазвичай ще видна.',
       'A sample for ADAMTS13 activity and its antibodies (inhibitor). Take it before any plasma is given and before plasma exchange, because donor plasma contains the enzyme. If the moment was missed, take it anyway: after the first session the low activity can usually still be seen.',
       ['utd-ttp-dx', 'bsh'],
       'BSH 1A',
@@ -183,7 +183,7 @@ const entry: Emergency = {
       ['utd-dx'],
     ),
     point(
-      'Комп’ютерна або магнітно-резонансна томографія голови, якщо є вогнищева неврологічна ознака, судоми чи кома. При ТТП вона часто нормальна. Плазмообмін через неї не відкладають.',
+      'Комп’ютерна або магнітно-резонансна томографія голови, якщо є вогнищева неврологічна ознака, судоми чи кома. При ТТП вона часто нормальна. Плазмаферез через неї не відкладають.',
       'Computed tomography or magnetic resonance imaging of the head for a focal neurological sign, seizure or coma. In TTP it is often normal. Plasma exchange is not delayed for it.',
       ['utd-ttp-dx', 'bsh'],
     ),
@@ -208,7 +208,7 @@ const entry: Emergency = {
           ['utd-dx'],
         ),
         point(
-          'Одночасно подзвоніть гематологові й туди, де роблять плазмообмін. Доки хворого перевозять, минають години, а вони тут вирішальні.',
+          'Одночасно подзвоніть гематологові й туди, де роблять плазмаферез. Доки хворого перевозять, минають години, а вони тут вирішальні.',
           'At the same time call the haematologist and the unit that performs plasma exchange. Transfer takes hours, and here they are decisive.',
           ['bsh'],
         ),
@@ -284,7 +284,7 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Лікуйте як імунну ТТП: плазмообмін і глюкокортикоїд одразу.',
+              'Лікуйте як імунну ТТП: плазмаферез і глюкокортикоїд одразу.',
               'Treat as immune TTP: plasma exchange and a glucocorticoid at once.',
               ['utd-ttp-tx'],
             ),
@@ -298,7 +298,7 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Плазмообмін можна відкласти до результату ADAMTS13. Тим часом лікуйте ймовірну причину. Якщо стан критичний або гіршає, не чекайте, а негайно вирішуйте з гематологом.',
+              'Плазмаферез можна відкласти до результату ADAMTS13. Тим часом лікуйте ймовірну причину. Якщо стан критичний або гіршає, не чекайте, а негайно вирішуйте з гематологом.',
               'Plasma exchange may wait for the ADAMTS13 result. Meanwhile treat the likely cause. If the patient is critically ill or getting worse, do not wait: decide with the haematologist at once.',
               ['utd-dx'],
             ),
@@ -309,7 +309,7 @@ const entry: Emergency = {
     },
     {
       id: 'exchange',
-      title: text('Почніть плазмообмін', 'Start plasma exchange'),
+      title: text('Почніть плазмаферез', 'Start plasma exchange'),
       timing: text(
         'Бажано протягом 4 годин від підозри, найпізніше протягом 8 годин',
         'Ideally within 4 hours of suspicion, within 8 hours at the latest',
@@ -327,7 +327,7 @@ const entry: Emergency = {
           ['isth-2025', 'utd-ttp-tx', 'bsh'],
         ),
         point(
-          'Якщо плазмообмін затримується (UpToDate називає понад 6 годин), переливайте донорську плазму 10–15 мл/кг, а якщо хворий витримує об’єм, то більше. Це лише місток: з плазмообміном через 6 місяців були живі 78 % хворих, із самою плазмою — 63 %.',
+          'Якщо плазмаферез затримується (UpToDate називає понад 6 годин), переливайте донорську плазму 10–15 мл/кг, а якщо хворий витримує об’єм, то більше. Це лише місток: з плазмаферезом через 6 місяців були живі 78 % хворих, із самою плазмою — 63 %.',
           'If plasma exchange is delayed (UpToDate says by more than 6 hours), infuse donor plasma 10–15 mL/kg, or more if the patient tolerates the volume. It is only a bridge: at 6 months 78% of patients were alive with exchange and 63% with plasma infusion alone.',
           ['utd-ttp-tx', 'bsh'],
         ),
@@ -340,7 +340,7 @@ const entry: Emergency = {
       branches: [
         {
           condition: text(
-            'У лікарні немає плазмообміну',
+            'У лікарні немає плазмаферезу',
             'The hospital does not perform plasma exchange',
           ),
           actions: [
@@ -354,10 +354,10 @@ const entry: Emergency = {
           next: 'steroid',
         },
         {
-          condition: text('Плазмообмін розпочато', 'Plasma exchange has started'),
+          condition: text('Плазмаферез розпочато', 'Plasma exchange has started'),
           actions: [
             point(
-              'Повторюйте його щодня. Ритуксимаб і підшкірний каплацизумаб вводьте після сеансу, інакше плазмообмін вимиє їх.',
+              'Повторюйте його щодня. Ритуксимаб і підшкірний каплацизумаб вводьте після сеансу, інакше плазмаферез вимиє їх.',
               'Repeat it daily. Give rituximab and subcutaneous caplacizumab after the session, otherwise the exchange washes them out.',
               ['utd-ttp-tx', 'bsh'],
             ),
@@ -370,12 +370,12 @@ const entry: Emergency = {
       id: 'steroid',
       title: text('Введіть глюкокортикоїд', 'Give a glucocorticoid'),
       timing: text(
-        'Одразу, разом із початком плазмообміну',
+        'Одразу, разом із початком плазмаферезу',
         'At once, together with the start of plasma exchange',
       ),
       actions: [
         point(
-          'Він гальмує утворення антитіл до ADAMTS13. Якщо плазмообмін затримується, глюкокортикоїд вводять, не чекаючи на нього.',
+          'Він гальмує утворення антитіл до ADAMTS13. Якщо плазмаферез затримується, глюкокортикоїд вводять, не чекаючи на нього.',
           'It slows down the antibodies against ADAMTS13. If plasma exchange is delayed, the glucocorticoid is given without waiting for it.',
           ['utd-ttp-tx', 'isth-2020'],
         ),
@@ -446,7 +446,7 @@ const entry: Emergency = {
           condition: text('Активність ADAMTS13 нижча за 10 %', 'ADAMTS13 activity below 10%'),
           actions: [
             point(
-              'ТТП підтверджено. Введіть ритуксимаб одразу після сеансу плазмообміну, щоб наступний сеанс якнайменше його вимив. Британська настанова радить зробити це в перші 3 дні від госпіталізації.',
+              'ТТП підтверджено. Введіть ритуксимаб одразу після сеансу плазмаферезу, щоб наступний сеанс якнайменше його вимив. Британська настанова радить зробити це в перші 3 дні від госпіталізації.',
               'TTP is confirmed. Give rituximab straight after a plasma exchange session so that the next one washes out as little of it as possible. The British guideline wants this within 3 days of admission.',
               ['utd-ttp-tx', 'bsh'],
               'BSH 1B; UpToDate 2C',
@@ -487,11 +487,11 @@ const entry: Emergency = {
     {
       id: 'follow',
       title: text(
-        'Оцінюйте відповідь щодня й вчасно зупиніть плазмообмін',
+        'Оцінюйте відповідь щодня й вчасно зупиніть плазмаферез',
         'Judge the response daily and stop plasma exchange in time',
       ),
       timing: text(
-        'Щодня, доки триває плазмообмін, далі за планом гематолога',
+        'Щодня, доки триває плазмаферез, далі за планом гематолога',
         'Daily while plasma exchange goes on, then on the haematologist’s plan',
       ),
       actions: [
@@ -514,7 +514,7 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Припиніть плазмообмін одразу, без поступового зменшення. Зазвичай до цього потрібно 7–10 сеансів. Катетер залиште ще на кілька днів: загострення найчастіше буває в перший тиждень.',
+              'Припиніть плазмаферез одразу, без поступового зменшення. Зазвичай до цього потрібно 7–10 сеансів. Катетер залиште ще на кілька днів: загострення найчастіше буває в перший тиждень.',
               'Stop plasma exchange at once, without tapering. It usually takes 7–10 sessions to get here. Keep the catheter for a few more days: an exacerbation is most common in the first week.',
               ['utd-ttp-tx'],
             ),
@@ -527,12 +527,12 @@ const entry: Emergency = {
         },
         {
           condition: text(
-            'Тромбоцити знову нижчі за 150 × 10⁹/л протягом 30 днів після плазмообміну або каплацизумабу',
+            'Тромбоцити знову нижчі за 150 × 10⁹/л протягом 30 днів після плазмаферезу або каплацизумабу',
             'Platelets fall below 150 × 10⁹/L again within 30 days of stopping plasma exchange or caplacizumab',
           ),
           actions: [
             point(
-              'Це загострення. Поверніться до щоденного плазмообміну й викличте гематолога. Якщо таке сталося пізніше, після ремісії, і ADAMTS13 нижчий за 10 %, це рецидив: його лікують з першого кроку так само терміново.',
+              'Це загострення. Поверніться до щоденного плазмаферезу й викличте гематолога. Якщо таке сталося пізніше, після ремісії, і ADAMTS13 нижчий за 10 %, це рецидив: його лікують з першого кроку так само терміново.',
               'This is an exacerbation. Go back to daily plasma exchange and call the haematologist. If it happens later, after remission, with ADAMTS13 below 10%, it is a relapse and is treated from the first step with the same urgency.',
               ['utd-relapse'],
             ),
@@ -572,12 +572,12 @@ const entry: Emergency = {
           ['utd-relapse'],
         ),
         point(
-          'Продовжуйте або відновіть щоденний плазмообмін. Додайте каплацизумаб і ритуксимаб, якщо хворий їх ще не отримує, і метилпреднізолон 1000 мг у вену раз на добу 3 дні.',
+          'Продовжуйте або відновіть щоденний плазмаферез. Додайте каплацизумаб і ритуксимаб, якщо хворий їх ще не отримує, і метилпреднізолон 1000 мг у вену раз на добу 3 дні.',
           'Continue or restart daily plasma exchange. Add caplacizumab and rituximab if the patient is not on them yet, and methylprednisolone 1000 mg intravenously once a day for 3 days.',
           ['utd-relapse'],
         ),
         point(
-          'Якщо хвороба загрожує життю, британська настанова допускає частіші сеанси або більший об’єм, наприклад двічі на добу. UpToDate інтенсивніший плазмообмін не радить.',
+          'Якщо хвороба загрожує життю, британська настанова допускає частіші сеанси або більший об’єм, наприклад двічі на добу. UpToDate інтенсивніший плазмаферез не радить.',
           'In life-threatening disease the British guideline allows more frequent sessions or a larger volume, for example twice a day. UpToDate advises against intensifying plasma exchange.',
           ['bsh', 'utd-relapse'],
           'BSH 1B; UpToDate 2C',
@@ -614,7 +614,7 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Імовірна мікроангіопатія, яку спричинив комплемент (атиповий гемолітико-уремічний синдром). Екулізумаб або равулізумаб вводять якнайшвидше, бажано за 24–48 годин, щоб урятувати нирки. Якщо їх немає, роблять плазмообмін.',
+              'Імовірна мікроангіопатія, яку спричинив комплемент (атиповий гемолітико-уремічний синдром). Екулізумаб або равулізумаб вводять якнайшвидше, бажано за 24–48 годин, щоб урятувати нирки. Якщо їх немає, роблять плазмаферез.',
               'Complement-mediated microangiopathy (atypical haemolytic uraemic syndrome) is likely. Eculizumab or ravulizumab is given as soon as possible, preferably within 24–48 hours, to save the kidneys. If neither is available, plasma exchange is done.',
               ['utd-dx', 'utd-hus', 'bsh'],
               'BSH 1A; UpToDate 1B',
@@ -638,7 +638,7 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Гемолітико-уремічний синдром, спричинений кишковою паличкою. Лікування підтримувальне: рідина без перевантаження, діаліз за потреби. Плазмообмін не роблять.',
+              'Гемолітико-уремічний синдром, спричинений кишковою паличкою. Лікування підтримувальне: рідина без перевантаження, діаліз за потреби. Плазмаферез не роблять.',
               'Haemolytic uraemic syndrome caused by Escherichia coli. Treatment is supportive: fluids without overload, dialysis if needed. Plasma exchange is not done.',
               ['utd-hus'],
             ),
@@ -656,7 +656,7 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Припиніть препарат: це головне лікування. Тромбоцити починають відновлюватися за кілька днів, а нирки повільніше й не завжди повністю. Якщо причина певна, плазмообмін не потрібен.',
+              'Припиніть препарат: це головне лікування. Тромбоцити починають відновлюватися за кілька днів, а нирки повільніше й не завжди повністю. Якщо причина певна, плазмаферез не потрібен.',
               'Stop the drug: this is the main treatment. Platelets start to recover within several days, the kidneys more slowly and not always completely. If the cause is certain, plasma exchange is not needed.',
               ['utd-drug'],
             ),
@@ -684,7 +684,7 @@ const entry: Emergency = {
               ['utd-hct', 'tma-hct'],
             ),
             point(
-              'Британська настанова плазмообміну тут не радить. Лікуйте тиск, інфекцію та реакцію «трансплантат проти хазяїна». Не скасовуйте інгібітор кальциневрину самостійно: спершу визначте його рівень і порадьтеся з трансплантологом, бо реакція може загостритися. При ураженні кількох органів розглядають екулізумаб.',
+              'Британська настанова плазмаферезу тут не радить. Лікуйте тиск, інфекцію та реакцію «трансплантат проти хазяїна». Не скасовуйте інгібітор кальциневрину самостійно: спершу визначте його рівень і порадьтеся з трансплантологом, бо реакція може загостритися. При ураженні кількох органів розглядають екулізумаб.',
               'The British guideline advises against plasma exchange here. Treat blood pressure, infection and graft-versus-host disease. Do not stop the calcineurin inhibitor on your own: check its level and talk to the transplant physician first, because graft-versus-host disease may flare. Eculizumab is considered when several organs are involved.',
               ['utd-hct', 'bsh'],
               'BSH 1C',
@@ -698,7 +698,7 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Уламки еритроцитів може давати метастатичний рак, зокрема ще не виявлений. Шукайте його, у тому числі в кістковому мозку. Плазмообмін не допомагає, лікують пухлину.',
+              'Уламки еритроцитів може давати метастатичний рак, зокрема ще не виявлений. Шукайте його, у тому числі в кістковому мозку. Плазмаферез не допомагає, лікують пухлину.',
               'Metastatic cancer, even one not yet found, can produce red cell fragments. Look for it, including in the bone marrow. Plasma exchange does not help; the tumour is what is treated.',
               ['utd-dx', 'bsh'],
               'BSH 1C',
@@ -717,7 +717,7 @@ const entry: Emergency = {
               ['utd-hellp', 'utd-dx'],
             ),
             point(
-              'Якщо через 3 дні після пологів не краще, думайте про ТТП або ураження комплементом: пологи їх не лікують. При ТТП плазмообмін і глюкокортикоїд потрібні вагітній так само терміново, а каплацизумабу уникають. Тяжкий дефіцит ADAMTS13 без антитіл може бути вродженим, тоді вводять плазму.',
+              'Якщо через 3 дні після пологів не краще, думайте про ТТП або ураження комплементом: пологи їх не лікують. При ТТП плазмаферез і глюкокортикоїд потрібні вагітній так само терміново, а каплацизумабу уникають. Тяжкий дефіцит ADAMTS13 без антитіл може бути вродженим, тоді вводять плазму.',
               'If there is no improvement 3 days after delivery, think of TTP or complement-mediated disease: delivery does not cure them. In TTP a pregnant woman needs plasma exchange and a glucocorticoid just as urgently, while caplacizumab is avoided. A severe ADAMTS13 deficiency without antibodies may be congenital, and then plasma is infused.',
               ['utd-preg', 'utd-ttp-tx', 'bsh', 'cablivi'],
             ),
@@ -730,7 +730,7 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Це нестача вітаміну B12, яка лише схожа на мікроангіопатію. Лікують вітаміном B12, плазмообмін не потрібен.',
+              'Це нестача вітаміну B12, яка лише схожа на мікроангіопатію. Лікують вітаміном B12, плазмаферез не потрібен.',
               'This is vitamin B12 deficiency that only looks like microangiopathy. It is treated with vitamin B12; plasma exchange is not needed.',
               ['utd-dx'],
             ),
@@ -751,7 +751,7 @@ const entry: Emergency = {
   ],
   drugs: [
     {
-      name: text('Донорська плазма для плазмообміну', 'Donor plasma for plasma exchange'),
+      name: text('Донорська плазма для плазмаферезу', 'Donor plasma for plasma exchange'),
       dose: text(
         '1–1,5 об’єму плазми хворого за сеанс, тобто 40–60 мл/кг, щодня. Для хворого масою 70 кг це 2,8–4,2 л.',
         '1–1.5 of the patient’s plasma volumes per session, that is 40–60 mL/kg, daily. For a 70 kg patient this is 2.8–4.2 L.',
@@ -764,7 +764,7 @@ const entry: Emergency = {
     },
     {
       name: text(
-        'Донорська плазма як місток до плазмообміну',
+        'Донорська плазма як місток до плазмаферезу',
         'Donor plasma as a bridge to plasma exchange',
       ),
       dose: text(
@@ -772,7 +772,7 @@ const entry: Emergency = {
         '10–15 mL/kg intravenously, more if the patient tolerates the volume.',
       ),
       note: text(
-        'Лише тоді, коли плазмообмін затримується. Переведення хворого через неї не відкладають.',
+        'Лише тоді, коли плазмаферез затримується. Переведення хворого через неї не відкладають.',
         'Only when plasma exchange is delayed. It must not hold up the transfer.',
       ),
       sources: ['utd-ttp-tx', 'bsh'],
@@ -803,7 +803,7 @@ const entry: Emergency = {
         '375 mg/m² intravenously once a week, 4 infusions.',
       ),
       note: text(
-        'Вводять одразу після плазмообміну. Британська настанова під час щоденних сеансів скорочує проміжок до 3–4 днів. Перед першою дозою перевірте гепатит B. У калькуляторі схеми ритуксимабу для тромботичної тромбоцитопенічної пурпури немає.',
+        'Вводять одразу після плазмаферезу. Британська настанова під час щоденних сеансів скорочує проміжок до 3–4 днів. Перед першою дозою перевірте гепатит B. У калькуляторі схеми ритуксимабу для тромботичної тромбоцитопенічної пурпури немає.',
         'It is given straight after plasma exchange. During daily sessions the British guideline shortens the interval to 3–4 days. Check hepatitis B before the first dose. The calculator has no rituximab course for thrombotic thrombocytopenic purpura.',
       ),
       sources: ['utd-ttp-tx', 'bsh'],
@@ -812,11 +812,11 @@ const entry: Emergency = {
     {
       name: text('Каплацизумаб', 'Caplacizumab'),
       dose: text(
-        'Перший день: 10 мг у вену щонайменше за 15 хвилин до плазмообміну, після сеансу 10 мг під шкіру живота. Далі 10 мг під шкіру щодня після кожного сеансу й ще 30 днів після останнього.',
+        'Перший день: 10 мг у вену щонайменше за 15 хвилин до плазмаферезу, після сеансу 10 мг під шкіру живота. Далі 10 мг під шкіру щодня після кожного сеансу й ще 30 днів після останнього.',
         'First day: 10 mg intravenously at least 15 minutes before plasma exchange, then 10 mg under the skin of the abdomen after the session. After that 10 mg under the skin daily after each session and for 30 days after the last one.',
       ),
       note: text(
-        'Європейська інструкція дозволяє його дорослим разом із плазмообміном та імуносупресією. Дозу при хворобах нирок не змінюють; при тяжкій хворобі печінки зважують ризик кровотечі. Найчастіше кровоточать ніс і ясна. При значній кровотечі його припиняють і за потреби вводять концентрат фактора Віллебранда. Антиагреганти й антикоагулянти в лікувальній дозі підвищують ризик кровотечі. За 7 днів до планової операції припиняють. Вагітним уникають.',
+        'Європейська інструкція дозволяє його дорослим разом із плазмаферезом та імуносупресією. Дозу при хворобах нирок не змінюють; при тяжкій хворобі печінки зважують ризик кровотечі. Найчастіше кровоточать ніс і ясна. При значній кровотечі його припиняють і за потреби вводять концентрат фактора Віллебранда. Антиагреганти й антикоагулянти в лікувальній дозі підвищують ризик кровотечі. За 7 днів до планової операції припиняють. Вагітним уникають.',
         'The European label allows it for adults together with plasma exchange and immunosuppression. No dose change in kidney disease; in severe liver disease weigh the bleeding risk. Nosebleeds and bleeding gums are the most common. For significant bleeding it is stopped and von Willebrand factor concentrate is given if needed. Antiplatelet drugs and full-dose anticoagulants raise the bleeding risk. Stop it 7 days before planned surgery. Avoid in pregnancy.',
       ),
       sources: ['cablivi', 'utd-ttp-tx'],
@@ -854,7 +854,7 @@ const entry: Emergency = {
         '900 mg intravenously once a week for 4 weeks, 1200 mg in week 5, then 1200 mg every 2 weeks. Each infusion takes 25–45 minutes.',
       ),
       note: text(
-        'Не для тромботичної тромбоцитопенічної пурпури. Плазмообмін вимиває препарат, тому після сеансу потрібна додаткова доза: 600 мг протягом години після нього. Щеплення від менінгокока обов’язкове, а доки після нього не мине 2 тижні, дають антибіотик.',
+        'Не для тромботичної тромбоцитопенічної пурпури. Плазмаферез вимиває препарат, тому після сеансу потрібна додаткова доза: 600 мг протягом години після нього. Щеплення від менінгокока обов’язкове, а доки після нього не мине 2 тижні, дають антибіотик.',
         'Not for thrombotic thrombocytopenic purpura. Plasma exchange washes the drug out, so an extra dose is needed after a session: 600 mg within an hour of it. Meningococcal vaccination is mandatory, and an antibiotic is given until 2 weeks have passed since it.',
       ),
       sources: ['utd-hus', 'soliris'],
@@ -885,7 +885,7 @@ const entry: Emergency = {
         '500 mg intravenously over 2 hours, single dose.',
       ),
       note: text(
-        'Лише за рішенням гематолога, коли плазмообмін, глюкокортикоїд, ритуксимаб і каплацизумаб не допомогли.',
+        'Лише за рішенням гематолога, коли плазмаферез, глюкокортикоїд, ритуксимаб і каплацизумаб не допомогли.',
         'Only on the haematologist’s decision, when plasma exchange, a glucocorticoid, rituximab and caplacizumab have failed.',
       ),
       sources: ['isth-2025'],
@@ -917,7 +917,7 @@ const entry: Emergency = {
   ],
   escalate: [
     point(
-      'Гематолога й відділення плазмообміну викликайте вже за підозри, не чекаючи ADAMTS13.',
+      'Гематолога й відділення плазмаферезу викликайте вже за підозри, не чекаючи ADAMTS13.',
       'Call the haematologist and the plasma exchange unit on suspicion, without waiting for ADAMTS13.',
       ['bsh'],
     ),
@@ -945,12 +945,12 @@ const entry: Emergency = {
       'BSH 1B',
     ),
     point(
-      'Не відкладайте плазмообмін заради результату ADAMTS13, томографії чи консультацій.',
+      'Не відкладайте плазмаферез заради результату ADAMTS13, томографії чи консультацій.',
       'Do not delay plasma exchange for the ADAMTS13 result, a scan or consultations.',
       ['bsh', 'isth-2020'],
     ),
     point(
-      'Не замінюйте плазмообмін переливанням плазми, якщо його можна зробити.',
+      'Не замінюйте плазмаферез переливанням плазми, якщо його можна зробити.',
       'Do not replace plasma exchange with plasma infusion when exchange is possible.',
       ['utd-ttp-tx', 'bsh'],
     ),
@@ -982,7 +982,7 @@ const entry: Emergency = {
       ['utd-hus', 'bcsh-2012'],
     ),
     point(
-      'Під час плазмообміну стежте за алергією на плазму й за катетером. Серйозні ускладнення бувають приблизно в чверті хворих, найчастіше це інфекція й тромбоз катетера.',
+      'Під час плазмаферезу стежте за алергією на плазму й за катетером. Серйозні ускладнення бувають приблизно в чверті хворих, найчастіше це інфекція й тромбоз катетера.',
       'During plasma exchange watch for allergy to plasma and check the catheter. Serious complications affect about a quarter of patients, mostly catheter infection and thrombosis.',
       ['utd-ttp-tx'],
     ),
@@ -1000,7 +1000,7 @@ const entry: Emergency = {
   ],
   prevention: [
     point(
-      'Клінічна ремісія означає, що відповідь тримається 30 днів після плазмообміну й каплацизумабу або що ADAMTS13 відновився. Рецидив — тромбоцити знову нижчі за 150 × 10⁹/л після ремісії, а ADAMTS13 нижчий за 10 %.',
+      'Клінічна ремісія означає, що відповідь тримається 30 днів після плазмаферезу й каплацизумабу або що ADAMTS13 відновився. Рецидив — тромбоцити знову нижчі за 150 × 10⁹/л після ремісії, а ADAMTS13 нижчий за 10 %.',
       'Clinical remission means that the response has held for 30 days after plasma exchange and caplacizumab, or that ADAMTS13 has recovered. A relapse means platelets below 150 × 10⁹/L again after remission with ADAMTS13 below 10%.',
       ['utd-relapse'],
     ),
@@ -1023,12 +1023,12 @@ const entry: Emergency = {
   ],
   remarks: [
     point(
-      'Україна. У Державному реєстрі на 22.12.2026 немає каплацизумабу, екулізумабу й рекомбінантного ADAMTS13. Равулізумаб (Ультоміріс) зареєстрований до 13.05.2031. Без каплацизумабу лікують плазмообміном, глюкокортикоїдом і ритуксимабом. Де поблизу роблять плазмообмін і аналіз на ADAMTS13, варто з’ясувати заздалегідь.',
+      'Україна. У Державному реєстрі на 22.12.2026 немає каплацизумабу, екулізумабу й рекомбінантного ADAMTS13. Равулізумаб (Ультоміріс) зареєстрований до 13.05.2031. Без каплацизумабу лікують плазмаферезом, глюкокортикоїдом і ритуксимабом. Де поблизу роблять плазмаферез і аналіз на ADAMTS13, варто з’ясувати заздалегідь.',
       'Ukraine. On 22 December 2026 the State Register lists no caplacizumab, eculizumab or recombinant ADAMTS13. Ravulizumab (Ultomiris) is registered until 13 May 2031. Without caplacizumab treatment rests on plasma exchange, a glucocorticoid and rituximab. Find out ahead of time where plasma exchange and the ADAMTS13 test are available nearby.',
       ['register'],
     ),
     point(
-      'Об’єм плазмообміну. UpToDate: 1 об’єм плазми, приблизно 40 мл/кг. Міжнародне товариство з тромбозу та гемостазу (ISTH, 2025): 1–1,5 об’єму, 40–60 мл/кг. Британська настанова (BSH, 2023): почати з 1,5 об’єму.',
+      'Об’єм плазмаферезу. UpToDate: 1 об’єм плазми, приблизно 40 мл/кг. Міжнародне товариство з тромбозу та гемостазу (ISTH, 2025): 1–1,5 об’єму, 40–60 мл/кг. Британська настанова (BSH, 2023): почати з 1,5 об’єму.',
       'Volume of plasma exchange. UpToDate: 1 plasma volume, about 40 mL/kg. International Society on Thrombosis and Haemostasis (ISTH, 2025): 1–1.5 volumes, 40–60 mL/kg. British guideline (BSH, 2023): start with 1.5 volumes.',
       ['utd-ttp-tx', 'isth-2025', 'bsh'],
     ),
@@ -1038,7 +1038,7 @@ const entry: Emergency = {
       ['bsh', 'isth-2025', 'utd-ttp-tx'],
     ),
     point(
-      'Коли зупинити каплацизумаб. Інструкція: через 30 днів після останнього плазмообміну. UpToDate орієнтується на ADAMTS13 і часто припиняє раніше. BSH продовжує довше, якщо ADAMTS13 ще нижчий за 20 %.',
+      'Коли зупинити каплацизумаб. Інструкція: через 30 днів після останнього плазмаферезу. UpToDate орієнтується на ADAMTS13 і часто припиняє раніше. BSH продовжує довше, якщо ADAMTS13 ще нижчий за 20 %.',
       'When to stop caplacizumab. The label: 30 days after the last plasma exchange. UpToDate goes by ADAMTS13 and often stops earlier. BSH continues longer if ADAMTS13 is still below 20%.',
       ['cablivi', 'utd-relapse', 'bsh'],
     ),

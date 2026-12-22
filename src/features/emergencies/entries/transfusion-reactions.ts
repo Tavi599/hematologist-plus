@@ -858,6 +858,13 @@ const entry: Emergency = {
       label: text('Кровотеча при низьких тромбоцитах', 'Bleeding with low platelets'),
       to: routes.emergency('thrombocytopenic-bleeding'),
     },
+    {
+      label: text(
+        'Тромботична мікроангіопатія та тромботична тромбоцитопенічна пурпура',
+        'Thrombotic microangiopathy and thrombotic thrombocytopenic purpura',
+      ),
+      to: routes.emergency('thrombotic-microangiopathy'),
+    },
   ],
   sources: [
     {

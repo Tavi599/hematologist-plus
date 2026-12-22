@@ -136,7 +136,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Якщо пацієнт уже отримав расбуриказу, кров на сечову кислоту беріть у попередньо охолоджену пробірку з гепарином, одразу ставте її в лід із водою й попередьте лабораторію, що аналіз треба завершити за 4 години. Расбуриказа розщеплює сечову кислоту і в пробірці, тому без льоду результат буде хибно низьким.',
+        'Якщо хворий уже отримав расбуриказу, кров на сечову кислоту беріть у попередньо охолоджену пробірку з гепарином, одразу ставте її в лід із водою й попередьте лабораторію, що аналіз треба завершити за 4 години. Расбуриказа розщеплює сечову кислоту і в пробірці, тому без льоду результат буде хибно низьким.',
         'Once rasburicase has been given, take blood for uric acid into a pre-chilled heparin tube, put it straight into iced water and tell the laboratory that the assay must be finished within 4 hours. Rasburicase goes on breaking uric acid down in the tube, so without ice the result is falsely low.',
       ),
       sources: ['fasturtec', 'utd-treatment'],
@@ -234,7 +234,7 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'У частини таких пацієнтів високий калій теж лікують як невідкладний стан, навіть якщо скарг немає, адже пухлина продовжує розпадатися і калій може швидко зрости. Обговоріть це з нефрологом зараз, разом із питанням про діаліз.',
+                'У частини таких хворих високий калій теж лікують як невідкладний стан, навіть якщо скарг немає, адже пухлина продовжує розпадатися і калій може швидко зрости. Обговоріть це з нефрологом зараз, разом із питанням про діаліз.',
                 'In some of these patients high potassium is also treated as an emergency, even without symptoms, because the tumour goes on breaking down and potassium can climb fast. Discuss this with the nephrologist now, together with dialysis.',
               ),
               sources: ['utd-hyperkalemia', 'utd-dialysis'],
@@ -283,7 +283,7 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Беріть розчини без калію та кальцію. Якщо пацієнт зневоднений або має низький натрій, почніть з ізотонічного розчину, наприклад 0,9 % натрію хлориду.',
+            'Беріть розчини без калію та кальцію. Якщо хворий зневоднений або має низький натрій, почніть з ізотонічного розчину, наприклад 0,9 % натрію хлориду.',
             'Use fluids without potassium or calcium. If the patient is dehydrated or has a low sodium, begin with an isotonic fluid such as 0.9% sodium chloride.',
           ),
           sources: ['utd-treatment'],
@@ -326,7 +326,7 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'Введіть расбуриказу 0,2 мг/кг внутрішньовенно за 30 хвилин. Британське товариство гематологів радить повторювати цю дозу щодня; часто вистачає 3–5 днів, найбільше — 7. Тривалість визначають за сечовою кислотою та станом пацієнта.',
+                'Введіть расбуриказу 0,2 мг/кг внутрішньовенно за 30 хвилин. Британське товариство гематологів радить повторювати цю дозу щодня; часто вистачає 3–5 днів, найбільше — 7. Тривалість визначають за сечовою кислотою та станом хворого.',
                 'Give rasburicase 0.2 mg/kg intravenously over 30 minutes. The British Society for Haematology repeats this dose daily; 3–5 days are often enough, 7 is the maximum. Uric acid and the patient’s condition decide how long.',
               ),
               grade: 'BSH 1B',
@@ -351,7 +351,7 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'У дуже тяжкому стані расбуриказу можна ввести, не чекаючи результату. Рішення ухвалює старший лікар, який відповідає за пацієнта, зваживши користь і ризик.',
+                'У дуже тяжкому стані расбуриказу можна ввести, не чекаючи результату. Рішення ухвалює старший лікар, який відповідає за хворого, зваживши користь і ризик.',
                 'In a very unwell patient rasburicase may be given without waiting for the result. The senior doctor responsible for the patient decides, weighing benefit against risk.',
               ),
               grade: 'BSH 2C',
@@ -359,7 +359,7 @@ const entry: Emergency = {
             },
             {
               text: text(
-                'Якщо дефіцит ферменту ймовірний через походження пацієнта, UpToDate пропонує одну малу дозу: 0,02–0,05 мг/кг, не більше 3 мг, за 30 хвилин. Інший вибір — алопуринол або фебуксостат: вони безпечніші, але повільніші. Гемодіаліз має бути напоготові на випадок тяжкого гемолізу. Наступну дозу вводьте, лише якщо немає ознак гемолізу й метгемоглобінемії.',
+                'Якщо дефіцит ферменту ймовірний через походження хворого, UpToDate пропонує одну малу дозу: 0,02–0,05 мг/кг, не більше 3 мг, за 30 хвилин. Інший вибір — алопуринол або фебуксостат: вони безпечніші, але повільніші. Гемодіаліз має бути напоготові на випадок тяжкого гемолізу. Наступну дозу вводьте, лише якщо немає ознак гемолізу й метгемоглобінемії.',
                 'If ancestry makes the deficiency likely, UpToDate offers one small dose: 0.02–0.05 mg/kg, no more than 3 mg, over 30 minutes. The other choice is allopurinol or febuxostat: safer but slower. Haemodialysis must be at hand in case of severe haemolysis. Give another dose only if there is no sign of haemolysis or methaemoglobinaemia.',
               ),
               sources: ['utd-treatment'],
@@ -503,7 +503,7 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Гідратацію припиняйте не раніше, ніж сечова кислота й фосфат нормалізуються, більша частина пухлини зникне, а пацієнт питиме сам і виділятиме достатньо сечі.',
+            'Гідратацію припиняйте не раніше, ніж сечова кислота й фосфат нормалізуються, більша частина пухлини зникне, а хворий питиме сам і виділятиме достатньо сечі.',
             'Keep the fluids going until uric acid and phosphate are normal, most of the tumour mass has gone, and the patient passes enough urine on oral fluids.',
           ),
           sources: ['utd-treatment'],
@@ -517,7 +517,7 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Чітко передайте пацієнта черговій зміні: скажіть, що в нього лізис пухлини або високий ризик, і що саме робити далі.',
+            'Чітко передайте хворого черговій зміні: скажіть, що в нього лізис пухлини або високий ризик, і що саме робити далі.',
             'Hand the patient over clearly to the team on call: say that they have tumour lysis or are at high risk, and what has to be done next.',
           ),
           grade: 'BSH 2C',
@@ -622,7 +622,7 @@ const entry: Emergency = {
         'Only in metabolic acidosis: an isotonic solution, 150 mmol in 1 L of 5% glucose over 2–4 hours.',
       ),
       note: text(
-        'Калій знижує слабко, тому не може бути єдиним засобом. Переконайтеся, що пацієнт перенесе такий об’єм рідини. Щоб олужнити сечу, його не призначають.',
+        'Калій знижує слабко, тому не може бути єдиним засобом. Переконайтеся, що хворий перенесе такий об’єм рідини. Щоб олужнити сечу, його не призначають.',
         'It lowers potassium only weakly, so it cannot be the sole treatment. Make sure the patient can tolerate the volume. It is not given to alkalinise the urine.',
       ),
       sources: ['utd-hyperkalemia', 'utd-treatment'],
@@ -679,7 +679,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Починайте протипухлинне лікування у відділенні інтенсивної терапії або там, звідки туди можна швидко перевести, якщо в пацієнта лейкемія Беркітта чи поширена лімфома Беркітта, порушена функція нирок, є інші тяжкі хвороби або сечова кислота, калій чи фосфат підвищені ще до лікування.',
+        'Починайте протипухлинне лікування у відділенні інтенсивної терапії або там, звідки туди можна швидко перевести, якщо в хворого лейкемія Беркітта чи поширена лімфома Беркітта, порушена функція нирок, є інші тяжкі хвороби або сечова кислота, калій чи фосфат підвищені ще до лікування.',
         'Start anticancer treatment in intensive care, or where a quick transfer there is possible, if the patient has Burkitt leukaemia or advanced Burkitt lymphoma, impaired kidneys, other serious illness, or a uric acid, potassium or phosphate that is high before treatment.',
       ),
       sources: ['utd-treatment'],
@@ -755,7 +755,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Низький ризик не означає нульового: синдром інколи розвивається і в таких пацієнтів, тому аналізи до лікування потрібні всім.',
+        'Низький ризик не означає нульового: синдром інколи розвивається і в таких хворих, тому аналізи до лікування потрібні всім.',
         'Low risk is not zero: the syndrome sometimes develops in these patients as well, so everyone needs baseline tests.',
       ),
       grade: 'BSH 2C',
@@ -780,7 +780,7 @@ const entry: Emergency = {
   prevention: [
     {
       text: text(
-        'Оцініть ризик перед кожною новою лінією лікування. Враховуйте хворобу, самого пацієнта й препарати.',
+        'Оцініть ризик перед кожною новою лінією лікування. Враховуйте хворобу, самого хворого й препарати.',
         'Assess the risk before every new line of treatment. Take into account the disease, the patient and the drugs.',
       ),
       grade: 'BSH 2B',
@@ -824,7 +824,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Що робити при середньому ризику: забезпечити гідратацію й призначити алопуринол. UpToDate радить вводити рідину внутрішньовенно; за британською настановою частині пацієнтів достатньо пити 2–3 л на добу, але це вирішують для кожного окремо.',
+        'Що робити при середньому ризику: забезпечити гідратацію й призначити алопуринол. UpToDate радить вводити рідину внутрішньовенно; за британською настановою частині хворих достатньо пити 2–3 л на добу, але це вирішують для кожного окремо.',
         'What to do at intermediate risk: fluids and allopurinol. UpToDate gives the fluid intravenously; by the British guideline drinking 2–3 L a day may be enough for some patients, but this is decided case by case.',
       ),
       grade: 'BSH 2C',
@@ -848,7 +848,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Венетоклакс при хронічній лімфоцитарній лейкемії: дозу підвищують щотижня — 20, 50, 100, 200, 400 мг на добу. До початку оцініть масу пухлини, зокрема на комп’ютерній томографії, і виправте відхилення в аналізах. Пацієнт п’є 1,5–2 л води щодня, починаючи за 2 дні до першої дози, а алопуринол починає за 2–3 дні.',
+        'Венетоклакс при хронічній лімфоцитарній лейкемії: дозу підвищують щотижня — 20, 50, 100, 200, 400 мг на добу. До початку оцініть масу пухлини, зокрема на комп’ютерній томографії, і виправте відхилення в аналізах. Хворий п’є 1,5–2 л води щодня, починаючи за 2 дні до першої дози, а алопуринол починає за 2–3 дні.',
         'Venetoclax in chronic lymphocytic leukaemia: the dose goes up weekly — 20, 50, 100, 200, 400 mg a day. Before the start assess the tumour burden, including by CT, and correct any abnormal results. The patient drinks 1.5–2 L of water daily from 2 days before the first dose and starts allopurinol 2–3 days before it.',
       ),
       sources: ['venclyxto'],
@@ -869,7 +869,7 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Висока маса пухлини: перші дози 20 і 50 мг дають у стаціонарі, з аналізами до прийому та через 4, 8, 12 і 24 години. Крім пиття, вливають 150–200 мл на годину, якщо пацієнт це переносить. Якщо сечова кислота підвищена, розгляньте расбуриказу. На наступних підвищеннях аналізи беруть до прийому, через 6–8 і 24 години.',
+        'Висока маса пухлини: перші дози 20 і 50 мг дають у стаціонарі, з аналізами до прийому та через 4, 8, 12 і 24 години. Крім пиття, вливають 150–200 мл на годину, якщо хворий це переносить. Якщо сечова кислота підвищена, розгляньте расбуриказу. На наступних підвищеннях аналізи беруть до прийому, через 6–8 і 24 години.',
         'High burden: the first 20 and 50 mg doses are given in hospital, with bloods before the dose and at 4, 8, 12 and 24 hours. Besides drinking, the patient gets 150–200 mL an hour intravenously as tolerated. If uric acid is raised, consider rasburicase. At later increases take bloods before the dose, at 6–8 and at 24 hours.',
       ),
       sources: ['venclyxto'],
