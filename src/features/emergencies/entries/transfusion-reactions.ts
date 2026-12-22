@@ -833,6 +833,13 @@ const entry: Emergency = {
   ],
   links: [
     {
+      label: text(
+        'Анафілаксія та інфузійні реакції на ліки',
+        'Anaphylaxis and infusion reactions to drugs',
+      ),
+      to: routes.emergency('anaphylaxis-infusion-reactions'),
+    },
+    {
       label: text('Кому потрібні опромінені компоненти крові', 'Who needs irradiated components'),
       to: `${routes.diseases}?section=irradiated`,
     },
