@@ -710,9 +710,9 @@ const entry: Emergency = {
       ['asfa', 'bcsh-mm', 'gertz', 'utd-mm-dx', 'utd-lab'],
     ),
     point(
-      'Плазмаферез перед ритуксимабом радять ASFA, UpToDate, NCCN і британська настанова, якщо IgM понад 40 г/л (NCCN — від 40 г/л). ASFA додає ще одну підставу: в’язкість понад 3,5 сП. Автор огляду в Blood зауважує, що користь такої профілактики порівняно з ретельним наглядом не доведено.',
-      'Plasma exchange before rituximab is advised by ASFA, UpToDate, NCCN and the British guideline when IgM is above 40 g/L (NCCN: 40 g/L or more). ASFA adds another ground, a viscosity above 3.5 cP. The author of the Blood review notes that the benefit of this prophylaxis over close monitoring is unproven.',
-      ['asfa', 'utd-wm-tx', 'nccn-wm', 'bsh-wm', 'gertz'],
+      'Плазмаферез перед ритуксимабом радять ASFA, UpToDate, NCCN і британська настанова, якщо IgM понад 40 г/л (NCCN — від 40 г/л). ASFA додає ще одну підставу: в’язкість понад 3,5 сП. У дослідженні схеми BDR (бортезоміб, дексаметазон, ритуксимаб) 2009 року поріг був вищим: IgM від 50 г/л або в’язкість від 3,5 сП. Автор огляду в Blood зауважує, що користь такої профілактики порівняно з ретельним наглядом не доведено.',
+      'Plasma exchange before rituximab is advised by ASFA, UpToDate, NCCN and the British guideline when IgM is above 40 g/L (NCCN: 40 g/L or more). ASFA adds another ground, a viscosity above 3.5 cP. The 2009 trial of BDR (bortezomib, dexamethasone, rituximab) used a higher threshold: IgM of 50 g/L or more, or a viscosity of 3.5 cP or more. The author of the Blood review notes that the benefit of this prophylaxis over close monitoring is unproven.',
+      ['asfa', 'utd-wm-tx', 'nccn-wm', 'bsh-wm', 'treon-bdr', 'gertz'],
     ),
     point(
       'Частоту сплеску IgM після ритуксимабу оцінюють по-різному: приблизно половина хворих за UpToDate (ритуксимаб сам по собі), 40–50 % за NCCN, 30–70 % за ASFA, 22 % в огляді Blood.',
@@ -857,6 +857,12 @@ const entry: Emergency = {
       id: 'bcsh-mm',
       name: 'BCSH/UKMF 2011: Guidelines for the diagnosis and management of multiple myeloma (Br J Haematol 2011;154:32)',
       url: 'https://onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2141.2011.08573.x',
+      checkedOn: '2026-12-22',
+    },
+    {
+      id: 'treon-bdr',
+      name: 'Treon S.P. et al. Bortezomib, dexamethasone and rituximab in Waldenström macroglobulinemia, WMCTG 05-180 (J Clin Oncol 2009;27:3830)',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2727288/',
       checkedOn: '2026-12-22',
     },
     {

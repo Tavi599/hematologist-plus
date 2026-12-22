@@ -7,8 +7,8 @@
     "en": "Bortezomib, dexamethasone and rituximab (BDR)"
   },
   "description": {
-    "uk": "Макроглобулінемія Вальденстрема, перша лінія або рецидив. 4 цикли по 21 дню, потім 4 таких самих цикли по одному раз на 3 місяці. При IgM від 5000 мг/дл — плазмаферез перед ритуксимабом.",
-    "en": "Waldenström macroglobulinaemia, first line or relapse. Four 21-day cycles, then four more of the same, one every 3 months. With IgM of 5000 mg/dL or more, plasmapheresis before rituximab."
+    "uk": "Макроглобулінемія Вальденстрема, перша лінія або рецидив. 4 цикли по 21 дню, потім 4 таких самих цикли по одному раз на 3 місяці. Плазмаферез перед ритуксимабом, щоб уникнути гіперв'язкості від сплеску IgM: пороги в джерелах різні. У дослідженні цієї схеми (2009) його радили при IgM від 5000 мг/дл (50 г/л) або в'язкості сироватки від 3,5 сП. Новіші настанови називають нижчий поріг: NCCN — від 4000 мг/дл (40 г/л), BSH, ASFA та UpToDate — понад 40 г/л; ASFA також — при в'язкості понад 3,5 сП.",
+    "en": "Waldenström macroglobulinaemia, first line or relapse. Four 21-day cycles, then four more of the same, one every 3 months. Plasmapheresis before rituximab, to avoid hyperviscosity from an IgM flare: the sources give different thresholds. The trial of this regimen (2009) advised it with IgM of 5000 mg/dL (50 g/L) or more, or serum viscosity of 3.5 cP or more. Newer guidelines set a lower one: NCCN 4000 mg/dL (40 g/L) or more; BSH, ASFA and UpToDate above 40 g/L; ASFA also with viscosity above 3.5 cP."
   },
   "cycle_length_days": 21,
   "default_cycles": 4,
@@ -30,6 +30,30 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/27872060/",
       "version": "резюме; фаза II, 59 пацієнтів (щотижневий бортезоміб)",
       "checkedOn": "2026-10-09"
+    },
+    {
+      "name": "NCCN Waldenström Macroglobulinemia/Lymphoplasmacytic Lymphoma — плазмаферез перед ритуксимабом при IgM від 4000 мг/дл",
+      "url": "https://www.nccn.org/professionals/physician_gls/pdf/waldenstroms.pdf",
+      "version": "1.2027",
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "name": "BSH: Diagnosis and management of Waldenström macroglobulinaemia — плазмаферез перед ритуксимабом при IgM понад 40 г/л",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/bjh.18036",
+      "version": "2022",
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "name": "ASFA: Guidelines on the Use of Therapeutic Apheresis, Tenth Special Issue — IgM понад 40 г/л або в'язкість понад 3,5 сП",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13580465/",
+      "version": "2026",
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "name": "UpToDate: Treatment and prognosis of Waldenström macroglobulinemia",
+      "url": "https://www.uptodate.com/contents/treatment-and-prognosis-of-waldenstrom-macroglobulinemia",
+      "version": "оновлено 10.12.2026",
+      "checkedOn": "2026-12-22"
     },
     {
       "name": "FDA label: RITUXAN (rituximab), 2.8 Recommended Dose for Premedication — ацетамінофен і антигістамінний препарат перед кожною інфузією",
