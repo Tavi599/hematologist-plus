@@ -1103,6 +1103,10 @@ const entry: Emergency = {
   ],
   links: [
     {
+      label: text('Гострі реакції на переливання крові', 'Acute transfusion reactions'),
+      to: routes.emergency('transfusion-reactions'),
+    },
+    {
       label: text('Синдром лізису пухлини', 'Tumour lysis syndrome'),
       to: routes.emergency('tumor-lysis'),
     },
