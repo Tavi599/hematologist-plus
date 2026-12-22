@@ -140,6 +140,15 @@ export interface BagOption {
   fits: boolean
 }
 
+/** The catalog's steps would run a dose faster than the drug's limit, so its top rate was lowered. */
+export interface RampOverLimit {
+  /** Fastest the catalog's steps would give this dose, mg/h. */
+  stepsMgH: number
+  limitMgH: number
+  /** Top rate used instead, mL/h. */
+  maxMlH: number
+}
+
 export type InfusionIssue = 'concentration_out_of_range'
 
 export interface InfusionResult {
@@ -161,6 +170,8 @@ export interface InfusionResult {
   bagOptions: BagOption[]
   /** Set when the drug is given at a rising rate; the duration comes from here, not from the regimen. */
   ramp: RampDurations | null
+  /** Set when the steps had to be slowed to stay under the drug's limit in mg/h. */
+  rampOverLimit: RampOverLimit | null
   /** Duration the rate was worked out for; longer than the regimen's when the dose needs it. */
   durationMin: number | null
   steps: CalculationStep[]
@@ -249,13 +260,20 @@ export function calculateInfusion(input: InfusionInput): InfusionResult {
   if (rateRamp && params.maxRateMgMin !== undefined) {
     assertPositive('maxRateMgMin', params.maxRateMgMin)
   }
-  const schedule = (volumeMl: number, steps: RateSteps) =>
-    rampSchedule(
-      volumeMl,
-      params.maxRateMgMin === undefined
-        ? steps
-        : capRamp(steps, params.maxRateMgMin, doseMg / volumeMl),
-    )
+  let rampOverLimit: RampOverLimit | null = null
+  const schedule = (volumeMl: number, steps: RateSteps): RampResult => {
+    const uncapped = rampSchedule(volumeMl, steps)
+    if (params.maxRateMgMin === undefined) return uncapped
+    const concentration = doseMg / volumeMl
+    const capped = capRamp(steps, params.maxRateMgMin, concentration)
+    // The last step is the fastest one the bag lasts for: a small bag may never reach the top rate.
+    const stepsMgH = uncapped.steps.at(-1)!.rateMlH * concentration
+    const limitMgH = params.maxRateMgMin * 60
+    if (stepsMgH > limitMgH && stepsMgH > (rampOverLimit?.stepsMgH ?? 0)) {
+      rampOverLimit = { stepsMgH, limitMgH, maxMlH: capped.maxMlH }
+    }
+    return rampSchedule(volumeMl, capped)
+  }
   const ramp: RampDurations | null = rateRamp
     ? {
         first: schedule(totalVolumeMl, rateRamp.first),
@@ -360,6 +378,7 @@ export function calculateInfusion(input: InfusionInput): InfusionResult {
     concentrationPerMl,
     concentrationUnit: amountUnit,
     ramp,
+    rampOverLimit,
     durationMin,
     rateMlH,
     rateGttMin,

@@ -77,6 +77,28 @@ describe('CalculatorPage', { timeout: 60_000 }, () => {
     expect(screen.getByText(/88,9 мл\/хв/)).toBeInTheDocument()
   })
 
+  it('says in the row of the drug that its rate was lowered to the limit in mg/h', async () => {
+    const catalog = demoCatalog()
+    const steps = { start_ml_h: 50, step_ml_h: 50, every_min: 30, max_ml_h: 200 }
+    const params = catalog.drug_infusion_params.map((row) =>
+      row.drug_id === 'rituximab'
+        ? { ...row, max_rate_mg_min: 6.6667, rate_ramp: { first: steps, next: null } }
+        : row,
+    )
+    fetch.fetchTable.mockImplementation(async (table: keyof typeof catalog) =>
+      table === 'drug_infusion_params' ? params : catalog[table],
+    )
+    renderWithProviders(<CalculatorPage />, REGIMEN_ROUTE)
+    await screen.findByRole('combobox', { name: 'Схема' })
+    await fillPatient()
+
+    // 750 mg in 250 + 75 mL: 200 mL/h would be 461.54 mg/h; 400 mg/h is 173 mL/h, set as 170.
+    const table = screen.getByRole('table', { name: 'Дози', hidden: true })
+    const row = within(table).getByText('ДЕМО Ритуксимаб').closest('tr')!
+    expect(within(row).getByText(/461,54 мг\/год.*400 мг\/год.*170 мл\/год/)).toBeInTheDocument()
+    expect(within(row).getByText('750 мг')).toBeInTheDocument()
+  })
+
   it('calculates no clearance until the sex is chosen', async () => {
     renderWithProviders(<CalculatorPage />, REGIMEN_ROUTE)
     await screen.findByRole('combobox', { name: 'Схема' })

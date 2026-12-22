@@ -197,12 +197,19 @@ describe('rate raised in steps', () => {
     // 1000 mg in 600 mL is 1.67 mg/mL: 200 mL/h is 333 mg/h, nothing changes.
     const usual = calculateInfusion({ doseAmount: 1000, params })
     expect(usual.ramp?.first.maxMlH).toBe(200)
+    expect(usual.rampOverLimit).toBeNull()
     expect(usual.ramp?.next).toEqual(rampSchedule(600, next))
     // 1250 mg in 625 mL is 2 mg/mL: exactly 400 mg/h at 200 mL/h.
-    expect(calculateInfusion({ doseAmount: 1250, params }).ramp?.next.maxMlH).toBe(200)
+    const edge = calculateInfusion({ doseAmount: 1250, params })
+    expect(edge.ramp?.next.maxMlH).toBe(200)
+    expect(edge.rampOverLimit).toBeNull()
     // 1400 mg in 640 mL is 2.19 mg/mL: 400 mg/h is 182 mL/h, set as 180.
     const large = calculateInfusion({ doseAmount: 1400, params })
     expect(large.ramp?.first.maxMlH).toBe(180)
+    // Said out loud: the steps would have reached 200 mL/h × 2.1875 mg/mL = 437.5 mg/h.
+    expect(large.rampOverLimit?.stepsMgH).toBeCloseTo(437.5)
+    expect(large.rampOverLimit?.limitMgH).toBeCloseTo(400, 1)
+    expect(large.rampOverLimit?.maxMlH).toBe(180)
     expect(large.ramp?.next.maxMlH).toBe(180)
     const rates = large.ramp!.next.steps.map((step) => step.rateMlH)
     expect(Math.max(...rates) * (1400 / 640)).toBeLessThanOrEqual(400)

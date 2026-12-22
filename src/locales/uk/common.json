@@ -880,6 +880,7 @@
     "dose.capped": "Доза обмежена максимальною ({{capAmount}} {{unit}}); за схемою було б {{baseAmount}} {{unit}}.",
     "carboplatin.gfrCapped": "GFR обмежено {{capMlMin}} мл/хв для формули Calvert.",
     "infusion.concentrationOutOfRange": "Концентрація {{concentration}} {{unit}} поза допустимими межами. Перевірте об'єм розчинника.",
+    "infusion.rampOverLimit": "Найбільша швидкість за сходинками — {{stepsMgH}} мг/год, допустимо не більше ніж {{limitMgH}} мг/год. Її зменшено до {{maxMlH}} мл/год, інфузія триватиме довше.",
     "review.lowCreatinineClearance": "Кліренс креатиніну {{value}} мл/хв нижче {{threshold}}. Розгляньте редукцію.",
     "review.elderly": "Вік {{value}} років ({{threshold}}+). Розгляньте редукцію.",
     "review.highBilirubin": "Білірубін {{value}} мкмоль/л вище {{threshold}}. Розгляньте редукцію.",

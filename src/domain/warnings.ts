@@ -7,6 +7,7 @@ export type WarningCode =
   | 'dose.capped'
   | 'carboplatin.gfrCapped'
   | 'infusion.concentrationOutOfRange'
+  | 'infusion.rampOverLimit'
   | 'review.lowCreatinineClearance'
   | 'review.clearanceUnknown'
   | 'review.ageUnknown'

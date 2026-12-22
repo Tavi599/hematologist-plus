@@ -618,6 +618,9 @@ function calculateDrug(drug: CourseDrug, context: DrugContext): CourseDrugResult
       },
     })
   }
+  if (infusion?.rampOverLimit) {
+    warnings.push({ code: 'infusion.rampOverLimit', params: { ...infusion.rampOverLimit } })
+  }
 
   return {
     id: drug.id,

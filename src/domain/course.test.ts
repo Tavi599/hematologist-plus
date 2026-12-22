@@ -363,6 +363,30 @@ describe('calculateCourse', () => {
     })
   })
 
+  it('warns when the rate steps would pass the limit in milligrams per hour', () => {
+    // 2.0 m² × 700 mg/m² = 1400 mg in 500 + 140 mL: 200 mL/h would be 437.5 mg/h, over 400.
+    const steps = { startMlH: 50, stepMlH: 50, everyMin: 30, maxMlH: 200 }
+    const infusion = {
+      bagVolumesMl: [500],
+      stockConcentrationMgMl: 10,
+      maxRateMgMin: 400 / 60,
+      rateRamp: { first: steps },
+    }
+    const on = (value: number) =>
+      calculateCourse(
+        patient,
+        [{ ...rituximab, dose: { value, unit: 'mg_m2' }, infusion }],
+        adjustments,
+      ).drugs[0]
+    const warning = on(700)?.warnings.find(({ code }) => code === 'infusion.rampOverLimit')
+
+    expect(warning?.params.stepsMgH).toBeCloseTo(437.5)
+    expect(warning?.params.limitMgH).toBeCloseTo(400)
+    expect(warning?.params.maxMlH).toBe(180)
+    expect(on(700)?.doseAmount).toBe(1400) // the dose itself is untouched
+    expect(on(375)?.warnings).toEqual([])
+  })
+
   it('needs creatinine for AUC doses and then uses Calvert', () => {
     const carboplatin: CourseDrug = {
       id: 'r.carboplatin',

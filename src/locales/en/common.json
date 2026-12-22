@@ -880,6 +880,7 @@
     "dose.capped": "Dose limited by the maximum ({{capAmount}} {{unit}}); the regimen would give {{baseAmount}} {{unit}}.",
     "carboplatin.gfrCapped": "GFR capped at {{capMlMin}} mL/min for the Calvert formula.",
     "infusion.concentrationOutOfRange": "Concentration {{concentration}} {{unit}} is outside the allowed range. Check the solvent volume.",
+    "infusion.rampOverLimit": "The rate steps would reach {{stepsMgH}} mg/h, above the limit of {{limitMgH}} mg/h. The top rate is lowered to {{maxMlH}} mL/h, so the infusion takes longer.",
     "review.lowCreatinineClearance": "Creatinine clearance {{value}} mL/min is below {{threshold}}. Consider a reduction.",
     "review.elderly": "Age {{value}} years ({{threshold}}+). Consider a reduction.",
     "review.highBilirubin": "Bilirubin {{value}} µmol/L is above {{threshold}}. Consider a reduction.",

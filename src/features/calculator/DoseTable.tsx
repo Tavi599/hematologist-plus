@@ -38,6 +38,7 @@ import {
   type RampKind,
 } from '../../domain'
 import { rampStepsFor } from '../../lib/ramp-steps'
+import { formatDynamicParams } from '../../lib/step-params'
 import type { DrugInfusionParams } from '../../schemas/catalog'
 import { formatNumber } from '../../lib/format'
 import { currentLanguage, type DynamicTranslate } from '../../lib/i18n'
@@ -871,6 +872,17 @@ function DoseRow({
                     {t('calculator.doses.centralLine', { max: PERIPHERAL_MAX_RATE_ML_H })}
                   </Text>
                 )}
+              {/* In the row itself: behind «+» nobody would see that the rate was lowered. */}
+              {result.warnings
+                .filter((warning) => warning.code === 'infusion.rampOverLimit')
+                .map((warning) => (
+                  <Text key={warning.code} size="xs" c="orange">
+                    {tu(
+                      `warning.${warning.code}`,
+                      formatDynamicParams(warning.params, language, tu),
+                    )}
+                  </Text>
+                ))}
             </Stack>
           ) : result && item.missingInfusionData ? (
             <Badge color="yellow" variant="light">
