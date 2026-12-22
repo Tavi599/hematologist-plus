@@ -272,9 +272,9 @@ const entry: Emergency = {
               'ELN IIa–B, UpToDate 2C',
             ),
             point(
-              'Дозу після перерви узгодьте з гематологом. Американська інструкція до триоксиду миш’яку радить почати з половини дози, а через тиждень без симптомів повернутися до повної. Оксфордський протокол радить половину дози третиноїну перші 4 дні.',
-              'Agree the dose after the pause with the haematologist. The US arsenic trioxide label advises restarting at half the dose and going back to the full dose after a week without symptoms. The Oxford protocol advises half the tretinoin dose for the first 4 days.',
-              ['fda-ato', 'oxford'],
+              'Дозу після перерви узгодьте з гематологом. Американська та європейська інструкції до триоксиду миш’яку радять почати з половини дози, а через тиждень без симптомів повернутися до повної. Оксфордський протокол радить половину дози третиноїну перші 4 дні.',
+              'Agree the dose after the pause with the haematologist. The US and EU arsenic trioxide labels advise restarting at half the dose and going back to the full dose after a week without symptoms. The Oxford protocol advises half the tretinoin dose for the first 4 days.',
+              ['fda-ato', 'ema-ato', 'oxford'],
             ),
           ],
           next: 'count',
@@ -372,9 +372,9 @@ const entry: Emergency = {
           condition: text('Гостра промієлоцитарна лейкемія', 'Acute promyelocytic leukaemia'),
           actions: [
             point(
-              'Можна додати гідроксикарбамід 2 г на добу всередину. При надзвичайно високих лейкоцитах гематолог може призначити ідарубіцин 12 мг/м² або гемтузумаб озогаміцин 6–9 мг/м².',
-              'Hydroxycarbamide 2 g a day by mouth can be added. For an extreme count the haematologist may prescribe idarubicin 12 mg/m² or gemtuzumab ozogamicin 6–9 mg/m².',
-              ['eln-apl'],
+              'Дайте гідроксикарбамід усередину: 500 мг 4 рази на добу при лейкоцитах 10–50 × 10⁹/л, 1 г 4 рази на добу при лейкоцитах понад 50 × 10⁹/л. ELN називає 2 г на добу без поділу за рівнем лейкоцитів. При надзвичайно високих лейкоцитах гематолог може призначити ідарубіцин 12 мг/м² або гемтузумаб озогаміцин 6–9 мг/м².',
+              'Give hydroxycarbamide by mouth: 500 mg 4 times a day for a count of 10–50 × 10⁹/L, 1 g 4 times a day above 50 × 10⁹/L. ELN names 2 g a day whatever the count. For an extreme count the haematologist may prescribe idarubicin 12 mg/m² or gemtuzumab ozogamicin 6–9 mg/m².',
+              ['ema-ato', 'eviq', 'eln-apl'],
               'ELN IV–C',
             ),
             point(
@@ -444,8 +444,8 @@ const entry: Emergency = {
               ['utd-ds'],
             ),
             point(
-              'Поверніться до рішення про препарат, який спричинив синдром, і покличте реаніматолога.',
-              'Go back to the decision on the causing drug and call intensive care.',
+              'Якщо за 24–48 годин на частіших введеннях не полегшало, припиніть тимчасово третиноїн і триоксид миш’яку, а дексаметазон продовжуйте в повній дозі. Інгібітори IDH за алгоритмом UpToDate переривати не обов’язково: вони виводяться повільно. Покличте реаніматолога.',
+              'If there is no improvement within 24–48 hours on the more frequent doses, stop tretinoin and arsenic trioxide for the time being and continue full-dose dexamethasone. By the UpToDate algorithm interrupting IDH inhibitors is optional, because they are cleared slowly. Call intensive care.',
               ['utd-ds'],
             ),
           ],
@@ -462,8 +462,8 @@ const entry: Emergency = {
       timing: text('не раніше ніж через 3 дні', 'not before 3 days'),
       actions: [
         point(
-          'Повну дозу дають щонайменше 3 дні й доти, доки не минуть гарячка, задишка та нестача кисню. Далі дозу зменшують, наприклад удвічі кожні 2–3 дні.',
-          'The full dose is given for at least 3 days and until fever, breathlessness and hypoxaemia have gone. Then it is reduced, for example by half every 2–3 days.',
+          'Повну дозу дають щонайменше 3 дні й доти, доки не минуть гарячка, задишка та нестача кисню. Далі дозу зменшують, наприклад удвічі кожні 2–3 дні. Якщо препарат, який спричинив синдром, довелося перервати, зменшувати дозу починають, коли поліпшення тримається щонайменше 72 години.',
+          'The full dose is given for at least 3 days and until fever, breathlessness and hypoxaemia have gone. Then it is reduced, for example by half every 2–3 days. If the causing drug had to be interrupted, the taper starts once the improvement has lasted at least 72 hours.',
           ['utd-ds'],
         ),
         point(
@@ -501,14 +501,14 @@ const entry: Emergency = {
     {
       name: text('Гідроксикарбамід', 'Hydroxycarbamide'),
       dose: text(
-        'Гостра промієлоцитарна лейкемія: 2 г на добу всередину. Гостра мієлоїдна лейкемія: до 50–60 мг/кг на добу всередину.',
-        'Acute promyelocytic leukaemia: 2 g a day by mouth. Acute myeloid leukaemia: up to 50–60 mg/kg a day by mouth.',
+        'Гостра промієлоцитарна лейкемія, всередину: 500 мг 4 рази на добу при лейкоцитах 10–50 × 10⁹/л, 1 г 4 рази на добу при лейкоцитах понад 50 × 10⁹/л. Гостра мієлоїдна лейкемія: до 50–60 мг/кг на добу всередину.',
+        'Acute promyelocytic leukaemia, by mouth: 500 mg 4 times a day for a count of 10–50 × 10⁹/L, 1 g 4 times a day above 50 × 10⁹/L. Acute myeloid leukaemia: up to 50–60 mg/kg a day by mouth.',
       ),
       note: text(
-        'Друга доза в ELN 2022 стосується високих лейкоцитів загалом, а не саме диференціаційного синдрому. Препарат діє не одразу. Зменшуйте дозу лише після зниження лейкоцитів.',
-        'The second dose is given in ELN 2022 for a high count in general, not specifically for differentiation syndrome. The drug does not act at once. Taper only after the count has fallen.',
+        'При гострій промієлоцитарній лейкемії дозу зменшують, коли лейкоцити опустилися до 10 × 10⁹/л або нижче. Доза для гострої мієлоїдної лейкемії взята з ELN 2022 і стосується високих лейкоцитів загалом, а не саме диференціаційного синдрому. Препарат діє не одразу.',
+        'In acute promyelocytic leukaemia the dose is reduced once the count is 10 × 10⁹/L or lower. The dose for acute myeloid leukaemia comes from ELN 2022 and is for a high count in general, not specifically for differentiation syndrome. The drug does not act at once.',
       ),
-      sources: ['eln-apl', 'eln-aml', 'fda-ivo'],
+      sources: ['ema-ato', 'eviq', 'eln-apl', 'eln-aml'],
       drugId: 'hydroxycarbamide',
     },
     {
@@ -659,9 +659,9 @@ const entry: Emergency = {
   ],
   remarks: [
     point(
-      'Скільки ознак потрібно для діагнозу. Montesinos: 2–3 ознаки — помірний синдром, 4 і більше — тяжкий. UpToDate: 1–2 ознаки — невизначений випадок, 3 — помірний, 4 і більше — тяжкий. На перший крок це не впливає: дексаметазон обидва джерела дають за першої ж ознаки.',
-      'How many signs make the diagnosis. Montesinos: 2–3 signs are moderate, 4 or more severe. UpToDate: 1–2 signs are indeterminate, 3 moderate, 4 or more severe. The first step does not change: both give dexamethasone at the first sign.',
-      ['montesinos', 'utd-ds'],
+      'Скільки ознак потрібно для діагнозу. Montesinos: 2–3 ознаки — помірний синдром, 4 і більше — тяжкий. UpToDate: 1–2 ознаки — невизначений випадок, 3 — помірний, 4 і більше — тяжкий. Issa та співавтори при гострій мієлоїдній лейкемії вважають достатньою й одну ознаку. На перший крок це не впливає: усі ці джерела дають дексаметазон за першої ж ознаки.',
+      'How many signs make the diagnosis. Montesinos: 2–3 signs are moderate, 4 or more severe. UpToDate: 1–2 signs are indeterminate, 3 moderate, 4 or more severe. Issa and co-authors accept a single sign in acute myeloid leukaemia. The first step does not change: all of them give dexamethasone at the first sign.',
+      ['montesinos', 'utd-ds', 'issa'],
     ),
     point(
       'Профілактика при гострій промієлоцитарній лейкемії. UpToDate радить не давати глюкокортикоїд усім підряд (2C). ELN допускає його (IV–C). NCCN радить при лейкоцитах понад 10 × 10⁹/л і всім на третиноїні з триоксидом миш’яку: преднізон 0,5 мг/кг з першого дня або дексаметазон 10 мг кожні 12 годин. За даними іспанських досліджень, профілактика зменшує частоту синдрому, але не смертність від нього.',
@@ -669,14 +669,19 @@ const entry: Emergency = {
       ['utd-ds', 'eln-apl', 'nccn', 'montesinos-2011'],
     ),
     point(
-      'Скільки тривати профілактиці. NCCN: оптимальний термін невідомий. Американська інструкція до триоксиду миш’яку: до кінця індукції. Протокол eviQ, за яким складено схему третиноїну з триоксидом миш’яку в калькуляторі: щонайменше 21 день. У схемі AIDA в калькуляторі профілактики немає, тож про неї треба подумати окремо, якщо лейкоцити високі.',
-      'How long prophylaxis lasts. NCCN: the optimal duration is unknown. The US arsenic trioxide label: to the end of induction. The eviQ protocol, which the calculator’s tretinoin with arsenic trioxide regimen follows: at least 21 days. The AIDA regimen in the calculator has no prophylaxis, so it needs separate thought when the count is high.',
-      ['nccn', 'fda-ato', 'eviq', 'eln-apl'],
+      'Скільки тривати профілактиці. NCCN: оптимальний термін невідомий. Американська та європейська інструкції до триоксиду миш’яку: до кінця індукції. Протокол eviQ, за яким складено схему третиноїну з триоксидом миш’яку в калькуляторі: щонайменше 21 день і доти, доки лейкоцити не досягнуть піку й не почнуть знижуватися. У схемі AIDA в калькуляторі профілактики немає, тож про неї треба подумати окремо, якщо лейкоцити високі.',
+      'How long prophylaxis lasts. NCCN: the optimal duration is unknown. The US and EU arsenic trioxide labels: to the end of induction. The eviQ protocol, which the calculator’s tretinoin with arsenic trioxide regimen follows: at least 21 days and until the count has peaked and started to fall. The AIDA regimen in the calculator has no prophylaxis, so it needs separate thought when the count is high.',
+      ['nccn', 'fda-ato', 'ema-ato', 'eviq', 'eln-apl'],
     ),
     point(
-      'Коли переривати третиноїн і триоксид миш’яку. ELN та UpToDate: лише при тяжкому перебігу. Американська інструкція до триоксиду миш’яку: переривати його вже за підозри, а третиноїн — якщо симптоми тяжкі. Інструкція до третиноїну: розглянути перерву при помірному й тяжкому синдромі. Оксфордський протокол AIDA: переривати третиноїн уже за підозри. NCCN: розглянути перерву в прийомі третиноїну, доки не мине нестача кисню.',
-      'When to interrupt tretinoin and arsenic trioxide. ELN and UpToDate: only when severe. The US arsenic trioxide label: pause it as soon as the syndrome is suspected, and tretinoin if the symptoms are severe. The tretinoin label: consider a pause in moderate and severe syndrome. The Oxford AIDA protocol: pause tretinoin on suspicion. NCCN: consider a pause in tretinoin until the hypoxia resolves.',
-      ['eln-apl', 'utd-ds', 'fda-ato', 'fda-atra', 'oxford', 'nccn'],
+      'Чи додавати хіміотерапію при синдромі на триоксиді миш’яку. Європейська інструкція радить не поєднувати її з глюкокортикоїдом, бо такого досвіду немає. ELN при надзвичайно високих лейкоцитах допускає ідарубіцин або гемтузумаб озогаміцин, NCCN — у складних випадках.',
+      'Whether to add chemotherapy when the syndrome develops on arsenic trioxide. The EU label advises against combining it with a glucocorticoid, as there is no experience of doing so. ELN allows idarubicin or gemtuzumab ozogamicin for an extreme count, NCCN in difficult cases.',
+      ['ema-ato', 'eln-apl', 'nccn'],
+    ),
+    point(
+      'Коли переривати третиноїн і триоксид миш’яку. ELN та UpToDate: лише при тяжкому перебігу. Американська та європейська інструкції до триоксиду миш’яку: переривати його вже за підозри. Американська додає: третиноїн — якщо симптоми тяжкі. Інструкція до третиноїну: розглянути перерву при помірному й тяжкому синдромі. Оксфордський протокол AIDA: переривати третиноїн уже за підозри. NCCN: розглянути перерву в прийомі третиноїну, доки не мине нестача кисню.',
+      'When to interrupt tretinoin and arsenic trioxide. ELN and UpToDate: only when severe. The US and EU arsenic trioxide labels: pause it as soon as the syndrome is suspected. The US label adds: and tretinoin if the symptoms are severe. The tretinoin label: consider a pause in moderate and severe syndrome. The Oxford AIDA protocol: pause tretinoin on suspicion. NCCN: consider a pause in tretinoin until the hypoxia resolves.',
+      ['eln-apl', 'utd-ds', 'fda-ato', 'ema-ato', 'fda-atra', 'oxford', 'nccn'],
     ),
     point(
       'Олутасиденіб. UpToDate зараховує його до препаратів, які переривати майже немає сенсу через повільне виведення. Американська інструкція вимагає перерви вже за підозри. У алгоритмі наведено вимогу інструкції.',
@@ -800,9 +805,9 @@ const entry: Emergency = {
     },
     {
       id: 'eviq',
-      name: 'eviQ 1941: Acute promyelocytic leukaemia, standard risk induction (as entered in the app’s regimen)',
-      url: 'https://www.eviq.org.au/haematology-and-bmt/leukaemias/apml/1941-acute-promyelocytic-leukaemia-standard-risk',
-      checkedOn: '2026-10-04',
+      name: 'eviQ 1941: Acute promyelocytic leukaemia, standard risk induction, version 4 (archived copy of 5 December 2025)',
+      url: 'https://web.archive.org/web/20251205083225/https://www.eviq.org.au/haematology-and-bmt/leukaemias/acute-promyelocytic-leukaemia/1941-standard-risk-chemotherapy-free-induction',
+      checkedOn: '2026-12-22',
     },
     {
       id: 'fda-atra',
@@ -817,6 +822,12 @@ const entry: Emergency = {
       url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=101fc347-d0ad-4aee-8b06-9feb187fd741',
       checkedOn: '2026-12-22',
       updatedOn: '2022-06-30',
+    },
+    {
+      id: 'ema-ato',
+      name: 'EMA product information: Trisenox (arsenic trioxide)',
+      url: 'https://www.ema.europa.eu/en/documents/product-information/trisenox-epar-product-information_en.pdf',
+      checkedOn: '2026-12-22',
     },
     {
       id: 'fda-ivo',

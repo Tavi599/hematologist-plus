@@ -1,5 +1,5 @@
 {
-  "$comment": "Протокол NSSG Oxford ML.87 AIDA (вер. 1.1, листопад 2022), індукція. Третиноїн (ATRA) до досягнення першої повної ремісії або максимум 60 днів; ідарубіцин у дні 2, 4, 6 і 8 (дозу дня 2 можна дати в день 1, якщо лейкоцити понад 10×10⁹/л). Триоксид миш'яку у відділенні відсутній, тому схему ATRA+ATO не внесено. Транексамова кислота під час ATRA протипоказана.",
+  "$comment": "Протокол NSSG Oxford ML.87 AIDA (вер. 2.0, вересень 2026), індукція. Третиноїн (ATRA) до досягнення першої повної ремісії або максимум 60 днів; ідарубіцин у дні 2, 4, 6 і 8 (дозу дня 2 можна дати в день 1, якщо лейкоцити понад 10×10⁹/л). Версія 2.0 призначає AIDA для ГПЛ із лейкоцитами понад 10×10⁹/л і радить застосовувати її рідко, бо стандартом є ATRA+ATO (схема atra-ato-induction). Транексамова кислота під час ATRA протипоказана.",
   "id": "aida-induction",
   "short_name": "AIDA (індукція)",
   "name": {
@@ -7,8 +7,8 @@
     "en": "AIDA induction (tretinoin and idarubicin)"
   },
   "description": {
-    "uk": "Третиноїн 45 мг/м² на добу до ремісії (максимум 60 днів), ідарубіцин 12 мг/м² у дні 2, 4, 6, 8.",
-    "en": "Tretinoin 45 mg/m2 a day until remission (60 days at most), idarubicin 12 mg/m2 on days 2, 4, 6 and 8."
+    "uk": "Третиноїн 45 мг/м² на добу до ремісії (максимум 60 днів), ідарубіцин 12 мг/м² у дні 2, 4, 6, 8. За протоколом — для лейкоцитів понад 10×10⁹/л; якщо доступний триоксид миш’яку, стандартом є третиноїн із ним.",
+    "en": "Tretinoin 45 mg/m2 a day until remission (60 days at most), idarubicin 12 mg/m2 on days 2, 4, 6 and 8. The protocol is for a white cell count above 10 x 10^9/L; where arsenic trioxide is available, tretinoin with it is the standard."
   },
   "cycle_length_days": 60,
   "default_cycles": 1,
@@ -16,8 +16,8 @@
     {
       "name": "NSSG Oxford Haematology, ML.87 AIDA (ATRA plus Idarubicin)",
       "url": "https://nssg.oxford-haematology.org.uk/myeloid/protocols/ML-87-aida-atra-plus-idarubicin.pdf",
-      "version": "1.1 (11.2022)",
-      "checkedOn": "2026-10-02"
+      "version": "2.0 (09.2026)",
+      "checkedOn": "2026-12-22"
     }
   ],
   "course": {
@@ -47,8 +47,8 @@
       ],
       "administrations_per_day": 2,
       "notes": {
-        "uk": "Разом 45 мг/м² на добу двома рівними прийомами; добову дозу округлюють до найближчих 10 мг (капсули по 10 мг).",
-        "en": "45 mg/m2 a day in two equal doses; the daily dose is rounded to the nearest 10 mg (10 mg capsules)."
+        "uk": "Разом 45 мг/м² на добу двома рівними прийомами; добову дозу округлюють до найближчих 10 мг (капсули по 10 мг). Диференціаційний синдром: за першої підозри дексаметазон 10 мг внутрішньовенно кожні 12 годин, щонайменше 3 дні й до зникнення симптомів; третиноїн за протоколом тимчасово переривають. Профілактики глюкокортикоїдом у схемі немає, рішення за лікарем: NCCN 5.2026 радить її при лейкоцитах понад 10×10⁹/л, UpToDate радить не давати всім підряд.",
+        "en": "45 mg/m2 a day in two equal doses; the daily dose is rounded to the nearest 10 mg (10 mg capsules). Differentiation syndrome: at the first suspicion dexamethasone 10 mg intravenously every 12 hours, for at least 3 days and until the symptoms resolve; the protocol pauses tretinoin meanwhile. The regimen has no glucocorticoid prophylaxis, the physician decides: NCCN 5.2026 advises it for a white cell count above 10 x 10^9/L, UpToDate suggests against giving it routinely."
       }
     },
     {
@@ -78,8 +78,8 @@
       "anchor_offset_min": -30,
       "interval_min": 480,
       "notes": {
-        "uk": "У дні ідарубіцину блювотний потенціал високий; на самому третиноїні - низький",
-        "en": "The emetic risk is high on idarubicin days and low on tretinoin alone"
+        "uk": "У дні ідарубіцину блювотний потенціал помірний; на самому третиноїні - низький",
+        "en": "The emetic risk is moderate on idarubicin days and low on tretinoin alone"
       }
     },
     {
@@ -109,8 +109,8 @@
       ],
       "administrations_per_day": 2,
       "notes": {
-        "uk": "Противірусна профілактика впродовж лікування і 3 місяці після (у протоколі - ацикловір 200 мг тричі на добу)",
-        "en": "Antiviral prophylaxis during treatment and for 3 months after (the protocol gives aciclovir 200 mg three times a day)"
+        "uk": "Противірусна профілактика впродовж лікування (у протоколі - ацикловір 200 мг тричі на добу; про прийом після лікування версія 2.0 не говорить)",
+        "en": "Antiviral prophylaxis during treatment (the protocol gives aciclovir 200 mg three times a day; version 2.0 says nothing about continuing after treatment)"
       },
       "renal_bands": [
         {
