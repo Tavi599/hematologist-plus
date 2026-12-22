@@ -787,6 +787,11 @@ const entry: Emergency = {
       ['aabb', 'bsh'],
     ),
     point(
+      'Центральний катетер при пухлинах крові або після трансплантації: якщо протягом наступної доби, ймовірно, знову знадобляться тромбоцити, UpToDate вважає, що може бути доречним вищий поріг, наприклад переливати при рівні нижче 20 × 10⁹/л. Те саме стосується вен, які не можна притиснути рукою, як-от підключичної. Для яремної внутрішньої та стегнової вен звичайний поріг — 10 × 10⁹/л.',
+      'Central line in blood cancers or after transplantation: if more platelets will probably be needed within the next day, UpToDate considers that a higher threshold may be appropriate, for example transfusing below 20 × 10⁹/L. The same goes for veins that cannot be pressed by hand, such as the subclavian. For the internal jugular and femoral veins the usual threshold is 10 × 10⁹/L.',
+      ['utd-plt'],
+    ),
+    point(
       'Опромінені еритроцити й тромбоцити потрібні, зокрема, при лімфомі Ходжкіна, після флударабіну, кладрибіну, бендамустину чи пентостатину, після трансплантації, а також завжди для тромбоцитів, підібраних за антигенами тканинної сумісності (HLA). Опромінення запобігає реакції «трансплантат проти хазяїна» від переливання; видалення лейкоцитів його не замінює.',
       'Irradiated red cells and platelets are needed, among others, in Hodgkin lymphoma, after fludarabine, cladribine, bendamustine or pentostatin, after transplantation, and always for platelets matched for tissue antigens (HLA). Irradiation prevents transfusion-associated graft-versus-host disease; leucodepletion does not replace it.',
       ['bsh-irr', 'utd-hct', 'utd-ref'],
@@ -858,7 +863,7 @@ const entry: Emergency = {
       name: 'UpToDate: Platelet transfusion: Indications, ordering, and associated risks',
       url: 'https://www.uptodate.com/contents/platelet-transfusion-indications-ordering-and-associated-risks',
       updatedOn: '2026-12-07',
-      checkedOn: '2026-12-21',
+      checkedOn: '2026-12-22',
     },
     {
       id: 'utd-ref',
