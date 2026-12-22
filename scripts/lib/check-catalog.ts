@@ -432,6 +432,18 @@ export function checkCatalog(
       )
     }
   }
+  for (const article of rows.emergency_articles) {
+    if (
+      article.body.length >= LONG_ENOUGH_TO_NEED_CONTENTS &&
+      articleHeadings(article.body).length < 2
+    ) {
+      warning(
+        'emergency_articles',
+        article.id,
+        'long article with fewer than two headings: no contents is built for it',
+      )
+    }
+  }
   for (const [key, languages] of articleLanguages) {
     if (languages.length === 1) {
       warning('disease_articles', key, `written in ${languages[0]} only`)

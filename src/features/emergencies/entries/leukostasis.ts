@@ -860,6 +860,7 @@ const entry: Emergency = {
       to: routes.emergency('hyperviscosity'),
     },
   ],
+  articles: ['moz'],
   sources: [
     {
       id: 'utd',

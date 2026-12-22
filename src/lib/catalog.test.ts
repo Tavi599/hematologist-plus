@@ -10,7 +10,11 @@ describe('fetchCatalog', () => {
     const catalog = demoCatalog()
     const fetchTable = vi.fn(async (table: SyncTable) => catalog[table as keyof typeof catalog])
     // Article text needs a session and is never part of the catalog the site loads.
-    const { disease_articles: _private, ...publicTables } = catalog as Record<string, unknown>
+    const {
+      disease_articles: _articles,
+      emergency_articles: _emergencies,
+      ...publicTables
+    } = catalog as Record<string, unknown>
     await expect(fetchCatalog(fetchTable)).resolves.toEqual(publicTables)
     expect(fetchTable.mock.calls.map(([table]) => table).sort()).toEqual([...CATALOG_TABLES].sort())
   })

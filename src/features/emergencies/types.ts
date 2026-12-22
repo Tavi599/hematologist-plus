@@ -1,3 +1,4 @@
+import type { EmergencyArticleSection } from '../../schemas/common'
 import type { Text2 } from '../irradiated/indications'
 
 /**
@@ -102,5 +103,7 @@ export interface Emergency {
   /** Where the sources disagree, or Ukrainian availability changes the choice. */
   remarks?: Point[]
   links?: EmergencyLink[]
+  /** Closed texts kept in the private repository; listed so the page can say they exist. */
+  articles?: readonly EmergencyArticleSection[]
   sources: EmergencySource[]
 }

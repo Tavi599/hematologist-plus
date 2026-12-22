@@ -963,6 +963,7 @@ const entry: Emergency = {
     },
   ],
 
+  articles: ['moz'],
   sources: [
     {
       id: 'utd-treatment',

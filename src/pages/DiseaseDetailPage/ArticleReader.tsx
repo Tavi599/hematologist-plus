@@ -14,7 +14,7 @@ import { memo, useDeferredValue, useMemo, useState, type CSSProperties } from 'r
 import { useTranslation } from 'react-i18next'
 
 import type { DynamicTranslate } from '../../lib/i18n'
-import type { ArticleSection } from '../../schemas/common'
+import type { EmergencyArticleSection } from '../../schemas/common'
 import classes from './Article.module.css'
 import {
   countItems,
@@ -39,7 +39,7 @@ const BAR_PADDING = 13
  * «expand all» stays in sight, and so does the heading of the section being read: a click on it
  * folds the section from any place in it.
  */
-export function ArticleReader({
+export function ArticleReader<Section extends EmergencyArticleSection>({
   markdown,
   section,
   choices,
@@ -49,10 +49,10 @@ export function ArticleReader({
   onSetOpen,
 }: {
   markdown: string
-  section: ArticleSection
-  /** Articles the disease has, in the order of the buttons at the top of the page. */
-  choices: readonly ArticleSection[]
-  onSelect: (section: ArticleSection) => void
+  section: Section
+  /** Articles the disease or the emergency has, in the order of the buttons at the top of the page. */
+  choices: readonly Section[]
+  onSelect: (section: Section) => void
   open: readonly string[]
   onToggle: (id: string, opened: boolean) => void
   onSetOpen: (ids: readonly string[]) => void
@@ -102,7 +102,7 @@ export function ArticleReader({
               size="xs"
               aria-label={t('diseaseDetail.article')}
               value={section}
-              onChange={(value) => onSelect(value as ArticleSection)}
+              onChange={(value) => onSelect(value as Section)}
               data={choices.map((choice) => ({
                 value: choice,
                 label:

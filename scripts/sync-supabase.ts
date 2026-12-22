@@ -7,6 +7,7 @@
  *   npm run data:sync -- --dir <path>       use another data directory (e.g. data-demo)
  *   npm run data:sync -- --sql <file>       write one SQL transaction with just the changes, for
  *                                           the Supabase SQL editor (add --prune to delete stale rows)
+ *   npm run data:sync -- --only <table>     touch this one table and no other
  *
  * Dry run needs only the public .env. Writing needs SUPABASE_SECRET_KEY in .env.local.
  */
@@ -47,6 +48,14 @@ async function main() {
       '--prune without --content would delete every disease article, because none were loaded. ' +
         'Pass --content <dir> pointing at the private content checkout.',
     )
+  }
+
+  const only = options.get('only')
+  if (only !== undefined && !(SYNC_TABLES as readonly string[]).includes(only)) {
+    throw new Error(`--only: unknown table "${only}".`)
+  }
+  if (only !== undefined && prune) {
+    throw new Error('--only and --prune cannot be combined: a prune covers every table.')
   }
 
   const { data, issues: fileIssues } = loadDataDir(dir, content)
@@ -94,7 +103,11 @@ async function main() {
     )
   }
 
-  const diffs = diffCatalog(rows, existing)
+  // Private tables cannot be compared without the secret key, so each run writes them whole:
+  // `--only` keeps an unrelated table out of the file.
+  const diffs = diffCatalog(rows, existing).filter(
+    (diff) => only === undefined || diff.table === only,
+  )
   printDiff(diffs, prune)
 
   if (!hasChanges(diffs, prune)) {

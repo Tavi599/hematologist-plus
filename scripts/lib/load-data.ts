@@ -3,7 +3,7 @@ import { basename, join, relative } from 'node:path'
 
 import type { z } from 'zod'
 
-import { ARTICLE_SECTIONS } from '../../src/schemas/common'
+import { ARTICLE_SECTIONS, EMERGENCY_ARTICLE_SECTIONS } from '../../src/schemas/common'
 import {
   classificationSystemsFileSchema,
   diseaseFileSchema,
@@ -12,6 +12,7 @@ import {
   regimenFileSchema,
   type DataSet,
   type DiseaseFile,
+  type EmergencyArticleFile,
 } from './data-files'
 
 export interface FileIssue {
@@ -95,6 +96,7 @@ export function loadDataDir(dir: string, options: LoadOptions = {}): LoadResult 
     drugs: [],
     regimens: [],
     diseases: [],
+    emergencyArticles: [],
   }
 
   for (const file of listJson('drugs')) {
@@ -151,7 +153,49 @@ export function loadDataDir(dir: string, options: LoadOptions = {}): LoadResult 
     data.diseases.push(disease)
   }
 
+  const emergenciesDir = join(options.contentDir ?? dir, 'emergencies')
+  if (existsSync(emergenciesDir)) {
+    for (const name of readdirSync(emergenciesDir).sort()) {
+      // The emergency is a file of the app: text under any other name would never be shown.
+      if (!existsSync(join(EMERGENCY_ENTRIES_DIR, `${name}.ts`))) {
+        issues.push({
+          file: `emergencies/${name}`,
+          message: 'no emergency with this id in the app',
+        })
+        continue
+      }
+      data.emergencyArticles.push(
+        ...readEmergencyArticles(join(emergenciesDir, name), name, issues),
+      )
+    }
+  }
+
   return { data, issues }
+}
+
+const EMERGENCY_ENTRIES_DIR = 'src/features/emergencies/entries'
+
+/** `article.<lang>.md` is the department's own text, `article.<source>.<lang>.md` a source's. */
+function readEmergencyArticles(
+  dir: string,
+  emergencyId: string,
+  issues: FileIssue[],
+): EmergencyArticleFile[] {
+  const articles: EmergencyArticleFile[] = []
+  for (const name of readdirSync(dir).sort()) {
+    const match = /^article\.(?:(\w+)\.)?(uk|en)\.md$/.exec(name)
+    const section = EMERGENCY_ARTICLE_SECTIONS.find((known) => known === (match?.[1] ?? 'own'))
+    const body = readFileSync(join(dir, name), 'utf8').replace(/^\uFEFF/, '')
+    if (!match || section === undefined || body.trim() === '') {
+      issues.push({
+        file: `emergencies/${emergencyId}/${name}`,
+        message: 'expected a non-empty article.<source>.<uk|en>.md with a known source',
+      })
+      continue
+    }
+    articles.push({ emergencyId, section, language: match[2] as 'uk' | 'en', body })
+  }
+  return articles
 }
 
 /**

@@ -28,6 +28,7 @@ import {
   solventSchema,
   sortOrderSchema,
   articleSectionSchema,
+  emergencyArticleSectionSchema,
   treatmentNodeKindSchema,
   pathwayStepRowSchema,
   recommendationPreferenceSchema,
@@ -255,6 +256,21 @@ export const diseaseArticleRowSchema = z.object({
 })
 
 /**
+ * Closed text of an emergency: official documents quoted in full and what the department wrote
+ * from the others. The emergency itself is static content of the app, so `emergency_id` is the
+ * name of its file and not a foreign key. Read only with a session, like the disease articles.
+ */
+export const emergencyArticleRowSchema = z.object({
+  id: idSchema,
+  emergency_id: idSchema,
+  language: z.enum(['uk', 'en']),
+  body: nonEmptyTextSchema,
+  sort_order: sortOrderSchema,
+  /** A source this copy does not know yet is still shown, under a general name. */
+  section: emergencyArticleSectionSchema.catch('other'),
+})
+
+/**
  * Tables the app itself writes to: the proposals a colleague sends, the list of who may review
  * them and the library of finished sheets. They are never synced from data/ and never cached
  * offline.
@@ -263,9 +279,10 @@ export const APP_TABLES = ['admins', 'proposals', 'sheet_examples'] as const
 export type AppTable = (typeof APP_TABLES)[number]
 
 /** Tables that require a session; they are not part of the catalog and are not cached offline. */
-export const PRIVATE_TABLES = ['disease_articles'] as const
+export const PRIVATE_TABLES = ['disease_articles', 'emergency_articles'] as const
 export type PrivateTable = (typeof PRIVATE_TABLES)[number]
 export type DiseaseArticle = z.infer<typeof diseaseArticleRowSchema>
+export type EmergencyArticle = z.infer<typeof emergencyArticleRowSchema>
 
 export const diseaseCodeRowSchema = z.object({
   id: idSchema,
@@ -341,6 +358,7 @@ export type SyncTable = (typeof SYNC_TABLES)[number]
 export const syncRowSchemas = {
   ...catalogRowSchemas,
   disease_articles: diseaseArticleRowSchema,
+  emergency_articles: emergencyArticleRowSchema,
 } as const satisfies Record<SyncTable, z.ZodObject>
 
 export type CatalogRow<T extends CatalogTable> = z.infer<(typeof catalogRowSchemas)[T]>
@@ -371,7 +389,7 @@ export type TreatmentNodeRegimen = CatalogRow<'treatment_node_regimens'>
 export const CATALOG_SCHEMA_VERSION = '11'
 
 export function emptySyncRows(): SyncRows {
-  return { ...emptyCatalog(), disease_articles: [] }
+  return { ...emptyCatalog(), disease_articles: [], emergency_articles: [] }
 }
 
 export function emptyCatalog(): CatalogRows {

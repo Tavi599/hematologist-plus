@@ -635,6 +635,15 @@ export const ARTICLE_SECTIONS = ['own', ...REFERENCE_KINDS] as const
 export const articleSectionSchema = z.enum(ARTICLE_SECTIONS)
 export type ArticleSection = z.infer<typeof articleSectionSchema>
 
+/**
+ * Where the closed text of an emergency comes from. The same sources as a disease article, and
+ * `moz`: decrees of the Ministry of Health, quoted word for word. An act of a state body is not
+ * protected by copyright (law 2811-IX, article 8); the other sources are, so their text is ours.
+ */
+export const EMERGENCY_ARTICLE_SECTIONS = ['moz', ...ARTICLE_SECTIONS] as const
+export const emergencyArticleSectionSchema = z.enum(EMERGENCY_ARTICLE_SECTIONS)
+export type EmergencyArticleSection = z.infer<typeof emergencyArticleSectionSchema>
+
 /** What a disease page offers to read: its articles by source, and the pathway flowchart. */
 export const MATERIAL_KINDS = [...ARTICLE_SECTIONS, 'pathway'] as const
 export type MaterialKind = (typeof MATERIAL_KINDS)[number]

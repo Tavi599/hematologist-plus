@@ -1,4 +1,8 @@
-import { ARTICLE_SECTIONS, type ArticleSection } from '../../src/schemas/common'
+import {
+  ARTICLE_SECTIONS,
+  EMERGENCY_ARTICLE_SECTIONS,
+  type ArticleSection,
+} from '../../src/schemas/common'
 import type { SyncRows, TreatmentNode, TreatmentNodeRegimen } from '../../src/schemas/catalog'
 import type { DataSet, TreatmentNodeFile } from './data-files'
 
@@ -45,6 +49,14 @@ export function flattenDataSet(data: DataSet): SyncRows {
     treatment_nodes: [],
     treatment_node_regimens: [],
     disease_articles: [],
+    emergency_articles: data.emergencyArticles.map(({ emergencyId, section, language, body }) => ({
+      id: childId(emergencyId, `${section}.${language}`),
+      emergency_id: emergencyId,
+      language,
+      body,
+      section,
+      sort_order: EMERGENCY_ARTICLE_SECTIONS.indexOf(section) * 2 + (language === 'uk' ? 0 : 1),
+    })),
   }
 
   for (const drug of data.drugs) {

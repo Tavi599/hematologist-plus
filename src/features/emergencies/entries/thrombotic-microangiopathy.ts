@@ -1090,6 +1090,7 @@ const entry: Emergency = {
       to: routes.disease('immune-thrombocytopenia'),
     },
   ],
+  articles: ['moz'],
   sources: [
     {
       id: 'utd-dx',

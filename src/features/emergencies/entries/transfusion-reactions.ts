@@ -866,6 +866,7 @@ const entry: Emergency = {
       to: routes.emergency('thrombotic-microangiopathy'),
     },
   ],
+  articles: ['moz'],
   sources: [
     {
       id: 'utd',

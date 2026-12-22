@@ -3,6 +3,7 @@ import { z } from 'zod'
 import {
   amountUnitSchema,
   type ArticleSection,
+  type EmergencyArticleSection,
   clinicalGroupSchema,
   rampSequenceSchema,
   rateRampSchema,
@@ -401,4 +402,13 @@ export interface DataSet {
   drugs: DrugFile[]
   regimens: RegimenFile[]
   diseases: DiseaseFile[]
+  emergencyArticles: EmergencyArticleFile[]
+}
+
+/** One closed text of an emergency, from `emergencies/<id>/article.<source>.<lang>.md`. */
+export interface EmergencyArticleFile {
+  emergencyId: string
+  section: EmergencyArticleSection
+  language: 'uk' | 'en'
+  body: string
 }

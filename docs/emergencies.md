@@ -23,6 +23,22 @@ session.** UpToDate, read in the physician's own Chrome session, is the first so
 - The repository is **public**. Paraphrase in our own words in both languages; never copy or
   translate sentences, tables or figures of UpToDate or NCCN. Thresholds and doses are facts and
   are kept exact. No patient data.
+
+## Closed texts: `emergencies/<id>/article.<source>.uk.md`
+
+Asked for on 2026-12-22: longer texts behind an emergency are kept like the UpToDate and NCCN
+articles of a disease — in the private repository, in the table `emergency_articles`, read only
+after signing in. The algorithm itself stays public, so it works at night without a password.
+
+- `moz`: decrees of the Ministry of Health, **word for word**. Acts of state bodies are not protected
+  by copyright (law 2811-IX, article 8). Copy from the document itself, name the decree, its date,
+  the place and the link, mark omissions with […], and leave misprints as they are. Everything of
+  ours is signed «Примітка редактора» or stands in the last section («Розбіжності з алгоритмом
+  вище» / «Чого в наказах немає»). Check in the register of the State Expert Center (dec.gov.ua) that
+  the document is in force. Translations of foreign guidelines in that register are not such acts.
+- `uptodate`, `nccn`, `eviq`, `nssg`, `other`: our own words, exactly as for a disease. An original
+  is stored only where its licence allows it (CC BY), with the attribution.
+- An entry with such a text lists it: `articles: ['moz']`. Without it the page shows no closed block.
 - `updatedOn` is the date the topic itself states ("last updated"), `checkedOn` the day it was read.
 
 ## Content rules

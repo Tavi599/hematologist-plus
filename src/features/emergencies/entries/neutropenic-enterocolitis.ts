@@ -1023,6 +1023,7 @@ const entry: Emergency = {
       to: routes.emergency('thrombocytopenic-bleeding'),
     },
   ],
+  articles: ['moz'],
   sources: [
     {
       id: 'utd',

@@ -20,6 +20,7 @@ data/
   <content>/diseases/<id>/article.en.md
   <content>/diseases/<id>/article.nccn.uk.md      що ми написали за настановою NCCN
   <content>/diseases/<id>/article.uptodate.uk.md  те саме для UpToDate, eviq, nssg, other
+  <content>/emergencies/<id>/article.moz.uk.md    дослівні витяги з наказів МОЗ до невідкладного стану
 ```
 
 **`--prune` без `--content` конвеєр відхиляє.** Без цієї опції статті просто не завантажуються,

@@ -211,6 +211,7 @@ describe('a guideline pathway', () => {
       classificationSystems: [],
       drugs: [],
       regimens: [],
+      emergencyArticles: [],
       diseases: [{ ...parsed, article: null }],
     })
     expect(rows.treatment_nodes.find((node) => node.id === 'aml.induction')!.steps).toEqual([
@@ -239,6 +240,7 @@ describe('a guideline pathway', () => {
       classificationSystems: [],
       drugs: [],
       regimens: [],
+      emergencyArticles: [],
       diseases: [{ ...parsed, article: null }],
     })
     const [inner, outer] = rows.treatment_nodes.find((node) => node.id === 'aml.induction')!.steps
@@ -261,6 +263,7 @@ describe('a guideline pathway', () => {
       classificationSystems: [],
       drugs: [],
       regimens: [],
+      emergencyArticles: [],
       diseases: [{ ...parsed, article: null }],
     })
     const [inner, chapter, unknown] = rows.treatment_nodes.find(
@@ -337,6 +340,7 @@ describe('loadDataDir', () => {
       classificationSystems: [],
       drugs: [],
       regimens: [],
+      emergencyArticles: [],
       diseases: [],
     })
   })
@@ -594,6 +598,33 @@ describe('checkCatalog', () => {
     expect(prunesArticlesBlind(true, contentOptions(new Map(), 'data-demo'))).toBe(false)
   })
 
+  it('reads the closed texts of an emergency and refuses one the app does not have', () => {
+    const contentDir = mkdtempSync(join(tmpdir(), 'content-'))
+    const write = (id: string, name: string) => {
+      mkdirSync(join(contentDir, 'emergencies', id), { recursive: true })
+      writeFileSync(join(contentDir, 'emergencies', id, name), '# Наказ')
+    }
+    write('tumor-lysis', 'article.moz.uk.md')
+    write('tumor-lysis', 'article.unknown.uk.md')
+    write('no-such-emergency', 'article.moz.uk.md')
+    const { data, issues } = loadDataDir('data-demo', { contentDir })
+
+    expect(flattenDataSet(data).emergency_articles).toEqual([
+      {
+        id: 'tumor-lysis.moz.uk',
+        emergency_id: 'tumor-lysis',
+        language: 'uk',
+        body: '# Наказ',
+        section: 'moz',
+        sort_order: 0,
+      },
+    ])
+    expect(issues.map((issue) => issue.file)).toEqual([
+      'emergencies/no-such-emergency',
+      'emergencies/tumor-lysis/article.unknown.uk.md',
+    ])
+  })
+
   it('reports an article the contents cannot be built from', () => {
     const rows = loadDemo()
     const article = rows.disease_articles[0]!
@@ -755,7 +786,7 @@ describe('catalogToSql', () => {
   it('deletes stale rows children-first only with prune', () => {
     const sql = catalogToSql(loadDemo(), { prune: true })
     const deletes = [...sql.matchAll(/^delete from public\.(\w+)/gm)].map((match) => match[1])
-    expect(deletes[0]).toBe('disease_articles')
+    expect(deletes.slice(0, 2)).toEqual(['emergency_articles', 'disease_articles'])
     expect(deletes.at(-1)).toBe('classification_systems')
     expect(sql.indexOf('delete from')).toBeGreaterThan(sql.lastIndexOf('insert into'))
   })

@@ -24,7 +24,8 @@
 1. Відкрийте https://tavi599.github.io/hematologist-plus/#/diseases/dlbcl **не увійшовши** — має бути
    «Текст статті доступний лише після входу».
 2. Увійдіть — з'явиться текст статті, а в шапці сайту — ваша пошта й кнопка «Вийти».
-3. У репозиторії: `npm run db:check-rls` має написати `disease_articles  not readable without a session`.
+3. У репозиторії: `npm run db:check-rls` має написати `not readable without a session`
+   біля `disease_articles` і `emergency_articles`.
 
 ## Як оновлювати статті
 
