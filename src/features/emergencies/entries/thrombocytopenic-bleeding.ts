@@ -209,6 +209,11 @@ const entry: Emergency = {
               'Do not wait for the scan: give mannitol 1 g/kg IV through a central line and call the neurosurgeon at once.',
               ['utd-ich'],
             ),
+            point(
+              'При гострій промієлоцитарній лейкемії встановлення центрального катетера небезпечне через порушене згортання. Доступ для манітолу негайно узгодьте з реаніматологом.',
+              'In acute promyelocytic leukaemia placing a central line is dangerous because of the coagulopathy. Agree the access for mannitol with intensive care at once.',
+              ['eln-apl'],
+            ),
           ],
           next: 'coagulation',
         },
@@ -703,10 +708,10 @@ const entry: Emergency = {
         '1 g/kg as an IV bolus through a central line, then 0.25–0.5 g/kg every 6 hours.',
       ),
       note: text(
-        'Лише при небезпечному для життя підвищенні внутрішньочерепного тиску, разом із реаніматологом.',
-        'Only for a life-threatening rise in intracranial pressure, together with intensive care.',
+        'Лише при небезпечному для життя підвищенні внутрішньочерепного тиску, разом із реаніматологом. При гострій промієлоцитарній лейкемії ставити центральний катетер небезпечно, тому доступ узгодьте з реаніматологом.',
+        'Only for a life-threatening rise in intracranial pressure, together with intensive care. In acute promyelocytic leukaemia placing a central line is dangerous, so agree the access with intensive care.',
       ),
-      sources: ['utd-ich'],
+      sources: ['utd-ich', 'eln-apl'],
     },
     {
       name: text('Рекомбінантний фактор VIIa', 'Recombinant factor VIIa'),
@@ -1026,6 +1031,12 @@ const entry: Emergency = {
       name: 'Foukaneli T et al. Guidelines on the use of irradiated blood components (British Society for Haematology). Br J Haematol 2020;191:704–24',
       url: 'https://onlinelibrary.wiley.com/doi/full/10.1111/bjh.17015',
       checkedOn: '2026-10-11',
+    },
+    {
+      id: 'eln-apl',
+      name: 'ELN 2019: Management of acute promyelocytic leukemia, updated recommendations (Blood 2019;133:1630)',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6509567/',
+      checkedOn: '2026-12-22',
     },
     {
       id: 'register',
