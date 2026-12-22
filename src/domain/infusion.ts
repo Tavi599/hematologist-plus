@@ -44,6 +44,8 @@ export interface RampStep {
 
 export interface RampResult {
   durationMin: number
+  /** Top rate the steps were worked out for: the catalog's, or lower where the dose forces it. */
+  maxMlH: number
   steps: RampStep[]
 }
 
@@ -79,7 +81,20 @@ export function rampSchedule(totalVolumeMl: number, ramp: RateSteps): RampResult
     }
   }
 
-  return { durationMin: Math.ceil(minute), steps }
+  return { durationMin: Math.ceil(minute), maxMlH: ramp.maxMlH, steps }
+}
+
+/**
+ * The same steps held under a limit in milligrams per hour (rituximab: 400 mg/h). The rates are
+ * written in mL/h, so a strong solution would pass the limit; the top rate is rounded down to
+ * the tens a drip is set in.
+ */
+function capRamp(ramp: RateSteps, maxRateMgMin: number, concentrationMgMl: number): RateSteps {
+  const limitMlH = (maxRateMgMin * 60) / concentrationMgMl
+  if (limitMlH >= ramp.maxMlH) return ramp
+  const { stepMlH } = DOMAIN_DEFAULTS.infusionRateRounding
+  const maxMlH = limitMlH < stepMlH ? limitMlH : Math.floor(limitMlH / stepMlH) * stepMlH
+  return { ...ramp, maxMlH, startMlH: Math.min(ramp.startMlH, maxMlH) }
 }
 
 /**
@@ -106,7 +121,8 @@ export interface InfusionParams {
   rateRamp?: RateRamp
   /**
    * Fastest the drug may run, mg/min (vancomycin: 10 mg/min). A dose too large for the regimen's
-   * duration at that pace runs longer: the duration becomes dose ÷ rate, rounded up.
+   * duration at that pace runs longer: the duration becomes dose ÷ rate, rounded up. With
+   * `rateRamp` it lowers the top rate of the steps instead (rituximab: 400 mg/h).
    */
   maxRateMgMin?: number
   /**
@@ -230,18 +246,28 @@ export function calculateInfusion(input: InfusionInput): InfusionResult {
   const rateRamp = params.rateRamp
   const firstWholeTotal =
     rateRamp?.firstBagVolumeMl === undefined ? null : rateRamp.firstBagVolumeMl + drugVolumeMl
+  if (rateRamp && params.maxRateMgMin !== undefined) {
+    assertPositive('maxRateMgMin', params.maxRateMgMin)
+  }
+  const schedule = (volumeMl: number, steps: RateSteps) =>
+    rampSchedule(
+      volumeMl,
+      params.maxRateMgMin === undefined
+        ? steps
+        : capRamp(steps, params.maxRateMgMin, doseMg / volumeMl),
+    )
   const ramp: RampDurations | null = rateRamp
     ? {
-        first: rampSchedule(totalVolumeMl, rateRamp.first),
-        second: rampSchedule(totalVolumeMl, rateRamp.second ?? rateRamp.next ?? rateRamp.first),
-        next: rampSchedule(totalVolumeMl, rateRamp.next ?? rateRamp.first),
+        first: schedule(totalVolumeMl, rateRamp.first),
+        second: schedule(totalVolumeMl, rateRamp.second ?? rateRamp.next ?? rateRamp.first),
+        next: schedule(totalVolumeMl, rateRamp.next ?? rateRamp.first),
         firstWhole:
           firstWholeTotal === null
             ? null
             : {
                 bagVolumeMl: rateRamp.firstBagVolumeMl!,
                 totalVolumeMl: firstWholeTotal,
-                ramp: rampSchedule(firstWholeTotal, rateRamp.first),
+                ramp: schedule(firstWholeTotal, rateRamp.first),
               },
       }
     : null
@@ -294,7 +320,7 @@ export function calculateInfusion(input: InfusionInput): InfusionResult {
         startMlH: first.startMlH,
         stepMlH: first.stepMlH,
         everyMin: first.everyMin,
-        maxMlH: first.maxMlH,
+        maxMlH: ramp.first.maxMlH,
         nextDurationMin: ramp.next.durationMin,
       },
     })

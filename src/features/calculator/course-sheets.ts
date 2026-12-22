@@ -765,7 +765,7 @@ function howLine(
   const infusion = result?.infusion
   const steps =
     item?.infusionParams && infusion?.ramp
-      ? rampStepsFor(item.infusionParams, rampKindOn(item, input, day))
+      ? rampStepsFor(item.infusionParams, rampKindOn(item, input, day), infusion.ramp)
       : null
   if (steps) {
     return `${route}\n${BLANK.rate}${steps.start_ml_h}→${steps.max_ml_h} ${t('units.ml_h')}`
@@ -789,7 +789,11 @@ function rampNote(
   day: number,
 ): string | null {
   if (!item?.infusionParams || !result?.infusion?.ramp) return null
-  const steps = rampStepsFor(item.infusionParams, rampKindOn(item, input, day))
+  const steps = rampStepsFor(
+    item.infusionParams,
+    rampKindOn(item, input, day),
+    result.infusion.ramp,
+  )
   if (!steps) return null
   const n = (value: number) => formatAmount(value, input.language)
   return (

@@ -186,6 +186,44 @@ describe('rate raised in steps', () => {
     expect(result.rateMlH).toBeNull()
   })
 
+  it('holds the top rate under a limit in milligrams per hour', () => {
+    // Rituximab: 400 mg/h by the label. The concentrate (10 mg/mL) adds its volume to the bag.
+    const params = {
+      bagVolumesMl: [500],
+      stockConcentrationMgMl: 10,
+      maxRateMgMin: 6.6667,
+      rateRamp: { first, next },
+    }
+    // 1000 mg in 600 mL is 1.67 mg/mL: 200 mL/h is 333 mg/h, nothing changes.
+    const usual = calculateInfusion({ doseAmount: 1000, params })
+    expect(usual.ramp?.first.maxMlH).toBe(200)
+    expect(usual.ramp?.next).toEqual(rampSchedule(600, next))
+    // 1250 mg in 625 mL is 2 mg/mL: exactly 400 mg/h at 200 mL/h.
+    expect(calculateInfusion({ doseAmount: 1250, params }).ramp?.next.maxMlH).toBe(200)
+    // 1400 mg in 640 mL is 2.19 mg/mL: 400 mg/h is 182 mL/h, set as 180.
+    const large = calculateInfusion({ doseAmount: 1400, params })
+    expect(large.ramp?.first.maxMlH).toBe(180)
+    expect(large.ramp?.next.maxMlH).toBe(180)
+    const rates = large.ramp!.next.steps.map((step) => step.rateMlH)
+    expect(Math.max(...rates) * (1400 / 640)).toBeLessThanOrEqual(400)
+    expect(large.steps.find((step) => step.key === 'infusion.ramp')?.params?.maxMlH).toBe(180)
+  })
+
+  it('keeps a limit below ten millilitres per hour as it is and lowers the start with it', () => {
+    const result = calculateInfusion({
+      doseAmount: 1000,
+      params: { bagVolumesMl: [10], maxRateMgMin: 10, rateRamp: { first } },
+    })
+    expect(result.ramp?.first.maxMlH).toBe(6)
+    expect(result.ramp?.first.steps[0]?.rateMlH).toBe(6)
+    expect(() =>
+      calculateInfusion({
+        doseAmount: 1000,
+        params: { bagVolumesMl: [500], maxRateMgMin: 0, rateRamp: { first } },
+      }),
+    ).toThrow(DomainInputError)
+  })
+
   it('rejects a ramp that cannot finish', () => {
     expect(() => rampSchedule(100, { ...first, maxMlH: 10 })).toThrow(DomainInputError)
     expect(() => rampSchedule(100, { ...first, startMlH: 0 })).toThrow(DomainInputError)

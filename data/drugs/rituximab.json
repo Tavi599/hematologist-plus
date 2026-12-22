@@ -51,6 +51,7 @@
       "solvent": "sodium_chloride_0_9",
       "bag_volumes_ml": [500],
       "is_default": true,
+      "max_rate_mg_min": 6.6667,
       "rate_ramp": {
         "first": {
           "start_ml_h": 25,
@@ -66,8 +67,8 @@
         }
       },
       "notes": {
-        "uk": "Перше введення: 25 мл/год, +25 мл/год кожні 30 хв до 200 мл/год. Наступні: 50 мл/год, +50 мл/год кожні 30 хв до 200 мл/год",
-        "en": "First infusion: 25 mL/h, +25 mL/h every 30 min up to 200 mL/h. Later: 50 mL/h, +50 mL/h every 30 min up to 200 mL/h"
+        "uk": "Перше введення: 25 мл/год, +25 мл/год кожні 30 хв до 200 мл/год. Наступні: 50 мл/год, +50 мл/год кожні 30 хв до 200 мл/год. За інструкцією не швидше ніж 400 мг/год: при великій дозі найбільшу швидкість зменшено",
+        "en": "First infusion: 25 mL/h, +25 mL/h every 30 min up to 200 mL/h. Later: 50 mL/h, +50 mL/h every 30 min up to 200 mL/h. By the label no faster than 400 mg/h: for a large dose the top rate is lowered"
       },
       "sources": [
         {

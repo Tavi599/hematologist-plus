@@ -391,7 +391,7 @@ function RampInfo({
         data={options}
       />
       {groups.map(({ kind, days }) => {
-        const steps = rampStepsFor(params, kind)
+        const steps = rampStepsFor(params, kind, durations)
         if (!steps) return null
         const whole = kind === 'first' ? durations.firstWhole : null
         return (
