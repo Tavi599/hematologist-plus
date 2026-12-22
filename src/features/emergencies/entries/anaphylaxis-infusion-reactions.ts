@@ -970,6 +970,12 @@ const entry: Emergency = {
       ['utd-anaph'],
     ),
     point(
+      'Не відмовляйтеся від уколу в м’яз через низькі тромбоцити чи погане згортання крові: анафілаксія небезпечніша за гематому. Так радить британська настанова щодо реакцій на переливання крові.',
+      'Do not withhold the injection into the muscle because of low platelets or poor clotting: anaphylaxis is more dangerous than a haematoma. This is the advice of the British guideline on transfusion reactions.',
+      ['bsh-atr'],
+      'BSH 1A',
+    ),
+    point(
       'Не вводьте антигістамінний препарат у вену швидко: тиск може впасти ще нижче.',
       'Do not inject an antihistamine into a vein quickly: the blood pressure can fall further.',
       ['utd-anaph'],
@@ -1103,6 +1109,13 @@ const entry: Emergency = {
   ],
   links: [
     {
+      label: text(
+        'Синдром вивільнення цитокінів і нейротоксичність',
+        'Cytokine release syndrome and neurotoxicity',
+      ),
+      to: routes.emergency('cytokine-release-syndrome'),
+    },
+    {
       label: text('Гострі реакції на переливання крові', 'Acute transfusion reactions'),
       to: routes.emergency('transfusion-reactions'),
     },
@@ -1215,6 +1228,12 @@ const entry: Emergency = {
       name: 'Інструкція МОЗ України: Супрастин, розчин для ін’єкцій (UA/0322/01/01)',
       url: 'https://www.drlz.com.ua/ibp/lz_www.nsf/id/E18D2765B76B07C942258E6F003BC32B/$file/UA03220101_998E.mht',
       checkedOn: CHECKED,
+    },
+    {
+      id: 'bsh-atr',
+      name: 'BSH 2023: Investigation and management of acute transfusion reactions (Br J Haematol 2023;201:832)',
+      url: 'https://onlinelibrary.wiley.com/doi/full/10.1111/bjh.18789',
+      checkedOn: '2026-12-22',
     },
     {
       id: 'register',

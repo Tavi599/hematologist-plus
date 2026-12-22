@@ -870,6 +870,13 @@ const entry: Emergency = {
       to: routes.emergency('neutropenic-sepsis'),
     },
     {
+      label: text(
+        'Анафілаксія та інфузійні реакції на протипухлинні препарати',
+        'Anaphylaxis and infusion reactions to cancer drugs',
+      ),
+      to: routes.emergency('anaphylaxis-infusion-reactions'),
+    },
+    {
       label: text('Синдром лізису пухлини', 'Tumour lysis syndrome'),
       to: routes.emergency('tumor-lysis'),
     },

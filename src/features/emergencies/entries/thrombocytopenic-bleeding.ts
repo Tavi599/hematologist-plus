@@ -205,12 +205,12 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Не чекайте на знімок: введіть манітол 1 г/кг внутрішньовенно через центральний катетер і негайно покличте нейрохірурга.',
+              'Не чекайте на знімок: введіть маніт 1 г/кг внутрішньовенно через центральний катетер і негайно покличте нейрохірурга.',
               'Do not wait for the scan: give mannitol 1 g/kg IV through a central line and call the neurosurgeon at once.',
               ['utd-ich'],
             ),
             point(
-              'При гострій промієлоцитарній лейкемії встановлення центрального катетера небезпечне через порушене згортання. Доступ для манітолу негайно узгодьте з реаніматологом.',
+              'При гострій промієлоцитарній лейкемії встановлення центрального катетера небезпечне через порушене згортання. Доступ для маніту негайно узгодьте з реаніматологом.',
               'In acute promyelocytic leukaemia placing a central line is dangerous because of the coagulopathy. Agree the access for mannitol with intensive care at once.',
               ['eln-apl'],
             ),
@@ -702,7 +702,7 @@ const entry: Emergency = {
       sources: ['utd-doac'],
     },
     {
-      name: text('Манітол', 'Mannitol'),
+      name: text('Маніт', 'Mannitol'),
       dose: text(
         '1 г/кг внутрішньовенно болюсом через центральний катетер, далі 0,25–0,5 г/кг кожні 6 годин.',
         '1 g/kg as an IV bolus through a central line, then 0.25–0.5 g/kg every 6 hours.',
