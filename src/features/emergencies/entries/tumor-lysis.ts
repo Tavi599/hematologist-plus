@@ -306,8 +306,8 @@ const entry: Emergency = {
     },
     {
       id: 'uric-acid',
-      title: text('Знизьте сечову кислоту расбуриказою', 'Lower uric acid with rasburicase'),
-      timing: text('до 1 години від призначення', 'within 1 hour of prescribing'),
+      title: text('Знизьте сечову кислоту', 'Lower uric acid'),
+      timing: text('одразу', 'at once'),
       actions: [
         {
           text: text(
@@ -320,14 +320,37 @@ const entry: Emergency = {
       branches: [
         {
           condition: text(
-            'Дефіциту глюкозо-6-фосфатдегідрогенази немає',
-            'No glucose-6-phosphate dehydrogenase deficiency',
+            'Расбурикази немає (так у нашому відділенні), є дефіцит ферменту або раніше була тяжка реакція на неї',
+            'No rasburicase (as in our department), enzyme deficiency, or a past severe reaction to it',
           ),
           actions: [
             {
               text: text(
-                'Введіть расбуриказу 0,2 мг/кг внутрішньовенно за 30 хвилин. Британське товариство гематологів радить повторювати цю дозу щодня; часто вистачає 3–5 днів, найбільше — 7. Тривалість визначають за сечовою кислотою та станом хворого.',
-                'Give rasburicase 0.2 mg/kg intravenously over 30 minutes. The British Society for Haematology repeats this dose daily; 3–5 days are often enough, 7 is the maximum. Uric acid and the patient’s condition decide how long.',
+                'Призначте алопуринол або фебуксостат і продовжуйте гідратацію. Дози наведено нижче, у списку препаратів.',
+                'Give allopurinol or febuxostat and continue the fluids. The doses are in the drug list below.',
+              ),
+              sources: ['utd-treatment', 'bsh'],
+            },
+            {
+              text: text(
+                'Ці препарати діють повільніше й не прибирають сечової кислоти, яка вже є в крові. Тому обговоріть діаліз раніше: гемодіаліз добре її виводить.',
+                'These drugs act more slowly and do not clear the uric acid already in the blood. So talk about dialysis earlier: haemodialysis clears it well.',
+              ),
+              sources: ['utd-treatment', 'bsh'],
+            },
+          ],
+          next: 'phosphate-calcium',
+        },
+        {
+          condition: text(
+            'Расбуриказа є, дефіциту глюкозо-6-фосфатдегідрогенази немає',
+            'Rasburicase is at hand, no glucose-6-phosphate dehydrogenase deficiency',
+          ),
+          actions: [
+            {
+              text: text(
+                'Введіть расбуриказу 0,2 мг/кг внутрішньовенно за 30 хвилин, не пізніше ніж за годину від призначення. Британське товариство гематологів радить повторювати цю дозу щодня; часто вистачає 3–5 днів, найбільше — 7. Тривалість визначають за сечовою кислотою та станом хворого.',
+                'Give rasburicase 0.2 mg/kg intravenously over 30 minutes, within an hour of prescribing. The British Society for Haematology repeats this dose daily; 3–5 days are often enough, 7 is the maximum. Uric acid and the patient’s condition decide how long.',
               ),
               grade: 'BSH 1B',
               sources: ['bsh', 'fasturtec'],
@@ -345,8 +368,8 @@ const entry: Emergency = {
         },
         {
           condition: text(
-            'Результату ще немає, а чекати небезпечно',
-            'The result is not back and waiting is dangerous',
+            'Расбуриказа є, але результату на дефіцит ферменту ще немає, а чекати небезпечно',
+            'Rasburicase is at hand, the enzyme result is not back and waiting is dangerous',
           ),
           actions: [
             {
@@ -363,22 +386,6 @@ const entry: Emergency = {
                 'If ancestry makes the deficiency likely, UpToDate offers one small dose: 0.02–0.05 mg/kg, no more than 3 mg, over 30 minutes. The other choice is allopurinol or febuxostat: safer but slower. Haemodialysis must be at hand in case of severe haemolysis. Give another dose only if there is no sign of haemolysis or methaemoglobinaemia.',
               ),
               sources: ['utd-treatment'],
-            },
-          ],
-          next: 'phosphate-calcium',
-        },
-        {
-          condition: text(
-            'Є дефіцит ферменту, була тяжка реакція на расбуриказу або її немає в лікарні',
-            'Enzyme deficiency, a past severe reaction to rasburicase, or none in the hospital',
-          ),
-          actions: [
-            {
-              text: text(
-                'Призначте алопуринол або фебуксостат і продовжуйте гідратацію. Вони діють повільніше, тому раніше обговоріть діаліз: гемодіаліз добре виводить сечову кислоту.',
-                'Give allopurinol or febuxostat and continue the fluids. They act more slowly, so talk about dialysis earlier: haemodialysis clears uric acid well.',
-              ),
-              sources: ['utd-treatment', 'bsh'],
             },
           ],
           next: 'phosphate-calcium',
@@ -548,8 +555,8 @@ const entry: Emergency = {
         '100 mg/m² by mouth every 8 hours, no more than 800 mg a day (UpToDate), or 300 mg once a day (British Society for Haematology). Start 24–48 hours before chemotherapy, 12 hours before at the latest.',
       ),
       note: text(
-        'При кліренсі креатиніну 10–20 мл/хв — 200 мг на добу, 3–10 мл/хв — не більше 100 мг на добу, менше 3 мл/хв — не більше 100 мг на прийом із довшими інтервалами. Якщо сечова кислота до лікування вже 476 мкмоль/л або вища, потрібна расбуриказа, а не алопуринол. Дозу меркаптопурину чи азатіоприну зменшують до третини або чверті. Взаємодіє з циклофосфамідом, бендамустином, високими дозами метотрексату, амоксициліном, ампіциліном і діуретиками. При появі висипу припиніть: можлива тяжка реакція шкіри.',
-        'Creatinine clearance 10–20 mL/min — 200 mg a day; 3–10 mL/min — no more than 100 mg a day; below 3 mL/min — no more than 100 mg a dose at longer intervals. If uric acid is already 476 µmol/L or higher before treatment, rasburicase is needed, not allopurinol. Cut mercaptopurine or azathioprine to a third or a quarter of the dose. Interacts with cyclophosphamide, bendamustine, high-dose methotrexate, amoxicillin, ampicillin and diuretics. Stop it if a rash appears: a severe skin reaction is possible.',
+        'При кліренсі креатиніну 10–20 мл/хв — 200 мг на добу, 3–10 мл/хв — не більше 100 мг на добу, менше 3 мл/хв — не більше 100 мг на прийом із довшими інтервалами. Якщо сечова кислота до лікування вже 476 мкмоль/л або вища, джерела радять расбуриказу, а не алопуринол; якщо її немає, давайте алопуринол і раніше обговоріть діаліз. Дозу меркаптопурину чи азатіоприну зменшують до третини або чверті. Взаємодіє з циклофосфамідом, бендамустином, високими дозами метотрексату, амоксициліном, ампіциліном і діуретиками. При появі висипу припиніть: можлива тяжка реакція шкіри.',
+        'Creatinine clearance 10–20 mL/min — 200 mg a day; 3–10 mL/min — no more than 100 mg a day; below 3 mL/min — no more than 100 mg a dose at longer intervals. If uric acid is already 476 µmol/L or higher before treatment, the sources advise rasburicase, not allopurinol; without it give allopurinol and discuss dialysis earlier. Cut mercaptopurine or azathioprine to a third or a quarter of the dose. Interacts with cyclophosphamide, bendamustine, high-dose methotrexate, amoxicillin, ampicillin and diuretics. Stop it if a rash appears: a severe skin reaction is possible.',
       ),
       sources: ['utd-treatment', 'bsh', 'allopurinol-label'],
       drugId: 'allopurinol',
@@ -816,8 +823,8 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Що робити при високому ризику: лікувати в стаціонарі, вливати внутрішньовенно 2–3 л/м² на добу й увести расбуриказу до хіміотерапії. Дорослому може вистачити 3 мг, далі дозу повторюють за рівнем сечової кислоти.',
-        'What to do at high risk: treat as an inpatient, give 2–3 L/m² of intravenous fluid a day and give rasburicase before chemotherapy. For an adult 3 mg may be enough; the dose is then repeated by uric acid.',
+        'Що робити при високому ризику: лікувати в стаціонарі, вливати внутрішньовенно 2–3 л/м² на добу й увести расбуриказу до хіміотерапії. Дорослому може вистачити 3 мг, далі дозу повторюють за рівнем сечової кислоти. У нашому відділенні расбурикази немає: до хіміотерапії дають алопуринол або фебуксостат.',
+        'What to do at high risk: treat as an inpatient, give 2–3 L/m² of intravenous fluid a day and give rasburicase before chemotherapy. For an adult 3 mg may be enough; the dose is then repeated by uric acid. Our department has no rasburicase: allopurinol or febuxostat is given before chemotherapy.',
       ),
       grade: 'BSH 2C',
       sources: ['utd-treatment', 'bsh'],
@@ -900,8 +907,8 @@ const entry: Emergency = {
   remarks: [
     {
       text: text(
-        'Расбурикази немає в Державному реєстрі лікарських засобів України (вивантаження від 21.12.2026), хоча вона є в переліку препаратів відділення. Дізнайтеся заздалегідь, чи є вона в лікарні й де зберігається: їй потрібен холодильник, а ввести її слід протягом години. Без неї залишаються алопуринол, фебуксостат і ранній діаліз.',
-        'Rasburicase is not in the State Register of Medicines of Ukraine (download of 21.12.2026), although it is on the department’s drug list. Find out in advance whether the hospital has it and where it is kept: it needs a refrigerator and should be given within an hour. Without it, allopurinol, febuxostat and early dialysis remain.',
+        'Расбурикази немає ні в Державному реєстрі лікарських засобів України (вивантаження від 21.12.2026), ні в нашому відділенні (станом на 23.12.2026). Без неї залишаються алопуринол, фебуксостат і ранній діаліз. Дозування расбурикази наведено на випадок, якщо її вдасться отримати: їй потрібен холодильник, а ввести її слід протягом години від призначення.',
+        'Rasburicase is neither in the State Register of Medicines of Ukraine (download of 21.12.2026) nor in our department (as of 23.12.2026). Without it, allopurinol, febuxostat and early dialysis remain. Its doses are given in case it can be obtained: it needs a refrigerator and should be given within an hour of prescribing.',
       ),
       sources: ['register', 'bsh', 'utd-treatment'],
     },

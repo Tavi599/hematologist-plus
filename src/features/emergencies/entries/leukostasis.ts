@@ -208,8 +208,8 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Дайте расбуриказу або алопуринол, щоб запобігти синдрому лізису пухлини. При гострій лейкемії з лейкоцитами від 100 × 10⁹/л ризик цього синдрому високий, і UpToDate надає перевагу расбуриказі. Докладно — на окремій сторінці про синдром лізису пухлини.',
-            'Give rasburicase or allopurinol to prevent tumour lysis syndrome. In acute leukaemia with a count of 100 × 10⁹/L or more the risk is high and UpToDate prefers rasburicase. The separate page on tumour lysis syndrome has the details.',
+            'Дайте алопуринол або расбуриказу, щоб запобігти синдрому лізису пухлини. При гострій лейкемії з лейкоцитами від 100 × 10⁹/л ризик цього синдрому високий, і UpToDate надає перевагу расбуриказі. У нашому відділенні її немає, тому дають алопуринол, а якщо сечова кислота вже висока, раніше обговорюють діаліз. Докладно — на окремій сторінці про синдром лізису пухлини.',
+            'Give allopurinol or rasburicase to prevent tumour lysis syndrome. In acute leukaemia with a count of 100 × 10⁹/L or more the risk is high and UpToDate prefers rasburicase. Our department has none, so allopurinol is given, and dialysis is discussed earlier if uric acid is already high. The separate page on tumour lysis syndrome has the details.',
           ),
           sources: ['utd', 'utd-tls'],
         },
@@ -649,8 +649,8 @@ const entry: Emergency = {
         '3 mg once, or 0.2 mg/kg intravenously over 30 minutes. Uric acid is checked after 4–6 hours and another dose is given if it is still raised.',
       ),
       note: text(
-        'Протипоказана при дефіциті глюкозо-6-фосфатдегідрогенази, а також якщо раніше на неї були анафілаксія, тяжка алергія, гемоліз або метгемоглобінемія. Кров на сечову кислоту беріть в охолоджену пробірку й одразу кладіть на лід, інакше результат буде хибно низьким.',
-        'Contraindicated in glucose-6-phosphate dehydrogenase deficiency, or after earlier anaphylaxis, severe allergy, haemolysis or methaemoglobinaemia on it. Take the uric acid sample into a chilled tube and put it on ice at once, or the result will be falsely low.',
+        'У нашому відділенні її немає (станом на 23.12.2026). Протипоказана при дефіциті глюкозо-6-фосфатдегідрогенази, а також якщо раніше на неї були анафілаксія, тяжка алергія, гемоліз або метгемоглобінемія. Кров на сечову кислоту беріть в охолоджену пробірку й одразу кладіть на лід, інакше результат буде хибно низьким.',
+        'Not available in our department (as of 23 December 2026). Contraindicated in glucose-6-phosphate dehydrogenase deficiency, or after earlier anaphylaxis, severe allergy, haemolysis or methaemoglobinaemia on it. Take the uric acid sample into a chilled tube and put it on ice at once, or the result will be falsely low.',
       ),
       sources: ['utd-tls'],
       drugId: 'rasburicase',
