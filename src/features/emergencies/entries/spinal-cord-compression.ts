@@ -338,15 +338,15 @@ const entry: Emergency = {
           actions: [
             {
               text: text(
-                'Дайте 16 мг дексаметазону всередину або рівноцінну дозу у вену якнайшвидше, навіть якщо неврологічних ознак немає. Подальші дози узгодьте з гематологом.',
-                'Give 16 mg of dexamethasone by mouth, or the equivalent dose by injection, as soon as possible, even without neurological signs. Agree further doses with the haematologist.',
+                'Якщо це не мієлома, дайте 16 мг дексаметазону всередину або рівноцінну дозу у вену якнайшвидше, навіть якщо неврологічних ознак немає. Подальші дози узгодьте з гематологом.',
+                'If it is not myeloma, give 16 mg of dexamethasone by mouth, or the equivalent dose by injection, as soon as possible, even without neurological signs. Agree further doses with the haematologist.',
               ),
               sources: ['nice'],
             },
             {
               text: text(
-                'При мієломі британська настанова радить вищу дозу: 40 мг на добу 4 дні, щойно запідозрили здавлення. Яку з двох доз давати, вирішує гематолог.',
-                'In myeloma the British guideline advises a higher dose: 40 mg a day for 4 days as soon as compression is suspected. The haematologist decides which of the two doses to give.',
+                'При мієломі в нашому відділенні дають вищу дозу: 40 мг на добу 4 дні, щойно запідозрили здавлення. Так радить і британська настанова 2011 року. Дозу погодьте з гематологом.',
+                'In myeloma our department gives a higher dose: 40 mg a day for 4 days as soon as compression is suspected. The 2011 British guideline advises the same. Agree the dose with the haematologist.',
               ),
               sources: ['bsh'],
             },
@@ -872,8 +872,8 @@ const entry: Emergency = {
   remarks: [
     {
       text: text(
-        'Доза дексаметазону. UpToDate: 10 мг у вену, далі 16 мг на добу. NICE 2023: 16 мг, далі 16 мг на добу. Британська настанова щодо мієломи 2011 року: 40 мг на добу 4 дні. Новіша британська настанова 2021 року здавлення спинного мозку не розглядає. Прямих порівнянь цих доз джерела не наводять.',
-        'Dexamethasone dose. UpToDate: 10 mg intravenously, then 16 mg a day. NICE 2023: 16 mg, then 16 mg a day. The 2011 British myeloma guideline: 40 mg a day for 4 days. The newer British guideline of 2021 does not cover cord compression. The sources give no direct comparison of these doses.',
+        'Доза дексаметазону. UpToDate: 10 мг у вену, далі 16 мг на добу. NICE 2023: 16 мг, далі 16 мг на добу. Британська настанова щодо мієломи 2011 року: 40 мг на добу 4 дні. Новіша британська настанова 2021 року здавлення спинного мозку не розглядає. Прямих порівнянь цих доз джерела не наводять. У нашому відділенні дають 16 мг на добу, а при мієломі — 40 мг на добу 4 дні (підтверджено 23.12.2026).',
+        'Dexamethasone dose. UpToDate: 10 mg intravenously, then 16 mg a day. NICE 2023: 16 mg, then 16 mg a day. The 2011 British myeloma guideline: 40 mg a day for 4 days. The newer British guideline of 2021 does not cover cord compression. The sources give no direct comparison of these doses. Our department gives 16 mg a day, and in myeloma 40 mg a day for 4 days (confirmed on 23 December 2026).',
       ),
       sources: ['utd-tx', 'nice', 'bsh', 'bsh-2021'],
     },
