@@ -781,6 +781,7 @@ const entry: Emergency = {
       to: routes.emergency('tumor-lysis'),
     },
   ],
+  articles: ['uptodate', 'nccn', 'other'],
   sources: [
     {
       id: 'utd',

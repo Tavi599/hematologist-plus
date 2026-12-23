@@ -762,6 +762,7 @@ const entry: Emergency = {
       to: routes.emergency('leukostasis'),
     },
   ],
+  articles: ['uptodate', 'nccn', 'other'],
   sources: [
     {
       id: 'utd-wm-tx',
