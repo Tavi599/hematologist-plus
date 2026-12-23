@@ -522,11 +522,18 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Якщо лейкоцити значно зросли вже після початку третиноїну чи триоксиду миш’яку, можна додати гідроксикарбамід 2 г на добу. При надзвичайно високих лейкоцитах можна дати ідарубіцин 12 мг/м² або гемтузумаб озогаміцин 6–9 мг/м².',
-            'If the count rises markedly after tretinoin or arsenic trioxide was started, hydroxycarbamide 2 g a day can be added. For extreme counts idarubicin 12 mg/m² or gemtuzumab ozogamicin 6–9 mg/m² can be considered.',
+            'Якщо лейкоцити значно зросли вже після початку третиноїну чи триоксиду миш’яку, можна додати гідроксикарбамід. При надзвичайно високих лейкоцитах можна дати ідарубіцин 12 мг/м² або гемтузумаб озогаміцин 6–9 мг/м².',
+            'If the count rises markedly after tretinoin or arsenic trioxide was started, hydroxycarbamide can be added. For extreme counts idarubicin 12 mg/m² or gemtuzumab ozogamicin 6–9 mg/m² can be considered.',
           ),
           grade: 'ELN IV–C',
           sources: ['eln-apl'],
+        },
+        {
+          text: text(
+            'Доза гідроксикарбаміду в такому разі, всередину: 500 мг 4 рази на добу при лейкоцитах 10–50 × 10⁹/л, 1 г 4 рази на добу при лейкоцитах понад 50 × 10⁹/л. Коли лейкоцитів стане 10 × 10⁹/л або менше, дозу поступово зменшують.',
+            'The hydroxycarbamide dose in this case, by mouth: 500 mg 4 times a day for a count of 10–50 × 10⁹/L, 1 g 4 times a day above 50 × 10⁹/L. Once the count is 10 × 10⁹/L or lower, taper the dose.',
+          ),
+          sources: ['ema-ato', 'eviq'],
         },
         {
           text: text(
@@ -582,14 +589,14 @@ const entry: Emergency = {
     {
       name: text('Гідроксикарбамід (гідроксисечовина)', 'Hydroxycarbamide (hydroxyurea)'),
       dose: text(
-        'UpToDate: 2–4 г всередину кожні 12–24 години, тобто 50–100 мг/кг на добу. Європейська мережа з лейкемії (ELN, 2022): до 50–60 мг/кг на добу. Лейкоцити зазвичай зменшуються щонайменше вдвічі за 24–48 годин.',
-        'UpToDate: 2–4 g by mouth every 12–24 hours, that is 50–100 mg/kg a day. European LeukemiaNet (ELN, 2022): up to 50–60 mg/kg a day. The count usually falls by at least half in 24–48 hours.',
+        'UpToDate: 2–4 г всередину кожні 12–24 години, тобто 50–100 мг/кг на добу. Європейська мережа з лейкемії (ELN, 2022): до 50–60 мг/кг на добу. Лейкоцити зазвичай зменшуються щонайменше вдвічі за 24–48 годин. Гостра промієлоцитарна лейкемія, коли лейкоцити зростають на третиноїні чи триоксиді миш’яку: 500 мг 4 рази на добу при 10–50 × 10⁹/л, 1 г 4 рази на добу при понад 50 × 10⁹/л.',
+        'UpToDate: 2–4 g by mouth every 12–24 hours, that is 50–100 mg/kg a day. European LeukemiaNet (ELN, 2022): up to 50–60 mg/kg a day. The count usually falls by at least half in 24–48 hours. Acute promyelocytic leukaemia with a count rising on tretinoin or arsenic trioxide: 500 mg 4 times a day at 10–50 × 10⁹/L, 1 g 4 times a day above 50 × 10⁹/L.',
       ),
       note: text(
         'Дозу рахуйте на фактичну масу тіла або на ідеальну, якщо вона менша. При кліренсі креатиніну нижче 60 мл/хв інструкція велить зменшити дозу вдвічі. Капсули ковтають цілими. Понад 4 г на добу кілька днів поспіль — ризик глибокого пригнічення кісткового мозку й виразок у роті. Препарат може хибно завищувати сечову кислоту, сечовину й лактат в аналізах.',
         'Base the dose on actual or ideal body weight, whichever is less. With a creatinine clearance below 60 mL/min the label halves the dose. Swallow the capsules whole. More than 4 g a day for several days risks severe myelosuppression and mouth ulcers. The drug can falsely raise uric acid, urea and lactate results.',
       ),
-      sources: ['utd', 'eln', 'hydrea'],
+      sources: ['utd', 'eln', 'hydrea', 'ema-ato', 'eviq'],
       drugId: 'hydroxycarbamide',
     },
     {
@@ -780,6 +787,13 @@ const entry: Emergency = {
   remarks: [
     {
       text: text(
+        'При гострій промієлоцитарній лейкемії, коли лейкоцити зростають на лікуванні, європейська інструкція до триоксиду миш’яку та eviQ ділять дозу гідроксикарбаміду за рівнем лейкоцитів: 2 г на добу при 10–50 × 10⁹/л і 4 г на добу при понад 50 × 10⁹/л. ELN 2019 називає 2 г на добу для всіх.',
+        'In acute promyelocytic leukaemia with a count rising on treatment, the European label of arsenic trioxide and eviQ divide the hydroxycarbamide dose by the count: 2 g a day at 10–50 × 10⁹/L and 4 g a day above 50 × 10⁹/L. ELN 2019 names 2 g a day for all.',
+      ),
+      sources: ['ema-ato', 'eviq', 'eln-apl'],
+    },
+    {
+      text: text(
         'Джерела дають різну дозу гідроксикарбаміду й різну мету. UpToDate радить 50–100 мг/кг на добу, доки лейкоцитів не стане 50 × 10⁹/л або менше. Європейська мережа з лейкемії (ELN, 2022) пише про дозу до 50–60 мг/кг на добу, щоб їх стало менше ніж 25 × 10⁹/л, передусім перед лікуванням азацитидином, децитабіном чи венетоклаксом.',
         'The hydroxycarbamide dose and target differ. UpToDate: 50–100 mg/kg a day until the count is 50 × 10⁹/L or less. European LeukemiaNet (ELN, 2022): up to 50–60 mg/kg a day to bring it below 25 × 10⁹/L, above all before azacitidine, decitabine or venetoclax.',
       ),
@@ -887,6 +901,18 @@ const entry: Emergency = {
       name: 'ELN 2019: Management of acute promyelocytic leukemia, updated recommendations',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6509567/',
       checkedOn: '2026-12-21',
+    },
+    {
+      id: 'ema-ato',
+      name: 'EMA product information: Trisenox (arsenic trioxide)',
+      url: 'https://www.ema.europa.eu/en/documents/product-information/trisenox-epar-product-information_en.pdf',
+      checkedOn: '2026-12-23',
+    },
+    {
+      id: 'eviq',
+      name: 'eviQ 1941: Acute promyelocytic leukaemia, standard risk induction, version 4 (archived copy of 5 December 2025)',
+      url: 'https://web.archive.org/web/20251205083225/https://www.eviq.org.au/haematology-and-bmt/leukaemias/acute-promyelocytic-leukaemia/1941-standard-risk-chemotherapy-free-induction',
+      checkedOn: '2026-12-23',
     },
     {
       id: 'utd-tls',

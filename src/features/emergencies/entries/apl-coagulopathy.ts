@@ -409,10 +409,15 @@ const entry: Emergency = {
           condition: text('Швидко зростають уже на третиноїні', 'Rising quickly on tretinoin'),
           actions: [
             point(
-              'Це ознака дозрівання пухлинних клітин, а не перехід у групу високого ризику. При значному зростанні можна додати гідроксикарбамід 2 г на добу, а при надзвичайно високих лейкоцитах — ідарубіцин 12 мг/м² або гемтузумаб озогаміцин 6–9 мг/м².',
-              'This is a sign that the leukaemic cells are maturing, not a move into the high-risk group. For a marked rise hydroxycarbamide 2 g a day can be added; for an extreme count, idarubicin 12 mg/m² or gemtuzumab ozogamicin 6–9 mg/m².',
+              'Це ознака дозрівання пухлинних клітин, а не перехід у групу високого ризику. При значному зростанні можна додати гідроксикарбамід, а при надзвичайно високих лейкоцитах — ідарубіцин 12 мг/м² або гемтузумаб озогаміцин 6–9 мг/м².',
+              'This is a sign that the leukaemic cells are maturing, not a move into the high-risk group. For a marked rise hydroxycarbamide can be added; for an extreme count, idarubicin 12 mg/m² or gemtuzumab ozogamicin 6–9 mg/m².',
               ['eln'],
               'ELN IV–C',
+            ),
+            point(
+              'Дайте гідроксикарбамід усередину: 500 мг 4 рази на добу при лейкоцитах 10–50 × 10⁹/л, 1 г 4 рази на добу при лейкоцитах понад 50 × 10⁹/л. Коли лейкоцитів стане 10 × 10⁹/л або менше, дозу поступово зменшують.',
+              'Give hydroxycarbamide by mouth: 500 mg 4 times a day for a count of 10–50 × 10⁹/L, 1 g 4 times a day above 50 × 10⁹/L. Once the count is 10 × 10⁹/L or lower, taper the dose.',
+              ['ema-ato', 'eviq'],
             ),
           ],
           next: 'confirm',
@@ -651,14 +656,14 @@ const entry: Emergency = {
     {
       name: text('Гідроксикарбамід', 'Hydroxycarbamide'),
       dose: text(
-        '2 г на добу всередину, якщо лейкоцити значно зросли вже на третиноїні чи триоксиді миш’яку.',
-        '2 g a day by mouth when the count has risen markedly on tretinoin or arsenic trioxide.',
+        'Якщо лейкоцити значно зросли вже на третиноїні чи триоксиді миш’яку, всередину: 500 мг 4 рази на добу при лейкоцитах 10–50 × 10⁹/л, 1 г 4 рази на добу при лейкоцитах понад 50 × 10⁹/л.',
+        'When the count has risen markedly on tretinoin or arsenic trioxide, by mouth: 500 mg 4 times a day for a count of 10–50 × 10⁹/L, 1 g 4 times a day above 50 × 10⁹/L.',
       ),
       note: text(
-        'Коли лейкоцити високі вже при зверненні, у схемах із триоксидом миш’яку застосовували 2–4 г на добу.',
-        'When the count is high at presentation, 2–4 g a day has been used in arsenic-based regimens.',
+        'Дозу поступово зменшують, коли лейкоцитів стане 10 × 10⁹/л або менше. ELN 2019 називає 2 г на добу без поділу за рівнем лейкоцитів. Коли лейкоцити високі вже при зверненні, у схемах із триоксидом миш’яку застосовували 2–4 г на добу.',
+        'The dose is tapered once the count is 10 × 10⁹/L or lower. ELN 2019 names 2 g a day whatever the count. When the count is high at presentation, 2–4 g a day has been used in arsenic-based regimens.',
       ),
-      sources: ['eln'],
+      sources: ['ema-ato', 'eviq', 'eln'],
       drugId: 'hydroxycarbamide',
     },
     {
@@ -811,6 +816,11 @@ const entry: Emergency = {
   ],
   remarks: [
     point(
+      'Доза гідроксикарбаміду, коли лейкоцити зростають на лікуванні. Європейська інструкція до триоксиду миш’яку та eviQ ділять її за рівнем лейкоцитів: 2 г на добу при 10–50 × 10⁹/л і 4 г на добу при понад 50 × 10⁹/л. ELN 2019 називає 2 г на добу для всіх. При 10 × 10⁹/л і нижче інструкція радить поступово зменшувати дозу, а eviQ — відмінити препарат, щойно лейкоцитів менше ніж 10 × 10⁹/л.',
+      'Hydroxycarbamide dose for a count rising on treatment. The European label of arsenic trioxide and eviQ divide it by the count: 2 g a day at 10–50 × 10⁹/L and 4 g a day above 50 × 10⁹/L. ELN 2019 names 2 g a day for all. At 10 × 10⁹/L or lower the label tapers the dose; eviQ stops the drug below 10 × 10⁹/L.',
+      ['ema-ato', 'eviq', 'eln'],
+    ),
+    point(
       'Поріг для тромбоцитів при гострій промієлоцитарній лейкемії джерела називають різний. ELN: вище 30–50 × 10⁹/л. ISTH: переливати, якщо менше ніж 30. NCCN та оксфордський протокол: не менше ніж 50. UpToDate: вище 20–30 для профілактики, 30–50 при явній кровотечі, а поки згортання активне — по змозі вище 50.',
       'The platelet threshold in acute promyelocytic leukaemia differs between sources. ELN: above 30–50 × 10⁹/L. ISTH: transfuse below 30. NCCN and the Oxford protocol: at least 50. UpToDate: above 20–30 for prevention, 30–50 with overt bleeding, and above 50 if possible while the coagulopathy is active.',
       ['eln', 'isth-al', 'nccn', 'oxford', 'utd-apl'],
@@ -931,6 +941,18 @@ const entry: Emergency = {
       name: 'ELN 2019: Management of acute promyelocytic leukemia, updated recommendations (Blood 2019;133:1630)',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6509567/',
       checkedOn: '2026-12-22',
+    },
+    {
+      id: 'ema-ato',
+      name: 'EMA product information: Trisenox (arsenic trioxide)',
+      url: 'https://www.ema.europa.eu/en/documents/product-information/trisenox-epar-product-information_en.pdf',
+      checkedOn: '2026-12-23',
+    },
+    {
+      id: 'eviq',
+      name: 'eviQ 1941: Acute promyelocytic leukaemia, standard risk induction, version 4 (archived copy of 5 December 2025)',
+      url: 'https://web.archive.org/web/20251205083225/https://www.eviq.org.au/haematology-and-bmt/leukaemias/acute-promyelocytic-leukaemia/1941-standard-risk-chemotherapy-free-induction',
+      checkedOn: '2026-12-23',
     },
     {
       id: 'isth-al',
