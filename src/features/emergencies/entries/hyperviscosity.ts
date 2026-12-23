@@ -247,6 +247,11 @@ const entry: Emergency = {
           ['utd-wm-tx', 'nccn-wm', 'gertz'],
         ),
         point(
+          'Не переливайте до плазмаферезу й зайвих тромбоцитів: огляд 2020 року радить уникати надмірних переливань і еритроцитів, і тромбоцитів.',
+          'Avoid unnecessary platelets before the exchange as well: a 2020 review advises against excessive transfusion of both red cells and platelets.',
+          ['weaver'],
+        ),
+        point(
           'Зв’яжіться з відділенням, де роблять плазмаферез, і візьміть усі потрібні аналізи. Домовтеся про судинний доступ: підійдуть дві міцні периферичні вени або жорсткий двопросвітний центральний катетер, як для діалізу.',
           'Contact the unit that performs plasma exchange and take all the blood tests needed. Arrange vascular access: two sturdy peripheral veins or a rigid double-lumen central catheter of the dialysis type.',
           ['utd-apheresis'],
@@ -346,6 +351,16 @@ const entry: Emergency = {
           ['utd-wm-tx', 'utd-apheresis'],
         ),
         point(
+          'Виняток — активна кровотеча або високий її ризик. Альбумін не повертає факторів згортання, тому один або кілька літрів заміщувальної рідини можна дати донорською плазмою, саме наприкінці сеансу. При холодових аглютинінах плазми не дають.',
+          'The exception is active bleeding or a high risk of it. Albumin does not return clotting factors, so one or several litres of the replacement can be donor plasma, given at the end of the session. With cold agglutinins plasma is not used.',
+          ['utd-apheresis-comp', 'utd-cad'],
+        ),
+        point(
+          'Якщо хворого поколює навколо рота чи в пальцях, сповільніть обмін: це перша ознака нестачі кальцію через цитрат. Дозу кальцію наведено нижче, у списку препаратів.',
+          'If the patient feels tingling around the mouth or in the fingers, slow the exchange: it is the first sign of low calcium from the citrate. The calcium dose is given below, in the list of drugs.',
+          ['utd-apheresis-comp'],
+        ),
+        point(
           'Повторюйте щодня, доки минуть симптоми або нормалізується в’язкість. Американське товариство аферезу допускає сеанси щодня або через день, зазвичай їх потрібно 1–3.',
           'Repeat daily until the symptoms resolve or the viscosity is normal. The American Society for Apheresis allows sessions daily or every other day; 1–3 are usually needed.',
           ['utd-wm-tx', 'asfa'],
@@ -386,9 +401,14 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Щоб кріоглобулін не випав в осад у трубках апарата, зігрійте кімнату, магістралі й заміщувальний розчин і користуйтеся підігрівачем крові. При холодових аглютинінах кров і розчини теж підігрівають, але не вище ніж 40 °C, бо еритроцити зруйнуються.',
-              'To keep the cryoglobulin from precipitating in the tubing, warm the room, the lines and the replacement fluid, and use a blood warmer. With cold agglutinins blood and fluids are warmed too, but not above 40 °C, or the red cells will be destroyed.',
-              ['asfa', 'nccn-wm', 'utd-cad'],
+              'Щоб кріоглобулін не випав в осад у трубках апарата, зігрійте кімнату, магістралі й заміщувальний розчин і користуйтеся підігрівачем крові.',
+              'To keep the cryoglobulin from precipitating in the tubing, warm the room, the lines and the replacement fluid, and use a blood warmer.',
+              ['asfa', 'nccn-wm'],
+            ),
+            point(
+              'При холодових аглютинінах приміщення й контур апарата може знадобитися тримати при 37 °C. Якщо хворому переливають кров, її підігрівають, але не вище ніж 40 °C, бо еритроцити зруйнуються.',
+              'With cold agglutinins the room and the circuit may need to be kept at 37 °C. If blood is transfused, it is warmed, but not above 40 °C, or the red cells will be destroyed.',
+              ['asfa', 'utd-cad'],
             ),
             point(
               'Плазмою при холодових аглютинінах не заміщують: вона додає комплемент і може посилити гемоліз.',
@@ -458,9 +478,14 @@ const entry: Emergency = {
           condition: text('Множинна мієлома', 'Multiple myeloma'),
           actions: [
             point(
-              'Плазмаферез тут лише доповнює протипухлинне лікування, і почати його треба негайно. Найшвидше білок знижують комбінації з трьох препаратів, один з яких бортезоміб.',
-              'Here plasma exchange only supplements treatment of the tumour, which must start promptly. The protein falls fastest with three-drug combinations that include bortezomib.',
-              ['nccn-mm', 'bcsh-mm', 'gertz'],
+              'Плазмаферез тут лише доповнює протипухлинне лікування.',
+              'Here plasma exchange only supplements treatment of the tumour.',
+              ['nccn-mm', 'bcsh-mm'],
+            ),
+            point(
+              'Протипухлинне лікування треба почати негайно. Найшвидше білок знижують комбінації з трьох препаратів, один з яких бортезоміб.',
+              'Treatment of the tumour must start promptly. The protein falls fastest with three-drug combinations that include bortezomib.',
+              ['bcsh-mm', 'gertz'],
             ),
           ],
           next: 'watch',

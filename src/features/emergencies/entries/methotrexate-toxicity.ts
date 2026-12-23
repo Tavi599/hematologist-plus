@@ -719,6 +719,21 @@ const entry: Emergency = {
   ],
   remarks: [
     point(
+      'Великі дози фолінату: консенсус 2018 року наводить номограму, за якою при дуже високому рівні дози значно більші, ніж у кроці 3. Приблизно з 72-ї години від початку інфузії вона дає 1000 мг/м² кожні 6 годин, якщо метотрексату понад 50 мкмоль/л, і 100 мг/м² кожні 3 години при 5–50 мкмоль/л. Раніше межі вищі, їх визначають за самим графіком. Яку схему взяти, вирішуйте з гематологом за протоколом лікування.',
+      'Large folinate doses: the 2018 consensus gives a nomogram whose doses at very high levels are far larger than in step 3. From about hour 72 after the start of the infusion it gives 1000 mg/m² every 6 hours when methotrexate is above 50 µmol/L, and 100 mg/m² every 3 hours at 5–50 µmol/L. Earlier the limits are higher and are read off the graph itself. Decide with the haematologist, by the treatment protocol, which scheme to use.',
+      ['ramsey'],
+    ),
+    point(
+      'Глюкарпідаза й креатинін: консенсус 2018 року розглядає її, коли креатинін зріс, а рівень метотрексату вищий за межу. Європейському консенсусу 2024 року досить самого рівня, особливо якщо функція нирок порушена. Він називає ще одну підставу: рівень на два стандартні відхилення вищий за очікуваний середній, наприклад за сайтом MTXPK.org.',
+      'Glucarpidase and creatinine: the 2018 consensus considers it when creatinine has risen and the methotrexate level is above the limit. For the European consensus of 2024 the level alone is enough, especially if kidney function is impaired. It names one more ground: a level two standard deviations above the expected mean, for example by the MTXPK.org site.',
+      ['ramsey', 'european'],
+    ),
+    point(
+      'Леветирацетам часто дають при судомах, але він може заважати виведенню метотрексату. Дані суперечливі. Якщо препарати доводиться давати разом, уважно стежте за рівнем метотрексату.',
+      'Levetiracetam is often given for seizures, yet it may interfere with methotrexate clearance. The data conflict. If the two have to be given together, follow the methotrexate level closely.',
+      ['utd', 'howard'],
+    ),
+    point(
       'Глюкарпідаза: у Державному реєстрі України (витяг від 22.12.2026) її немає. Європейський консенсус радить заздалегідь домовитися про постачання, щоб отримати препарат за добу, а краще за 12 годин.',
       'Glucarpidase is not in the State Register of Ukraine (extract of 22 December 2026). The European consensus advises arranging supply in advance, so that the drug can be had within a day and ideally within 12 hours.',
       ['register', 'european'],

@@ -654,10 +654,10 @@ const entry: Emergency = {
         '100 mg every 12 hours for neurotoxicity of grade 3–4 lasting more than 24 hours, until it resolves.',
       ),
       note: text(
-        'Блокує рецептор інтерлейкіну-1. Способу введення експертна група не вказує, а в Україні зареєстровано шприци для підшкірного введення. Для синдрому вивільнення цитокінів і гемофагоцитарного синдрому усталеної дози немає. Це застосування поза інструкцією.',
-        'It blocks the interleukin-1 receptor. The expert panel does not state the route; the syringes registered in Ukraine are for injection under the skin. There is no established dose for cytokine release syndrome or haemophagocytic syndrome. This is off-label use.',
+        'Блокує рецептор інтерлейкіну-1. Способу введення експертна група не вказує, а в Україні зареєстровано шприци для підшкірного введення. При гемофагоцитарному синдромі після CAR-T настанова EBMT/EHA називає 100 мг 2–4 рази на добу підшкірно або внутрішньовенно, але лише як думку експертів. Для синдрому вивільнення цитокінів усталеної дози немає. Це застосування поза інструкцією.',
+        'It blocks the interleukin-1 receptor. The expert panel does not state the route; the syringes registered in Ukraine are for injection under the skin. For haemophagocytic syndrome after CAR-T cells the EBMT/EHA guideline names 100 mg 2–4 times a day under the skin or intravenously, but only as expert opinion. There is no established dose for cytokine release syndrome. This is off-label use.',
       ),
-      sources: ['blood-panel', 'iechs-review', 'register'],
+      sources: ['blood-panel', 'iechs-review', 'ebmt', 'register'],
       drugId: 'anakinra',
     },
     {
@@ -811,6 +811,11 @@ const entry: Emergency = {
   ],
   remarks: [
     point(
+      'Синдром ступеня 4 після CAR-T: ASCO разом із тоцилізумабом починає з метилпреднізолону 500 мг кожні 12 годин, і саме цю схему наведено в кроці. EBMT/EHA починає з дексаметазону 20 мг кожні 6 годин 3 дні, а метилпреднізолон 1000 мг на добу дає, якщо дексаметазон не допоміг.',
+      'Grade 4 syndrome after CAR-T cells: together with tocilizumab ASCO starts with methylprednisolone 500 mg every 12 hours, and this is the scheme in the step. EBMT/EHA starts with dexamethasone 20 mg every 6 hours for 3 days and gives methylprednisolone 1000 mg a day if dexamethasone has not helped.',
+      ['asco', 'ebmt'],
+    ),
+    point(
       'Джерела розходяться в тому, що дати першим після біспецифічного антитіла. UpToDate при тяжкому синдромі починає з глюкокортикоїду, а тоцилізумаб додає, якщо відповідь недостатня. Інструкції й експертна група при ступені 3–4 дають обидва препарати разом. При ступені 2 інструкція епкоритамабу рекомендує тоцилізумаб, а інструкція глофітамабу — глюкокортикоїд, тоді як тоцилізумаб радить лише розглянути.',
       'The sources differ on what to give first after a bispecific antibody. UpToDate starts severe cases with a glucocorticoid and adds tocilizumab if the response is inadequate. The labels and the expert panel give both together at grade 3–4. At grade 2 the epcoritamab label recommends tocilizumab, while the glofitamab label gives a glucocorticoid and says tocilizumab may be considered.',
       ['utd-crs', 'tepkinly', 'columvi', 'blood-panel'],
@@ -846,9 +851,9 @@ const entry: Emergency = {
       ['asco', 'iechs-review'],
     ),
     point(
-      'У вересні 2026 року ASTCT оновило шкалу. Повного тексту прочитати не вдалося, лише відкритий стислий виклад: ступені збережено, а параліч шостого черепного нерва більше не враховують при визначенні ступеня нейротоксичності. Ступені нейротоксичності й шкалу ICE тут подано за європейськими інструкціями та ASCO, які спираються на версію 2019 року. Настанови ASCO стосуються лише CAR-T, а настанови EBMT/EHA для цієї сторінки не читали.',
-      'In September 2026 ASTCT updated the scale. Its full text could not be read, only the open summary: the grades are kept, and sixth cranial nerve palsy no longer counts towards the grade of neurotoxicity. The neurotoxicity grades and the ICE score here follow the European labels and ASCO, which rest on the 2019 version. The ASCO guideline covers CAR-T cells only, and the EBMT/EHA guideline was not read for this page.',
-      ['astct-2026', 'tepkinly', 'asco'],
+      'У вересні 2026 року ASTCT оновило шкалу. Повного тексту прочитати не вдалося, лише відкритий стислий виклад: ступені збережено, а з ознак четвертого ступеня нейротоксичності вилучено двобічний параліч шостого черепного нерва. Про однобічний виклад не каже. Ступені нейротоксичності й шкалу ICE тут подано за європейськими інструкціями та ASCO, які спираються на версію 2019 року. Настанови ASCO та EBMT/EHA стосуються лише CAR-T.',
+      'In September 2026 ASTCT updated the scale. Its full text could not be read, only the open summary: the grades are kept, and bilateral sixth cranial nerve palsy has been removed from the signs of grade 4 neurotoxicity. The summary does not mention a one-sided palsy. The neurotoxicity grades and the ICE score here follow the European labels and ASCO, which rest on the 2019 version. The ASCO and EBMT/EHA guidelines cover CAR-T cells only.',
+      ['astct-2026', 'tepkinly', 'asco', 'ebmt'],
     ),
     point(
       'В Україні зареєстровано епкоритамаб, тоцилізумаб для внутрішньовенного введення (Актемра, Автозма), анакінру, лоразепам, діазепам і мідазолам в ампулах, леветирацетам для інфузій і маніт 15 %. Блінатумомабу, глофітамабу, мосунетузумабу й силтуксимабу в реєстрі немає. У Європі тоцилізумаб схвалено для синдрому, спричиненого CAR-T, а після біспецифічних антитіл його дають поза показаннями з його інструкції.',
@@ -934,6 +939,12 @@ const entry: Emergency = {
       url: 'https://ascopubs.org/doi/full/10.1200/JCO.21.01992',
       checkedOn: '2026-12-22',
       updatedOn: '2021-11-01',
+    },
+    {
+      id: 'ebmt',
+      name: 'EBMT, JACIE and EHA: management of adults and children receiving CAR T-cell therapy, 2021 recommendations (Ann Oncol 2022;33:259)',
+      url: 'https://doi.org/10.1016/j.annonc.2021.12.003',
+      checkedOn: '2026-12-23',
     },
     {
       id: 'tepkinly',
