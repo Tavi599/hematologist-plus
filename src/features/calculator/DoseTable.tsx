@@ -192,7 +192,7 @@ function RenalBandInfo({
   const protocol = doseEvery(
     tu,
     language,
-    item.item.dose_value,
+    item.courseDrug.dose.value,
     unit,
     item.item.administrations_per_day,
     item.item.interval_min,
@@ -312,7 +312,7 @@ function RenalBandInfo({
               {
                 value: 'everyOther',
                 label: t('calculator.doses.renal.everyOtherDay.everyOther', {
-                  dose: formatNumber(item.item.dose_value, language, 2),
+                  dose: formatNumber(item.courseDrug.dose.value, language, 2),
                   unit: tu(`units.${unit}`),
                 }),
               },
@@ -947,12 +947,23 @@ function DoseRow({
                           value: choice.id,
                           // One protocol often writes several doses — a phase of the disease, a platelet
                           // count. Then its note is what tells them apart, not its name.
-                          label:
+                          // When they also split the day differently, the schedule comes first.
+                          label: [
+                            choice.everyH === undefined
+                              ? null
+                              : t('calculator.doses.renal.doseEvery', {
+                                  dose: formatNumber(choice.doseValue, language, 2),
+                                  unit: tu(`units.${choice.doseUnit}`),
+                                  hours: formatNumber(choice.everyH, language, 1),
+                                }),
                             (choice.note ? localize(choice.note, language) : null) ||
-                            choice.label ||
-                            (choice.id === DEFAULT_DOSE_CHOICE
-                              ? t('calculator.doses.doseSourceRegimen')
-                              : choice.id),
+                              choice.label ||
+                              (choice.id === DEFAULT_DOSE_CHOICE
+                                ? t('calculator.doses.doseSourceRegimen')
+                                : choice.id),
+                          ]
+                            .filter((part) => part !== null)
+                            .join(' · '),
                         })),
                         { value: MANUAL_CHOICE, label: t('calculator.doses.doseSourceManual') },
                       ]}

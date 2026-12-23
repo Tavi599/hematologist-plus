@@ -411,12 +411,12 @@ export const AGENTS: { group: Text2; agents: Agent[] }[] = [
       {
         name: t('Амікацин', 'Amikacin'),
         dose: t(
-          '7,5 мг/кг кожні 12 год (при нейтропенії — двічі на добу), не більше 1,5 г/добу. Розбіжність: IDSA 2026 — 15 мг/кг 1 раз на добу, далі за рівнем',
-          '7.5 mg/kg every 12 h (twice daily in neutropenia), no more than 1.5 g a day. Discrepancy: IDSA 2026, 15 mg/kg once a day, then by level',
+          '15 мг/кг раз на добу, не більше 1,5 г/добу, далі за рівнем; не при порушенні функції нирок. Розбіжність: SmPC при нейтропенії — 7,5 мг/кг кожні 12 год',
+          '15 mg/kg once a day, no more than 1.5 g a day, then by level; not in kidney impairment. Discrepancy: the SmPC gives 7.5 mg/kg every 12 h in neutropenia',
         ),
         source: {
-          name: 'SmPC Amikacin 250 mg/ml (Hospira, emc, 03/2024), 4.2: febrile neutropenic patients',
-          url: 'https://www.medicines.org.uk/emc/product/3784/smpc',
+          name: 'Наказ МОЗ від 09.09.2026 № 1328, додаток 4; аміноглікозиди, п. 11',
+          url: 'https://www.dec.gov.ua/files/h8EAnI4jOO/dn_1328_09092026_dod_2.pdf',
         },
         regimenId: 'amikacin-fn',
       },

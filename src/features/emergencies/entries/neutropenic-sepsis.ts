@@ -706,8 +706,8 @@ const entry: Emergency = {
       name: text('Амікацин', 'Amikacin'),
       dose: text('15–20 мг/кг внутрішньовенно раз на добу', '15–20 mg/kg intravenously once a day'),
       note: text(
-        'При зниженій функції нирок краще обрати карбапенем без аміноглікозиду. Якщо лікування триває понад 3 дні або нирки працюють нестабільно, дозу підбирають за рівнем у крові. Увага: курс у калькуляторі рахує інакше, за інструкцією — 7,5 мг/кг кожні 12 годин.',
-        'In kidney impairment a carbapenem without an aminoglycoside is preferred. If treatment lasts over 3 days or kidney function is unstable, dose by the blood level. Note: the calculator course follows the label instead, 7.5 mg/kg every 12 hours.',
+        'При зниженій функції нирок краще обрати карбапенем без аміноглікозиду. Якщо лікування триває понад 3 дні або нирки працюють нестабільно, дозу підбирають за рівнем у крові. Калькулятор рахує 15 мг/кг раз на добу, його можна перемкнути на 7,5 мг/кг кожні 12 годин.',
+        'In kidney impairment a carbapenem without an aminoglycoside is preferred. If treatment lasts over 3 days or kidney function is unstable, dose by the blood level. The calculator gives 15 mg/kg once a day and can be switched to 7.5 mg/kg every 12 hours.',
       ),
       sources: ['utd-fn'],
       drugId: 'amikacin',

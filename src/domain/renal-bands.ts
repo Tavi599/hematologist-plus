@@ -20,6 +20,8 @@ export type RenalBand = { minMlMin: number; maxMlMin: number } & (
       withhold?: undefined
       doseValue: number
       administrationsPerDay: number
+      /** Maximum per administration in this range; absent when the regimen's own cap stands. */
+      capAmount?: number
       /** Minutes between administrations within a day; absent for once a day. */
       intervalMin?: number
       /**
@@ -220,7 +222,11 @@ export function applyRenalBand<T extends BandedDrug>(
   const { intervalMin: _protocolInterval, ...rest } = drug
   const adjusted = {
     ...rest,
-    dose: { ...drug.dose, value: doseValue },
+    dose: {
+      ...drug.dose,
+      value: doseValue,
+      ...(band.capAmount === undefined ? {} : { capAmount: band.capAmount }),
+    },
     administrationsPerDay: band.administrationsPerDay,
     ...(band.intervalMin === undefined ? {} : { intervalMin: band.intervalMin }),
   } as T

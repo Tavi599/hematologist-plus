@@ -213,6 +213,26 @@ export function checkCatalog(
     if (doses.includes(`${item.dose_value} ${item.dose_unit}`)) {
       error('regimen_items', item.id, "dose_options: an alternative repeats the item's own dose")
     }
+    // An option that splits the day differently states its whole schedule, like a renal range.
+    for (const option of item.dose_options) {
+      const perDay = option.administrations_per_day
+      if (perDay === undefined) {
+        if (option.interval_min !== undefined || option.duration_min !== undefined) {
+          error(
+            'regimen_items',
+            item.id,
+            'dose_options: interval_min and duration_min need administrations_per_day',
+          )
+        }
+      } else if (perDay > 1 && option.interval_min === undefined) {
+        error('regimen_items', item.id, 'dose_options: several a day need an interval_min')
+      } else if ((option.interval_min ?? 0) * (perDay - 1) >= 24 * 60) {
+        error('regimen_items', item.id, 'dose_options: the administrations do not fit in a day')
+      }
+      if (option.same_renal_bands && item.renal_bands.length === 0) {
+        error('regimen_items', item.id, 'dose_options: same_renal_bands without renal_bands')
+      }
+    }
     // Modifiers are ticked, not picked, so each needs an identity of its own. Their doses may
     // coincide — two circumstances can lead to the same milligrams — but the keys may not.
     // Ranges of creatinine clearance: from 0 up without a gap or an overlap, so that every

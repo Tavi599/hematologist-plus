@@ -8,6 +8,7 @@ import {
 import type { Drug, DrugInfusionParams, DrugPresentation, RegimenItem } from '../schemas/catalog'
 import type {
   DoseModifier,
+  DoseOption,
   RenalBandRow,
   RouteAlternative,
   Solvent,
@@ -310,6 +311,8 @@ export interface DoseChoice {
   doseValue: number
   doseUnit: RegimenItem['dose_unit']
   capAmount: number | null
+  /** Hours between administrations, given for every choice of a drug whose choices differ in it. */
+  everyH?: number
   /** The document this dose comes from, shown next to the calculation chain. */
   source?: Source
 }
@@ -327,6 +330,18 @@ export function doseChoiceId(option: { dose_value: number; dose_unit: string }):
 /** The regimen's own dose first, then every alternative recorded for the item. */
 export function doseChoices(catalog: CatalogIndex, item: RegimenItem): DoseChoice[] {
   const regimenSource = catalog.regimens.get(item.regimen_id)?.sources[0]
+  const schedulesDiffer = item.dose_options.some(
+    (option) => option.administrations_per_day !== undefined,
+  )
+  const everyH = (given: Pick<RegimenItem, 'administrations_per_day' | 'interval_min'>) =>
+    schedulesDiffer
+      ? {
+          everyH:
+            given.interval_min === null
+              ? 24 / given.administrations_per_day
+              : given.interval_min / 60,
+        }
+      : {}
   return [
     {
       id: DEFAULT_DOSE_CHOICE,
@@ -334,6 +349,7 @@ export function doseChoices(catalog: CatalogIndex, item: RegimenItem): DoseChoic
       doseValue: item.dose_value,
       doseUnit: item.dose_unit,
       capAmount: item.cap_amount,
+      ...everyH(item),
       ...(regimenSource === undefined ? {} : { source: regimenSource }),
     },
     ...item.dose_options.map((option) => ({
@@ -343,9 +359,21 @@ export function doseChoices(catalog: CatalogIndex, item: RegimenItem): DoseChoic
       doseValue: option.dose_value,
       doseUnit: option.dose_unit,
       capAmount: option.cap_amount,
+      ...everyH(withDoseSchedule(item, option)),
       source: option.source,
     })),
   ]
+}
+
+/** The item given as often, and over as long, as the picked dose says; unchanged when it is silent. */
+function withDoseSchedule(item: RegimenItem, option: DoseOption | undefined): RegimenItem {
+  if (option?.administrations_per_day === undefined) return item
+  return {
+    ...item,
+    administrations_per_day: option.administrations_per_day,
+    interval_min: option.interval_min ?? null,
+    duration_min: option.duration_min ?? null,
+  }
 }
 
 /**
@@ -601,9 +629,14 @@ export function buildCourseItemsFrom(
   return items.flatMap((asWritten) => {
     const drug = catalog.drugs.get(asWritten.drug_id)
     if (!drug) return []
-    const { item, params } = atDepartmentPace(asWritten, resolveInfusionParams(catalog, asWritten))
-    const choices = doseChoices(catalog, item)
-    const chosen = choices.find((choice) => choice.id === chosenDoses?.[item.id]) ?? choices[0]!
+    const choices = doseChoices(catalog, asWritten)
+    const chosen =
+      choices.find((choice) => choice.id === chosenDoses?.[asWritten.id]) ?? choices[0]!
+    const option = asWritten.dose_options.find((dose) => doseChoiceId(dose) === chosen.id)
+    const { item, params } = atDepartmentPace(
+      withDoseSchedule(asWritten, option),
+      resolveInfusionParams(catalog, asWritten),
+    )
     const presentations = (catalog.presentationsByDrug.get(item.drug_id) ?? [])
       .filter((presentation) => fitsRoute(presentation.form, item.route))
       .map((presentation) => ({
@@ -628,12 +661,14 @@ export function buildCourseItemsFrom(
     const modifiers = activeModifiers(item, chosenModifiers?.[item.id])
     const dosed = applyModifiers({ value: chosen.doseValue, capAmount }, modifiers)
     // The label's ranges are written for the regimen's own dose given as the regimen gives it;
-    // for another dose they would be a guess, so they are not applied, and the row says so.
+    // for another dose they would be a guess, so they are not applied, and the row says so —
+    // unless the catalog states that they hold for that dose as well.
     const renalBands = item.renal_bands ?? []
     const ownDose =
-      chosen.id === DEFAULT_DOSE_CHOICE &&
       dosed.value === chosen.doseValue &&
-      item.administrations_per_day === protocolPerDay.get(item.id)
+      (chosen.id === DEFAULT_DOSE_CHOICE
+        ? item.administrations_per_day === protocolPerDay.get(item.id)
+        : option?.same_renal_bands === true)
 
     const courseDrug: CourseDrug = {
       id: item.id,
@@ -774,6 +809,7 @@ function renalBandOf(band: RenalBandRow): RenalBand {
     ...range,
     doseValue: band.dose_value!,
     administrationsPerDay: band.administrations_per_day!,
+    ...(band.cap_amount === undefined ? {} : { capAmount: band.cap_amount }),
     ...(band.interval_min === null ? {} : { intervalMin: band.interval_min }),
     ...(band.dose_min === null || band.dose_max === null
       ? {}

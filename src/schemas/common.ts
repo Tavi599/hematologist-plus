@@ -527,11 +527,25 @@ export const doseOptionSchema = z.strictObject({
   dose_unit: doseUnitSchema,
   cap_amount: positiveNumberSchema.nullable().default(null),
   notes: localizedTextSchema.nullable().default(null),
+  /**
+   * The protocol also splits the day differently (amikacin 15 mg/kg once a day or 7.5 mg/kg every
+   * 12 h). Then the option states its whole schedule: how many a day, how far apart and, when it
+   * is not the drug's usual one, how long the infusion runs. Absent when only the dose differs.
+   */
+  administrations_per_day: positiveNumberSchema.int().optional(),
+  interval_min: positiveNumberSchema.int().optional(),
+  duration_min: positiveNumberSchema.int().optional(),
+  /**
+   * The item's ranges of creatinine clearance hold for this dose too: they replace the dose and
+   * the interval whole, whichever of the two the physician started from. Absent otherwise.
+   */
+  same_renal_bands: z.literal(true).optional(),
   /** Where this dose comes from; `name` is what the physician picks in the list. */
   source: sourceSchema,
 })
 
 export const doseOptionsSchema = z.array(doseOptionSchema)
+export type DoseOption = z.infer<typeof doseOptionSchema>
 
 /**
  * A circumstance that changes the dose and is switched on or off for this patient: an
@@ -570,6 +584,9 @@ export const renalBandSchema = z.strictObject({
   /** Dose per administration, in the item's own dose unit; null when the range withholds. */
   dose_value: positiveNumberSchema.nullable().default(null),
   administrations_per_day: positiveNumberSchema.int().nullable().default(null),
+  /** Maximum per administration here, when the item's own cap is for a different split of the
+   *  day (amikacin: 1.5 g once a day, 750 mg every 12 h). Absent when the item's cap stands. */
+  cap_amount: positiveNumberSchema.optional(),
   /**
    * No dose in this range: the label does not recommend the drug (`not_recommended`), or the
    * doses are set by its concentration in the blood (`levels`). Nothing is calculated.
