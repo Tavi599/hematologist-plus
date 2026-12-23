@@ -699,8 +699,8 @@ const entry: Emergency = {
       ['fda-ivo', 'fda-ena', 'fda-zif'],
     ),
     point(
-      'Доступність в Україні. У Державному реєстрі є гілтеритиніб, дексаметазон і гідроксикарбамід. Капсул третиноїну, триоксиду миш’яку, івосиденібу, енасиденібу, олутасиденібу, квізартинібу, ревуменібу та зифтоменібу в ньому немає.',
-      'Availability in Ukraine. The State Register lists gilteritinib, dexamethasone and hydroxycarbamide. It has no tretinoin capsules, arsenic trioxide, ivosidenib, enasidenib, olutasidenib, quizartinib, revumenib or ziftomenib.',
+      'Доступність в Україні. У Державному реєстрі є гілтеритиніб, дексаметазон і гідроксикарбамід. Капсул третиноїну, триоксиду миш’яку, івосиденібу, енасиденібу, олутасиденібу, квізартинібу, ревуменібу та зифтоменібу в ньому немає. Триоксиду миш’яку немає і в нашому відділенні (станом на 23.12.2026), тож поради щодо нього стосуються хворих, які отримували його в іншому закладі.',
+      'Availability in Ukraine. The State Register lists gilteritinib, dexamethasone and hydroxycarbamide. It has no tretinoin capsules, arsenic trioxide, ivosidenib, enasidenib, olutasidenib, quizartinib, revumenib or ziftomenib. Our department has no arsenic trioxide either (as of 23 December 2026), so the advice on it is for patients treated with it elsewhere.',
       ['register'],
     ),
   ],

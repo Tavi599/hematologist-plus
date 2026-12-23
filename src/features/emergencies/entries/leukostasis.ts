@@ -514,8 +514,8 @@ const entry: Emergency = {
         },
         {
           text: text(
-            'Якщо планують третиноїн із триоксидом миш’яку, лейкоцити можна знизити ідарубіцином 12 мг/м² або гемтузумабом озогаміцином 6–9 мг/м².',
-            'If tretinoin with arsenic trioxide is planned, the count can be lowered with idarubicin 12 mg/m² or gemtuzumab ozogamicin 6–9 mg/m².',
+            'Якщо планують третиноїн із триоксидом миш’яку, лейкоцити можна знизити ідарубіцином 12 мг/м² або гемтузумабом озогаміцином 6–9 мг/м². У нашому відділенні триоксиду миш’яку немає.',
+            'If tretinoin with arsenic trioxide is planned, the count can be lowered with idarubicin 12 mg/m² or gemtuzumab ozogamicin 6–9 mg/m². Our department has no arsenic trioxide.',
           ),
           grade: 'ELN IV–C',
           sources: ['eln-apl'],

@@ -441,6 +441,11 @@ const entry: Emergency = {
               'Continue tretinoin and add the definitive treatment for the risk group. Tretinoin alone gives only a short remission. Arsenic trioxide is given only once PML::RARA is confirmed.',
               ['eln', 'utd-apl'],
             ),
+            point(
+              'У нашому відділенні триоксиду миш’яку немає. Якщо його немає, а лейкоцитів при зверненні було 10 × 10⁹/л або менше, NCCN радить третиноїн з ідарубіцином (схема AIDA) або третиноїн із гемтузумабом озогаміцином. Коли схема з триоксидом миш’яку для хворого краща, обговоріть із гематологом переведення туди, де він є.',
+              'Our department has no arsenic trioxide. Without it, for a presenting count of 10 × 10⁹/L or less, NCCN advises tretinoin with idarubicin (the AIDA regimen) or tretinoin with gemtuzumab ozogamicin. When an arsenic-based regimen is the better choice, discuss transfer to a centre that has it with the haematologist.',
+              ['nccn'],
+            ),
           ],
           next: 'follow',
         },
@@ -866,8 +871,8 @@ const entry: Emergency = {
       ['isth-2025', 'bsh'],
     ),
     point(
-      'Україна. У Державному реєстрі на 22.12.2026 капсул третиноїну немає, є лише лосьйон від акне, тому запас у відділенні варто перевірити заздалегідь. Триоксиду миш’яку в реєстрі теж немає. Концентрат фібриногену Фібрига зареєстрований, з 11.09.2026 безстроково.',
-      'Ukraine. On 22 December 2026 the State Register lists no tretinoin capsules, only an acne lotion, so check the department’s stock ahead of time. Arsenic trioxide is not registered either. The fibrinogen concentrate Fibryga is registered, since 11 September 2026 without an end date.',
+      'Україна. У Державному реєстрі на 22.12.2026 капсул третиноїну немає, є лише лосьйон від акне, тому запас у відділенні варто перевірити заздалегідь. Триоксиду миш’яку немає ні в реєстрі, ні в нашому відділенні (станом на 23.12.2026). Концентрат фібриногену Фібрига зареєстрований, з 11.09.2026 безстроково.',
+      'Ukraine. On 22 December 2026 the State Register lists no tretinoin capsules, only an acne lotion, so check the department’s stock ahead of time. Arsenic trioxide is neither registered nor available in our department (as of 23 December 2026). The fibrinogen concentrate Fibryga is registered, since 11 September 2026 without an end date.',
       ['register'],
     ),
   ],
