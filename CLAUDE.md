@@ -68,6 +68,10 @@ the catalog of the calculator, the need form and the free sheet: a card gains it
 become plain drugs with ids `reg.*` — a name and packs, never a dose. A liposomal form is its own
 entry. The register names combinations its own way (`Amoxicillin and beta-lactamase inhibitor`), so
 an unmatched name is «not found», never «not registered»; aliases are in `register-names.ts`.
+`national-list-2025-10.ts` lays Cabinet resolution No 1268 over the open-data list. Label notes are
+`public/register-notes.json` (outside `register/`, which the import wipes): retold by hand from one
+product's label, text only, never a dose for a calculation. Never extract them automatically: labels
+lose symbols (dopamine «мг/кг/хв» for мкг).
 
 Run all of lint, format:check, typecheck, **test:coverage** (not just `test` — the 95% branch
 threshold is what CI enforces), data:validate, data:validate:demo and build before declaring work

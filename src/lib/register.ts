@@ -4,9 +4,11 @@ import {
   REGISTER_LABEL_URL,
   registerDetailsSchema,
   registerIndexSchema,
+  registerNotesSchema,
   type RegisterDetails,
   type RegisterDrug,
   type RegisterIndex,
+  type RegisterNote,
   type RegisterPack,
 } from '../schemas/register'
 import { drugRowSchema, type Drug, type DrugPresentation } from '../schemas/catalog'
@@ -18,12 +20,9 @@ import { indexCatalog, type CatalogIndex } from './catalog-index'
  * Its absence never blocks a page: the catalog works on its own, only without the brands.
  */
 
-const registerUrl = (file: string) =>
-  `${import.meta.env.BASE_URL.replace(/\/$/, '')}/register/${file}.json`
-
 async function fetchJson(file: string): Promise<unknown> {
-  const response = await fetch(registerUrl(file))
-  if (!response.ok) throw new Error(`register/${file}: HTTP ${response.status}`)
+  const response = await fetch(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${file}.json`)
+  if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`)
   return (await response.json()) as unknown
 }
 
@@ -31,7 +30,8 @@ const DAY_MS = 24 * 60 * 60 * 1000
 
 export const registerQueryOptions = queryOptions({
   queryKey: ['register'],
-  queryFn: async (): Promise<RegisterIndex> => registerIndexSchema.parse(await fetchJson('index')),
+  queryFn: async (): Promise<RegisterIndex> =>
+    registerIndexSchema.parse(await fetchJson('register/index')),
   staleTime: DAY_MS,
   gcTime: Infinity,
 })
@@ -44,8 +44,18 @@ export function useRegisterDetails(file: string | null) {
   return useQuery({
     queryKey: ['register', file],
     queryFn: async (): Promise<RegisterDetails> =>
-      registerDetailsSchema.parse(await fetchJson(file!)),
+      registerDetailsSchema.parse(await fetchJson(`register/${file!}`)),
     enabled: file !== null,
+    staleTime: DAY_MS,
+  })
+}
+
+/** Label notes stand apart from the register, which is written anew at every update. */
+export function useRegisterNotes() {
+  return useQuery({
+    queryKey: ['register-notes'],
+    queryFn: async (): Promise<RegisterNote[]> =>
+      registerNotesSchema.parse(await fetchJson('register-notes')).notes,
     staleTime: DAY_MS,
   })
 }

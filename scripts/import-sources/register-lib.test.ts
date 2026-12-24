@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  amendNationalList,
   brandName,
   currentProducts,
   groupProducts,
@@ -122,6 +123,47 @@ describe('register import', () => {
         forms: ['порошок: 250 МО'],
       },
     ])
+  })
+
+  it('never gives the forms of a name it cannot read to the drug above it', () => {
+    const list = parseNationalList([
+      ['Каптоприл (Captopril)', 'таблетки: 25 мг'],
+      ['Інсулін людини (Insulin (human)', 'розчин: 100 МО/мл'],
+      ['Міфепристон (Mifepristone) / Мізопростол (Misoprostol)', 'таблетки: 200 мг'],
+      ['Формотерол + Будесонід (Formoterol + Вudesonide)', 'порошок: 4,5 мкг/160 мкг'],
+      ['Алопуринол (Allopurinol)', 'таблетки: 100 мг'],
+      [
+        'Повністю трансретиноєва кислота (All-trans retinoid acid (ATRA)* Третиноїн (Tretinoin)*',
+        'капсули: 10 мг',
+      ],
+    ])
+    expect(list.map(({ en, forms }) => [en, forms])).toEqual([
+      ['Captopril', ['таблетки: 25 мг']],
+      ['Insulin (human)', ['розчин: 100 МО/мл']],
+      ['Mifepristone', ['таблетки: 200 мг']],
+      ['Misoprostol', ['таблетки: 200 мг']],
+      ['Formoterol + Budesonide', ['порошок: 4,5 мкг/160 мкг']],
+      ['Allopurinol', ['таблетки: 100 мг']],
+      ['Tretinoin', ['капсули: 10 мг']],
+    ])
+  })
+
+  it('lays a resolution over the list and refuses to replace a line that is not there', () => {
+    const list = [{ uk: 'Лізиноприл', en: 'Lisinopril', forms: ['5 мг', '10 мг'] }]
+    expect(
+      amendNationalList(list, [
+        { uk: 'Лізиноприл', en: 'Lisinopril', forms: ['5 мг; 20 мг'], replaces: ['5 мг'] },
+        { uk: 'Раміприл', en: 'Ramipril', forms: ['2,5 мг'] },
+      ]),
+    ).toEqual([
+      { uk: 'Лізиноприл', en: 'Lisinopril', forms: ['10 мг', '5 мг; 20 мг'] },
+      { uk: 'Раміприл', en: 'Ramipril', forms: ['2,5 мг'] },
+    ])
+    expect(() =>
+      amendNationalList(list, [
+        { uk: 'Лізиноприл', en: 'Lisinopril', forms: ['x'], replaces: ['40 мг'] },
+      ]),
+    ).toThrow('40 мг')
   })
 
   it('files amoxicillin with clavulanic acid under the name the register has for it', () => {

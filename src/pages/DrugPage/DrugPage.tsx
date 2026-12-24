@@ -4,6 +4,7 @@ import {
   Badge,
   Card,
   Group,
+  List,
   Loader,
   Stack,
   Text,
@@ -19,8 +20,14 @@ import { searchKey } from '../../lib/drug-options'
 import { formatDate } from '../../lib/format'
 import { currentLanguage } from '../../lib/i18n'
 import { localize } from '../../lib/localized'
-import { registerLabelUrl, registerName, useRegister, useRegisterDetails } from '../../lib/register'
-import type { RegisterDrug, RegisterProduct } from '../../schemas/register'
+import {
+  registerLabelUrl,
+  registerName,
+  useRegister,
+  useRegisterDetails,
+  useRegisterNotes,
+} from '../../lib/register'
+import type { RegisterDrug, RegisterNote, RegisterProduct } from '../../schemas/register'
 
 /** One substance of the State Register: its brands, every registered product and their labels. */
 export function DrugPage() {
@@ -53,6 +60,7 @@ const MANY = 8
 function RegisterEntry({ drug }: { drug: RegisterDrug }) {
   const { t } = useTranslation()
   const details = useRegisterDetails(drug.file)
+  const note = useRegisterNotes().data?.find((entry) => entry.id === drug.id)
   const [query, setQuery] = useState('')
   const language = currentLanguage()
   const title = localize(registerName(drug), language)
@@ -83,6 +91,8 @@ function RegisterEntry({ drug }: { drug: RegisterDrug }) {
           </Badge>
         )}
       </Group>
+
+      {note && <LabelNote note={note} />}
 
       {drug.brands.length > 0 && (
         <section>
@@ -134,6 +144,50 @@ function RegisterEntry({ drug }: { drug: RegisterDrug }) {
         {t('register.source')}
       </Text>
     </Stack>
+  )
+}
+
+function LabelNote({ note }: { note: RegisterNote }) {
+  const { t } = useTranslation()
+  const { source } = note
+  return (
+    <Card withBorder component="section">
+      <Stack gap="xs">
+        <Title order={2} size="h4">
+          {t('register.note.title')}
+        </Title>
+        <Text size="sm" c="dimmed">
+          {t('register.note.notice')}
+        </Text>
+        <List lang="uk">
+          {note.adult.map((line) => (
+            <List.Item key={line}>{line}</List.Item>
+          ))}
+        </List>
+        {note.giving !== undefined && (
+          <Text>
+            <b>{t('register.note.giving')}:</b> <span lang="uk">{note.giving}</span>
+          </Text>
+        )}
+        {note.organ !== undefined && (
+          <Text>
+            <b>{t('register.note.organ')}:</b> <span lang="uk">{note.organ}</span>
+          </Text>
+        )}
+        {note.warning !== undefined && (
+          <Alert color="yellow" lang="uk">
+            {note.warning}
+          </Alert>
+        )}
+        <Text size="sm">
+          {t('register.note.source')}:{' '}
+          <Anchor href={registerLabelUrl(source.label)} target="_blank" rel="noreferrer" inherit>
+            {source.trade}, {source.number}
+          </Anchor>{' '}
+          ({formatDate(source.checked, currentLanguage())})
+        </Text>
+      </Stack>
+    </Card>
   )
 }
 

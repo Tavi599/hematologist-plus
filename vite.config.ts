@@ -52,7 +52,7 @@ export default defineConfig({
         runtimeCaching: [
           {
             // The State Register of Medicines: open data, renewed by a new build of the site.
-            urlPattern: ({ url }) => url.pathname.includes('/register/'),
+            urlPattern: ({ url }) => /\/register(\/|-notes\.json$)/.test(url.pathname),
             handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'drug-register',

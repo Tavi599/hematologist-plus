@@ -1561,7 +1561,7 @@
   },
   "register": {
     "title": "Medicines registered in Ukraine",
-    "lead": "The State Register of Medicines and the National List: substances, brands, forms, labels. No doses or dilutions here: those are in the calculator cards.",
+    "lead": "The State Register of Medicines and the National List: active substances, trade names, dosage forms, labels. Some medicines also have a short retelling of the dosing section of a label. It is not used in calculations.",
     "field": "Substance or brand",
     "placeholder": "For example: Eliquis in Ukrainian, apixaban",
     "all": "All",
@@ -1574,7 +1574,14 @@
     "loadError": "The register could not be loaded. Offline it is available once it has been opened.",
     "unknown": "The register has no such entry.",
     "updated": "Register as of {{date}}: {{products}} products.",
-    "source": "Open data of the Ministry of Health of Ukraine (CC BY): the State Register of Medicines; the National List of Essential Medicines as published on data.gov.ua in March 2025. Later changes to the List are not here.",
+    "source": "Open data of the Ministry of Health of Ukraine (CC BY): the State Register of Medicines; the National List of Essential Medicines as published on data.gov.ua (March 2025) with the changes of Cabinet resolution No 1268 of 08.10.2025. Later changes to the List are not here.",
+    "note": {
+      "title": "Dosing by the label",
+      "notice": "A brief retelling, in Ukrainian, of one product's label for adults. Written by Claude, not checked by a physician. Check the label of your own product before prescribing.",
+      "giving": "How to give",
+      "organ": "Kidneys and liver",
+      "source": "Label"
+    },
     "nationalBadge": "National List",
     "homeopathicBadge": "Homeopathic",
     "cardBadge": "Has a calculator card",

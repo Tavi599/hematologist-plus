@@ -7,7 +7,12 @@ import type {
 } from '../../src/schemas/register'
 import { REGISTER_LABEL_URL } from '../../src/schemas/register'
 import { parseStrength } from './parse-strength'
-import { REGISTER_ALIASES, REGISTER_SYNONYMS, UKRAINIAN_PARTS } from './register-names'
+import {
+  REGISTER_ALIASES,
+  REGISTER_SYNONYMS,
+  UKRAINIAN_NAMES,
+  UKRAINIAN_PARTS,
+} from './register-names'
 
 export type CsvRow = Record<string, string>
 
@@ -132,40 +137,149 @@ export interface NationalEntry {
   forms: string[]
 }
 
+export interface NationalAmendment extends NationalEntry {
+  /** Lines of forms the resolution replaces, exactly as the published edition has them. */
+  replaces?: string[]
+}
+
 const FOOTNOTE = /\s*(\[[^\]]*\]|\*+)\s*/g
 
-/** «Лідокаїн (Lidocaine)» in the first column opens an entry; forms run down the second. */
+interface Names {
+  uk: string
+  en: string
+}
+
+/**
+ * «Лідокаїн (Lidocaine)» → its two names. The list leaves brackets open («Інсулін людини (Insulin
+ * (human)»), adds a note («може бути використаний як альтернатива…»), types a Cyrillic letter in
+ * a Latin word («Вudesonide») and puts alternatives in one cell («Міфепристон (Mifepristone) /
+ * Мізопростол (Misoprostol)»). Empty for a heading and for a name not finished in this row.
+ */
+function nationalNames(text: string): Names[] {
+  const name = text
+    .replace(/\(може бути[^)]*\)/gi, ' ')
+    .replace(FOOTNOTE, ' ')
+    .replace(/[АВЕІКМНОРСТХ](?=[a-z])/g, (letter) => LOOKALIKE[letter]!)
+    .replace('(II) (Potassium', '(Potassium')
+    .trim()
+  // Section headings, and the mixtures listed by every amino acid they hold.
+  if (/^(\d|[IVX]+)[.-]|\(L-alanine;/.test(name)) return []
+  const several = [
+    ...name.matchAll(/(?:^|\/)\s*([^()/]*[а-яіїєґ][^()/]*?)\s*\(([A-Za-z][^()]*)\)/gi),
+  ]
+  if (several.length > 1) return several.map(([, uk, en]) => ({ uk: uk!, en: en!.trim() }))
+  const plain = /^([^()]+?)\s*\(([A-Za-z][^()]*(?:\([^()]*\))?[^()]*)\)/.exec(name)
+  const match = plain ?? /^(.+?)\s*\(([A-Za-z][^\u0400-\u04ff]*)\)$/.exec(name)
+  if (!match || !/[а-яіїєґ]/i.test(match[1]!)) return []
+  const en = match[2]!.trim()
+  const open = en.split('(').length - en.split(')').length
+  return [
+    {
+      uk: match[1]!
+        .replace(/\([^()]*(\([^()]*\)[^()]*)*\)?/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim(),
+      en: en + ')'.repeat(Math.max(0, open)),
+    },
+  ]
+}
+
+const LOOKALIKE: Record<string, string> = {
+  А: 'A',
+  В: 'B',
+  Е: 'E',
+  І: 'I',
+  К: 'K',
+  М: 'M',
+  Н: 'H',
+  О: 'O',
+  Р: 'P',
+  С: 'C',
+  Т: 'T',
+  Х: 'X',
+}
+
+/** The first column opens an entry; forms run down the second. */
 export function parseNationalList(rows: CellValue[][]): NationalEntry[] {
   const found = new Map<string, NationalEntry>()
-  let current: NationalEntry | null = null
+  // Several when the cell names alternatives; `own` is then the one the last line spoke of.
+  let current: NationalEntry[] = []
+  let own: NationalEntry | null = null
   // «Фактор коагуляції крові VIII» in one row, «(Coagulation factor VIII)» in the next.
   let halfName = ''
   let halfForms: string[] = []
+  const addForm = (line: string) => {
+    let form = line
+    if (current.length > 1) {
+      const start = line.toLowerCase()
+      const named = current.find(({ uk }) => start.startsWith(uk.toLowerCase()))
+      if (named) {
+        own = named
+        form = line
+          .slice(named.uk.length)
+          .replace(/^\s*\([^()]*\)/, '')
+          .replace(/^[\s-]+/, '')
+      }
+    }
+    for (const { forms } of own ? [own] : current) if (!forms.includes(form)) forms.push(form)
+  }
   for (const row of rows) {
     const cell = clean(row[0] === null || row[0] === undefined ? '' : String(row[0]))
-    const name = halfName !== '' && /^\([A-Za-z]/.test(cell) ? `${halfName} ${cell}` : cell
     const form = clean(row[1] === null || row[1] === undefined ? '' : String(row[1]))
-    if (name !== '') {
-      const match = /^([^()]+?)\s*\(([A-Za-z][^()]*(?:\([^()]*\))?[^()]*)\)/.exec(
-        name.replace(FOOTNOTE, ' '),
-      )
-      if (match && /[а-яіїєґ]/i.test(match[1]!)) {
-        const key = nameKey(match[2]!)
-        current = found.get(key) ?? { uk: match[1]!.trim(), en: match[2]!.trim(), forms: [] }
-        found.set(key, current)
-        for (const own of halfForms) if (!current.forms.includes(own)) current.forms.push(own)
+    if (cell !== '') {
+      const goesOn = halfName !== '' && cell.startsWith('(')
+      const name = goesOn ? `${halfName} ${cell}` : cell
+      const names = nationalNames(name)
+      if (names.length > 0) {
+        own = null
+        current = names.map((one) => {
+          const key = nameKey(one.en)
+          const entry = found.get(key) ?? { ...one, forms: [] }
+          found.set(key, entry)
+          return entry
+        })
+        // Forms gathered under a name that was never finished belong to nobody else.
+        if (goesOn) halfForms.forEach(addForm)
         halfName = ''
         halfForms = []
-      } else if (!name.startsWith('(')) {
-        current = null
+      } else if (goesOn) {
+        halfName = name
+      } else if (!cell.startsWith('(')) {
+        current = []
         halfName = name
         halfForms = []
       }
     }
-    if (current === null && halfName !== '' && form !== '') halfForms.push(form)
-    if (current && form !== '' && !current.forms.includes(form)) current.forms.push(form)
+    if (form === '') continue
+    if (current.length > 0) addForm(form)
+    else if (halfName !== '') halfForms.push(form)
   }
-  return [...found.values()].filter((entry) => entry.forms.length > 0)
+  return [...found.values()]
+}
+
+/**
+ * Entries of a resolution that amends the list, laid over the published edition: a new name is
+ * added, a restated position gives up the old line of forms for the new one.
+ */
+export function amendNationalList(
+  list: NationalEntry[],
+  changes: NationalAmendment[],
+): NationalEntry[] {
+  const merged = new Map(list.map((entry) => [nameKey(entry.en), entry]))
+  for (const { uk, en, forms, replaces = [] } of changes) {
+    const old = merged.get(nameKey(en))
+    for (const form of replaces) {
+      if (!old?.forms.includes(form))
+        throw new Error(`${en}: немає рядка «${form}», який замінюють`)
+    }
+    const kept = (old?.forms ?? []).filter((form) => !replaces.includes(form))
+    merged.set(nameKey(en), {
+      uk: old?.uk ?? uk,
+      en: old?.en ?? en,
+      forms: [...new Set([...kept, ...forms])],
+    })
+  }
+  return [...merged.values()]
 }
 
 const SALTS =
@@ -278,7 +392,12 @@ export function similarity(uk: string, en: string): number {
   return a === '' || b === '' ? 0 : 1 - distance(a, b) / Math.max(a.length, b.length)
 }
 
-const PARTS = new Map(Object.entries(UKRAINIAN_PARTS).map(([en, uk]) => [en.toLowerCase(), uk]))
+const PARTS = new Map(
+  Object.entries({ ...UKRAINIAN_PARTS, ...UKRAINIAN_NAMES }).map(([en, uk]) => [
+    en.toLowerCase(),
+    uk,
+  ]),
+)
 
 /**
  * A combined name put together from names already known: every part must have one, or the whole
@@ -543,8 +662,9 @@ export function groupProducts(
         : (names.get(nameKey(en)) ??
           PARTS.get(en.toLowerCase())?.replace(/^./u, (first) => first.toUpperCase()) ??
           card?.name.uk ??
-          (listed.length === 1 ? listed[0]!.uk.split('/')[0]! : null) ??
-          combinedName(en, names))
+          // «Enalapril and diuretics» is wider than the «Enalapril + Hydrochlorothiazide» of the list.
+          combinedName(en, names) ??
+          (listed.length === 1 ? listed[0]!.uk.split('/')[0]! : null))
     if (en !== null && !uk) report['Без української назви МНН']!.push(en)
 
     const trades = new Map<string, number>()

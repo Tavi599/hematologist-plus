@@ -45,6 +45,16 @@ const files: Record<string, unknown> = {
       ],
     },
   },
+  'register-notes': {
+    notes: [
+      {
+        id: 'reg.apixaban',
+        adult: ['5 мг 2 рази на добу'],
+        warning: 'Контроль',
+        source: { trade: 'ЕЛІКВІС®', number: 'UA/1/01/01', label: 'N/x', checked: '2026-12-24' },
+      },
+    ],
+  },
   other: { 'reg.dalteparin': { national: ["ін'єкції: 2500 МО"], products: [] } },
 }
 
@@ -54,7 +64,7 @@ describe('the register pages', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) => {
-        const name = /register\/(\w+)\.json/.exec(url)?.[1] ?? ''
+        const name = /([\w-]+)\.json/.exec(url)?.[1] ?? ''
         return new Response(JSON.stringify(files[name]), { status: files[name] ? 200 : 404 })
       }),
     )
@@ -74,6 +84,16 @@ describe('the register pages', () => {
     renderWithProviders(<DrugPage />, { route: '/drugs/reg.apixaban', path: '/drugs/:id' })
     const link = await screen.findByRole('link', { name: /Інструкція: ЕЛІКВІС/ })
     expect(link).toHaveAttribute('href', 'http://www.drlz.com.ua/ibp/lz_www.nsf/id/A/$file/x.pdf')
+  })
+
+  it('shows what the label says on dosing, named as unchecked and with its source', async () => {
+    renderWithProviders(<DrugPage />, { route: '/drugs/reg.apixaban', path: '/drugs/:id' })
+    expect(await screen.findByText('5 мг 2 рази на добу')).toBeInTheDocument()
+    expect(screen.getByText(/лікар не перевіряв/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'ЕЛІКВІС®, UA/1/01/01' })).toHaveAttribute(
+      'href',
+      'http://www.drlz.com.ua/ibp/lz_www.nsf/id/N/x',
+    )
   })
 
   it('does not call a listed medicine unregistered when the register has no such name', async () => {

@@ -7,6 +7,7 @@
  * Sources (open data of the Ministry of Health, CC BY):
  *   http://www.drlz.com.ua/ibp/zvity.nsf/all/zvit/$file/reestr.csv
  *   https://data.gov.ua/dataset/nacperelic_likarskyh_zasobiv_moz
+ *   amended by hand in national-list-2025-10.ts
  *
  * This is a reference, apart from data/drugs: no dose, dilution or caution comes from it. A pack
  * strength is taken only for a single-substance product whose name of the form and whose
@@ -16,7 +17,9 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { join } from 'node:path'
 
 import { readWorkbook } from '../lib/xlsx'
+import { NATIONAL_LIST_2025_10 } from './national-list-2025-10'
 import {
+  amendNationalList,
   currentProducts,
   groupProducts,
   parseCsv,
@@ -34,7 +37,10 @@ if (!csvPath || !listPath || !date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
 
 const rows = parseCsv(new TextDecoder('windows-1251').decode(readFileSync(csvPath)))
 const { products, skipped } = currentProducts(rows, date)
-const national = parseNationalList(readWorkbook(listPath)[0]!.rows)
+const national = amendNationalList(
+  parseNationalList(readWorkbook(listPath)[0]!.rows),
+  NATIONAL_LIST_2025_10,
+)
 const catalog = readdirSync('data/drugs')
   .filter((name) => name.endsWith('.json'))
   .map((name) => JSON.parse(readFileSync(join('data/drugs', name), 'utf8')) as CatalogName)

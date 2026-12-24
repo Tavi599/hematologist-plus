@@ -68,3 +68,27 @@ export const registerDetailsSchema = z.record(
   }),
 )
 export type RegisterDetails = z.infer<typeof registerDetailsSchema>
+
+/**
+ * What the label of one product says about dosing, retold briefly by hand
+ * (`public/register-notes.json`). Text to read, never a number to calculate with.
+ */
+export const registerNoteSchema = z.object({
+  id: idSchema,
+  adult: z.array(nonEmptyTextSchema).min(1),
+  /** Diluent, volume and rate. */
+  giving: nonEmptyTextSchema.optional(),
+  /** Impaired kidneys or liver. */
+  organ: nonEmptyTextSchema.optional(),
+  warning: nonEmptyTextSchema.optional(),
+  /** The product whose label was read; another brand may say otherwise. */
+  source: z.object({
+    trade: nonEmptyTextSchema,
+    number: nonEmptyTextSchema,
+    label: nonEmptyTextSchema,
+    checked: z.iso.date(),
+  }),
+})
+export type RegisterNote = z.infer<typeof registerNoteSchema>
+
+export const registerNotesSchema = z.object({ notes: z.array(registerNoteSchema) })
