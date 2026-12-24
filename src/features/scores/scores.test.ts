@@ -322,6 +322,12 @@ describe('score groups', () => {
       'cns-ipi',
       'tls-cairo',
       'khorana',
+      'g8',
+      'crs-astct',
+      'icans-astct',
+      'car-hematotox',
+      'lugano-stage',
+      'deauville',
     ])
     expect(scoresForDisease('nope')).toEqual([])
   })

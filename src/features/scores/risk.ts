@@ -1,42 +1,17 @@
-import { AGE, num } from './general'
+import { AGE, check, G9, grouped, num, number, on, t } from './build'
+import { CELL_THERAPY_SCORES } from './cell-therapy'
+import { CRITICAL_SCORES } from './critical'
+import { HAEMOSTASIS_SCORES } from './haemostasis'
+import { LEUKAEMIA_SCORES } from './leukaemia'
+import { LYMPHOMA_SCORES } from './lymphoma'
 import { mascc } from './mascc'
+import { MYELOPROLIFERATIVE_SCORES } from './myeloproliferative'
+import { PLASMA_CELL_SCORES } from './plasma-cell'
 import { hctCi } from './transplant'
 import type { Field, Outcome, Score, Source, Text2, Tone, Values } from './types'
 
-const t = (uk: string, en: string): Text2 => ({ uk, en })
-const check = (key: string, uk: string, en: string, hint?: Text2): Field => ({
-  kind: 'check',
-  key,
-  label: t(uk, en),
-  ...(hint ? { hint } : {}),
-})
-const number = (key: string, uk: string, en: string, unit: Text2, step = 1): Field => ({
-  kind: 'number',
-  key,
-  label: t(uk, en),
-  unit,
-  min: 0,
-  step,
-})
-const on = (values: Values, key: string) => values[key] === true
-
-const G9 = t('×10⁹/л', '×10⁹/L')
-const ULN_TIMES = t('× ВМН', '× ULN')
+const ULN_TIMES = t('разів від верхньої межі норми', '× upper limit of normal')
 const AGE_ANY: Field = { ...AGE, min: 0 }
-
-/** The points of a score and the group they fall in, with what the group means. */
-function grouped(
-  points: number,
-  groups: { upTo: number; label: Text2; tone: Tone; meaning?: Text2 }[],
-  decimals = 0,
-): Outcome {
-  const group = groups.find((entry) => points <= entry.upTo) ?? groups[groups.length - 1]!
-  return {
-    value: { amount: points, decimals, label: t('Бали', 'Points') },
-    group: { label: group.label, tone: group.tone },
-    notes: group.meaning ? [group.meaning] : [],
-  }
-}
 
 const LOW = (meaning?: Text2) => ({ label: t('Низький', 'Low'), tone: 'green' as Tone, meaning })
 
@@ -50,27 +25,31 @@ const TLS_DISEASES = [
     'Bulky chemosensitive solid tumour (neuroblastoma, germ cell, small cell lung)',
   ],
   ['myeloma', 'Мієлома', 'Myeloma'],
-  ['cml', 'ХМЛ', 'CML'],
-  ['cll-alkylating', 'ХЛЛ: лише алкілувальні препарати', 'CLL: alkylating agents only'],
+  ['cml', 'Хронічна мієлоїдна лейкемія', 'Chronic myeloid leukaemia'],
+  [
+    'cll-alkylating',
+    'Хронічна лімфоцитарна лейкемія: лише алкілувальні препарати',
+    'Chronic lymphocytic leukaemia: alkylating agents only',
+  ],
   [
     'cll-targeted',
-    'ХЛЛ: флударабін, ритуксимаб, таргетна чи біологічна терапія',
-    'CLL: fludarabine, rituximab, targeted or biological therapy',
+    'Хронічна лімфоцитарна лейкемія: флударабін, ритуксимаб, таргетна чи біологічна терапія',
+    'Chronic lymphocytic leukaemia: fludarabine, rituximab, targeted or biological therapy',
   ],
   [
     'indolent',
-    'Ходжкін, ЛМЛ, фолікулярна, маргінальної зони, MALT, мантійноклітинна (не бластоїдна), шкірна Т-клітинна',
-    'Hodgkin, SLL, follicular, marginal zone, MALT, mantle cell (non-blastoid), cutaneous T-cell',
+    'Лімфома Ходжкіна, лімфома з малих лімфоцитів, фолікулярна, маргінальної зони, мантійноклітинна (не бластоїдна), шкірна Т-клітинна',
+    'Hodgkin, small lymphocytic, follicular, marginal zone, mantle cell (non-blastoid), cutaneous T-cell',
   ],
   [
     'aggressive',
-    'ДВКЛ, периферична Т-клітинна, трансформована, мантійноклітинна бластоїдна, Т-клітинна лімфома/лейкоз дорослих',
-    'DLBCL, peripheral T-cell, transformed, blastoid mantle cell, adult T-cell lymphoma',
+    'Дифузна В-великоклітинна, периферична Т-клітинна, трансформована, мантійноклітинна бластоїдна лімфома, Т-клітинна лейкемія/лімфома дорослих',
+    'Diffuse large B-cell, peripheral T-cell, transformed, blastoid mantle cell, adult T-cell lymphoma',
   ],
   ['alcl', 'Анапластична великоклітинна лімфома', 'Anaplastic large cell lymphoma'],
-  ['aml', 'ГМЛ', 'AML'],
-  ['all', 'ГЛЛ', 'ALL'],
-  ['burkitt-leukaemia', 'Беркітт: лейкоз (B-ГЛЛ)', 'Burkitt leukaemia (B-ALL)'],
+  ['aml', 'Гостра мієлоїдна лейкемія', 'Acute myeloid leukaemia'],
+  ['all', 'Гостра лімфобластна лейкемія', 'Acute lymphoblastic leukaemia'],
+  ['burkitt-leukaemia', 'Лейкемія Беркітта', 'Burkitt leukaemia'],
   ['burkitt-lymphoma', 'Лімфома Беркітта', 'Burkitt lymphoma'],
   ['lymphoblastic', 'Лімфобластна лімфома', 'Lymphoblastic lymphoma'],
 ] as const
@@ -147,7 +126,7 @@ const tls: Score = {
   section: 'risk',
   title: t('Ризик синдрому лізису пухлини (Cairo 2010)', 'Tumour lysis syndrome risk (Cairo 2010)'),
   purpose: t(
-    'Ризик за хворобою, лейкоцитами, ЛДГ, стадією й масою пухлини з поправкою на нирки та лабораторні зміни',
+    'Ризик за хворобою, лейкоцитами, лактатдегідрогеназою, стадією й масою пухлини з поправкою на нирки та лабораторні зміни',
     'Risk by disease, white cells, LDH, stage and bulk, adjusted for the kidneys and laboratory changes',
   ),
   fields: [
@@ -168,7 +147,7 @@ const tls: Score = {
       initial: 'adult',
     },
     number('wbc', 'Лейкоцити', 'White cells', G9, 0.1),
-    number('ldhRatio', 'ЛДГ', 'LDH', ULN_TIMES, 0.1),
+    number('ldhRatio', 'Лактатдегідрогеназа', 'Lactate dehydrogenase', ULN_TIMES, 0.1),
     check('advancedStage', 'Стадія III–IV', 'Stage III–IV'),
     check(
       'bulky',
@@ -217,7 +196,7 @@ const tls: Score = {
     if (labs >= 2) {
       notes.push(
         t(
-          'Два й більше з трьох показників вище норми — це вже лабораторний СЛП: за Cairo хворий отримує расбуриказу, якщо немає протипоказань.',
+          'Два й більше з трьох показників вище норми — це вже лабораторний синдром лізису пухлини: за Cairo хворий отримує расбуриказу, якщо немає протипоказань.',
           'Two or more of the three above normal is laboratory TLS already: per Cairo the patient gets rasburicase unless contraindicated.',
         ),
       )
@@ -235,7 +214,7 @@ const tls: Score = {
     },
   ],
   caveat: t(
-    'Розбіжності всередині статті: для дорослих з агресивною лімфомою рисунок 3B ділить за ЛДГ у межах норми / вище норми і масою пухлини (так рахує калькулятор), а таблиця III — за ЛДГ < 2 і ≥ 2 ВМН. Для проміжного ризику таблиця III підвищує до високого при будь-якому з показників (сечова кислота, калій, фосфат) вище норми — так рахує калькулятор; текст статті вимагає сечову кислоту разом із калієм чи фосфатом. Не застосовувати, якщо сечова кислота підвищена через подагру до діагнозу пухлини.',
+    'Розбіжності всередині статті: для дорослих з агресивною лімфомою рисунок 3B ділить за лактатдегідрогеназою (в нормі чи вище норми) і масою пухлини (так рахує калькулятор), а таблиця III — за лактатдегідрогеназою до 2 і від 2 верхніх меж норми. Для проміжного ризику таблиця III підвищує до високого при будь-якому з показників (сечова кислота, калій, фосфат) вище норми — так рахує калькулятор; текст статті вимагає сечову кислоту разом із калієм чи фосфатом. Не застосовувати, якщо сечова кислота підвищена через подагру до діагнозу пухлини.',
     'Discrepancies within the paper: for adults with aggressive lymphoma Figure 3B splits by LDH within / above normal and bulk (as calculated here), Table III by LDH below / at least 2 × ULN. For intermediate risk Table III raises to high with any of uric acid, potassium or phosphate above normal, as calculated here; the text asks for uric acid with potassium or phosphate. Not for a uric acid raised by gout before the cancer.',
   ),
 }
@@ -276,7 +255,7 @@ const khorana: Score = {
     check('platelets', 'Тромбоцити ≥ 350 ×10⁹/л', 'Platelets ≥ 350 ×10⁹/L'),
     check('anaemia', 'Гемоглобін < 100 г/л або еритропоетин', 'Haemoglobin < 100 g/L or an ESA'),
     check('leukocytes', 'Лейкоцити > 11 ×10⁹/л', 'White cells > 11 ×10⁹/L'),
-    check('obesity', 'ІМТ ≥ 35 кг/м²', 'BMI ≥ 35 kg/m²'),
+    check('obesity', 'Індекс маси тіла ≥ 35 кг/м²', 'Body mass index ≥ 35 kg/m²'),
   ],
   compute: (values) => {
     if (!values.site) return null
@@ -288,8 +267,8 @@ const khorana: Score = {
         upTo: 0,
         ...LOW(
           t(
-            'ВТЕ за 2,5 міс.: 0,8% (розробка) і 0,3% (перевірка).',
-            'VTE over 2.5 months: 0.8% (derivation), 0.3% (validation).',
+            'Венозний тромбоз за 2,5 місяця: 0,8% (розробка) і 0,3% (перевірка).',
+            'Venous thrombosis over 2.5 months: 0.8% (derivation), 0.3% (validation).',
           ),
         ),
       },
@@ -297,13 +276,19 @@ const khorana: Score = {
         upTo: 2,
         label: t('Проміжний', 'Intermediate'),
         tone: 'orange',
-        meaning: t('ВТЕ за 2,5 міс.: 1,8% і 2%.', 'VTE over 2.5 months: 1.8% and 2%.'),
+        meaning: t(
+          'Венозний тромбоз за 2,5 місяця: 1,8% і 2%.',
+          'Venous thrombosis over 2.5 months: 1.8% and 2%.',
+        ),
       },
       {
         upTo: 99,
         label: t('Високий', 'High'),
         tone: 'red',
-        meaning: t('ВТЕ за 2,5 міс.: 7,1% і 6,7%.', 'VTE over 2.5 months: 7.1% and 6.7%.'),
+        meaning: t(
+          'Венозний тромбоз за 2,5 місяця: 7,1% і 6,7%.',
+          'Venous thrombosis over 2.5 months: 7.1% and 6.7%.',
+        ),
       },
     ])
   },
@@ -312,7 +297,7 @@ const khorana: Score = {
       name: 'Khorana AA et al. Development and validation of a predictive model for chemotherapy-associated thrombosis. Blood 2008;111:4902–7',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2384124/',
       checked: t(
-        'Повний текст: остаточна таблиця балів і частота ВТЕ за групами',
+        'Повний текст: остаточна таблиця балів і частота тромбозу за групами',
         'Full text: the final points table and VTE rates by group',
       ),
     },
@@ -329,7 +314,7 @@ const SCHMITZ_2016 = {
   name: 'Schmitz N et al. CNS International Prognostic Index: a risk model for CNS relapse in patients with diffuse large B-cell lymphoma treated with R-CHOP. J Clin Oncol 2016;34:3150–6',
   url: 'https://ascopubs.org/doi/full/10.1200/JCO.2015.65.6520',
   checked: t(
-    'Повний текст: шість чинників по 1 балу, групи 0–1, 2–3, 4–6 і 2-річна частота ураження ЦНС; там же визначення чинників IPI',
+    'Повний текст: шість чинників по 1 балу, групи 0–1, 2–3, 4–6 і 2-річна частота ураження центральної нервової системи; там же визначення чинників IPI',
     'Full text: six factors of 1 point each, groups 0–1, 2–3, 4–6 and the 2-year CNS rates; also the IPI factor definitions',
   ),
 }
@@ -341,7 +326,7 @@ const ipi: Score = {
   purpose: t('Міжнародний прогностичний індекс', 'International Prognostic Index'),
   fields: [
     check('age', 'Вік > 60 років', 'Age > 60 years'),
-    check('ldh', 'ЛДГ вище норми', 'LDH above normal'),
+    check('ldh', 'Лактатдегідрогеназа вище норми', 'Lactate dehydrogenase above normal'),
     check('ecog', 'ECOG ≥ 2', 'ECOG ≥ 2'),
     check('stage', 'Стадія III–IV', 'Stage III–IV'),
     check('extranodal', 'Більше одного екстранодального вогнища', 'More than one extranodal site'),
@@ -421,11 +406,11 @@ const aaIpi: Score = {
   section: 'risk',
   title: t('IPI з поправкою на вік (до 60 років)', 'Age-adjusted IPI (60 or younger)'),
   purpose: t(
-    'Для хворих ≤ 60 років: стадія, ЛДГ, ECOG',
+    'Для хворих ≤ 60 років: стадія, лактатдегідрогеназа, загальний стан за ECOG',
     'For patients 60 or younger: stage, LDH, ECOG',
   ),
   fields: [
-    check('ldh', 'ЛДГ вище норми', 'LDH above normal'),
+    check('ldh', 'Лактатдегідрогеназа вище норми', 'Lactate dehydrogenase above normal'),
     check('ecog', 'ECOG ≥ 2', 'ECOG ≥ 2'),
     check('stage', 'Стадія III–IV', 'Stage III–IV'),
   ],
@@ -464,7 +449,7 @@ const aaIpi: Score = {
       name: "The International Non-Hodgkin's Lymphoma Prognostic Factors Project. A predictive model for aggressive non-Hodgkin's lymphoma. N Engl J Med 1993;329:987–94",
       url: 'https://pubmed.ncbi.nlm.nih.gov/8141877/',
       checked: t(
-        'Резюме: три чинники (стадія, ЛДГ, загальний стан) і 5-річна виживаність 83, 69, 46, 32% у чотирьох групах',
+        'Резюме: три чинники (стадія, лактатдегідрогеназа, загальний стан) і 5-річна виживаність 83, 69, 46, 32% у чотирьох групах',
         'Abstract: three factors (stage, LDH, performance status) and 5-year survival of 83, 69, 46, 32% in four groups',
       ),
     },
@@ -479,14 +464,17 @@ const aaIpi: Score = {
 const cnsIpi: Score = {
   id: 'cns-ipi',
   section: 'risk',
-  title: t('CNS-IPI (ризик ураження ЦНС при ДВКЛ)', 'CNS-IPI (CNS relapse risk in DLBCL)'),
+  title: t(
+    'Ризик ураження центральної нервової системи (CNS-IPI)',
+    'Risk of central nervous system relapse (CNS-IPI)',
+  ),
   purpose: t(
-    'Фактори IPI + ураження нирок чи наднирників; ДВКЛ на R-CHOP',
+    'Дифузна В-великоклітинна лімфома на лікуванні R-CHOP: чинники IPI та ураження нирок чи наднирників',
     'IPI factors + kidney or adrenal involvement; DLBCL on R-CHOP',
   ),
   fields: [
     check('age', 'Вік > 60 років', 'Age > 60 years'),
-    check('ldh', 'ЛДГ вище норми', 'LDH above normal'),
+    check('ldh', 'Лактатдегідрогеназа вище норми', 'Lactate dehydrogenase above normal'),
     check('ecog', 'ECOG ≥ 2', 'ECOG ≥ 2'),
     check('stage', 'Стадія III–IV', 'Stage III–IV'),
     check('extranodal', 'Більше одного екстранодального вогнища', 'More than one extranodal site'),
@@ -501,7 +489,7 @@ const cnsIpi: Score = {
           upTo: 1,
           ...LOW(
             t(
-              'Ураження ЦНС за 2 роки: 0,6% (перевірка — 0,8%).',
+              'Ураження центральної нервової системи за 2 роки: 0,6% (перевірка — 0,8%).',
               'CNS disease at 2 years: 0.6% (validation 0.8%).',
             ),
           ),
@@ -511,7 +499,7 @@ const cnsIpi: Score = {
           label: t('Проміжний', 'Intermediate'),
           tone: 'orange',
           meaning: t(
-            'Ураження ЦНС за 2 роки: 3,4% (перевірка — 3,9%).',
+            'Ураження центральної нервової системи за 2 роки: 3,4% (перевірка — 3,9%).',
             'CNS disease at 2 years: 3.4% (validation 3.9%).',
           ),
         },
@@ -520,7 +508,7 @@ const cnsIpi: Score = {
           label: t('Високий', 'High'),
           tone: 'red',
           meaning: t(
-            'Ураження ЦНС за 2 роки: 10,2% (перевірка — 12,0%). Автори радять обстеження ЦНС і профілактику.',
+            'Ураження центральної нервової системи за 2 роки: 10,2% (перевірка — 12,0%). Автори радять обстежити центральну нервову систему й подумати про профілактику.',
             'CNS disease at 2 years: 10.2% (validation 12.0%). The authors advise CNS investigations and prophylaxis.',
           ),
         },
@@ -532,19 +520,22 @@ const cnsIpi: Score = {
 const nccnIpi: Score = {
   id: 'nccn-ipi',
   section: 'risk',
-  title: t('NCCN-IPI (ДВКЛ)', 'NCCN-IPI (DLBCL)'),
+  title: t(
+    'NCCN-IPI (дифузна В-великоклітинна лімфома)',
+    'NCCN-IPI (diffuse large B-cell lymphoma)',
+  ),
   purpose: t(
-    'Уточнений IPI для ДВКЛ в епоху ритуксимабу',
+    'Уточнений IPI для дифузної В-великоклітинної лімфоми в епоху ритуксимабу',
     'An enhanced IPI for DLBCL in the rituximab era',
   ),
   fields: [
     AGE_ANY,
-    number('ldhRatio', 'ЛДГ', 'LDH', ULN_TIMES, 0.1),
+    number('ldhRatio', 'Лактатдегідрогеназа', 'Lactate dehydrogenase', ULN_TIMES, 0.1),
     check('stage', 'Стадія III–IV', 'Stage III–IV'),
     check('ecog', 'ECOG ≥ 2', 'ECOG ≥ 2'),
     check(
       'organs',
-      'Ураження кісткового мозку, ЦНС, печінки/ШКТ чи легень',
+      'Ураження кісткового мозку, центральної нервової системи, печінки, травного каналу чи легень',
       'Bone marrow, CNS, liver/GI tract or lung involvement',
     ),
   ],
@@ -593,7 +584,7 @@ const flipi: Score = {
     check('stage', 'Стадія III–IV', 'Stage III–IV'),
     check('haemoglobin', 'Гемоглобін < 120 г/л', 'Haemoglobin < 120 g/L'),
     check('nodal', 'Більше 4 лімфатичних зон', 'More than 4 nodal areas'),
-    check('ldh', 'ЛДГ вище норми', 'LDH above normal'),
+    check('ldh', 'Лактатдегідрогеназа вище норми', 'Lactate dehydrogenase above normal'),
   ],
   compute: (values) =>
     grouped(
@@ -798,8 +789,13 @@ const mipi: Score = {
   fields: [
     AGE_ANY,
     check('ecog', 'ECOG ≥ 2', 'ECOG ≥ 2'),
-    number('ldh', 'ЛДГ', 'LDH', t('Од/л', 'U/L')),
-    number('uln', 'Верхня межа норми ЛДГ', 'LDH upper limit of normal', t('Од/л', 'U/L')),
+    number('ldh', 'Лактатдегідрогеназа', 'Lactate dehydrogenase', t('Од/л', 'U/L')),
+    number(
+      'uln',
+      'Верхня межа норми лактатдегідрогенази',
+      'Lactate dehydrogenase upper limit of normal',
+      t('Од/л', 'U/L'),
+    ),
     number('wbc', 'Лейкоцити', 'White cells', G9, 0.1),
   ],
   compute: (values) => {
@@ -829,7 +825,7 @@ const mipi: Score = {
             ? t('Медіана загальної виживаності 51 міс.', 'Median overall survival 51 months.')
             : t('Медіана загальної виживаності 29 міс.', 'Median overall survival 29 months.'),
         t(
-          '0,03535 × вік + 0,6978 (ECOG ≥ 2) + 1,367 × log10(ЛДГ/ВМН) + 0,9393 × log10(лейкоцити в 10⁶/л); межі 5,7 і 6,2.',
+          '0,03535 × вік + 0,6978 (ECOG ≥ 2) + 1,367 × log10(лактатдегідрогеназа / верхня межа норми) + 0,9393 × log10(лейкоцити в 10⁶/л); межі 5,7 і 6,2.',
           '0.03535 × age + 0.6978 (ECOG ≥ 2) + 1.367 × log10(LDH/ULN) + 0.9393 × log10(white cells per 10⁶/L); cut-offs 5.7 and 6.2.',
         ),
       ],
@@ -873,7 +869,7 @@ const sMipi: Score = {
   fields: [
     AGE_ANY,
     check('ecog', 'ECOG 2–4', 'ECOG 2–4'),
-    number('ldhRatio', 'ЛДГ', 'LDH', ULN_TIMES, 0.01),
+    number('ldhRatio', 'Лактатдегідрогеназа', 'Lactate dehydrogenase', ULN_TIMES, 0.01),
     number('wbc', 'Лейкоцити', 'White cells', G9, 0.1),
   ],
   compute: (values) => {
@@ -897,13 +893,13 @@ const sMipi: Score = {
       name: 'Dreyling M et al. Newly diagnosed and relapsed mantle cell lymphoma: ESMO Clinical Practice Guidelines. Ann Oncol 2017;28(Suppl 4):iv62–71',
       url: 'https://doi.org/10.1093/annonc/mdx223',
       checked: t(
-        'Таблиця 3: бали за віком, ECOG, ЛДГ/ВМН і лейкоцитами та групи 0–3, 4–5, 6–11',
+        'Таблиця 3: бали за віком, ECOG, лактатдегідрогеназою і лейкоцитами та групи 0–3, 4–5, 6–11',
         'Table 3: the points for age, ECOG, LDH/ULN and white count, and the groups 0–3, 4–5, 6–11',
       ),
     },
   ],
   caveat: t(
-    'Межі за лейкоцитами ESMO подає як 6700, 10 000 і 15 000 у стовпці, підписаному ×10⁹/л: це кількість у мікролітрі, тобто 6,7, 10 і 15×10⁹/л. ECOG дає 2 бали, якщо хворий не здатний працювати або лежить (ECOG 2–4); ЛДГ — за відношенням до верхньої межі норми (при ВМН 240 Од/л межі груп — 180, 240 і 360 Од/л).',
+    'Межі за лейкоцитами ESMO подає як 6700, 10 000 і 15 000 у стовпці, підписаному ×10⁹/л: це кількість у мікролітрі, тобто 6,7, 10 і 15×10⁹/л. ECOG дає 2 бали, якщо хворий не здатний працювати або лежить (ECOG 2–4); лактатдегідрогеназа — за відношенням до верхньої межі норми (якщо вона 240 Од/л, межі груп — 180, 240 і 360 Од/л).',
     'ESMO prints the white-count limits as 6700, 10 000 and 15 000 in a column headed ×10⁹/L: these are counts per microlitre, that is 6.7, 10 and 15×10⁹/L. ECOG scores 2 points if the patient is unable to work or bedridden (ECOG 2–4); LDH goes by the ratio to the upper limit of normal (with a ULN of 240 U/L the limits are 180, 240 and 360 U/L).',
   ),
 }
@@ -1056,8 +1052,11 @@ const ips: Score = {
 const cllIpi: Score = {
   id: 'cll-ipi',
   section: 'risk',
-  title: t('CLL-IPI (ХЛЛ)', 'CLL-IPI (CLL)'),
-  purpose: t('Міжнародний прогностичний індекс ХЛЛ', 'International Prognostic Index for CLL'),
+  title: t('CLL-IPI (хронічна лімфоцитарна лейкемія)', 'CLL-IPI (CLL)'),
+  purpose: t(
+    'Міжнародний прогностичний індекс хронічної лімфоцитарної лейкемії',
+    'International Prognostic Index for CLL',
+  ),
   fields: [
     check(
       'tp53',
@@ -1161,7 +1160,7 @@ const rIss: Score = {
       'del(17p), t(4;14) чи t(14;16) (FISH)',
       'del(17p), t(4;14) or t(14;16) (FISH)',
     ),
-    check('ldh', 'ЛДГ вище норми', 'LDH above normal'),
+    check('ldh', 'Лактатдегідрогеназа вище норми', 'Lactate dehydrogenase above normal'),
   ],
   compute: (values) => {
     const stage = iss(values)
@@ -1211,7 +1210,11 @@ const r2Iss: Score = {
     B2M,
     ALBUMIN,
     check('del17p', 'del(17p) (1 бал)', 'del(17p) (1 point)'),
-    check('ldh', 'ЛДГ вище норми (1 бал)', 'LDH above normal (1 point)'),
+    check(
+      'ldh',
+      'Лактатдегідрогеназа вище норми (1 бал)',
+      'Lactate dehydrogenase above normal (1 point)',
+    ),
     check('t414', 't(4;14) (1 бал)', 't(4;14) (1 point)'),
     check('gain1q', '1q+ (0,5 бала)', '1q+ (0.5 point)'),
   ],
@@ -1317,7 +1320,7 @@ const ELN_2020 = {
 const sokal: Score = {
   id: 'sokal',
   section: 'risk',
-  title: t('Sokal (ХМЛ)', 'Sokal (CML)'),
+  title: t('Sokal', 'Sokal'),
   purpose: t(
     'Ризик при діагнозі хронічної фази; дані до лікування',
     'Risk at diagnosis of chronic phase; pre-treatment values',
@@ -1361,9 +1364,9 @@ const sokal: Score = {
 const elts: Score = {
   id: 'elts',
   section: 'risk',
-  title: t('ELTS (ХМЛ)', 'ELTS (CML)'),
+  title: t('ELTS', 'ELTS'),
   purpose: t(
-    'Ризик смерті від ХМЛ на інгібіторах тирозинкінази; рекомендує ELN 2020',
+    'Ризик смерті від хронічної мієлоїдної лейкемії на інгібіторах тирозинкінази; рекомендує ELN 2020',
     'Risk of dying of CML on TKIs; recommended by ELN 2020',
   ),
   fields: CML_FIELDS,
@@ -1386,16 +1389,16 @@ const elts: Score = {
       notes: [
         score <= 1.568
           ? t(
-              '10-річна загальна виживаність 88%, смерть від ХМЛ за 6 років 2%.',
+              '10-річна загальна виживаність 88%, смерть від самої лейкемії за 6 років 2%.',
               '10-year OS 88%, death from CML at 6 years 2%.',
             )
           : score <= 2.2185
             ? t(
-                '10-річна загальна виживаність 79%, смерть від ХМЛ за 6 років 5%.',
+                '10-річна загальна виживаність 79%, смерть від самої лейкемії за 6 років 5%.',
                 '10-year OS 79%, death from CML at 6 years 5%.',
               )
             : t(
-                '10-річна загальна виживаність 68%, смерть від ХМЛ за 6 років 12%.',
+                '10-річна загальна виживаність 68%, смерть від самої лейкемії за 6 років 12%.',
                 '10-year OS 68%, death from CML at 6 years 12%.',
               ),
       ],
@@ -1423,7 +1426,7 @@ const NCCN_CML = {
 const hasford: Score = {
   id: 'hasford',
   section: 'risk',
-  title: t('Hasford / Euro (ХМЛ)', 'Hasford / Euro (CML)'),
+  title: t('Hasford / Euro', 'Hasford / Euro'),
   purpose: t(
     'Ризик при діагнозі хронічної фази; дані до лікування',
     'Risk at diagnosis of chronic phase; pre-treatment values',
@@ -1488,7 +1491,7 @@ const hasford: Score = {
 const eutos: Score = {
   id: 'eutos',
   section: 'risk',
-  title: t('EUTOS (ХМЛ)', 'EUTOS (CML)'),
+  title: t('EUTOS', 'EUTOS'),
   purpose: t(
     'Дві змінні: базофіли й селезінка; ризик недосягнення CCyR за 18 місяців на іматинібі',
     'Two variables, basophils and spleen; risk of missing CCyR at 18 months on imatinib',
@@ -1548,7 +1551,7 @@ const MDS_KARYOTYPE_POOR = t(
 const ipss: Score = {
   id: 'ipss',
   section: 'risk',
-  title: t('IPSS (МДС)', 'IPSS (MDS)'),
+  title: t('IPSS (мієлодиспластичний синдром)', 'IPSS (myelodysplastic syndrome)'),
   purpose: t(
     'Первинна міжнародна прогностична шкала мієлодиспластичних синдромів',
     'Original International Prognostic Scoring System for MDS',
@@ -1609,7 +1612,7 @@ const ipss: Score = {
     },
   ],
   caveat: t(
-    'Бласти 20–29% за FAB — МДС, за ВООЗ — уже ГМЛ. Шкала дає початковий прогноз; для оцінки в динаміці є WPSS.',
+    'Бласти 20–29% за старою класифікацією FAB — мієлодиспластичний синдром, за класифікацією ВООЗ — уже гостра мієлоїдна лейкемія. Шкала дає початковий прогноз; для оцінки в динаміці є WPSS.',
     'Blasts of 20-29% are MDS by FAB but AML by WHO. The score gives the starting prognosis; WPSS allows an estimate over time.',
   ),
 }
@@ -1617,7 +1620,7 @@ const ipss: Score = {
 const wpss: Score = {
   id: 'wpss',
   section: 'risk',
-  title: t('WPSS (МДС)', 'WPSS (MDS)'),
+  title: t('WPSS (мієлодиспластичний синдром)', 'WPSS (myelodysplastic syndrome)'),
   purpose: t(
     'Прогностична шкала МДС на основі класифікації ВООЗ; допускає оцінку в динаміці',
     'WHO classification-based prognostic scoring system for MDS; allows an estimate over time',
@@ -1631,13 +1634,25 @@ const wpss: Score = {
         {
           value: '0',
           label: t(
-            'RCUD, RARS або МДС з ізольованою del(5q)',
-            'RCUD, RARS or MDS with isolated del(5q)',
+            'Рефрактерна цитопенія одного ростка (RCUD), анемія з кільцевими сидеробластами (RARS) або ізольована del(5q)',
+            'Refractory cytopenia with unilineage dysplasia (RCUD), ring sideroblasts (RARS), or isolated del(5q)',
           ),
         },
         { value: '1', label: t('RCMD', 'RCMD') },
-        { value: '2', label: t('RAEB-1', 'RAEB-1') },
-        { value: '3', label: t('RAEB-2', 'RAEB-2') },
+        {
+          value: '2',
+          label: t(
+            'Надлишок бластів 1 (RAEB-1): 5–9% у кістковому мозку',
+            'Excess blasts 1 (RAEB-1): 5–9% in marrow',
+          ),
+        },
+        {
+          value: '3',
+          label: t(
+            'Надлишок бластів 2 (RAEB-2): 10–19% у кістковому мозку',
+            'Excess blasts 2 (RAEB-2): 10–19% in marrow',
+          ),
+        },
       ],
     },
     {
@@ -1690,7 +1705,7 @@ const wpss: Score = {
 const ipssR: Score = {
   id: 'ipss-r',
   section: 'risk',
-  title: t('IPSS-R (МДС)', 'IPSS-R (MDS)'),
+  title: t('IPSS-R (мієлодиспластичний синдром)', 'IPSS-R (myelodysplastic syndrome)'),
   purpose: t(
     'Переглянута прогностична шкала мієлодиспластичних синдромів',
     'Revised International Prognostic Scoring System for MDS',
@@ -1735,7 +1750,7 @@ const ipssR: Score = {
     number('blasts', 'Бласти в кістковому мозку', 'Marrow blasts', t('%', '%'), 0.5),
     number('haemoglobin', 'Гемоглобін', 'Haemoglobin', t('г/л', 'g/L')),
     number('platelets', 'Тромбоцити', 'Platelets', G9),
-    number('anc', 'Нейтрофіли (АКН)', 'Neutrophils (ANC)', G9, 0.1),
+    number('anc', 'Нейтрофіли', 'Neutrophils', G9, 0.1),
   ],
   compute: (values) => {
     const blasts = num(values, 'blasts')
@@ -1959,14 +1974,17 @@ const NCCN_TCELL = {
 const pit: Score = {
   id: 'pit',
   section: 'risk',
-  title: t('PIT і модифікований PIT (ПТКЛ-НБО)', 'PIT and modified PIT (PTCL-NOS)'),
+  title: t(
+    'PIT і модифікований PIT (периферична Т-клітинна лімфома, неуточнена)',
+    'PIT and modified PIT (peripheral T-cell lymphoma, not otherwise specified)',
+  ),
   purpose: t(
     'Прогностичні індекси неуточненої периферичної Т-клітинної лімфоми',
     'Prognostic indices for peripheral T-cell lymphoma, not otherwise specified',
   ),
   fields: [
     check('age', 'Вік > 60 років', 'Age > 60 years'),
-    check('ldh', 'ЛДГ вище норми', 'LDH above normal'),
+    check('ldh', 'Лактатдегідрогеназа вище норми', 'Lactate dehydrogenase above normal'),
     check('ecog', 'ECOG 2–4', 'ECOG 2–4'),
     check('marrow', 'Ураження кісткового мозку', 'Bone marrow involvement'),
     check('ki67', 'Ki-67 ≥ 80%', 'Ki-67 ≥ 80%'),
@@ -2006,7 +2024,10 @@ const pit: Score = {
 const tcellScore: Score = {
   id: 'tcell-score',
   section: 'risk',
-  title: t('T-cell score (ПТКЛ-НБО)', 'T-cell score (PTCL-NOS)'),
+  title: t(
+    'T-cell score (периферична Т-клітинна лімфома, неуточнена)',
+    'T-cell score (peripheral T-cell lymphoma, not otherwise specified)',
+  ),
   purpose: t(
     'Прогностична шкала International T-cell Project для неуточненої периферичної Т-клітинної лімфоми',
     'International T-cell Project score for peripheral T-cell lymphoma, not otherwise specified',
@@ -2039,7 +2060,7 @@ const pink: Score = {
   section: 'risk',
   title: t('PINK і PINK-E (NK/T-клітинна лімфома)', 'PINK and PINK-E (NK/T-cell lymphoma)'),
   purpose: t(
-    'Прогностичний індекс NK-лімфоми після неантрациклінового лікування; E — з EBV-ДНК',
+    'Прогностичний індекс NK-лімфоми після неантрациклінового лікування; варіант E враховує ДНК вірусу Епштейна — Барр',
     'Prognostic index of NK-cell lymphoma after non-anthracycline treatment; E adds EBV DNA',
   ),
   fields: [
@@ -2047,7 +2068,11 @@ const pink: Score = {
     check('stage', 'Стадія III–IV', 'Stage III–IV'),
     check('nodes', 'Віддалені лімфатичні вузли', 'Distant lymph node involvement'),
     check('nonNasal', 'Неназальний тип', 'Non-nasal type'),
-    check('ebv', 'EBV-ДНК у крові виявлена', 'EBV DNA detectable in blood'),
+    check(
+      'ebv',
+      'У крові виявлено ДНК вірусу Епштейна — Барр',
+      'Epstein–Barr virus DNA detectable in blood',
+    ),
   ],
   compute: (values) => {
     const pinkPoints = ['age', 'stage', 'nodes', 'nonNasal'].filter((key) => on(values, key)).length
@@ -2059,7 +2084,7 @@ const pink: Score = {
     ])
     outcome.notes.push(
       t(
-        `PINK-E (з EBV-ДНК): ${withEbv} — ${withEbv <= 1 ? 'низький' : withEbv === 2 ? 'проміжний' : 'високий'} ризик.`,
+        `PINK-E (з ДНК вірусу Епштейна — Барр): ${withEbv} — ${withEbv <= 1 ? 'низький' : withEbv === 2 ? 'проміжний' : 'високий'} ризик.`,
         `PINK-E (with EBV DNA): ${withEbv} — ${withEbv <= 1 ? 'low' : withEbv === 2 ? 'intermediate' : 'high'} risk.`,
       ),
     )
@@ -2084,7 +2109,7 @@ const atllModifiedPi: Score = {
     'Modified index for aggressive ATLL (age under 70)',
   ),
   purpose: t(
-    'Прогноз гострого й лімфомного типів Т-клітинного лейкозу/лімфоми дорослих у хворих до 70 років',
+    'Прогноз гострого й лімфомного типів Т-клітинної лейкемії/лімфоми дорослих у хворих до 70 років',
     'Prognosis of the acute and lymphoma types of adult T-cell leukaemia/lymphoma in patients under 70',
   ),
   fields: [
@@ -2147,4 +2172,11 @@ export const RISK_SCORES: Score[] = [
   atllModifiedPi,
   hctCi,
   mascc,
+  ...CRITICAL_SCORES,
+  ...HAEMOSTASIS_SCORES,
+  ...LEUKAEMIA_SCORES,
+  ...MYELOPROLIFERATIVE_SCORES,
+  ...LYMPHOMA_SCORES,
+  ...PLASMA_CELL_SCORES,
+  ...CELL_THERAPY_SCORES,
 ]

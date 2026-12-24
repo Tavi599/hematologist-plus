@@ -93,7 +93,17 @@ export function ScoreCard({ score }: { score: Score }) {
                 </Text>
               )}
               {outcome.group && (
-                <Badge size="lg" color={outcome.group.tone} variant="filled" tt="none">
+                <Badge
+                  size="lg"
+                  color={outcome.group.tone}
+                  variant="filled"
+                  tt="none"
+                  // A long verdict wraps on a phone instead of being cut off.
+                  styles={{
+                    root: { height: 'auto', paddingBlock: 4 },
+                    label: { whiteSpace: 'normal' },
+                  }}
+                >
                   {say(outcome.group.label)}
                 </Badge>
               )}

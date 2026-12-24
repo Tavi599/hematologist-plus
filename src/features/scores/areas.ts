@@ -11,6 +11,8 @@ export interface Area {
   scoreIds: string[]
   /** Catalog diseases whose page links to these scores. */
   diseases: string[]
+  /** For many diseases at once: a disease page lists these after its own scores. */
+  shared?: true
 }
 
 /**
@@ -20,9 +22,22 @@ export interface Area {
  */
 export const RISK_AREAS: Area[] = [
   {
+    id: 'critical',
+    title: t('Тяжкий стан і сепсис', 'Critical illness and sepsis'),
+    scoreIds: ['news2', 'qsofa', 'sofa'],
+    diseases: [],
+  },
+  {
+    id: 'febrile-neutropenia',
+    title: t('Фебрильна нейтропенія', 'Febrile neutropenia'),
+    scoreIds: ['mascc', 'cisne'],
+    diseases: ['febrile-neutropenia'],
+  },
+  {
     id: 'any',
+    shared: true,
     title: t('Будь-яке онкологічне захворювання', 'Any malignancy'),
-    scoreIds: ['tls-cairo', 'khorana'],
+    scoreIds: ['tls-cairo', 'khorana', 'g8'],
     diseases: [
       'aml',
       'apl',
@@ -37,23 +52,121 @@ export const RISK_AREAS: Area[] = [
     ],
   },
   {
-    id: 'febrile-neutropenia',
-    title: t('Фебрильна нейтропенія', 'Febrile neutropenia'),
-    scoreIds: ['mascc'],
+    id: 'haemostasis',
+    title: t('Тромбози, кровотечі та низькі тромбоцити', 'Thrombosis, bleeding and low platelets'),
+    scoreIds: ['wells-dvt', 'wells-pe', '4ts', 'isth-dic', 'plasmic'],
     diseases: [],
   },
   {
+    id: 'hlh',
+    title: t('Гемофагоцитарний лімфогістіоцитоз', 'Haemophagocytic lymphohistiocytosis'),
+    scoreIds: ['hscore', 'hlh-2024'],
+    diseases: ['hlh'],
+  },
+  {
+    id: 'aplastic',
+    title: t('Апластична анемія', 'Aplastic anaemia'),
+    scoreIds: ['aplastic-camitta'],
+    diseases: [],
+  },
+  {
+    id: 'cell-therapy',
+    shared: true,
+    title: t('CAR-T і біспецифічні антитіла', 'CAR T cells and bispecific antibodies'),
+    scoreIds: ['crs-astct', 'icans-astct', 'car-hematotox'],
+    diseases: [
+      'dlbcl',
+      'hgbl',
+      'primary-mediastinal-b-cell-lymphoma',
+      'follicular-lymphoma',
+      'mantle-cell-lymphoma',
+      'acute-lymphoblastic-leukemia',
+      'multiple-myeloma',
+    ],
+  },
+  {
     id: 'transplant',
+    shared: true,
     title: t(
       'Алогенна трансплантація гемопоетичних клітин',
       'Allogeneic haematopoietic cell transplantation',
     ),
-    scoreIds: ['hct-ci'],
+    scoreIds: ['hct-ci', 'ebmt-risk', 'easix', 'agvhd-magic', 'cgvhd-nih', 'vod-ebmt'],
     diseases: ['aml', 'acute-lymphoblastic-leukemia', 'mds', 'primary-myelofibrosis', 'cml'],
   },
   {
+    id: 'aml',
+    title: t('Гостра мієлоїдна лейкемія', 'Acute myeloid leukaemia'),
+    scoreIds: ['eln-2022', 'eln-2024', 'ferrara-fitness'],
+    diseases: ['aml'],
+  },
+  {
+    id: 'apl',
+    title: t('Гостра промієлоцитарна лейкемія', 'Acute promyelocytic leukaemia'),
+    scoreIds: ['apl-sanz'],
+    diseases: ['apl'],
+  },
+  {
+    id: 'mds',
+    title: t('Мієлодиспластичні синдроми', 'Myelodysplastic syndromes'),
+    scoreIds: ['ipss-m', 'ipss-r', 'ipss', 'wpss'],
+    diseases: ['mds'],
+  },
+  {
+    id: 'cmml',
+    title: t('Хронічна мієломоноцитарна лейкемія', 'Chronic myelomonocytic leukaemia'),
+    scoreIds: ['cpss-mol', 'mayo-cmml'],
+    diseases: ['cmml'],
+  },
+  {
+    id: 'cml',
+    title: t('Хронічна мієлоїдна лейкемія', 'Chronic myeloid leukaemia'),
+    scoreIds: ['elts', 'sokal', 'hasford', 'eutos'],
+    diseases: ['cml'],
+  },
+  {
+    id: 'mpn',
+    title: t(
+      'Істинна поліцитемія й есенціальна тромбоцитемія',
+      'Polycythaemia vera and essential thrombocythaemia',
+    ),
+    scoreIds: ['pv-risk', 'ipset-thrombosis', 'mpn-tss'],
+    diseases: ['polycythemia-vera', 'essential-thrombocythemia'],
+  },
+  {
+    id: 'myelofibrosis',
+    title: t('Мієлофіброз', 'Myelofibrosis'),
+    scoreIds: ['dipss', 'dipss-plus', 'mipss70', 'mipss70-plus', 'mysec-pm'],
+    diseases: ['primary-myelofibrosis'],
+  },
+  {
+    id: 'lymphoma',
+    shared: true,
+    title: t('Будь-яка лімфома', 'Any lymphoma'),
+    scoreIds: ['lugano-stage', 'deauville'],
+    diseases: [
+      'dlbcl',
+      'hgbl',
+      'primary-mediastinal-b-cell-lymphoma',
+      'burkitt-lymphoma',
+      'follicular-lymphoma',
+      'mantle-cell-lymphoma',
+      'marginal-zone-lymphoma',
+      'transformed-indolent-lymphoma',
+      'hodgkin-lymphoma',
+      'ptcl-nos',
+      'aitl',
+      'alcl',
+      'eatl-meitl',
+      'enkl',
+    ],
+  },
+  {
     id: 'aggressive-lymphoma',
-    title: t('ДВКЛ та інші агресивні лімфоми', 'DLBCL and other aggressive lymphomas'),
+    title: t(
+      'Дифузна В-великоклітинна та інші агресивні лімфоми',
+      'Diffuse large B-cell and other aggressive lymphomas',
+    ),
     scoreIds: ['ipi', 'aa-ipi', 'nccn-ipi', 'cns-ipi'],
     diseases: ['dlbcl', 'ptcl-nos', 'aitl', 'alcl', 'eatl-meitl'],
   },
@@ -66,7 +179,7 @@ export const RISK_AREAS: Area[] = [
   {
     id: 'follicular',
     title: t('Фолікулярна лімфома', 'Follicular lymphoma'),
-    scoreIds: ['flipi', 'flipi2', 'prima-pi'],
+    scoreIds: ['flipi', 'flipi2', 'prima-pi', 'gelf'],
     diseases: ['follicular-lymphoma'],
   },
   {
@@ -76,40 +189,76 @@ export const RISK_AREAS: Area[] = [
     diseases: ['mantle-cell-lymphoma'],
   },
   {
+    id: 'marginal-zone',
+    title: t('Лімфома маргінальної зони', 'Marginal zone lymphoma'),
+    scoreIds: ['malt-ipi'],
+    diseases: ['marginal-zone-lymphoma'],
+  },
+  {
+    id: 'pcnsl',
+    title: t(
+      'Первинна лімфома центральної нервової системи',
+      'Primary central nervous system lymphoma',
+    ),
+    scoreIds: ['ielsg-pcnsl', 'mskcc-pcnsl'],
+    diseases: [],
+  },
+  {
     id: 'hodgkin',
     title: t('Лімфома Ходжкіна', 'Hodgkin lymphoma'),
-    scoreIds: ['ips-hodgkin'],
+    scoreIds: ['hodgkin-early', 'ips-hodgkin'],
     diseases: ['hodgkin-lymphoma'],
   },
   {
+    id: 'waldenstrom',
+    title: t('Макроглобулінемія Вальденстрема', 'Waldenström macroglobulinaemia'),
+    scoreIds: ['isswm', 'mss-wm'],
+    diseases: ['waldenstrom'],
+  },
+  {
     id: 'cll',
-    title: t('Хронічний лімфоцитарний лейкоз', 'Chronic lymphocytic leukaemia'),
-    scoreIds: ['cll-ipi'],
+    title: t('Хронічна лімфоцитарна лейкемія', 'Chronic lymphocytic leukaemia'),
+    scoreIds: ['rai', 'binet', 'cll-ipi'],
     diseases: ['cll'],
   },
   {
     id: 'myeloma',
     title: t('Множинна мієлома', 'Multiple myeloma'),
-    scoreIds: ['r-iss', 'r2-iss'],
+    scoreIds: [
+      'slim-crab',
+      'iss',
+      'r-iss',
+      'r2-iss',
+      'ims-2025-high-risk',
+      'durie-salmon',
+      'imwg-frailty',
+      'simplified-frailty',
+      'impede-vte',
+      'saved-vte',
+    ],
     diseases: ['multiple-myeloma'],
   },
   {
-    id: 'cml',
-    title: t('Хронічний мієлолейкоз', 'Chronic myeloid leukaemia'),
-    scoreIds: ['sokal', 'elts', 'hasford', 'eutos'],
-    diseases: ['cml'],
+    id: 'pre-myeloma',
+    title: t(
+      'Моноклональна гамапатія і тліюча мієлома',
+      'Monoclonal gammopathy and smouldering myeloma',
+    ),
+    scoreIds: ['mgus-mayo', 'smm-20-2-20', 'smm-points'],
+    diseases: ['multiple-myeloma'],
   },
   {
-    id: 'mds',
-    title: t('Мієлодиспластичні синдроми', 'Myelodysplastic syndromes'),
-    scoreIds: ['ipss-r', 'ipss', 'wpss'],
-    diseases: ['mds'],
+    id: 'spine',
+    shared: true,
+    title: t('Пухлинне ураження хребта', 'Tumour in the spine'),
+    scoreIds: ['sins'],
+    diseases: ['multiple-myeloma'],
   },
   {
-    id: 'myelofibrosis',
-    title: t('Первинний мієлофіброз', 'Primary myelofibrosis'),
-    scoreIds: ['dipss', 'mipss70'],
-    diseases: ['primary-myelofibrosis'],
+    id: 'amyloidosis',
+    title: t('AL-амілоїдоз', 'AL amyloidosis'),
+    scoreIds: ['al-mayo-2012', 'al-iss-2025'],
+    diseases: ['al-amyloidosis'],
   },
 ]
 
@@ -126,7 +275,7 @@ export function areaOf(scoreId: string): Area | undefined {
 /** The scores a disease page points to: those of its groups, the disease's own first. */
 export function scoresForDisease(diseaseId: string): Score[] {
   return RISK_AREAS.filter((area) => area.diseases.includes(diseaseId))
-    .sort((a, b) => Number(a.id === 'any') - Number(b.id === 'any'))
+    .sort((a, b) => Number(a.shared ?? false) - Number(b.shared ?? false))
     .flatMap((area) => area.scoreIds)
     .map((id) => BY_ID.get(id)!)
 }

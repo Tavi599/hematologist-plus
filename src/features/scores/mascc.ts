@@ -27,11 +27,18 @@ export const mascc: Score = {
       kind: 'check',
       key: 'noHypotension',
       label: t(
-        'Немає гіпотензії: САТ > 90 мм рт. ст. (5)',
+        'Систолічний артеріальний тиск понад 90 мм рт. ст. (5)',
         'No hypotension: systolic BP > 90 mmHg (5)',
       ),
     },
-    { kind: 'check', key: 'noCopd', label: t('Немає ХОЗЛ (4)', 'No COPD (4)') },
+    {
+      kind: 'check',
+      key: 'noCopd',
+      label: t(
+        'Немає хронічного обструктивного захворювання легень (4)',
+        'No chronic obstructive pulmonary disease (4)',
+      ),
+    },
     {
       kind: 'check',
       key: 'noFungal',
@@ -78,7 +85,7 @@ export const mascc: Score = {
               'Outpatient care only with neutropenia ≤ 7 days, no clinical risk factors and every condition of safety and compliance met (the "Febrile neutropenia" tab).',
             )
           : t(
-              '< 21 бала пов’язано з гіршим перебігом (бактеріємія, ВРІТ, смерть): госпіталізація, лікування як при високому ризику.',
+              '< 21 бала пов’язано з гіршим перебігом (бактеріємія, лікування у відділенні інтенсивної терапії, смерть): госпіталізація, лікування як при високому ризику.',
               '< 21 points goes with a worse course (bacteraemia, ICU, death): admission, treatment as high risk.',
             ),
       ],

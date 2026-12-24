@@ -2,52 +2,13 @@ import { mostellerBsa } from '../../domain/bsa'
 import { DOMAIN_DEFAULTS } from '../../domain/config'
 import { calvertDose, cockcroftGault, creatinineToMgDl } from '../../domain/renal'
 import type { CreatinineUnit } from '../../domain/types'
+import { AGE, HEIGHT, num, SEX, t, WEIGHT } from './build'
+import { EVERYDAY_SCORES } from './everyday'
 import { performanceStatus } from './performance'
-import type { Field, Score, Text2, Values } from './types'
+import type { Field, Score, Values } from './types'
 
-type NumberField = Extract<Field, { kind: 'number' }>
-const t = (uk: string, en: string): Text2 => ({ uk, en })
+export { AGE, HEIGHT, num, SEX, WEIGHT }
 
-/** A positive number the physician has entered, or undefined. */
-export function num(values: Values, key: string): number | undefined {
-  const value = values[key]
-  return typeof value === 'number' && Number.isFinite(value) ? value : undefined
-}
-
-export const HEIGHT: NumberField = {
-  kind: 'number',
-  key: 'heightCm',
-  label: t('Зріст', 'Height'),
-  unit: t('см', 'cm'),
-  min: 50,
-  max: 250,
-}
-export const WEIGHT: NumberField = {
-  kind: 'number',
-  key: 'weightKg',
-  label: t('Маса тіла', 'Weight'),
-  unit: t('кг', 'kg'),
-  min: 2,
-  max: 350,
-  step: 0.1,
-}
-export const AGE: NumberField = {
-  kind: 'number',
-  key: 'ageYears',
-  label: t('Вік', 'Age'),
-  unit: t('років', 'years'),
-  min: 18,
-  max: 120,
-}
-export const SEX: Field = {
-  kind: 'select',
-  key: 'sex',
-  label: t('Стать', 'Sex'),
-  options: [
-    { value: 'male', label: t('Чоловіча', 'Male') },
-    { value: 'female', label: t('Жіноча', 'Female') },
-  ],
-}
 const CREATININE: Field = {
   kind: 'number',
   key: 'creatinine',
@@ -176,7 +137,7 @@ const crcl: Score = {
 const ckdEpi: Score = {
   id: 'ckd-epi-2021',
   section: 'general',
-  title: t('ШКФ за CKD-EPI 2021', 'eGFR, CKD-EPI 2021'),
+  title: t('Швидкість клубочкової фільтрації (CKD-EPI 2021)', 'eGFR, CKD-EPI 2021'),
   purpose: t(
     'Креатинінове рівняння без раси; результат на 1,73 м²',
     'The creatinine equation without race; per 1.73 m²',
@@ -226,7 +187,10 @@ const calvert: Score = {
   id: 'calvert',
   section: 'general',
   title: t('Доза карбоплатину (Calvert)', 'Carboplatin dose (Calvert)'),
-  purpose: t('Доза (мг) = цільова AUC × (ШКФ + 25)', 'Dose (mg) = target AUC × (GFR + 25)'),
+  purpose: t(
+    'Доза (мг) = цільова AUC × (швидкість клубочкової фільтрації + 25)',
+    'Dose (mg) = target AUC × (GFR + 25)',
+  ),
   fields: [
     {
       kind: 'number',
@@ -240,7 +204,10 @@ const calvert: Score = {
     {
       kind: 'number',
       key: 'gfr',
-      label: t('ШКФ або кліренс креатиніну', 'GFR or creatinine clearance'),
+      label: t(
+        'Швидкість клубочкової фільтрації або кліренс креатиніну',
+        'GFR or creatinine clearance',
+      ),
       unit: t('мл/хв', 'mL/min'),
       min: 0,
       max: 250,
@@ -256,7 +223,7 @@ const calvert: Score = {
       notes: result.isGfrCapped
         ? [
             t(
-              `ШКФ обмежено ${result.gfrUsedMlMin} мл/хв (рекомендація FDA, як і в калькуляторі доз).`,
+              `Швидкість клубочкової фільтрації обмежено ${result.gfrUsedMlMin} мл/хв (рекомендація FDA, як і в калькуляторі доз).`,
               `GFR capped at ${result.gfrUsedMlMin} mL/min (FDA guidance, as in the dose calculator).`,
             ),
           ]
@@ -386,4 +353,5 @@ export const GENERAL_SCORES: Score[] = [
   calvert,
   calcium,
   anc,
+  ...EVERYDAY_SCORES,
 ]

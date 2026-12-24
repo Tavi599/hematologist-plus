@@ -12,12 +12,12 @@ const on = (values: Values, key: string) => values[key] === true
 const ONE_POINT: [string, string, string][] = [
   [
     'arrhythmia',
-    'Аритмія: фібриляція чи тріпотіння передсердь, СССВ, шлуночкові аритмії (1)',
+    'Аритмія: фібриляція чи тріпотіння передсердь, синдром слабкості синусового вузла, шлуночкові аритмії (1)',
     'Arrhythmia: atrial fibrillation or flutter, sick sinus syndrome, ventricular arrhythmias (1)',
   ],
   [
     'cardiac',
-    'Серце: ІХС (стеноз, що потребує лікування, стенту чи шунтування), серцева недостатність, інфаркт або ФВ ≤ 50% (1)',
+    'Серце: ішемічна хвороба (стеноз, що потребує лікування, стенту чи шунтування), серцева недостатність, інфаркт або фракція викиду ≤ 50% (1)',
     'Cardiac: coronary artery disease (stenosis needing treatment, stent or bypass), heart failure, myocardial infarction or EF ≤ 50% (1)',
   ],
   ['ibd', 'Хвороба Крона чи виразковий коліт (1)', "Crohn's disease or ulcerative colitis (1)"],
@@ -26,13 +26,17 @@ const ONE_POINT: [string, string, string][] = [
     'Цукровий діабет на інсуліні чи пероральних препаратах, не лише дієта (1)',
     'Diabetes on insulin or oral agents, not diet alone (1)',
   ],
-  ['cerebrovascular', 'ТІА чи інсульт (1)', 'Transient ischaemic attack or stroke (1)'],
+  [
+    'cerebrovascular',
+    'Транзиторна ішемічна атака чи інсульт (1)',
+    'Transient ischaemic attack or stroke (1)',
+  ],
   [
     'psychiatric',
     'Депресія чи тривога, що потребують консультації психіатра чи лікування (1)',
     'Depression or anxiety needing psychiatric consultation or treatment (1)',
   ],
-  ['obesity', 'ІМТ > 35 кг/м² (1)', 'BMI > 35 kg/m² (1)'],
+  ['obesity', 'Індекс маси тіла > 35 кг/м² (1)', 'Body mass index > 35 kg/m² (1)'],
   [
     'infection',
     'Інфекція, що потребує антимікробної терапії і після дня 0 (1)',
@@ -43,7 +47,7 @@ const ONE_POINT: [string, string, string][] = [
 const TWO_POINT: [string, string, string][] = [
   [
     'rheumatologic',
-    'СЧВ, РА, поліміозит, змішане захворювання сполучної тканини чи ревматична поліміалгія (2)',
+    'Системний червоний вовчак, ревматоїдний артрит, поліміозит, змішане захворювання сполучної тканини чи ревматична поліміалгія (2)',
     'SLE, RA, polymyositis, mixed connective tissue disease or polymyalgia rheumatica (2)',
   ],
   [
@@ -75,8 +79,8 @@ export const hctCi: Score = {
   id: 'hct-ci',
   section: 'risk',
   title: t(
-    'HCT-CI (коморбідність перед алогенною ТГСК)',
-    'HCT-CI (comorbidity before allogeneic HCT)',
+    'Супутні хвороби перед алогенною трансплантацією (HCT-CI)',
+    'Comorbidity before allogeneic transplantation (HCT-CI)',
   ),
   purpose: t(
     'Ризик смертності, не пов’язаної з рецидивом, після алогенної трансплантації',
@@ -92,15 +96,15 @@ export const hctCi: Score = {
         {
           value: '2',
           label: t(
-            'Помірне: DLCO і/або ОФВ1 66–80% або задишка при незначному навантаженні (2)',
-            'Moderate: DLCO and/or FEV1 66–80% or dyspnoea on slight activity (2)',
+            'Помірне: дифузійна здатність легень або об’єм форсованого видиху за першу секунду 66–80% або задишка при незначному навантаженні (2)',
+            'Moderate: diffusing capacity or forced expiratory volume in one second 66–80% or dyspnoea on slight activity (2)',
           ),
         },
         {
           value: '3',
           label: t(
-            'Тяжке: DLCO і/або ОФВ1 ≤ 65%, задишка в спокої чи потреба в кисні (3)',
-            'Severe: DLCO and/or FEV1 ≤ 65%, dyspnoea at rest or on oxygen (3)',
+            'Тяжке: дифузійна здатність легень або об’єм форсованого видиху за першу секунду ≤ 65%, задишка в спокої чи потреба в кисні (3)',
+            'Severe: diffusing capacity or forced expiratory volume in one second ≤ 65%, dyspnoea at rest or on oxygen (3)',
           ),
         },
       ],
@@ -115,14 +119,14 @@ export const hctCi: Score = {
         {
           value: '1',
           label: t(
-            'Легке: хронічний гепатит, білірубін > ВМН до 1,5 ВМН чи АСТ/АЛТ > ВМН до 2,5 ВМН (1)',
+            'Легке: хронічний гепатит, білірубін вище норми до 1,5 раза чи трансамінази вище норми до 2,5 раза (1)',
             'Mild: chronic hepatitis, bilirubin > ULN to 1.5 × ULN or AST/ALT > ULN to 2.5 × ULN (1)',
           ),
         },
         {
           value: '3',
           label: t(
-            'Помірне чи тяжке: цироз, білірубін > 1,5 ВМН чи АСТ/АЛТ > 2,5 ВМН (3)',
+            'Помірне чи тяжке: цироз, білірубін понад 1,5 норми чи трансамінази понад 2,5 норми (3)',
             'Moderate or severe: cirrhosis, bilirubin > 1.5 × ULN or AST/ALT > 2.5 × ULN (3)',
           ),
         },
