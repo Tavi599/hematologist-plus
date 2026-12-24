@@ -40,7 +40,7 @@ const files: Record<string, unknown> = {
           form: 'таблетки по 5 мг',
           maker: 'Пфайзер',
           number: 'UA/1/01/01',
-          label: 'A/$file/x.pdf',
+          label: '6DA2101BEEC0C22742258DFF0052ED38/$file/x.pdf',
         },
       ],
     },
@@ -51,7 +51,12 @@ const files: Record<string, unknown> = {
         id: 'reg.apixaban',
         adult: ['5 мг 2 рази на добу'],
         warning: 'Контроль',
-        source: { trade: 'ЕЛІКВІС®', number: 'UA/1/01/01', label: 'N/x', checked: '2026-12-24' },
+        source: {
+          trade: 'ЕЛІКВІС®',
+          number: 'UA/1/01/01',
+          label: '6DA2101BEEC0C22742258DFF0052ED38/$file/x.mht',
+          checked: '2026-12-24',
+        },
       },
     ],
   },
@@ -83,7 +88,10 @@ describe('the register pages', () => {
   it('shows the products with a link to the label', async () => {
     renderWithProviders(<DrugPage />, { route: '/drugs/reg.apixaban', path: '/drugs/:id' })
     const link = await screen.findByRole('link', { name: /Інструкція: ЕЛІКВІС/ })
-    expect(link).toHaveAttribute('href', 'http://www.drlz.com.ua/ibp/lz_www.nsf/id/A/$file/x.pdf')
+    expect(link).toHaveAttribute(
+      'href',
+      'https://www.drlz.com.ua/ibp/lz_www.nsf/id/6DA2101BEEC0C22742258DFF0052ED38/$file/x.pdf',
+    )
   })
 
   it('shows what the label says on dosing, named as unchecked and with its source', async () => {
@@ -92,7 +100,7 @@ describe('the register pages', () => {
     expect(screen.getByText(/лікар не перевіряв/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'ЕЛІКВІС®, UA/1/01/01' })).toHaveAttribute(
       'href',
-      'http://www.drlz.com.ua/ibp/lz_www.nsf/id/N/x',
+      'https://www.drlz.com.ua/ibp/lz_www.nsf/id/6DA2101BEEC0C22742258DFF0052ED38',
     )
   })
 

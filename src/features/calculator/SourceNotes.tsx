@@ -1,6 +1,7 @@
 import { Anchor, Group, List, Text } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 
+import { readableUrl } from '../../lib/label-url'
 import type { Source } from '../../schemas/common'
 
 /**
@@ -36,7 +37,7 @@ export function SourceNotes({
               {source.url === undefined ? (
                 <Text size="sm">{source.name}</Text>
               ) : (
-                <Anchor size="sm" href={source.url} target="_blank" rel="noreferrer">
+                <Anchor size="sm" href={readableUrl(source.url)} target="_blank" rel="noreferrer">
                   {source.name}
                 </Anchor>
               )}

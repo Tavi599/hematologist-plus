@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import { routes } from '../../app/routes'
+import { readableUrl } from '../../lib/label-url'
 import { currentLanguage } from '../../lib/i18n'
 import classes from './EmergencyView.module.css'
 import type { AlgorithmStep, Emergency, EmergencyDrug, EmergencySource, Point } from './types'
@@ -270,7 +271,7 @@ export function EmergencyView({ entry }: { entry: Emergency }) {
         <ol className={classes.sources}>
           {all.map((source) => (
             <li key={source.id} id={sourceAnchor(source.id)} tabIndex={-1}>
-              <Anchor href={source.url} target="_blank" rel="noreferrer" size="xs">
+              <Anchor href={readableUrl(source.url)} target="_blank" rel="noreferrer" size="xs">
                 {source.name}
               </Anchor>
               <Text span size="xs" c="dimmed">

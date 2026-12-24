@@ -13,6 +13,7 @@ import {
 } from '../schemas/register'
 import { drugRowSchema, type Drug, type DrugPresentation } from '../schemas/catalog'
 import { indexCatalog, type CatalogIndex } from './catalog-index'
+import { readableUrl } from './label-url'
 
 /**
  * The State Register beside the clinical catalog: every medicine registered in Ukraine, by
@@ -60,7 +61,7 @@ export function useRegisterNotes() {
   })
 }
 
-export const registerLabelUrl = (label: string) => `${REGISTER_LABEL_URL}${label}`
+export const registerLabelUrl = (label: string) => readableUrl(`${REGISTER_LABEL_URL}${label}`)
 
 /** Ids of the register never meet those of the catalog, whose rules are written by id. */
 export const isRegisterId = (drugId: string) => drugId.startsWith('reg.')

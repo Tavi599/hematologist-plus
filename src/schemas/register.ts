@@ -8,7 +8,7 @@ import { idSchema, nonEmptyTextSchema, positiveNumberSchema } from './common'
  * holds no dose and no dilution, and it is not part of the clinical catalog in the database.
  */
 
-/** Every label link starts with this; the files keep only what follows. */
+/** Every label link in the open data starts with this; the files keep only what follows. */
 export const REGISTER_LABEL_URL = 'http://www.drlz.com.ua/ibp/lz_www.nsf/id/'
 
 export const registerPackSchema = z.object({

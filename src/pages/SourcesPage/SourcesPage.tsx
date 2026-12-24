@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next'
 import { CatalogGate } from '../../features/catalog/CatalogGate'
 import type { CatalogIndex } from '../../lib/catalog-index'
 import { currentLanguage } from '../../lib/i18n'
+import { readableUrl } from '../../lib/label-url'
 import {
   collectSources,
   filterSources,
@@ -160,7 +161,7 @@ function SourceRow({ entry }: { entry: SourceEntry }) {
         {source.url === undefined ? (
           <Text fw={500}>{source.name}</Text>
         ) : (
-          <Anchor href={source.url} target="_blank" rel="noreferrer" fw={500}>
+          <Anchor href={readableUrl(source.url)} target="_blank" rel="noreferrer" fw={500}>
             {source.name}
           </Anchor>
         )}
