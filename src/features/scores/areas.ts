@@ -24,7 +24,7 @@ export const RISK_AREAS: Area[] = [
   {
     id: 'critical',
     title: t('Тяжкий стан і сепсис', 'Critical illness and sepsis'),
-    scoreIds: ['news2', 'qsofa', 'sofa'],
+    scoreIds: ['news2', 'qsofa', 'sofa', 'glasgow', 'kdigo-aki'],
     diseases: [],
   },
   {
@@ -37,7 +37,7 @@ export const RISK_AREAS: Area[] = [
     id: 'any',
     shared: true,
     title: t('Будь-яке онкологічне захворювання', 'Any malignancy'),
-    scoreIds: ['tls-cairo', 'khorana', 'g8'],
+    scoreIds: ['tls-cairo', 'tls-definition', 'khorana', 'g8'],
     diseases: [
       'aml',
       'apl',
@@ -54,8 +54,14 @@ export const RISK_AREAS: Area[] = [
   {
     id: 'haemostasis',
     title: t('Тромбози, кровотечі та низькі тромбоцити', 'Thrombosis, bleeding and low platelets'),
-    scoreIds: ['wells-dvt', 'wells-pe', '4ts', 'isth-dic', 'plasmic'],
+    scoreIds: ['padua', 'wells-dvt', 'wells-pe', 'vte-bleed', '4ts', 'isth-dic', 'plasmic'],
     diseases: [],
+  },
+  {
+    id: 'itp',
+    title: t('Імунна тромбоцитопенія', 'Immune thrombocytopenia'),
+    scoreIds: ['itp-bleeding'],
+    diseases: ['immune-thrombocytopenia'],
   },
   {
     id: 'hlh',
@@ -73,7 +79,7 @@ export const RISK_AREAS: Area[] = [
     id: 'cell-therapy',
     shared: true,
     title: t('CAR-T і біспецифічні антитіла', 'CAR T cells and bispecific antibodies'),
-    scoreIds: ['crs-astct', 'icans-astct', 'car-hematotox'],
+    scoreIds: ['crs-astct', 'icans-astct', 'iec-hs', 'car-hematotox'],
     diseases: [
       'dlbcl',
       'hgbl',
@@ -91,7 +97,17 @@ export const RISK_AREAS: Area[] = [
       'Алогенна трансплантація гемопоетичних клітин',
       'Allogeneic haematopoietic cell transplantation',
     ),
-    scoreIds: ['hct-ci', 'ebmt-risk', 'easix', 'agvhd-magic', 'cgvhd-nih', 'vod-ebmt'],
+    scoreIds: [
+      'hct-ci',
+      'disease-risk-index',
+      'ebmt-risk',
+      'easix',
+      'agvhd-magic',
+      'cgvhd-nih',
+      'vod-ebmt',
+      'vod-severity',
+      'ta-tma',
+    ],
     diseases: ['aml', 'acute-lymphoblastic-leukemia', 'mds', 'primary-myelofibrosis', 'cml'],
   },
   {
@@ -103,7 +119,7 @@ export const RISK_AREAS: Area[] = [
   {
     id: 'apl',
     title: t('Гостра промієлоцитарна лейкемія', 'Acute promyelocytic leukaemia'),
-    scoreIds: ['apl-sanz'],
+    scoreIds: ['apl-sanz', 'differentiation-syndrome'],
     diseases: ['apl'],
   },
   {
@@ -130,14 +146,28 @@ export const RISK_AREAS: Area[] = [
       'Істинна поліцитемія й есенціальна тромбоцитемія',
       'Polycythaemia vera and essential thrombocythaemia',
     ),
-    scoreIds: ['pv-risk', 'ipset-thrombosis', 'mpn-tss'],
+    scoreIds: [
+      'pv-risk',
+      'ipset-thrombosis',
+      'mpn-tss',
+      'mipss-pv',
+      'mipss-et',
+      'aaa-et',
+      'aaa-plus-et',
+    ],
     diseases: ['polycythemia-vera', 'essential-thrombocythemia'],
   },
   {
     id: 'myelofibrosis',
     title: t('Мієлофіброз', 'Myelofibrosis'),
-    scoreIds: ['dipss', 'dipss-plus', 'mipss70', 'mipss70-plus', 'mysec-pm'],
+    scoreIds: ['dipss', 'dipss-plus', 'mipss70', 'mipss70-plus', 'gipss', 'mysec-pm'],
     diseases: ['primary-myelofibrosis'],
+  },
+  {
+    id: 'mastocytosis',
+    title: t('Системний мастоцитоз', 'Systemic mastocytosis'),
+    scoreIds: ['mars-mastocytosis'],
+    diseases: [],
   },
   {
     id: 'lymphoma',
@@ -169,6 +199,12 @@ export const RISK_AREAS: Area[] = [
     ),
     scoreIds: ['ipi', 'aa-ipi', 'nccn-ipi', 'cns-ipi'],
     diseases: ['dlbcl', 'ptcl-nos', 'aitl', 'alcl', 'eatl-meitl'],
+  },
+  {
+    id: 'burkitt',
+    title: t('Лімфома Беркітта', 'Burkitt lymphoma'),
+    scoreIds: ['bl-ipi'],
+    diseases: ['burkitt-lymphoma'],
   },
   {
     id: 't-cell',
@@ -218,7 +254,7 @@ export const RISK_AREAS: Area[] = [
   {
     id: 'cll',
     title: t('Хронічна лімфоцитарна лейкемія', 'Chronic lymphocytic leukaemia'),
-    scoreIds: ['rai', 'binet', 'cll-ipi'],
+    scoreIds: ['cll-active-disease', 'rai', 'binet', 'cll-ipi'],
     diseases: ['cll'],
   },
   {
@@ -257,8 +293,14 @@ export const RISK_AREAS: Area[] = [
   {
     id: 'amyloidosis',
     title: t('AL-амілоїдоз', 'AL amyloidosis'),
-    scoreIds: ['al-mayo-2012', 'al-iss-2025'],
+    scoreIds: ['al-mayo-2012', 'al-iss-2025', 'al-renal'],
     diseases: ['al-amyloidosis'],
+  },
+  {
+    id: 'poems',
+    title: t('Синдром POEMS', 'POEMS syndrome'),
+    scoreIds: ['poems-criteria'],
+    diseases: [],
   },
 ]
 

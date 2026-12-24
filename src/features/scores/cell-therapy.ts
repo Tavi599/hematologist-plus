@@ -348,8 +348,8 @@ const ebmt = pointScore({
         ['2', 'Пізня', 'Late'],
       ],
       t(
-        'Рання — перша повна ремісія гострої лейкемії або хронічна фаза; пізня — активна хвороба без відповіді; решта — проміжна',
-        'Early: first complete remission of acute leukaemia, or chronic phase; late: active disease without response; the rest is intermediate',
+        'Рання — перша повна ремісія гострої лейкемії або хронічна фаза; пізня — активна хвороба без відповіді; решта — проміжна. При хронічній мієлоїдній лейкемії: перша хронічна фаза — 0, фаза акселерації — 1, бластний криз або друга й пізніші хронічні фази — 2',
+        'Early: first complete remission of acute leukaemia, or chronic phase; late: active disease without response; the rest is intermediate. In chronic myeloid leukaemia: first chronic phase 0, accelerated phase 1, blast crisis or a second or later chronic phase 2',
       ),
     ),
     tick(
@@ -563,6 +563,8 @@ const acuteGvhd: Score = {
   ),
 }
 
+const CHRONIC_ORGANS = ['skin', 'mouth', 'eyes', 'gut', 'liver', 'joints', 'genitals']
+
 const chronicGvhd: Score = {
   id: 'cgvhd-nih',
   section: 'risk',
@@ -571,34 +573,137 @@ const chronicGvhd: Score = {
     'Chronic graft-versus-host disease (NIH 2014)',
   ),
   purpose: t(
-    'Загальна тяжкість за найтяжче ураженим органом. Кожен орган оцінюють від 0 (норма) до 3 (тяжке порушення)',
-    'Overall severity by the worst organ. Each organ is rated from 0 (normal) to 3 (severe impairment)',
+    'Кожен орган оцінюють від 0 (норма) до 3 (тяжке ураження), а з цих оцінок складається загальна тяжкість',
+    'Each organ is scored from 0 (normal) to 3 (severe), and the scores give the overall severity',
   ),
   fields: [
     select(
-      'organs',
-      'Скільки органів уражено, крім легень',
-      'How many organs are involved, lungs apart',
+      'skin',
+      'Шкіра',
+      'Skin',
       [
-        ['0', 'Жодного', 'None'],
-        ['2', 'Один або два', 'One or two'],
-        ['3', 'Три або більше', 'Three or more'],
+        ['0', '0 — не уражена', '0: not involved'],
+        [
+          '1',
+          '1 — уражено 1–18% поверхні, ущільнень немає',
+          '1: 1–18% of the surface, no sclerosis',
+        ],
+        [
+          '2',
+          '2 — уражено 19–50% або є поверхневі ущільнення, шкіру ще можна взяти в складку',
+          '2: 19–50%, or superficial sclerosis that can still be pinched',
+        ],
+        [
+          '3',
+          '3 — понад 50%, глибокі ущільнення, шкіра не береться в складку, обмежені рухи або виразки',
+          '3: above 50%, deep sclerosis, skin cannot be pinched, impaired mobility or ulcers',
+        ],
       ],
       t(
-        'Шкіра, рот, очі, травний канал, печінка, суглоби й фасції, статеві органи',
-        'Skin, mouth, eyes, gut, liver, joints and fascia, genital tract',
+        'Якщо площа і вигляд шкіри дають різні оцінки, беріть вищу',
+        'If the area and the skin features disagree, take the higher score',
       ),
     ),
-    select('worst', 'Найвища оцінка серед цих органів', 'Highest score among these organs', [
+    select('mouth', 'Рот', 'Mouth', [
       ['0', '0 — скарг немає', '0: no symptoms'],
       [
         '1',
-        '1 — легке ураження, повсякденним справам не заважає',
-        '1: mild, no limit on daily activities',
+        '1 — легкі скарги, їсти майже не заважають',
+        '1: mild, eating not significantly limited',
       ],
-      ['2', '2 — помірне, заважає повсякденним справам', '2: moderate, limits daily activities'],
-      ['3', '3 — тяжке, хворий не може обходитися без допомоги', '3: severe, major disability'],
+      ['2', '2 — помірні скарги, їсти частково важко', '2: moderate, eating partly limited'],
+      ['3', '3 — тяжкі скарги, їсти дуже важко', '3: severe, eating greatly limited'],
     ]),
+    select('eyes', 'Очі', 'Eyes', [
+      ['0', '0 — скарг немає', '0: no symptoms'],
+      [
+        '1',
+        '1 — легка сухість, зволожувальні краплі до 3 разів на день',
+        '1: mild dryness, lubricant drops up to 3 times a day',
+      ],
+      [
+        '2',
+        '2 — помірна сухість, краплі понад 3 рази на день або закриті слізні точки, зір не погіршився',
+        '2: moderate dryness, drops more than 3 times a day or punctal plugs, no new loss of vision',
+      ],
+      [
+        '3',
+        '3 — тяжка сухість, потрібні спеціальні окуляри, хворий не може працювати або втрачає зір',
+        '3: severe dryness, special eyewear needed, unable to work or losing vision',
+      ],
+    ]),
+    select(
+      'gut',
+      'Травний канал',
+      'Gut',
+      [
+        ['0', '0 — скарг немає', '0: no symptoms'],
+        ['1', '1 — скарги є, схуднення менше 5%', '1: symptoms, weight loss below 5%'],
+        [
+          '2',
+          '2 — схуднення 5–15% або помірний пронос, що не заважає повсякденним справам',
+          '2: weight loss 5–15%, or moderate diarrhoea not interfering with daily life',
+        ],
+        [
+          '3',
+          '3 — схуднення понад 15%, потрібне додаткове харчування, розширення стравоходу або тяжкий пронос',
+          '3: weight loss above 15%, nutritional support, oesophageal dilation or severe diarrhoea',
+        ],
+      ],
+      t('Схуднення рахують за останні 3 місяці', 'Weight loss over the last 3 months'),
+    ),
+    select('liver', 'Печінка', 'Liver', [
+      [
+        '0',
+        '0 — білірубін у нормі, аланінамінотрансфераза і лужна фосфатаза менше 3 норм',
+        '0: normal bilirubin, alanine aminotransferase and alkaline phosphatase below 3 times normal',
+      ],
+      [
+        '1',
+        '1 — білірубін у нормі, аланінамінотрансфераза 3–5 норм або лужна фосфатаза від 3 норм',
+        '1: normal bilirubin, alanine aminotransferase 3–5 times normal or alkaline phosphatase 3 times or more',
+      ],
+      [
+        '2',
+        '2 — білірубін підвищений, але до 51 мкмоль/л, або аланінамінотрансфераза понад 5 норм',
+        '2: bilirubin raised up to 51 µmol/L, or alanine aminotransferase above 5 times normal',
+      ],
+      ['3', '3 — білірубін понад 51 мкмоль/л', '3: bilirubin above 51 µmol/L'],
+    ]),
+    select('joints', 'Суглоби й фасції', 'Joints and fascia', [
+      ['0', '0 — скарг немає', '0: no symptoms'],
+      [
+        '1',
+        '1 — легка скутість рук чи ніг, повсякденним справам не заважає',
+        '1: mild tightness of arms or legs, daily activities not affected',
+      ],
+      [
+        '2',
+        '2 — скутість або контрактури, рухи обмежені, повсякденні справи частково утруднені',
+        '2: tightness or contractures, reduced movement, daily activities partly limited',
+      ],
+      [
+        '3',
+        '3 — контрактури, хворий не може сам одягнутися чи зав’язати шнурки',
+        '3: contractures, unable to dress or tie shoes',
+      ],
+    ]),
+    select(
+      'genitals',
+      'Статеві органи',
+      'Genital tract',
+      [
+        ['0', '0 — змін немає', '0: no signs'],
+        ['1', '1 — легкі зміни під час огляду', '1: mild signs on examination'],
+        [
+          '2',
+          '2 — помірні зміни, огляд може бути болісним',
+          '2: moderate signs, examination may be uncomfortable',
+        ],
+        ['3', '3 — тяжкі зміни', '3: severe signs'],
+      ],
+      t('Оцінює спеціаліст', 'Scored by a specialist'),
+    ),
     select(
       'lungs',
       'Легені',
@@ -632,8 +737,10 @@ const chronicGvhd: Score = {
     ),
   ],
   compute: (values) => {
-    if (!values.organs || !values.worst || !values.lungs) return null
-    const worst = Number(values.worst)
+    if (!values.lungs || CHRONIC_ORGANS.some((key) => !values[key])) return null
+    const scores = CHRONIC_ORGANS.map((key) => Number(values[key]))
+    const involved = scores.filter((score) => score > 0).length
+    const worst = Math.max(...scores)
     const lungs = Number(values.lungs)
     if (worst === 3 || lungs >= 2) {
       return verdict(
@@ -646,7 +753,7 @@ const chronicGvhd: Score = {
         ),
       )
     }
-    if (worst === 2 || lungs === 1 || (values.organs === '3' && worst === 1)) {
+    if (worst === 2 || lungs === 1 || involved >= 3) {
       return verdict(
         'Помірна',
         'Moderate',
@@ -682,10 +789,16 @@ const chronicGvhd: Score = {
       'Те саме правило й підхід до лікування за тяжкістю',
       'The same rule and treatment by severity',
     ),
+    source(
+      'UpToDate: Organ scoring of chronic GVHD (2026)',
+      'https://www.uptodate.com/contents/image?imageKey=HEME%2F69017',
+      'Бланк NIH: ознаки кожної оцінки для кожного органа',
+      'The NIH form: the signs of every score for every organ',
+    ),
   ],
   caveat: t(
-    'Оцінки органів тут описано коротко: точні ознаки для шкіри, очей, рота, печінки та інших — у бланку NIH. UpToDate додатково вважає тяжкою форму з тромбоцитами менше 100×10⁹/л.',
-    'Organ scores are described briefly here: the exact signs for skin, eyes, mouth, liver and others are on the NIH form. UpToDate also counts platelets below 100×10⁹/L as severe.',
+    'Не враховуйте зміни, які повністю пояснює інша причина. UpToDate додатково вважає помірною форму із загальним станом за ECOG 3 або гірше, а тяжкою — з тромбоцитами менше 100×10⁹/л.',
+    'Leave out changes fully explained by another cause. UpToDate also counts an ECOG performance status of 3 or worse as moderate and platelets below 100×10⁹/L as severe.',
   ),
 }
 

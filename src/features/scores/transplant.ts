@@ -195,7 +195,7 @@ export const hctCi: Score = {
     },
   ],
   caveat: t(
-    'Оцінюють стан на момент трансплантації. Креатинін 2 мг/дл — це 177 мкмоль/л (× 88,4, як у статті).',
-    'The state at the time of transplant is scored. Creatinine 2 mg/dL is 177 µmol/L (× 88.4, as in the paper).',
+    'Оцінюють стан на момент трансплантації. Вік шкала не враховує; у пізнішому варіанті, HCT-CI/Age, вік від 40 років додає ще 1 бал. Креатинін 2 мг/дл — це 177 мкмоль/л (× 88,4, як у статті).',
+    'The state at the time of transplant is scored. Age is not counted; a later version, HCT-CI/Age, adds 1 point from the age of 40. Creatinine 2 mg/dL is 177 µmol/L (× 88.4, as in the paper).',
   ),
 }

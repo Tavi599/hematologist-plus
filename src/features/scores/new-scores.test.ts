@@ -631,15 +631,20 @@ describe('cell therapy and transplantation', () => {
   })
 
   it('chronic graft-versus-host disease and veno-occlusive disease', () => {
-    const chronic = (organs: string, worst: string, lungs: string) =>
-      label('cgvhd-nih', { organs, worst, lungs })
-    expect(chronic('0', '0', '0')).toBe('No disease')
-    expect(chronic('2', '1', '0')).toBe('Mild')
-    expect(chronic('3', '1', '0')).toBe('Moderate')
-    expect(chronic('2', '2', '0')).toBe('Moderate')
-    expect(chronic('0', '0', '1')).toBe('Moderate')
-    expect(chronic('0', '0', '2')).toBe('Severe')
-    expect(chronic('2', '3', '0')).toBe('Severe')
+    // The scores of the first organs in the list; the rest are normal.
+    const organs = ['skin', 'mouth', 'eyes', 'gut', 'liver', 'joints', 'genitals']
+    const chronic = (scores: string, lungs: string) =>
+      label('cgvhd-nih', {
+        ...Object.fromEntries(organs.map((key, index) => [key, scores[index] ?? '0'])),
+        lungs,
+      })
+    expect(chronic('', '0')).toBe('No disease')
+    expect(chronic('11', '0')).toBe('Mild')
+    expect(chronic('111', '0')).toBe('Moderate')
+    expect(chronic('2', '0')).toBe('Moderate')
+    expect(chronic('', '1')).toBe('Moderate')
+    expect(chronic('', '2')).toBe('Severe')
+    expect(chronic('13', '0')).toBe('Severe')
     expect(label('vod-ebmt', { bilirubin: true })).toBe('Criteria not met')
     expect(label('vod-ebmt', { weight: true, ascites: true })).toBe('Probable')
     expect(label('vod-ebmt', { bilirubin: true, weight: true })).toBe('Probable')

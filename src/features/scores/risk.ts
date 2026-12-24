@@ -1,9 +1,13 @@
 import { AGE, check, G9, grouped, num, number, on, t } from './build'
+import { ACUTE_SCORES } from './acute-complications'
 import { CELL_THERAPY_SCORES } from './cell-therapy'
 import { CRITICAL_SCORES } from './critical'
 import { HAEMOSTASIS_SCORES } from './haemostasis'
 import { LEUKAEMIA_SCORES } from './leukaemia'
+import { LYMPHOID_CRITERIA_SCORES } from './lymphoid-criteria'
 import { LYMPHOMA_SCORES } from './lymphoma'
+import { MPN_SURVIVAL_SCORES } from './mpn-survival'
+import { TRANSPLANT_COMPLICATION_SCORES } from './transplant-complications'
 import { mascc } from './mascc'
 import { MYELOPROLIFERATIVE_SCORES } from './myeloproliferative'
 import { PLASMA_CELL_SCORES } from './plasma-cell'
@@ -2179,4 +2183,8 @@ export const RISK_SCORES: Score[] = [
   ...LYMPHOMA_SCORES,
   ...PLASMA_CELL_SCORES,
   ...CELL_THERAPY_SCORES,
+  ...ACUTE_SCORES,
+  ...MPN_SURVIVAL_SCORES,
+  ...TRANSPLANT_COMPLICATION_SCORES,
+  ...LYMPHOID_CRITERIA_SCORES,
 ]
