@@ -445,6 +445,45 @@ const entry: Emergency = {
         },
         {
           condition: text(
+            'Норадреналін протипоказаний або спричинив дуже швидкий ритм',
+            'Norepinephrine is contraindicated or causes a very fast rhythm',
+          ),
+          actions: [
+            {
+              text: text(
+                'Якщо норадреналін протипоказаний, його замінюють адреналіном. Якщо на ньому виник дуже швидкий ритм — фенілефрином (почати з 0,5–2 мкг/кг за хвилину) або вазопресином 0,03 одиниці за хвилину.',
+                'If norepinephrine is contraindicated, epinephrine replaces it. If it causes a very fast rhythm, use phenylephrine (start at 0.5–2 mcg/kg per minute) or vasopressin 0.03 units per minute.',
+              ),
+              sources: ['utd-vaso'],
+            },
+          ],
+          next: 'refractory',
+        },
+        {
+          condition: text(
+            'Вазопресор потрапив повз вену',
+            'The vasopressor has leaked outside the vein',
+          ),
+          actions: [
+            {
+              text: text(
+                'Зупиніть введення в цю вену й одразу продовжте препарат через інший доступ. Під шкіру введіть фентоламін 5–10 мг у 10 мл фізіологічного розчину, можна через той самий катетер, поки його не видалили.',
+                'Stop the infusion into that vein and continue the drug through another access at once. Give phentolamine 5–10 mg in 10 mL of normal saline under the skin; the same catheter can be used before it is removed.',
+              ),
+              sources: ['utd-vaso'],
+            },
+            {
+              text: text(
+                'Якщо фентоламіну немає або він не допоміг, накладіть на 12 годин 2 % мазь нітрогліцерину, смужку 2,5 см. При вазопресині фентоламін не діє.',
+                'If there is no phentolamine or it did not help, apply a 2.5 cm strip of 2% nitroglycerin ointment for 12 hours. Phentolamine does not work for vasopressin.',
+              ),
+              sources: ['utd-vaso'],
+            },
+          ],
+          next: 'refractory',
+        },
+        {
+          condition: text(
             'Серце скорочується слабко, органи досі погано кровопостачаються',
             'The heart pumps weakly and organ perfusion is still poor',
           ),
@@ -777,8 +816,8 @@ const entry: Emergency = {
         '0.03 units per minute, not weight-based; range 0.01–0.04 units per minute',
       ),
       note: text(
-        'Лише як доповнення до норадреналіну. Понад 0,04 одиниці за хвилину можлива ішемія серця. Знижуйте повільно, по 0,01 одиниці кожні 30–60 хвилин, інакше тиск може впасти.',
-        'Only in addition to norepinephrine. Above 0.04 units per minute it can cause cardiac ischaemia. Lower it slowly, by 0.01 units every 30–60 minutes, or the pressure may drop.',
+        'Зазвичай як доповнення до норадреналіну. Понад 0,04 одиниці за хвилину можлива ішемія серця. Знижуйте повільно, по 0,01 одиниці кожні 30–60 хвилин, інакше тиск може впасти.',
+        'Usually in addition to norepinephrine. Above 0.04 units per minute it can cause cardiac ischaemia. Lower it slowly, by 0.01 units every 30–60 minutes, or the pressure may drop.',
       ),
       sources: ['utd-vaso'],
     },

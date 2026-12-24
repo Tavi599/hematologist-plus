@@ -316,6 +316,13 @@ const entry: Emergency = {
               ),
               sources: ['utd-cdi'],
             },
+            {
+              text: text(
+                'Якщо інфекцію підтверджено, а шоку, непрохідності й різко розширеної кишки немає, UpToDate першим пропонує фідаксоміцин 200 мг через рот 2 рази на добу 10 днів: рецидивів після нього менше. Ванкоміцин через рот — добра заміна.',
+                'Once the infection is confirmed, without shock, ileus or a grossly dilated colon, UpToDate puts fidaxomicin first, 200 mg by mouth twice a day for 10 days: fewer relapses follow it. Vancomycin by mouth is a good alternative.',
+              ),
+              sources: ['utd-cdi', 'agiho-gi'],
+            },
           ],
           next: 'image',
         },
@@ -722,6 +729,18 @@ const entry: Emergency = {
       drugId: 'vancomycin',
     },
     {
+      name: text('Фідаксоміцин', 'Fidaxomicin'),
+      dose: text(
+        '200 мг через рот 2 рази на добу 10 днів',
+        '200 mg by mouth twice a day for 10 days',
+      ),
+      note: text(
+        'Лише при підтвердженій інфекції Clostridioides difficile. При шоці, непрохідності або різко розширеній товстій кишці його не застосовують: там потрібен ванкоміцин через рот із метронідазолом внутрішньовенно.',
+        'Only for confirmed Clostridioides difficile infection. Not used with shock, ileus or a grossly dilated colon: these need vancomycin by mouth with intravenous metronidazole.',
+      ),
+      sources: ['utd-cdi', 'agiho-gi'],
+    },
+    {
       name: text('Ванкоміцин внутрішньовенно', 'Intravenous vancomycin'),
       dose: text(
         'Перша доза 20–35 мг/кг фактичної маси тіла, не більше 3000 мг; далі приблизно 15–20 мг/кг, інтервал залежить від функції нирок',
@@ -976,6 +995,13 @@ const entry: Emergency = {
         'Vancomycin-resistant enterococcus. Here UpToDate names daptomycin, while for neutropenic fever in general, once the blood shows Gram-positive cocci, it names linezolid. Linezolid is what the sepsis page gives.',
       ),
       sources: ['utd', 'utd-fn'],
+    },
+    {
+      text: text(
+        'Підтверджена інфекція Clostridioides difficile. UpToDate віддає перевагу фідаксоміцину (2C), а ванкоміцин через рот вважає доброю заміною. Німецька настанова ставить обидва препарати нарівні.',
+        'Confirmed Clostridioides difficile infection. UpToDate prefers fidaxomicin (2C) and calls vancomycin by mouth a good alternative. The German guideline ranks the two equally.',
+      ),
+      sources: ['utd-cdi', 'agiho-gi'],
     },
     {
       text: text(

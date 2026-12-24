@@ -205,13 +205,13 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Не чекайте на знімок: введіть маніт 1 г/кг внутрішньовенно через центральний катетер і негайно покличте нейрохірурга.',
-              'Do not wait for the scan: give mannitol 1 g/kg IV through a central line and call the neurosurgeon at once.',
+              'Не чекайте на знімок: введіть через центральний катетер маніт 1 г/кг або 23,4 % натрію хлорид 15–30 мл і негайно покличте нейрохірурга.',
+              'Do not wait for the scan: give mannitol 1 g/kg or 23.4% sodium chloride 15–30 mL through a central line and call the neurosurgeon at once.',
               ['utd-ich'],
             ),
             point(
-              'При гострій промієлоцитарній лейкемії встановлення центрального катетера небезпечне через порушене згортання. Доступ для маніту негайно узгодьте з реаніматологом.',
-              'In acute promyelocytic leukaemia placing a central line is dangerous because of the coagulopathy. Agree the access for mannitol with intensive care at once.',
+              'При гострій промієлоцитарній лейкемії встановлення центрального катетера небезпечне через порушене згортання. Доступ для цих розчинів негайно узгодьте з реаніматологом.',
+              'In acute promyelocytic leukaemia placing a central line is dangerous because of the coagulopathy. Agree the access for these solutions with intensive care at once.',
               ['eln-apl'],
             ),
           ],
@@ -712,6 +712,18 @@ const entry: Emergency = {
         'Only for raised intracranial pressure, together with intensive care. These doses are for different patients: UpToDate does not describe how to continue after the bolus. Check osmolality and electrolytes before each further dose. In acute promyelocytic leukaemia placing a central line is dangerous, so agree the access with intensive care.',
       ),
       sources: ['utd-ich', 'eln-apl'],
+    },
+    {
+      name: text('Гіпертонічний розчин натрію хлориду', 'Hypertonic saline'),
+      dose: text(
+        'При загрозі життю або вклиненні мозку: 23,4 % розчин 15–30 мл через центральний катетер кожні 6 годин. При легших проявах замість цього інфузія 3 % розчину, доки натрій не стане 145–155 ммоль/л.',
+        'When life is at risk or the brain is herniating: 23.4% solution 15–30 mL through a central line every 6 hours. In milder cases, a 3% infusion instead until sodium reaches 145–155 mmol/L.',
+      ),
+      note: text(
+        'Рівноцінна заміна маніту при підвищеному внутрішньочерепному тиску, разом із реаніматологом. Не переплутайте концентрації: 23,4 % розчин майже у 8 разів міцніший за 3 %.',
+        'An equal alternative to mannitol for raised intracranial pressure, together with intensive care. Do not confuse the strengths: 23.4% is almost 8 times as concentrated as 3%.',
+      ),
+      sources: ['utd-ich'],
     },
     {
       name: text('Рекомбінантний фактор VIIa', 'Recombinant factor VIIa'),
