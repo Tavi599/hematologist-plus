@@ -970,7 +970,7 @@ const entry: Emergency = {
     },
   ],
 
-  articles: ['moz'],
+  articles: ['moz', 'uptodate', 'nccn', 'other'],
   sources: [
     {
       id: 'utd-treatment',

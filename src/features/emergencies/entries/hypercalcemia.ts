@@ -945,7 +945,7 @@ const entry: Emergency = {
       to: routes.disease('atll'),
     },
   ],
-  articles: ['moz'],
+  articles: ['moz', 'uptodate', 'nccn', 'other'],
   sources: [
     {
       id: 'utd',

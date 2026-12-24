@@ -1131,7 +1131,7 @@ const entry: Emergency = {
       to: routes.emergency('neutropenic-sepsis'),
     },
   ],
-  articles: ['moz'],
+  articles: ['moz', 'uptodate', 'nccn', 'other'],
   sources: [
     {
       id: 'utd-anaph',

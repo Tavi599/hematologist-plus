@@ -1033,7 +1033,7 @@ const entry: Emergency = {
       to: routes.emergency('neutropenic-enterocolitis'),
     },
   ],
-  articles: ['moz'],
+  articles: ['moz', 'uptodate', 'other'],
   sources: [
     {
       id: 'utd-sepsis',

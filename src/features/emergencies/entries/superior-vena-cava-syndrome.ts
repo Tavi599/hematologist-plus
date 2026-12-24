@@ -952,7 +952,7 @@ const entry: Emergency = {
       to: routes.disease('acute-lymphoblastic-leukemia'),
     },
   ],
-  articles: ['moz'],
+  articles: ['moz', 'uptodate', 'nccn', 'other'],
   sources: [
     {
       id: 'utd',
