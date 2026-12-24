@@ -94,6 +94,14 @@ describe('the register pages', () => {
     )
   })
 
+  it('leads from a product to its search on Ліки Контроль', async () => {
+    renderWithProviders(<DrugPage />, { route: '/drugs/reg.apixaban', path: '/drugs/:id' })
+    const link = await screen.findByRole('link', { name: 'Ліки Контроль: ЕЛІКВІС®' })
+    expect(decodeURI(link.getAttribute('href')!)).toBe(
+      'https://likicontrol.com.ua/пошук-ліків/?ЕЛІКВІС',
+    )
+  })
+
   it('shows what the label says on dosing, named as unchecked and with its source', async () => {
     renderWithProviders(<DrugPage />, { route: '/drugs/reg.apixaban', path: '/drugs/:id' })
     expect(await screen.findByText('5 мг 2 рази на добу')).toBeInTheDocument()

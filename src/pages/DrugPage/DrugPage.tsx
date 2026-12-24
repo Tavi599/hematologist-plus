@@ -19,6 +19,7 @@ import { routes } from '../../app/routes'
 import { searchKey } from '../../lib/drug-options'
 import { formatDate } from '../../lib/format'
 import { currentLanguage } from '../../lib/i18n'
+import { likiControlUrl } from '../../lib/label-url'
 import { localize } from '../../lib/localized'
 import {
   registerLabelUrl,
@@ -198,17 +199,29 @@ function ProductCard({ product }: { product: RegisterProduct }) {
     <Card withBorder padding="xs">
       <Group justify="space-between" gap="xs" align="baseline">
         <Text fw={600}>{product.trade}</Text>
-        {product.label !== undefined && (
+        <Group gap="md">
+          {product.label !== undefined && (
+            <Anchor
+              href={registerLabelUrl(product.label)}
+              target="_blank"
+              rel="noreferrer"
+              size="sm"
+              aria-label={`${t('register.label')}: ${product.trade}`}
+            >
+              {t('register.label')}
+            </Anchor>
+          )}
           <Anchor
-            href={registerLabelUrl(product.label)}
+            href={likiControlUrl(product.trade)}
             target="_blank"
             rel="noreferrer"
             size="sm"
-            aria-label={`${t('register.label')}: ${product.trade}`}
+            title={t('register.likiControlHint')}
+            aria-label={`${t('register.likiControl')}: ${product.trade}`}
           >
-            {t('register.label')}
+            {t('register.likiControl')}
           </Anchor>
-        )}
+        </Group>
       </Group>
       <Text size="sm">{product.form}</Text>
       {product.contents !== undefined && (

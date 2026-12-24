@@ -13,3 +13,14 @@ export function readableUrl(url: string): string {
   const page = `https://www.drlz.com.ua/ibp/lz_www.nsf/id/${file[1]}`
   return /\.pdf$/i.test(file[2]!) ? `${page}/$file/${file[2]}` : page
 }
+
+/**
+ * Search of «Ліки Контроль» (likicontrol.com.ua) for one trade name: its price in pharmacies and
+ * its analogues. Only a link: the database itself is sold, so nothing of it is copied here. The
+ * search takes the query as the bare query string and may miss a name with ® in it.
+ */
+export function likiControlUrl(trade: string): string {
+  const cut = trade.split(/[®™/(<{[]/)[0]!.trim()
+  const query = cut.length < 3 ? trade : cut
+  return `https://likicontrol.com.ua/${encodeURIComponent('пошук-ліків')}/?${encodeURIComponent(query)}`
+}
