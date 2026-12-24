@@ -102,3 +102,20 @@ export function translateText(text: string, translations: ReadonlyMap<string, st
     })
     .join('\n')
 }
+
+export type FestField = 'effect' | 'mechanism' | 'action'
+/** Record id → field → [text, replacement], for a mistake of FEST itself in one record. */
+export type Corrections = Record<string, Partial<Record<FestField, [string, string]>>>
+
+/** A correction whose text is gone stops the import: FEST may have fixed the mistake itself. */
+export function correctText(
+  id: string,
+  field: FestField,
+  text: string,
+  corrections: Corrections,
+): string {
+  const change = corrections[id]?.[field]
+  if (!change) return text
+  if (!text.includes(change[0])) throw new Error(`${id}: ${field} no longer has «${change[0]}»`)
+  return text.replace(change[0], () => change[1])
+}

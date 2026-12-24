@@ -1,9 +1,9 @@
 {
-  "$comment": "Блінатумомаб при B-ОЛЛ за eviQ і листком FDA: безперервна інфузія 28 діб, потім 14 діб перерви (цикл 42 дні). Госпіталізація щонайменше на перші 3 доби циклу 1 і 2 доби циклу 2; окрема лінія центрального катетера; інтратекальна профілактика під час лікування (eviQ). Профілактику й СВЦ-лікування не внесено.",
+  "$comment": "Блінатумомаб при B-ГЛЛ за eviQ і листком FDA: безперервна інфузія 28 діб, потім 14 діб перерви (цикл 42 дні). Госпіталізація щонайменше на перші 3 доби циклу 1 і 2 доби циклу 2; окрема лінія центрального катетера; інтратекальна профілактика під час лікування (eviQ). Профілактику й СВЦ-лікування не внесено.",
   "id": "blinatumomab-rr-cycle-1",
   "short_name": "Блін. ц.1",
   "name": {
-    "uk": "Блінатумомаб, цикл 1 (рецидивний/рефрактерний B-ОЛЛ)",
+    "uk": "Блінатумомаб, цикл 1 (рецидивний/рефрактерний B-ГЛЛ)",
     "en": "Blinatumomab, cycle 1 (relapsed/refractory B-ALL)"
   },
   "description": {
@@ -72,7 +72,7 @@
       "fallback_volume_ml": 250,
       "notes": {
         "uk": "9 мкг на добу, дні 1–7. Безперервна інфузія 24 год на добу (eviQ 3404). Для хворих <45 кг доза в мкг/м² (див. протокол).",
-        "en": "9 мкг на добу, дні 1–7. A continuous 24-hour infusion (eviQ 3404). For patients under 45 kg the dose is per m2 (see the protocol)."
+        "en": "9 mcg a day on days 1 to 7. A continuous 24-hour infusion (eviQ 3404). For patients under 45 kg the dose is per m2 (see the protocol)."
       }
     },
     {
@@ -87,7 +87,7 @@
       "fallback_volume_ml": 250,
       "notes": {
         "uk": "28 мкг на добу, дні 8–28. Безперервна інфузія 24 год на добу (eviQ 3404). Для хворих <45 кг доза в мкг/м² (див. протокол).",
-        "en": "28 мкг на добу, дні 8–28. A continuous 24-hour infusion (eviQ 3404). For patients under 45 kg the dose is per m2 (see the protocol)."
+        "en": "28 mcg a day on days 8 to 28. A continuous 24-hour infusion (eviQ 3404). For patients under 45 kg the dose is per m2 (see the protocol)."
       }
     }
   ]

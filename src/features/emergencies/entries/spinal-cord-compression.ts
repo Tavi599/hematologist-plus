@@ -720,7 +720,7 @@ const entry: Emergency = {
         '10 mg intravenously once, then 16 mg a day by mouth in divided doses. NICE: 16 mg by mouth straight away, or the equivalent by injection, then 16 mg a day.',
       ),
       note: text(
-        'Коли почалося опромінення або минула операція, дозу поступово знижують до повної відміни, наприклад удвічі кожні 3 дні. Контролюйте глюкозу і давайте інгібітор протонної помпи.',
+        'Коли почалося опромінення або минула операція, дозу поступово знижують до повного скасування, наприклад удвічі кожні 3 дні. Контролюйте глюкозу і давайте інгібітор протонної помпи.',
         'Once radiotherapy has started or surgery is over, taper the dose to a stop, for example by half every 3 days. Check glucose and give a proton pump inhibitor.',
       ),
       sources: ['utd-tx', 'nice'],

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { missingSentences, parseFest, translateText } from './fest'
+import { correctText, missingSentences, parseFest, translateText } from './fest'
 
 const entry = (status: string) => `<OppfInteraksjon><Id>ID_OUT</Id>
   <Tidspunkt>2024-02-06T00:00:00</Tidspunkt><Status V="${status}" DN="x" />
@@ -43,5 +43,17 @@ describe('FEST', () => {
     expect(missingSentences(text, known)).toEqual(['Mål nivå.'])
     known.set('Mål nivå.', 'Виміряти рівень.')
     expect(translateText(text, known)).toBe('Доза: Уникати. Виміряти рівень.')
+  })
+
+  it('corrects one field of one record and stops when the mistake is gone', () => {
+    const corrections = { 'fest.a': { action: ['ідарубіцину', 'епірубіцину'] as [string, string] } }
+    expect(correctText('fest.a', 'action', 'Рівень ідарубіцину.', corrections)).toBe(
+      'Рівень епірубіцину.',
+    )
+    expect(correctText('fest.a', 'effect', 'Рівень ідарубіцину.', corrections)).toBe(
+      'Рівень ідарубіцину.',
+    )
+    expect(correctText('fest.b', 'action', 'Рівень.', corrections)).toBe('Рівень.')
+    expect(() => correctText('fest.a', 'action', 'Рівень.', corrections)).toThrow('no longer has')
   })
 })
