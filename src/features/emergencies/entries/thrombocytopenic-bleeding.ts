@@ -440,8 +440,8 @@ const entry: Emergency = {
           condition: text('Варфарин', 'Warfarin'),
           actions: [
             point(
-              'Чотирифакторний концентрат протромбінового комплексу разом із вітаміном K₁ внутрішньовенно. Якщо концентрату немає, перелийте плазму. Міжнародне нормалізоване відношення перевірте через 30 хвилин.',
-              'Four-factor prothrombin complex concentrate together with IV vitamin K₁. Without the concentrate, give plasma. Check the international normalised ratio after 30 minutes.',
+              'Чотирифакторний концентрат протромбінового комплексу разом із вітаміном K₁ внутрішньовенно. Якщо концентрату немає, перелийте плазму 15–30 мл/кг, стежачи за перевантаженням. Міжнародне нормалізоване відношення перевірте через 30 хвилин.',
+              'Four-factor prothrombin complex concentrate together with IV vitamin K₁. Without the concentrate, give plasma 15–30 mL/kg, watching for overload. Check the international normalised ratio after 30 minutes.',
               ['utd-ich-ac', 'utd-war'],
             ),
           ],
@@ -465,9 +465,9 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Чотирифакторний концентрат протромбінового комплексу, якщо кровотеча загрожує життю. Активоване вугілля допоможе, якщо останню дозу прийнято не більш як 2 години тому.',
-              'Four-factor prothrombin complex concentrate when the bleeding is life-threatening. Activated charcoal helps if the last dose was taken within 2 hours.',
-              ['utd-doac'],
+              'Чотирифакторний концентрат протромбінового комплексу, якщо кровотеча загрожує життю. Активоване вугілля допоможе, якщо останню дозу прийнято не більш як 2 години тому. При крововиливі в мозок строк довший: апіксабан — до 6 годин, ривароксабан — до 6–8 годин, едоксабан — ті самі 2 години. Не давайте вугілля, якщо хворий блює або може вдихнути вміст шлунка.',
+              'Four-factor prothrombin complex concentrate when the bleeding is life-threatening. Activated charcoal helps if the last dose was taken within 2 hours. In a brain haemorrhage the window is longer: up to 6 hours for apixaban, 6–8 hours for rivaroxaban, the same 2 hours for edoxaban. Do not give charcoal if the patient is vomiting or may aspirate.',
+              ['utd-doac', 'utd-ich-ac'],
             ),
           ],
           next: 'antifibrinolytic',
@@ -647,14 +647,14 @@ const entry: Emergency = {
     {
       name: text('Свіжозаморожена плазма', 'Fresh frozen plasma'),
       dose: text(
-        '10–15 мл/кг, приблизно 3–5 доз. Швидкість 2–3 мл/кг за годину, а при серцевій недостатності чи перевантаженні об’ємом — 1 мл/кг за годину.',
-        '10–15 mL/kg, about 3–5 units. The rate is 2–3 mL/kg an hour, or 1 mL/kg an hour in heart failure or volume overload.',
+        '10–15 мл/кг, приблизно 3–5 доз. При кровотечі на варфарині без концентрату — 15–30 мл/кг. Швидкість 2–3 мл/кг за годину, а при серцевій недостатності чи перевантаженні об’ємом — 1 мл/кг за годину.',
+        '10–15 mL/kg, about 3–5 units. For bleeding on warfarin without the concentrate, 15–30 mL/kg. The rate is 2–3 mL/kg an hour, or 1 mL/kg an hour in heart failure or volume overload.',
       ),
       note: text(
         'Ця швидкість не для масивної кровотечі: тоді плазму переливають разом з еритроцитами й тромбоцитами у співвідношенні 1 : 1 : 1.',
         'This rate is not for massive bleeding, when plasma runs together with red cells and platelets in a 1 : 1 : 1 ratio.',
       ),
-      sources: ['utd-plasma', 'utd-mt'],
+      sources: ['utd-plasma', 'utd-mt', 'utd-war'],
     },
     {
       name: text('Протаміну сульфат', 'Protamine sulfate'),
@@ -663,8 +663,8 @@ const entry: Emergency = {
         'Heparin: 1 mg for every 100 units still in the blood; if that amount is unknown, 25–50 mg. Enoxaparin: 1 mg per 1 mg if given within the last 8 hours, 0.5 mg per 1 mg if earlier. Dalteparin, nadroparin, tinzaparin: 1 mg per 100 anti-Xa units. No faster than 5 mg/min and no more than 50 mg in 10 minutes.',
       ),
       note: text(
-        'Половина гепарину зникає з крові приблизно за 1–2 години, тож рахуйте лише введене за останні години. Протамін може спричинити падіння тиску й алергічну реакцію; ризик більший при алергії на рибу та якщо протамін уже вводили.',
-        'Half of the heparin leaves the blood in about 1–2 hours, so count only what was given in the last few hours. Protamine can cause a fall in blood pressure and an allergic reaction; the risk is higher with fish allergy and after earlier protamine.',
+        'Половина гепарину зникає з крові за 30–60 хвилин за статтею UpToDate про гепарин і за 1–2 години за статтею про крововилив у мозок, тож рахуйте лише введене за останні години. Протамін може спричинити падіння тиску й алергічну реакцію; ризик більший при алергії на рибу та якщо протамін уже вводили.',
+        'Half of the heparin leaves the blood in 30–60 minutes according to the UpToDate topic on heparin and in 1–2 hours according to the one on brain haemorrhage, so count only what was given in the last few hours. Protamine can cause a fall in blood pressure and an allergic reaction; the risk is higher with fish allergy and after earlier protamine.',
       ),
       sources: ['utd-hep', 'utd-ich-ac'],
     },
@@ -704,12 +704,12 @@ const entry: Emergency = {
     {
       name: text('Маніт', 'Mannitol'),
       dose: text(
-        '1 г/кг внутрішньовенно болюсом через центральний катетер, далі 0,25–0,5 г/кг кожні 6 годин.',
-        '1 g/kg as an IV bolus through a central line, then 0.25–0.5 g/kg every 6 hours.',
+        'При загрозі життю або вклиненні мозку: 1 г/кг внутрішньовенно болюсом через центральний катетер. При легших проявах замість цього 0,25–0,5 г/кг кожні 6 годин.',
+        'When life is at risk or the brain is herniating: 1 g/kg as an IV bolus through a central line. In milder cases, 0.25–0.5 g/kg every 6 hours instead.',
       ),
       note: text(
-        'Лише при небезпечному для життя підвищенні внутрішньочерепного тиску, разом із реаніматологом. При гострій промієлоцитарній лейкемії ставити центральний катетер небезпечно, тому доступ узгодьте з реаніматологом.',
-        'Only for a life-threatening rise in intracranial pressure, together with intensive care. In acute promyelocytic leukaemia placing a central line is dangerous, so agree the access with intensive care.',
+        'Лише при підвищеному внутрішньочерепному тиску, разом із реаніматологом. Це дози для різних хворих: як продовжувати після болюсу, UpToDate не описує. Перед кожною наступною дозою перевірте осмоляльність та електроліти. При гострій промієлоцитарній лейкемії ставити центральний катетер небезпечно, тому доступ узгодьте з реаніматологом.',
+        'Only for raised intracranial pressure, together with intensive care. These doses are for different patients: UpToDate does not describe how to continue after the bolus. Check osmolality and electrolytes before each further dose. In acute promyelocytic leukaemia placing a central line is dangerous, so agree the access with intensive care.',
       ),
       sources: ['utd-ich', 'eln-apl'],
     },

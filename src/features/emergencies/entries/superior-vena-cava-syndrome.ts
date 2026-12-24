@@ -679,10 +679,10 @@ const entry: Emergency = {
         'Without a clot, 3000–5000 units intravenously once before the stent is placed. With a clot, 80 units/kg intravenously.',
       ),
       note: text(
-        'Дозу обирає ендоваскулярний хірург. Гепарину надають перевагу і тоді, коли хворий нестабільний, має тяжку ниркову недостатність або антикоагулянт може знадобитися швидко зупинити. Швидкість тривалої інфузії беріть з протоколу лікарні: у прочитаних джерелах її не було.',
-        'The endovascular specialist chooses the dose. Heparin is also preferred when the patient is unstable, has severe kidney failure or may need the anticoagulant stopped quickly. Take the rate of a continuous infusion from the hospital protocol: the sources read did not give it.',
+        'Дозу обирає ендоваскулярний хірург. Гепарину надають перевагу і тоді, коли хворий нестабільний, має тяжку ниркову недостатність або антикоагулянт може знадобитися швидко зупинити. Тривалу інфузію UpToDate починає так: 80 ОД/кг одноразово, не більше 10 000 ОД, далі 18 ОД/кг за годину, не більше 2000 ОД за годину. Через 6 годин після початку й після кожної зміни швидкості перевіряють анти-Xa, ціль 0,3–0,7 МО/мл. Якщо в лікарні є свій протокол, працюйте за ним.',
+        'The endovascular specialist chooses the dose. Heparin is also preferred when the patient is unstable, has severe kidney failure or may need the anticoagulant stopped quickly. UpToDate starts a continuous infusion with 80 units/kg once, no more than 10,000 units, then 18 units/kg an hour, no more than 2000 units an hour. Anti-Xa is checked 6 hours after the start and after every change of rate, with a target of 0.3–0.7 IU/mL. If the hospital has its own protocol, follow that.',
       ),
-      sources: ['utd-endovenous', 'utd', 'utd-vte'],
+      sources: ['utd-endovenous', 'utd', 'utd-vte', 'utd-vte-start'],
     },
     {
       name: text('Алтеплаза через катетер у тромб', 'Alteplase through a catheter into the clot'),

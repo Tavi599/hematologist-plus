@@ -404,6 +404,13 @@ const entry: Emergency = {
             },
             {
               text: text(
+                'Якщо кліренс креатиніну нижчий за 30 мл/хв, безпечніше обрати деносумаб, навіть коли креатинін ще менший ніж 400 мкмоль/л. Endocrine Society при такому кліренсі вважає золедронову кислоту й памідронат протипоказаними.',
+                'If creatinine clearance is below 30 mL/min, denosumab is the safer choice, even while creatinine is still below 400 µmol/L. At that clearance the Endocrine Society considers zoledronic acid and pamidronate contraindicated.',
+              ),
+              sources: ['es'],
+            },
+            {
+              text: text(
                 'Інший варіант — деносумаб: він не шкодить ниркам. Endocrine Society при нирковій недостатності віддає перевагу йому.',
                 'The other option is denosumab: it does not harm the kidneys. The Endocrine Society favours it in renal insufficiency.',
               ),
@@ -631,10 +638,10 @@ const entry: Emergency = {
         '4 mg intravenously once, in 100 mL of 0.9% sodium chloride or 5% glucose, over no less than 15 minutes. In impaired kidney function 2–4 mg over 30–60 minutes',
       ),
       note: text(
-        'Діє на 2–4-й день, ефект триває в середньому 32–43 дні. При креатиніні від 400 мкмоль/л (4,5 мг/дл) UpToDate вважає її протипоказаною, а інструкція допускає лише після зважування ризику й користі. Повторна доза — не раніше ніж через 7 днів. Не змішуйте з розчинами, що містять кальцій, зокрема з лактатним розчином Рінгера, і вводьте окремою системою. Обережно разом з аміноглікозидами, петльовими діуретиками й кальцитоніном: кальцій може надто впасти.',
-        'Works on days 2–4; the effect lasts a median of 32–43 days. With creatinine of 400 µmol/L (4.5 mg/dL) or higher UpToDate considers it contraindicated; the label allows it only after weighing risk against benefit. Do not repeat sooner than 7 days. Do not mix with solutions that contain calcium, such as lactated Ringer’s, and use a separate line. Caution with aminoglycosides, loop diuretics and calcitonin: calcium may fall too far.',
+        'Діє на 2–4-й день, ефект триває в середньому 32–43 дні. При креатиніні від 400 мкмоль/л (4,5 мг/дл) UpToDate вважає її протипоказаною, а інструкція допускає лише після зважування ризику й користі. Endocrine Society вважає її протипоказаною вже при кліренсі креатиніну нижче 30 мл/хв. Повторна доза — не раніше ніж через 7 днів. Не змішуйте з розчинами, що містять кальцій, зокрема з лактатним розчином Рінгера, і вводьте окремою системою. Обережно разом з аміноглікозидами, петльовими діуретиками й кальцитоніном: кальцій може надто впасти.',
+        'Works on days 2–4; the effect lasts a median of 32–43 days. With creatinine of 400 µmol/L (4.5 mg/dL) or higher UpToDate considers it contraindicated; the label allows it only after weighing risk against benefit. The Endocrine Society already considers it contraindicated when creatinine clearance is below 30 mL/min. Do not repeat sooner than 7 days. Do not mix with solutions that contain calcium, such as lactated Ringer’s, and use a separate line. Caution with aminoglycosides, loop diuretics and calcitonin: calcium may fall too far.',
       ),
-      sources: ['utd', 'zoledronate'],
+      sources: ['utd', 'zoledronate', 'es'],
       drugId: 'zoledronic-acid',
     },
     {
@@ -644,10 +651,10 @@ const entry: Emergency = {
         '60–90 mg intravenously once over 2 hours. With corrected calcium above 13.5 mg/dL (about 3.4 mmol/L), 90 mg. In impaired kidney function 30–45 mg over 4 hours',
       ),
       note: text(
-        'Запасний варіант, якщо немає золедронової кислоти. Кальцій починає знижуватися за 1–2 дні. Повторна доза — не раніше ніж через 7 днів. В Україні не зареєстрований.',
-        'A fallback when there is no zoledronic acid. Calcium starts to fall within 1–2 days. Do not repeat sooner than 7 days. Not registered in Ukraine.',
+        'Запасний варіант, якщо немає золедронової кислоти. Кальцій починає знижуватися за 1–2 дні. Повторна доза — не раніше ніж через 7 днів. При кліренсі креатиніну нижче 30 мл/хв Endocrine Society вважає його протипоказаним. В Україні не зареєстрований.',
+        'A fallback when there is no zoledronic acid. Calcium starts to fall within 1–2 days. Do not repeat sooner than 7 days. The Endocrine Society considers it contraindicated when creatinine clearance is below 30 mL/min. Not registered in Ukraine.',
       ),
-      sources: ['utd', 'pamidronate', 'register'],
+      sources: ['utd', 'pamidronate', 'es', 'register'],
     },
     {
       name: text('Ібандронова кислота', 'Ibandronic acid'),
@@ -883,8 +890,8 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Золедронова кислота при порушеній функції нирок. Інструкція FDA при гіперкальціємії не змінює дозу 4 мг, доки креатинін менший ніж 400 мкмоль/л (4,5 мг/дл). UpToDate радить 2–4 мг за 30–60 хвилин. Endocrine Society радить знижувати дозу вже при кліренсі креатиніну нижче 60 мл/хв і вводити її за 30–60 хвилин. NCCN при тяжкому порушенні функції нирок у хворих на мієлому її не рекомендує. Дози 3,5, 3,3 і 3 мг за кліренсом в інструкції стосуються регулярного лікування мієломи й метастазів.',
-        'Zoledronic acid in impaired kidney function. In hypercalcaemia the FDA label keeps the 4 mg dose as long as creatinine is below 400 µmol/L (4.5 mg/dL). UpToDate advises 2–4 mg over 30–60 minutes. The Endocrine Society advises a reduced dose from a creatinine clearance below 60 mL/min, given over 30–60 minutes. NCCN does not recommend it in myeloma with severe renal impairment. The 3.5, 3.3 and 3 mg doses by clearance in the label are for the regular treatment of myeloma and metastases.',
+        'Золедронова кислота при порушеній функції нирок. Інструкція FDA при гіперкальціємії не змінює дозу 4 мг, доки креатинін менший ніж 400 мкмоль/л (4,5 мг/дл). UpToDate радить 2–4 мг за 30–60 хвилин. Endocrine Society при кліренсі креатиніну 30–60 мл/хв радить 3 мг за 30 хвилин, а нижче 30 мл/хв вважає її протипоказаною. NCCN при тяжкому порушенні функції нирок у хворих на мієлому її не рекомендує. Дози 3,5, 3,3 і 3 мг за кліренсом в інструкції стосуються регулярного лікування мієломи й метастазів.',
+        'Zoledronic acid in impaired kidney function. In hypercalcaemia the FDA label keeps the 4 mg dose as long as creatinine is below 400 µmol/L (4.5 mg/dL). UpToDate advises 2–4 mg over 30–60 minutes. The Endocrine Society advises 3 mg over 30 minutes at a creatinine clearance of 30–60 mL/min and considers it contraindicated below 30 mL/min. NCCN does not recommend it in myeloma with severe renal impairment. The 3.5, 3.3 and 3 mg doses by clearance in the label are for the regular treatment of myeloma and metastases.',
       ),
       sources: ['zoledronate', 'utd', 'es', 'nccn-mm'],
     },

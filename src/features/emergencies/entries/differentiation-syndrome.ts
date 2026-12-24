@@ -218,9 +218,9 @@ const entry: Emergency = {
           ),
           actions: [
             point(
-              'Обережно дайте сечогінний засіб, наприклад фуросемід, зважаючи на тиск і функцію нирок. Сечогінні потрібні майже 9 хворим із 10 і часом швидко полегшують стан.',
-              'Give a diuretic such as furosemide with caution, guided by blood pressure and kidney function. Almost 9 patients in 10 need diuretics, and sometimes they bring quick relief.',
-              ['utd-ds', 'oxford'],
+              'Обережно дайте сечогінний засіб, наприклад фуросемід, зважаючи на тиск і функцію нирок. При тяжкому синдромі сечогінних потребували майже 9 хворих із 10, при помірному — двоє з трьох. Часом вони швидко полегшують стан.',
+              'Give a diuretic such as furosemide with caution, guided by blood pressure and kidney function. Almost 9 patients in 10 with the severe syndrome needed diuretics, and two in three with the moderate one. Sometimes they bring quick relief.',
+              ['utd-ds', 'montesinos', 'oxford'],
             ),
           ],
           next: 'causing-drug',
@@ -554,9 +554,9 @@ const entry: Emergency = {
   ],
   escalate: [
     point(
-      'Реаніматолога кличте, якщо насичення крові киснем падає попри кисень, наростає задишка або хворий виснажується. Приблизно кожному четвертому із синдромом потрібна була вентиляція легень.',
-      'Call intensive care if the saturation falls despite oxygen, breathlessness grows or the patient is tiring. About one patient in four with the syndrome needed mechanical ventilation.',
-      ['utd-ds'],
+      'Реаніматолога кличте, якщо насичення крові киснем падає попри кисень, наростає задишка або хворий виснажується. При тяжкому синдромі вентиляції легень потребував приблизно кожен четвертий, при помірному — 8 %.',
+      'Call intensive care if the saturation falls despite oxygen, breathlessness grows or the patient is tiring. About one patient in four with the severe syndrome needed mechanical ventilation, and 8% with the moderate one.',
+      ['utd-ds', 'montesinos'],
     ),
     point(
       'Реаніматолога кличте і тоді, коли тиск не піднімається після введення рідини.',
@@ -564,9 +564,9 @@ const entry: Emergency = {
       ['utd-ds'],
     ),
     point(
-      'Нефролога кличте, якщо креатинін зростає, діурез падає або рідину не вдається вивести сечогінними. Нирковозамісна терапія, хоча б короткочасна, була потрібна приблизно 12 % хворих.',
-      'Call a nephrologist if creatinine rises, urine output falls or diuretics fail to remove the fluid. About 12% of patients needed renal replacement therapy, at least for a short time.',
-      ['utd-ds'],
+      'Нефролога кличте, якщо креатинін зростає, діурез падає або рідину не вдається вивести сечогінними. Нирковозамісна терапія, хоча б короткочасна, була потрібна приблизно 12 % хворих із тяжким синдромом і 1 % із помірним.',
+      'Call a nephrologist if creatinine rises, urine output falls or diuretics fail to remove the fluid. About 12% of patients with the severe syndrome and 1% with the moderate one needed renal replacement therapy, at least for a short time.',
+      ['utd-ds', 'montesinos'],
     ),
     point(
       'Кардіолога кличте при рідині в перикарді з низьким тиском, аритмії або ознаках серцевої недостатності.',

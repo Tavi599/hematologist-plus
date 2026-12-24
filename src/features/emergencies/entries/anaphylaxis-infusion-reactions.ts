@@ -480,13 +480,13 @@ const entry: Emergency = {
           ['utd-anaph', 'rcuk'],
         ),
         point(
-          'Приблизно в 5 % хворих симптоми повертаються, часто близько 12 годин по тому. Після двох доз адреналіну спостерігайте щонайменше 6 годин від зникнення симптомів. Відпустити вже через 2 години можна, лише якщо вистачило однієї дози, а хворий має автоін’єктор адреналіну, вміє ним користуватися й удома буде не сам.',
-          'In about 5% of patients the symptoms return, often around 12 hours later. After two doses of adrenaline observe for at least 6 hours from the time the symptoms went. Letting the patient go after only 2 hours is possible only if one dose was enough and the patient has an adrenaline autoinjector, can use it and will not be alone at home.',
+          'Приблизно в 5 % хворих симптоми повертаються, часто близько 12 годин по тому. Після двох доз адреналіну, або якщо симптоми колись уже поверталися, спостерігайте щонайменше 6 годин від зникнення симптомів. Відпустити вже через 2 години можна, лише якщо виконано всі умови: вистачило однієї дози, її ввели в перші 30 хвилин, стан добре поліпшився за 5–10 хвилин, симптоми минули повністю, а хворий має автоін’єктор адреналіну, вміє ним користуватися й удома буде не сам.',
+          'In about 5% of patients the symptoms return, often around 12 hours later. After two doses of adrenaline, or if symptoms have ever returned before, observe for at least 6 hours from the time the symptoms went. Letting the patient go after only 2 hours is possible only if every condition is met: one dose was enough, it was given within the first 30 minutes, there was a good response in 5–10 minutes, the symptoms have gone completely, and the patient has an adrenaline autoinjector, can use it and will not be alone at home.',
           ['rcuk'],
         ),
         point(
-          'Щонайменше 12 годин спостерігайте, якщо доз було більше ніж дві, дихання порушилося тяжко, у хворого тяжка астма або вже настала ніч. Після тяжкої реакції ESMO радить добу.',
-          'Observe for at least 12 hours if more than two doses were needed, breathing was severely affected, the patient has severe asthma, or it is already night. After a severe reaction ESMO advises 24 hours.',
+          'Щонайменше 12 годин спостерігайте, якщо доз було більше ніж дві, дихання порушилося тяжко, у хворого тяжка астма, алерген може всмоктуватися далі, вже настала ніч або до невідкладної допомоги далеко. Після тяжкої реакції ESMO радить добу.',
+          'Observe for at least 12 hours if more than two doses were needed, breathing was severely affected, the patient has severe asthma, the allergen may still be absorbed, it is already night, or emergency care is far away. After a severe reaction ESMO advises 24 hours.',
           ['rcuk', 'utd-anaph', 'esmo'],
           'ESMO V–C',
         ),
@@ -1082,8 +1082,8 @@ const entry: Emergency = {
       ['esmo', 'utd-anaph', 'rcuk'],
     ),
     point(
-      'Тривалість спостереження після зникнення симптомів. UpToDate: щонайменше година, а після тяжкої реакції 12 годин. Британська настанова: 2, 6 або 12 годин залежно від ризику; виписка вже через 2 години можлива, лише якщо хворий має автоін’єктор і вміє ним користуватися. ESMO: доба після тяжкої реакції.',
-      'Length of observation after the symptoms have gone. UpToDate: at least one hour, and 12 hours after a severe reaction. The UK guideline: 2, 6 or 12 hours depending on risk; discharge after only 2 hours requires an autoinjector the patient can use. ESMO: 24 hours after a severe reaction.',
+      'Тривалість спостереження після зникнення симптомів. UpToDate: щонайменше година, а після тяжкої реакції 12 годин. Британська настанова: 2, 6 або 12 годин залежно від ризику; виписка вже через 2 години можлива лише за кількох умов водночас, їх наведено в алгоритмі. ESMO: доба після тяжкої реакції.',
+      'Length of observation after the symptoms have gone. UpToDate: at least one hour, and 12 hours after a severe reaction. The UK guideline: 2, 6 or 12 hours depending on risk; discharge after only 2 hours requires several conditions at once, listed in the algorithm. ESMO: 24 hours after a severe reaction.',
       ['utd-anaph', 'rcuk', 'esmo'],
     ),
     point(

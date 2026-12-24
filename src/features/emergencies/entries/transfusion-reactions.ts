@@ -94,9 +94,9 @@ const entry: Emergency = {
       ['utd-trali'],
     ),
     point(
-      'Гіпотензивна реакція: систолічний тиск упав щонайменше на 30 мм рт. ст. і став нижчим за 80 мм рт. ст., а інші причини виключено. Зазвичай це стається в перші 10–15 хвилин, і тиск відновлюється, щойно переливання зупинили.',
-      'A hypotensive reaction: the systolic pressure has fallen by at least 30 mmHg and to below 80 mmHg, with other causes excluded. It usually happens in the first 10–15 minutes, and the pressure recovers once the transfusion is stopped.',
-      ['utd'],
+      'Гіпотензивна реакція: систолічний тиск упав щонайменше на 30 мм рт. ст. і став 80 мм рт. ст. або нижчим, а інші причини виключено. UpToDate бере межу нижче 80. Зазвичай це стається в перші 10–15 хвилин, і тиск відновлюється, щойно переливання зупинили.',
+      'A hypotensive reaction: the systolic pressure has fallen by at least 30 mmHg, to 80 mmHg or lower, with other causes excluded. UpToDate sets the limit at below 80. It usually happens in the first 10–15 minutes, and the pressure recovers once the transfusion is stopped.',
+      ['bsh', 'utd'],
     ),
   ],
   workup: [
@@ -625,8 +625,8 @@ const entry: Emergency = {
         'Adrenaline (epinephrine) into a vein: intensive care only',
       ),
       dose: text(
-        'Повільно 0,05–0,1 мг, тобто 0,5–1 мл розчину 0,1 мг/мл (1:10 000). Інфузію починають із 0,1 мкг/кг за хвилину.',
-        '0.05–0.1 mg slowly, that is 0.5–1 mL of the 0.1 mg/mL (1:10,000) solution. An infusion starts at 0.1 microgram/kg a minute.',
+        'Насамперед інфузія: починають із 0,1 мкг/кг за хвилину. Болюс 0,05–0,1 мг, тобто 0,5–1 мл розчину 0,1 мг/мл (1:10 000), вводять повільно й лише тоді, коли серце от-от зупиниться, а інфузія ще не готова.',
+        'An infusion comes first, started at 0.1 microgram/kg a minute. A bolus of 0.05–0.1 mg, that is 0.5–1 mL of the 0.1 mg/mL (1:10,000) solution, is given slowly and only when cardiac arrest is imminent and the infusion is not ready yet.',
       ),
       note: text(
         'Лише коли уколи в м’яз і рідина не допомогли, під кардіомонітором, і вводить лікар, який має такий досвід. Розчин 0,1 мг/мл удесятеро слабший за ампульний: одну ампулу 1 мл розводять до 10 мл.',

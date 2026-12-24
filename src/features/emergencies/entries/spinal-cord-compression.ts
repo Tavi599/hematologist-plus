@@ -355,6 +355,23 @@ const entry: Emergency = {
         },
         {
           condition: text(
+            'Неврологічних ознак немає, але є сильний біль від здавлення',
+            'There are no neurological signs, but there is severe pain from the compression',
+          ),
+          actions: [
+            {
+              text: text(
+                'UpToDate пропонує ту саму схему, що й при неврологічних ознаках: дексаметазон 10 мг у вену, далі 16 мг на добу всередину за кілька прийомів. NICE дозволяє це розглянути. При підтвердженій мієломі дозу беріть із попередньої гілки. Якщо діагнозу ще немає, а лімфома чи мієлома можлива, спершу порадьтеся з гематологом.',
+                'UpToDate suggests the same regimen as with neurological signs: dexamethasone 10 mg intravenously, then 16 mg a day by mouth in divided doses. NICE allows it to be considered. In confirmed myeloma use the dose from the branch above. If there is no diagnosis yet and lymphoma or myeloma is possible, speak to the haematologist first.',
+              ),
+              grade: 'UpToDate 2C',
+              sources: ['utd-tx', 'nice'],
+            },
+          ],
+          next: 'mri',
+        },
+        {
+          condition: text(
             'Лімфому чи мієлому лише підозрюють, неврологічних ознак немає',
             'Lymphoma or myeloma is only suspected, and there are no neurological signs',
           ),
@@ -900,8 +917,8 @@ const entry: Emergency = {
     },
     {
       text: text(
-        'Опромінення чи операція при мієломі. Порівняльних рандомізованих досліджень немає. В одному огляді історій хвороби після самого опромінення ходили 88 % із 238 хворих, а з 69, які не ходили, знову пішли 64 %. В іншому, де було 247 хворих із тяжким здавленням, після операції неврологічний стан рідше погіршувався впродовж 2 років. Обидві роботи прочитано лише в резюме.',
-        'Radiotherapy or surgery in myeloma. There are no randomised comparisons. In one retrospective series 88% of 238 patients walked after radiotherapy alone, and 64% of the 69 who could not walk did so again. In another, of 247 patients with severe compression, neurological state worsened less often within 2 years after surgery. Only the abstracts of both papers were read.',
+        'Опромінення чи операція при мієломі. Порівняльних рандомізованих досліджень немає. В одному огляді історій хвороби після самого опромінення ходили 88 % із 238 хворих, яким хірург не бачив потреби в операції, а з 69, які не ходили, знову пішли 64 %. В іншому, де було 247 хворих із тяжким здавленням, після операції неврологічний стан рідше погіршувався впродовж 2 років.',
+        'Radiotherapy or surgery in myeloma. There are no randomised comparisons. In one retrospective series 88% of 238 patients whom the surgeon saw no need to operate on walked after radiotherapy alone, and 64% of the 69 who could not walk did so again. In another, of 247 patients with severe compression, neurological state worsened less often within 2 years after surgery.',
       ),
       sources: ['imwg', 'rades', 'zijlstra'],
     },
