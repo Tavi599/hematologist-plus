@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation } from 'react-router'
 
 import { GlobalSearch } from '../../features/search/GlobalSearch'
+import { useSessionUser } from '../../lib/auth'
+import { useInteractionAccess } from '../../lib/interaction-records'
 import { routes } from '../routes'
 import { LayoutToggle, PaletteMenu } from './AppearanceControls'
 import classes from './AppLayout.module.css'
@@ -18,6 +20,8 @@ export function AppLayout() {
   const { t } = useTranslation()
   const [menuOpened, menu] = useDisclosure(false)
   const { pathname } = useLocation()
+  const { user } = useSessionUser()
+  const checksInteractions = useInteractionAccess(user).data === true
 
   const navItems = [
     { to: routes.calculator, label: t('nav.calculator') },
@@ -27,6 +31,8 @@ export function AppLayout() {
     { to: routes.library, label: t('nav.library') },
     { to: routes.diseases, label: t('nav.diseases') },
     { to: routes.drugs, label: t('nav.drugs') },
+    // Only for the readers named in the database, until the checker is polished.
+    ...(checksInteractions ? [{ to: routes.interactions, label: t('nav.interactions') }] : []),
     { to: routes.scores, label: t('nav.scores') },
     { to: routes.antibacterials, label: t('nav.antibacterials') },
     { to: routes.antifungalsAntivirals, label: t('nav.antifungalsAntivirals') },

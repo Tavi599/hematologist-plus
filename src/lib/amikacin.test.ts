@@ -19,6 +19,7 @@ const catalog = indexCatalog(
     regimens: [regimenFileSchema.parse(regimenFile)],
     diseases: [],
     emergencyArticles: [],
+    interactions: [],
   }),
 )
 

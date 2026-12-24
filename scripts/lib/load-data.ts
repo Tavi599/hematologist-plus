@@ -1,8 +1,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join, relative } from 'node:path'
 
-import type { z } from 'zod'
+import { z } from 'zod'
 
+import { drugInteractionRowSchema } from '../../src/schemas/catalog'
 import { ARTICLE_SECTIONS, EMERGENCY_ARTICLE_SECTIONS } from '../../src/schemas/common'
 import {
   classificationSystemsFileSchema,
@@ -97,6 +98,7 @@ export function loadDataDir(dir: string, options: LoadOptions = {}): LoadResult 
     regimens: [],
     diseases: [],
     emergencyArticles: [],
+    interactions: [],
   }
 
   for (const file of listJson('drugs')) {
@@ -170,8 +172,19 @@ export function loadDataDir(dir: string, options: LoadOptions = {}): LoadResult 
     }
   }
 
+  const interactionsDir = join(options.contentDir ?? dir, 'interactions')
+  if (existsSync(interactionsDir)) {
+    for (const name of readdirSync(interactionsDir).sort()) {
+      if (!name.endsWith('.json')) continue
+      const records = parseFile(join(interactionsDir, name), interactionsFileSchema)
+      if (records) data.interactions.push(...records)
+    }
+  }
+
   return { data, issues }
 }
+
+const interactionsFileSchema = z.array(z.strictObject(drugInteractionRowSchema.shape))
 
 const EMERGENCY_ENTRIES_DIR = 'src/features/emergencies/entries'
 

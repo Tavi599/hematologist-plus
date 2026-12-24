@@ -464,6 +464,15 @@ export function checkCatalog(
       )
     }
   }
+  const drugIds = new Set(rows.drugs.map((drug) => drug.id))
+  const interactionIds = new Set<string>()
+  for (const record of rows.drug_interactions) {
+    if (interactionIds.has(record.id)) error('drug_interactions', record.id, 'duplicate id')
+    interactionIds.add(record.id)
+    for (const id of [...record.side_a, ...record.side_b]) {
+      if (!drugIds.has(id)) error('drug_interactions', record.id, `unknown drug "${id}"`)
+    }
+  }
   for (const [key, languages] of articleLanguages) {
     if (languages.length === 1) {
       warning('disease_articles', key, `written in ${languages[0]} only`)

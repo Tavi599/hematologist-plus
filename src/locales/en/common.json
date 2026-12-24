@@ -20,7 +20,8 @@
     "handbook": "EBMT Handbook",
     "library": "Library",
     "emergencies": "Emergencies",
-    "drugs": "Medicines"
+    "drugs": "Medicines",
+    "interactions": "Interactions"
   },
   "language": {
     "label": "Language",
@@ -1609,5 +1610,43 @@
     "found_many": "{{count}} entries found",
     "missingInCourse_few": "{{count}} added drugs are not calculated: the State Register has not loaded yet or is unavailable offline.",
     "missingInCourse_many": "{{count}} added drugs are not calculated: the State Register has not loaded yet or is unavailable offline."
+  },
+  "interactions": {
+    "title": "Drug interactions",
+    "lead": "Choose two or more drugs. The page shows what checked labels and the Norwegian FEST register say of each pair. It changes no dose: the physician decides.",
+    "drugs": "Drugs",
+    "placeholder": "Substance or brand name",
+    "nothingFound": "No such drug in the catalog",
+    "chooseTwo": "Add at least two drugs.",
+    "loadError": "The interaction records could not be loaded. Nothing was checked.",
+    "empty": "The interaction database is empty. Nothing was checked.",
+    "noData_one": "No data: {{count}} pair",
+    "noData_few": "No data: {{count}} pairs",
+    "noData_many": "No data: {{count}} pairs",
+    "noData_other": "No data: {{count}} pairs",
+    "noDataHint": "The sources of this page say nothing of these pairs. That does not make the combination safe: check the label.",
+    "ungraded": "not graded",
+    "disagree": "The sources grade this pair differently. The strictest grade is shown at the top.",
+    "effect": "Effect",
+    "action": "What to do",
+    "mechanism": "Mechanism",
+    "evidence": "Based on",
+    "unchecked": "The translation has not been checked by a physician yet.",
+    "showOriginal": "Show the original (Norwegian)",
+    "hideOriginal": "Hide the original",
+    "attribution": "Contains data from FEST (Norwegian Medical Products Agency) under the Norwegian Licence for Open Government Data (NLOD); the Ukrainian translation is ours.",
+    "level": {
+      "contraindicated": "contraindicated",
+      "avoid": "avoid",
+      "dose_adjust": "adjust the dose",
+      "caution": "take precautions",
+      "no_action": "no action needed"
+    },
+    "evidenceKind": {
+      "studies": "interaction studies",
+      "studies_and_cases": "interaction studies and case reports",
+      "cases": "case reports",
+      "indirect": "indirect data"
+    }
   }
 }

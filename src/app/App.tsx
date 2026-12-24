@@ -13,6 +13,7 @@ import { EmergenciesPage } from '../pages/EmergenciesPage/EmergenciesPage'
 import { EmergencyPage } from '../pages/EmergencyPage/EmergencyPage'
 import { HandbookChapterPage } from '../pages/HandbookChapterPage/HandbookChapterPage'
 import { HandbookPage } from '../pages/HandbookPage/HandbookPage'
+import { InteractionsPage } from '../pages/InteractionsPage/InteractionsPage'
 import { NeedPage } from '../pages/NeedPage/NeedPage'
 import { NotFoundPage } from '../pages/NotFoundPage/NotFoundPage'
 import { LibraryPage } from '../pages/LibraryPage/LibraryPage'
@@ -38,6 +39,7 @@ export function App() {
         <Route path={routes.drugs} element={<DrugsPage />} />
         <Route path={`${routes.drugs}/:id`} element={<DrugPage />} />
         <Route path={routes.scores} element={<ScoresPage />} />
+        <Route path={routes.interactions} element={<InteractionsPage />} />
         <Route path={routes.antibacterials} element={<AntibacterialsPage />} />
         <Route path={routes.antifungalsAntivirals} element={<AntifungalsAntiviralsPage />} />
         <Route path={routes.handbook} element={<HandbookPage />} />

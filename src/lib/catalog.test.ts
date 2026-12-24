@@ -13,6 +13,7 @@ describe('fetchCatalog', () => {
     const {
       disease_articles: _articles,
       emergency_articles: _emergencies,
+      drug_interactions: _interactions,
       ...publicTables
     } = catalog as Record<string, unknown>
     await expect(fetchCatalog(fetchTable)).resolves.toEqual(publicTables)

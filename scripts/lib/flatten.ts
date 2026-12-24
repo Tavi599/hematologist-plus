@@ -57,6 +57,7 @@ export function flattenDataSet(data: DataSet): SyncRows {
       section,
       sort_order: EMERGENCY_ARTICLE_SECTIONS.indexOf(section) * 2 + (language === 'uk' ? 0 : 1),
     })),
+    drug_interactions: data.interactions,
   }
 
   for (const drug of data.drugs) {

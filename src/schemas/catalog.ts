@@ -38,6 +38,9 @@ import {
   drugMonitoringSchema,
   drugPreparationSchema,
   drugInteractionSchema,
+  CHECKER_LEVELS,
+  INTERACTION_EVIDENCE,
+  INTERACTION_SOURCES,
   regimenCourseSchema,
   unitEquivalenceSchema,
 } from './common'
@@ -271,15 +274,47 @@ export const emergencyArticleRowSchema = z.object({
 })
 
 /**
+ * One record of the interaction checker: any drug of one side given with any drug of the other.
+ * Closed while the checker is being polished — RLS lets only the named readers see it. The level
+ * is strict: a level this copy does not know must not be shown as a milder one.
+ */
+export const drugInteractionRowSchema = z.object({
+  id: idSchema,
+  source: z.enum(INTERACTION_SOURCES),
+  side_a: z.array(idSchema).min(1),
+  side_b: z.array(idSchema).min(1),
+  level: z.enum(CHECKER_LEVELS),
+  effect: localizedTextSchema,
+  mechanism: localizedTextSchema.nullable(),
+  action: localizedTextSchema.nullable(),
+  original: z
+    .object({
+      effect: z.string().optional(),
+      mechanism: z.string().optional(),
+      action: z.string().optional(),
+    })
+    .nullable(),
+  evidence: z.enum(INTERACTION_EVIDENCE).nullable().catch(null),
+  /** Whether a physician has compared the Ukrainian text with the source. */
+  text_checked: z.boolean(),
+  sources: sourcesSchema.min(1),
+})
+export type DrugInteractionRow = z.infer<typeof drugInteractionRowSchema>
+
+/**
  * Tables the app itself writes to: the proposals a colleague sends, the list of who may review
  * them and the library of finished sheets. They are never synced from data/ and never cached
  * offline.
  */
-export const APP_TABLES = ['admins', 'proposals', 'sheet_examples'] as const
+export const APP_TABLES = ['admins', 'proposals', 'sheet_examples', 'interaction_readers'] as const
 export type AppTable = (typeof APP_TABLES)[number]
 
 /** Tables that require a session; they are not part of the catalog and are not cached offline. */
-export const PRIVATE_TABLES = ['disease_articles', 'emergency_articles'] as const
+export const PRIVATE_TABLES = [
+  'disease_articles',
+  'emergency_articles',
+  'drug_interactions',
+] as const
 export type PrivateTable = (typeof PRIVATE_TABLES)[number]
 export type DiseaseArticle = z.infer<typeof diseaseArticleRowSchema>
 export type EmergencyArticle = z.infer<typeof emergencyArticleRowSchema>
@@ -359,6 +394,7 @@ export const syncRowSchemas = {
   ...catalogRowSchemas,
   disease_articles: diseaseArticleRowSchema,
   emergency_articles: emergencyArticleRowSchema,
+  drug_interactions: drugInteractionRowSchema,
 } as const satisfies Record<SyncTable, z.ZodObject>
 
 export type CatalogRow<T extends CatalogTable> = z.infer<(typeof catalogRowSchemas)[T]>
@@ -389,7 +425,7 @@ export type TreatmentNodeRegimen = CatalogRow<'treatment_node_regimens'>
 export const CATALOG_SCHEMA_VERSION = '11'
 
 export function emptySyncRows(): SyncRows {
-  return { ...emptyCatalog(), disease_articles: [], emergency_articles: [] }
+  return { ...emptyCatalog(), disease_articles: [], emergency_articles: [], drug_interactions: [] }
 }
 
 export function emptyCatalog(): CatalogRows {

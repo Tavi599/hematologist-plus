@@ -9,6 +9,7 @@ export const routes = {
   library: '/library',
   drugs: '/drugs',
   scores: '/scores',
+  interactions: '/interactions',
   antibacterials: '/antibacterials',
   antifungalsAntivirals: '/antifungals-antivirals',
   handbook: '/handbook',

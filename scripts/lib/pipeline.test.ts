@@ -212,6 +212,7 @@ describe('a guideline pathway', () => {
       drugs: [],
       regimens: [],
       emergencyArticles: [],
+      interactions: [],
       diseases: [{ ...parsed, article: null }],
     })
     expect(rows.treatment_nodes.find((node) => node.id === 'aml.induction')!.steps).toEqual([
@@ -241,6 +242,7 @@ describe('a guideline pathway', () => {
       drugs: [],
       regimens: [],
       emergencyArticles: [],
+      interactions: [],
       diseases: [{ ...parsed, article: null }],
     })
     const [inner, outer] = rows.treatment_nodes.find((node) => node.id === 'aml.induction')!.steps
@@ -264,6 +266,7 @@ describe('a guideline pathway', () => {
       drugs: [],
       regimens: [],
       emergencyArticles: [],
+      interactions: [],
       diseases: [{ ...parsed, article: null }],
     })
     const [inner, chapter, unknown] = rows.treatment_nodes.find(
@@ -341,6 +344,7 @@ describe('loadDataDir', () => {
       drugs: [],
       regimens: [],
       emergencyArticles: [],
+      interactions: [],
       diseases: [],
     })
   })
@@ -786,7 +790,7 @@ describe('catalogToSql', () => {
   it('deletes stale rows children-first only with prune', () => {
     const sql = catalogToSql(loadDemo(), { prune: true })
     const deletes = [...sql.matchAll(/^delete from public\.(\w+)/gm)].map((match) => match[1])
-    expect(deletes.slice(0, 2)).toEqual(['emergency_articles', 'disease_articles'])
+    expect(deletes.slice(0, 2)).toEqual(['drug_interactions', 'emergency_articles'])
     expect(deletes.at(-1)).toBe('classification_systems')
     expect(sql.indexOf('delete from')).toBeGreaterThan(sql.lastIndexOf('insert into'))
   })

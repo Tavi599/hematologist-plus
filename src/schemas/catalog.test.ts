@@ -10,10 +10,14 @@ import {
   catalogRowSchemas,
   diseaseArticleRowSchema,
   drugInfusionParamsRowSchema,
+  drugInteractionRowSchema,
   PRIVATE_TABLES,
 } from './catalog'
 import {
   AMOUNT_UNITS,
+  CHECKER_LEVELS,
+  INTERACTION_EVIDENCE,
+  INTERACTION_SOURCES,
   CLINICAL_GROUPS,
   DOSE_UNITS,
   DRUG_AVAILABILITY,
@@ -133,6 +137,18 @@ describe('database schema', () => {
     expect(sql).not.toMatch(new RegExp(`create policy "[^"]+" on public\\.${table}[^;]*anon`))
     expect(sql).not.toMatch(new RegExp(`grant [^;]*on public\\.${table}[^;]*to [^;]*anon`))
     expect(sql).toContain(`grant select on public.${table} to authenticated;`)
+  })
+
+  it('shows the interaction checker to the named readers only, not to every session', () => {
+    expect(sql).toContain(
+      'create policy "Named readers only" on public.drug_interactions for select to authenticated using (\n  exists (select 1 from public.interaction_readers where user_id = (select auth.uid()))\n);',
+    )
+    expect(sql.match(/create policy "[^"]+" on public\.drug_interactions/g)).toHaveLength(1)
+    // Nobody can put themselves on the list.
+    expect(sql).not.toMatch(
+      /grant [^;]*(?:insert|update|delete)[^;]*on public\.interaction_readers to authenticated/,
+    )
+    expect(Object.keys(drugInteractionRowSchema.shape)).toEqual(tables.get('drug_interactions'))
   })
 
   it('lets the database store every unit the code knows', () => {
@@ -334,7 +350,7 @@ describe('shared schemas', () => {
     }
     // Columns added later, and constraints a later migration replaced, both win over the above.
     for (const added of sql.matchAll(
-      /alter table public\.(\w+)\s+add column (\w+)[\s\S]*?check \(\2 in \(([^)]*)\)\)/g,
+      /alter table public\.(\w+)\s+add column (\w+)[^;]*?check \(\2 in \(([^)]*)\)\)/g,
     )) {
       constraints.set(`${added[1]}.${added[2]}`, values(added[3]!))
     }
@@ -357,6 +373,9 @@ describe('shared schemas', () => {
       'treatment_node_regimens.preference': RECOMMENDATION_PREFERENCES,
       'treatment_node_regimens.category': EVIDENCE_CATEGORIES,
       'diseases.clinical_group': CLINICAL_GROUPS,
+      'drug_interactions.source': INTERACTION_SOURCES,
+      'drug_interactions.level': CHECKER_LEVELS,
+      'drug_interactions.evidence': INTERACTION_EVIDENCE,
     }
     for (const [column, list] of Object.entries(expected)) {
       expect(constraints.get(column), column).toEqual([...list].sort())

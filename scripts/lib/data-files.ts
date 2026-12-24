@@ -1,3 +1,4 @@
+import type { DrugInteractionRow } from '../../src/schemas/catalog'
 import { z } from 'zod'
 
 import {
@@ -403,6 +404,8 @@ export interface DataSet {
   regimens: RegimenFile[]
   diseases: DiseaseFile[]
   emergencyArticles: EmergencyArticleFile[]
+  /** Records of the interaction checker, from `interactions/*.json` of the private checkout. */
+  interactions: DrugInteractionRow[]
 }
 
 /** One closed text of an emergency, from `emergencies/<id>/article.<source>.<lang>.md`. */

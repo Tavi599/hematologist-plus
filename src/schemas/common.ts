@@ -311,6 +311,12 @@ export type DrugPreparation = z.infer<typeof drugPreparationSchema>
  */
 export const INTERACTION_LEVELS = ['contraindicated', 'avoid', 'dose_adjust', 'caution'] as const
 
+/** Of the interaction checker: the levels above, and "assessed, nothing to do". */
+export const CHECKER_LEVELS = [...INTERACTION_LEVELS, 'no_action'] as const
+export type CheckerLevel = (typeof CHECKER_LEVELS)[number]
+export const INTERACTION_SOURCES = ['fest', 'label'] as const
+export const INTERACTION_EVIDENCE = ['studies', 'studies_and_cases', 'cases', 'indirect'] as const
+
 /**
  * What the drug's label says of giving it with others: written once, on the drug whose label
  * says it, naming the drugs of the catalog it concerns. The calculator shows it when both are in
