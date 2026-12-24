@@ -1,7 +1,10 @@
 import { routes } from '../../app/routes'
 import { ICD10_SYSTEM_ID, type CatalogIndex } from '../../lib/catalog-index'
 import type { Language } from '../../lib/i18n'
+import { searchKey } from '../../lib/drug-options'
 import { localize, type LocalizedText } from '../../lib/localized'
+import { registerName } from '../../lib/register'
+import type { RegisterIndex } from '../../schemas/register'
 import { EMERGENCIES } from '../emergencies/registry'
 
 /**
@@ -14,7 +17,7 @@ import { EMERGENCIES } from '../emergencies/registry'
  * built from the catalog already in memory, so it answers offline like the rest of the app.
  */
 
-export type SearchKind = 'emergency' | 'regimen' | 'disease' | 'drug'
+export type SearchKind = 'emergency' | 'regimen' | 'disease' | 'drug' | 'register'
 
 export interface SearchEntry {
   /** Unique within the index: a drug appears once per disease it is used in. */
@@ -28,11 +31,13 @@ export interface SearchEntry {
   name: string
   /** Everything searched, lowercased: names in both languages, trade names, codes. */
   haystack: string
+  /** Brands of a registered medicine: the one a query meets is shown beside the name. */
+  brands?: string[]
 }
 
-/** Lowercase and collapse the spaces: what both the index and the query go through. */
+/** What both the index and the query go through. */
 export function normalize(text: string): string {
-  return text.toLowerCase().replace(/\s+/g, ' ').trim()
+  return searchKey(text)
 }
 
 /** Every language of a localized field, for a physician who types the English name in Ukrainian UI. */
@@ -63,7 +68,11 @@ function diseasesByRegimen(catalog: CatalogIndex): Map<string, string[]> {
   return found
 }
 
-export function buildSearchIndex(catalog: CatalogIndex, language: Language): SearchEntry[] {
+export function buildSearchIndex(
+  catalog: CatalogIndex,
+  language: Language,
+  register?: RegisterIndex,
+): SearchEntry[] {
   const entries: SearchEntry[] = []
   const diseaseName = (id: string) => {
     const disease = catalog.diseases.get(id)
@@ -170,6 +179,21 @@ export function buildSearchIndex(catalog: CatalogIndex, language: Language): Sea
     }
   }
 
+  // Every medicine registered in Ukraine, by substance and by brand, on a page of its own.
+  for (const drug of register?.drugs ?? []) {
+    const title = localize(registerName(drug), language)
+    entries.push({
+      key: `register:${drug.id}`,
+      kind: 'register',
+      title,
+      subtitle: drug.brands.slice(0, 5).join(', '),
+      to: routes.drug(drug.id),
+      name: normalize(title),
+      haystack: normalize([...allLanguages(registerName(drug)), ...drug.brands].join(' | ')),
+      brands: drug.brands,
+    })
+  }
+
   return entries
 }
 
@@ -189,6 +213,7 @@ export function searchCatalog(
     regimen: { shown: [], total: 0 },
     disease: { shown: [], total: 0 },
     drug: { shown: [], total: 0 },
+    register: { shown: [], total: 0 },
   })
   if (q.length < 2) return empty()
 
@@ -199,7 +224,10 @@ export function searchCatalog(
       : entry.name.includes(q)
         ? 1
         : entry.haystack.includes(q)
-          ? 2
+          ? // A brand that begins with the query is as good a hit as a name that holds it.
+            entry.haystack.includes(`| ${q}`) || entry.haystack.startsWith(q)
+            ? 1
+            : 2
           : null
     if (rank !== null) ranked.push({ entry, rank })
   }

@@ -11,12 +11,14 @@ import {
   Textarea,
   TextInput,
 } from '@mantine/core'
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { CatalogIndex } from '../../lib/catalog-index'
 import { currentLanguage } from '../../lib/i18n'
-import { localize } from '../../lib/localized'
+import { drugOptions } from '../../lib/drug-options'
+import { nameOnlyEntries, useRegister } from '../../lib/register'
+import { DrugSelect } from '../register/DrugSelect'
 import { SHEET_HOURS } from './course-sheets'
 import { moveRow, newManualRow, type ManualBlock, type ManualRow } from './manual-rows'
 import { parseDays } from './parse-days'
@@ -88,6 +90,16 @@ export function ManualRowsEditor({
   // an id, and editing one would edit both.
   const added = useRef(0)
 
+  // Every registered medicine is here by name: a hand-written line needs no pack to be counted.
+  const register = useRegister().data
+  const options = useMemo(
+    () =>
+      catalog === undefined
+        ? []
+        : drugOptions(catalog.drugs.values(), language, nameOnlyEntries(catalog, register)),
+    [catalog, language, register],
+  )
+
   const patch = (id: string, next: Partial<ManualRow>) => {
     onChange(rows.map((row) => (row.id === id ? { ...row, ...next } : row)))
   }
@@ -104,22 +116,18 @@ export function ManualRowsEditor({
       <SupportiveBuilder onAdd={(row) => onChange([...rows, row])} />
 
       {catalog && (
-        <Select
+        <DrugSelect
           label={t('calculator.manual.fromCatalog')}
           description={t('calculator.manual.fromCatalogHint')}
           placeholder={t('calculator.manual.fromCatalogPlaceholder')}
-          searchable
-          clearable
           // Picking adds a line and leaves the field empty for the next drug.
           value={null}
           onChange={(drugId) => {
-            const drug = drugId === null ? undefined : catalog.drugs.get(drugId)
+            const drug = options.find((option) => option.value === drugId)
             if (!drug) return
-            onChange([...rows, { ...newManualRow(nextId()), what: localize(drug.name, language) }])
+            onChange([...rows, { ...newManualRow(nextId()), what: drug.label }])
           }}
-          data={[...catalog.drugs.values()]
-            .map((drug) => ({ value: drug.id, label: localize(drug.name, language) }))
-            .sort((a, b) => a.label.localeCompare(b.label))}
+          options={options}
           maw={420}
         />
       )}

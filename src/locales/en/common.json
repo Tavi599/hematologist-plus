@@ -19,7 +19,8 @@
     "antifungalsAntivirals": "Antifungals and antivirals",
     "handbook": "EBMT Handbook",
     "library": "Library",
-    "emergencies": "Emergencies"
+    "emergencies": "Emergencies",
+    "drugs": "Medicines"
   },
   "language": {
     "label": "Language",
@@ -626,7 +627,7 @@
     "open": "Search the catalog",
     "title": "Search the catalog",
     "field": "Search",
-    "placeholder": "Regimen, drug, disease or ICD-10 code",
+    "placeholder": "Regimen, drug or brand, disease or ICD-10 code",
     "loading": "The catalog is still loading…",
     "notFound": "Nothing found.",
     "hint": "Type at least two letters.",
@@ -636,7 +637,8 @@
       "regimen": "Regimens",
       "disease": "Diseases",
       "drug": "Drugs",
-      "emergency": "Emergencies"
+      "emergency": "Emergencies",
+      "register": "Medicines in Ukraine (State Register)"
     }
   },
   "diseases": {
@@ -1556,5 +1558,49 @@
       "remarks": "Discrepancies and availability",
       "sources": "Sources"
     }
+  },
+  "register": {
+    "title": "Medicines registered in Ukraine",
+    "lead": "The State Register of Medicines and the National List: substances, brands, forms, labels. No doses or dilutions here: those are in the calculator cards.",
+    "field": "Substance or brand",
+    "placeholder": "For example: Eliquis in Ukrainian, apixaban",
+    "all": "All",
+    "national": "National List",
+    "filter": "Which medicines to show",
+    "found_one": "{{count}} entry found",
+    "found_other": "{{count}} entries found",
+    "showing": "The first {{count}} are shown. Narrow the query to see the rest.",
+    "nothing": "Nothing found.",
+    "loadError": "The register could not be loaded. Offline it is available once it has been opened.",
+    "unknown": "The register has no such entry.",
+    "updated": "Register as of {{date}}: {{products}} products.",
+    "source": "Open data of the Ministry of Health of Ukraine (CC BY): the State Register of Medicines; the National List of Essential Medicines as published on data.gov.ua in March 2025. Later changes to the List are not here.",
+    "nationalBadge": "National List",
+    "homeopathicBadge": "Homeopathic",
+    "cardBadge": "Has a calculator card",
+    "brands": "Brands",
+    "nationalForms": "Forms and strengths in the National List",
+    "products": "Registered products",
+    "noProducts": "Nothing was found in the State Register under this name. It may be filed there under another one: check the register.",
+    "trade": "Brand",
+    "form": "Form",
+    "maker": "Applicant",
+    "certificate": "Marketing authorisation",
+    "until": "until {{date}}",
+    "label": "Label",
+    "contents": "Composition",
+    "filterProducts": "Find among the products",
+    "back": "To the list of medicines",
+    "pickNothing": "Nothing found",
+    "pickPlaceholder": "Substance or brand",
+    "fromRegister": "State Register",
+    "routePlaceholder": "Choose",
+    "calculatorNote": "A medicine from the State Register: only its name and packs are known. Check the dose, route, dilution and limits in the label; the app does not control them.",
+    "missingInCourse_one": "{{count}} added drug is not calculated: the State Register has not loaded yet or is unavailable offline.",
+    "missingInCourse_other": "{{count}} added drugs are not calculated: the State Register has not loaded yet or is unavailable offline.",
+    "found_few": "{{count}} entries found",
+    "found_many": "{{count}} entries found",
+    "missingInCourse_few": "{{count}} added drugs are not calculated: the State Register has not loaded yet or is unavailable offline.",
+    "missingInCourse_many": "{{count}} added drugs are not calculated: the State Register has not loaded yet or is unavailable offline."
   }
 }

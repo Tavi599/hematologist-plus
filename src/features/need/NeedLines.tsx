@@ -11,12 +11,13 @@ import {
   TextInput,
   Title,
 } from '@mantine/core'
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { CatalogIndex } from '../../lib/catalog-index'
 import { currentLanguage, type DynamicTranslate } from '../../lib/i18n'
-import { localize } from '../../lib/localized'
+import { drugOptions } from '../../lib/drug-options'
+import { DrugSelect } from '../register/DrugSelect'
 import {
   catalogName,
   defaultMonthlyUse,
@@ -47,9 +48,7 @@ export function NeedLines({
   // one would land in both.
   const added = useRef(0)
 
-  const drugs = [...catalog.drugs.values()]
-    .map((drug) => ({ value: drug.id, label: localize(drug.name, language) }))
-    .sort((a, b) => a.label.localeCompare(b.label))
+  const drugs = useMemo(() => drugOptions(catalog.drugs.values(), language), [catalog, language])
 
   const patch = (key: string, next: Partial<NeedLine>) => {
     onChange(lines.map((line) => (line.key === key ? { ...line, ...next } : line)))
@@ -130,12 +129,11 @@ export function NeedLines({
                   verticalSpacing="xs"
                   style={{ alignItems: 'end' }}
                 >
-                  <Select
+                  <DrugSelect
                     label={t('need.form.drug')}
-                    data={drugs}
+                    options={drugs}
                     value={line.drugId}
                     onChange={(value) => chooseDrug(line, value)}
-                    searchable
                     clearable
                   />
                   <Select

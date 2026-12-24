@@ -48,8 +48,18 @@ export default defineConfig({
         // book served as ~100 static JSON files, with nothing in it about any
         // patient. Precaching all of it would be several megabytes, so a
         // chapter is cached when it is first read and then works offline.
-        navigateFallbackDenylist: [/\/ebmt\//],
+        navigateFallbackDenylist: [/\/ebmt\//, /\/register\//],
         runtimeCaching: [
+          {
+            // The State Register of Medicines: open data, renewed by a new build of the site.
+            urlPattern: ({ url }) => url.pathname.includes('/register/'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'drug-register',
+              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
           {
             urlPattern: ({ url }) => url.pathname.includes('/ebmt/'),
             handler: 'StaleWhileRevalidate',

@@ -52,6 +52,7 @@ import { missingRequirements } from '../../lib/course-requirements'
 import { InteractionList } from '../../features/calculator/InteractionList'
 import { courseInteractions } from '../../lib/course-interactions'
 import { CatalogGate } from '../../features/catalog/CatalogGate'
+import { WithRegister } from '../../features/register/WithRegister'
 import { RegimenEvidence } from '../../features/catalog/RegimenEvidence'
 import type { CatalogIndex } from '../../lib/catalog-index'
 import { StandardSupport } from '../../features/calculator/StandardSupport'
@@ -106,7 +107,13 @@ export function CalculatorPage() {
   return (
     <Stack gap="sm">
       <Title order={1}>{t('calculator.title')}</Title>
-      <CatalogGate>{(catalog) => <Calculator catalog={catalog} />}</CatalogGate>
+      <CatalogGate>
+        {(catalog) => (
+          <WithRegister catalog={catalog}>
+            {(merged) => <Calculator catalog={merged} />}
+          </WithRegister>
+        )}
+      </CatalogGate>
     </Stack>
   )
 }
@@ -733,6 +740,10 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
     ),
   ]
 
+  // A drug taken from the State Register comes back with a draft or a card before the register
+  // itself is read, or without it offline: the course is short of it until then, and says so.
+  const missingDrugs = customItems.filter((item) => !catalog.drugs.has(item.drug_id)).length
+
   return (
     <div className={classes.layout}>
       {/* The inputs stay in view while the results are read: change a weight or a regimen and
@@ -1053,6 +1064,9 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
                       : setCustomItems((current) => current.filter((item) => item.id !== id))
                   }
                 />
+              )}
+              {missingDrugs > 0 && (
+                <Alert color="red">{t('register.missingInCourse', { count: missingDrugs })}</Alert>
               )}
               <AddDrugForm
                 catalog={catalog}

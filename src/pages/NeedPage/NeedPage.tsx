@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CatalogGate } from '../../features/catalog/CatalogGate'
+import { WithRegister } from '../../features/register/WithRegister'
 import { NeedExport } from '../../features/need/NeedExport'
 import { NeedHint } from '../../features/need/NeedHint'
 import { newNeedLine, type NeedLine } from '../../features/need/need-lines'
@@ -21,7 +22,11 @@ export function NeedPage() {
     <Stack>
       <Title order={1}>{t('need.title')}</Title>
       <Text c="dimmed">{t('need.lead')}</Text>
-      <CatalogGate>{(catalog) => <NeedForm catalog={catalog} />}</CatalogGate>
+      <CatalogGate>
+        {(catalog) => (
+          <WithRegister catalog={catalog}>{(merged) => <NeedForm catalog={merged} />}</WithRegister>
+        )}
+      </CatalogGate>
     </Stack>
   )
 }

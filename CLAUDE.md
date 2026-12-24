@@ -58,7 +58,16 @@ npm run db:check-rls         # publishable key can read but not write every cata
 
 Data format and schema-change checklist: [docs/data-format.md](docs/data-format.md).
 
-Importing a source list: `npx tsx scripts/import-sources/drugs-from-lists.ts <file.xlsx> [--write]`. Importers never guess: unknown names, ambiguous strengths and values that disagree between files are reported and left out. Registry flags (Нацперелік / ДЕЦ / керований доступ) are not imported at all.
+Importing a source list: `npx tsx scripts/import-sources/drugs-from-lists.ts <file.xlsx> [--write]`. Importers never guess: unknown names, ambiguous strengths and values that disagree between files are reported and left out. Registry flags (Нацперелік / ДЕЦ / керований доступ) are not imported into `data/drugs`.
+
+The State Register is a separate reference (`public/register/`, pages `#/drugs`), static files of
+the site and not in Supabase: every medicine registered in Ukraine by substance and brand, plus the
+National List. Update: `npx tsx scripts/import-sources/register.ts <reestr.csv> <national-list.xlsx>
+--date YYYY-MM-DD --verbose` (links in the script), then read its report. `withRegister` puts it into
+the catalog of the calculator, the need form and the free sheet: a card gains its brands, the rest
+become plain drugs with ids `reg.*` — a name and packs, never a dose. A liposomal form is its own
+entry. The register names combinations its own way (`Amoxicillin and beta-lactamase inhibitor`), so
+an unmatched name is «not found», never «not registered»; aliases are in `register-names.ts`.
 
 Run all of lint, format:check, typecheck, **test:coverage** (not just `test` — the 95% branch
 threshold is what CI enforces), data:validate, data:validate:demo and build before declaring work

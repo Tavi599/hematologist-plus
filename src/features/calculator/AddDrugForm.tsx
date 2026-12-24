@@ -1,15 +1,26 @@
-import { Button, Group, NumberInput, Select, TextInput } from '@mantine/core'
-import { useState } from 'react'
+import { Button, Group, NumberInput, Select, Text, TextInput } from '@mantine/core'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { CatalogIndex } from '../../lib/catalog-index'
-import { customCourseItem } from '../../lib/course-input'
+import { customCourseItem, fitsRoute } from '../../lib/course-input'
 import { allowedDoseUnits } from '../../lib/drug-units'
 import { currentLanguage, type DynamicTranslate } from '../../lib/i18n'
-import { localize } from '../../lib/localized'
+import { drugOptions } from '../../lib/drug-options'
+import { isRegisterId } from '../../lib/register'
 import type { RegimenItem } from '../../schemas/catalog'
+import { DrugSelect } from '../register/DrugSelect'
 import { parseDays } from './parse-days'
 import { CollapsibleCard } from './CollapsibleCard'
+
+/** Routes a drug of the State Register may be added by; its packs say which of them fit. */
+const REGISTER_ROUTES = [
+  'oral',
+  'iv_infusion',
+  'iv_bolus',
+  'subcutaneous',
+  'intramuscular',
+] as const satisfies RegimenItem['route'][]
 
 /** Adds a drug that is not part of the regimen (supportive therapy, a substitution). */
 export function AddDrugForm({
@@ -30,13 +41,25 @@ export function AddDrugForm({
   const [days, setDays] = useState('1')
   const [durationMin, setDurationMin] = useState<number | string>('')
 
+  const [chosenRoute, setChosenRoute] = useState<RegimenItem['route'] | null>(null)
+
+  const options = useMemo(() => drugOptions(catalog.drugs.values(), language), [catalog, language])
   const drug = drugId === null ? undefined : catalog.drugs.get(drugId)
   // The drug decides the units: a dose in mg for a drug measured in IU cannot be calculated.
   const unitOptions = allowedDoseUnits(drug)
   const effectiveUnit = unitOptions.includes(doseUnit) ? doseUnit : unitOptions[0]!
   const parsedDays = parseDays(days)
   const dose = Number(doseValue)
-  const canAdd = drugId !== null && parsedDays !== null && dose > 0
+  // The register names no route: an ampoule may go into a vein, a muscle or under the skin, so
+  // where the packs leave a choice the physician makes it.
+  const fromRegister = drugId !== null && isRegisterId(drugId)
+  const packs = drugId === null ? [] : (catalog.presentationsByDrug.get(drugId) ?? [])
+  const routeOptions = fromRegister
+    ? REGISTER_ROUTES.filter((route) => packs.some((pack) => fitsRoute(pack.form, route)))
+    : []
+  const registerRoute = routeOptions.length === 1 ? routeOptions[0]! : chosenRoute
+  const canAdd =
+    drugId !== null && parsedDays !== null && dose > 0 && (!fromRegister || registerRoute !== null)
 
   const submit = () => {
     if (!canAdd) return
@@ -49,12 +72,13 @@ export function AddDrugForm({
         doseValue: dose,
         doseUnit: effectiveUnit,
         days: parsedDays,
-        route: hasInfusion ? 'iv_infusion' : 'oral',
+        route: (fromRegister ? registerRoute : null) ?? (hasInfusion ? 'iv_infusion' : 'oral'),
         durationMin: Number(durationMin) || null,
         sortOrder,
       }),
     )
     setDrugId(null)
+    setChosenRoute(null)
     setDoseValue('')
     setDays('1')
     setDurationMin('')
@@ -63,16 +87,32 @@ export function AddDrugForm({
   return (
     <CollapsibleCard title={t('calculator.doses.addTitle')}>
       <Group align="flex-end" wrap="wrap" gap="sm">
-        <Select
+        <DrugSelect
           label={t('calculator.doses.addDrug')}
-          searchable
+          placeholder={t('register.pickPlaceholder')}
+          options={options}
           value={drugId}
-          onChange={setDrugId}
-          data={[...catalog.drugs.values()]
-            .map((drug) => ({ value: drug.id, label: localize(drug.name, language) }))
-            .sort((a, b) => a.label.localeCompare(b.label))}
-          style={{ minWidth: 220 }}
+          onChange={(next) => {
+            setDrugId(next)
+            // Levothyroxine comes in micrograms: with milligrams left standing from the drug
+            // before, a typed «50» would be a thousandfold dose.
+            const unit = next === null ? undefined : catalog.drugs.get(next)?.amount_unit
+            if (next !== null && isRegisterId(next) && unit) setDoseUnit(`${unit}_flat`)
+            setChosenRoute(null)
+          }}
+          style={{ minWidth: 260 }}
         />
+        {fromRegister && (
+          <Select
+            label={t('calculator.doses.route')}
+            placeholder={t('register.routePlaceholder')}
+            allowDeselect={false}
+            value={registerRoute}
+            onChange={(route) => setChosenRoute(route as RegimenItem['route'] | null)}
+            data={routeOptions.map((route) => ({ value: route, label: tu(`route.${route}`) }))}
+            w={170}
+          />
+        )}
         <NumberInput
           label={t('calculator.doses.addDose')}
           min={0}
@@ -107,6 +147,11 @@ export function AddDrugForm({
           {t('calculator.doses.addSubmit')}
         </Button>
       </Group>
+      {fromRegister && (
+        <Text size="xs" c="dimmed" mt="xs">
+          {t('register.calculatorNote')}
+        </Text>
+      )}
     </CollapsibleCard>
   )
 }

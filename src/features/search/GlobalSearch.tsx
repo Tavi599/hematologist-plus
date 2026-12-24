@@ -5,11 +5,13 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
 import { currentLanguage } from '../../lib/i18n'
+import { matchedBrand } from '../../lib/drug-options'
+import { useRegister, withRegister } from '../../lib/register'
 import { useCatalog } from '../../lib/use-catalog'
 import classes from './GlobalSearch.module.css'
 import { buildSearchIndex, searchCatalog, type SearchEntry, type SearchKind } from './search-index'
 
-const KINDS: SearchKind[] = ['emergency', 'regimen', 'disease', 'drug']
+const KINDS: SearchKind[] = ['emergency', 'regimen', 'disease', 'drug', 'register']
 
 function SearchIcon() {
   return (
@@ -73,11 +75,16 @@ function SearchBody({ onDone }: { onDone: () => void }) {
   const language = currentLanguage()
   const navigate = useNavigate()
   const catalog = useCatalog()
+  const register = useRegister().data
   const [query, setQuery] = useState('')
 
   const index = useMemo(
-    () => (catalog.data === undefined ? [] : buildSearchIndex(catalog.data, language)),
-    [catalog.data, language],
+    // With the brands in it, a regimen is found by «Ревлімід» as well as by its substance.
+    () =>
+      catalog.data === undefined
+        ? []
+        : buildSearchIndex(withRegister(catalog.data, register), language, register),
+    [catalog.data, language, register],
   )
   const found = useMemo(() => searchCatalog(index, query), [index, query])
 
@@ -116,18 +123,22 @@ function SearchBody({ onDone }: { onDone: () => void }) {
             <Text fw={600} size="sm" c="dimmed">
               {t(`search.kind.${kind}`)}
             </Text>
-            {group.shown.map((entry) => (
-              <UnstyledButton key={entry.key} className={classes.hit} onClick={() => go(entry)}>
-                <Text size="sm" fw={500}>
-                  {entry.title}
-                </Text>
-                {entry.subtitle !== '' && (
-                  <Text size="xs" c="dimmed">
-                    {entry.subtitle}
+            {group.shown.map((entry) => {
+              const brand = entry.brands ? matchedBrand(entry.brands, query) : null
+              const subtitle = brand ?? entry.subtitle
+              return (
+                <UnstyledButton key={entry.key} className={classes.hit} onClick={() => go(entry)}>
+                  <Text size="sm" fw={500}>
+                    {entry.title}
                   </Text>
-                )}
-              </UnstyledButton>
-            ))}
+                  {subtitle !== '' && (
+                    <Text size="xs" c="dimmed">
+                      {subtitle}
+                    </Text>
+                  )}
+                </UnstyledButton>
+              )
+            })}
             {group.total > group.shown.length && (
               <Text size="xs" c="dimmed">
                 {t('search.more', { count: group.total - group.shown.length })}

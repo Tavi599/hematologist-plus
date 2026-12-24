@@ -26,6 +26,7 @@ export function AppLayout() {
     { to: routes.need, label: t('nav.need') },
     { to: routes.library, label: t('nav.library') },
     { to: routes.diseases, label: t('nav.diseases') },
+    { to: routes.drugs, label: t('nav.drugs') },
     { to: routes.scores, label: t('nav.scores') },
     { to: routes.antibacterials, label: t('nav.antibacterials') },
     { to: routes.antifungalsAntivirals, label: t('nav.antifungalsAntivirals') },

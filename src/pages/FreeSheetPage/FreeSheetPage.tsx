@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CatalogGate } from '../../features/catalog/CatalogGate'
+import { WithRegister } from '../../features/register/WithRegister'
 import { CourseExport } from '../../features/calculator/CourseExport'
 import { HospitalHeader } from '../../features/calculator/HospitalHeader'
 import { isWritten } from '../../features/calculator/manual-rows'
@@ -34,7 +35,13 @@ export function FreeSheetPage() {
     <Stack>
       <Title order={1}>{t('freeSheet.title')}</Title>
       <Text c="dimmed">{t('freeSheet.lead')}</Text>
-      <CatalogGate>{(catalog) => <FreeSheet catalog={catalog} />}</CatalogGate>
+      <CatalogGate>
+        {(catalog) => (
+          <WithRegister catalog={catalog}>
+            {(merged) => <FreeSheet catalog={merged} />}
+          </WithRegister>
+        )}
+      </CatalogGate>
     </Stack>
   )
 }
