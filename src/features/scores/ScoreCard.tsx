@@ -11,7 +11,7 @@ import {
   Stack,
   Text,
 } from '@mantine/core'
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { formatNumber } from '../../lib/format'
@@ -158,20 +158,7 @@ function FieldInput({
   const language = currentLanguage()
   const say = (text: Text2) => text[language]
   if (field.kind === 'select') {
-    return (
-      <Select
-        label={say(field.label)}
-        description={field.hint ? say(field.hint) : undefined}
-        data={field.options.map((option) => ({ value: option.value, label: say(option.label) }))}
-        value={typeof value === 'string' ? value : null}
-        onChange={(next) => onChange(field.key, next ?? undefined)}
-        allowDeselect={false}
-        // A long list is found by typing a few letters of the disease.
-        searchable={field.options.length > 5}
-        comboboxProps={{ withinPortal: true }}
-        styles={{ option: { whiteSpace: 'normal' } }}
-      />
-    )
+    return <SelectInput field={field} value={value} onChange={onChange} />
   }
   return (
     <NumberInput
@@ -185,5 +172,55 @@ function FieldInput({
       decimalScale={field.step !== undefined && field.step < 1 ? 2 : undefined}
       hideControls
     />
+  )
+}
+
+function SelectInput({
+  field,
+  value,
+  onChange,
+}: {
+  field: Extract<Field, { kind: 'select' }>
+  value: Values[string]
+  onChange: (key: string, value: Values[string]) => void
+}) {
+  const language = currentLanguage()
+  const say = (text: Text2) => text[language]
+  const input = useRef<HTMLInputElement>(null)
+  const [cut, setCut] = useState(false)
+  const chosen = field.options.find((option) => option.value === value)
+  const text = chosen ? say(chosen.label) : ''
+
+  // The field is one line high, so a long answer is cut off in it, above all on a phone.
+  useLayoutEffect(() => {
+    const element = input.current
+    if (!element) return
+    const observer = new ResizeObserver(() => setCut(element.scrollWidth > element.clientWidth))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [text])
+
+  return (
+    <div>
+      <Select
+        ref={input}
+        label={say(field.label)}
+        description={field.hint ? say(field.hint) : undefined}
+        data={field.options.map((option) => ({ value: option.value, label: say(option.label) }))}
+        value={typeof value === 'string' ? value : null}
+        onChange={(next) => onChange(field.key, next ?? undefined)}
+        allowDeselect={false}
+        // A long list is found by typing a few letters of the disease.
+        searchable={field.options.length > 5}
+        comboboxProps={{ withinPortal: true }}
+        styles={{ option: { whiteSpace: 'normal' } }}
+      />
+      {cut && text && (
+        // A screen reader already reads the whole answer from the field.
+        <Text size="sm" mt={4} aria-hidden data-full-answer>
+          {text}
+        </Text>
+      )}
+    </div>
   )
 }
