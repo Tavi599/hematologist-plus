@@ -11,6 +11,8 @@ import { DrugPage } from '../pages/DrugPage/DrugPage'
 import { DrugsPage } from '../pages/DrugsPage/DrugsPage'
 import { EmergenciesPage } from '../pages/EmergenciesPage/EmergenciesPage'
 import { EmergencyPage } from '../pages/EmergencyPage/EmergencyPage'
+import { GuidePage } from '../pages/GuidePage/GuidePage'
+import { GuidesPage } from '../pages/GuidesPage/GuidesPage'
 import { HandbookChapterPage } from '../pages/HandbookChapterPage/HandbookChapterPage'
 import { HandbookPage } from '../pages/HandbookPage/HandbookPage'
 import { InteractionsPage } from '../pages/InteractionsPage/InteractionsPage'
@@ -36,6 +38,8 @@ export function App() {
         <Route path={`${routes.diseases}/:slug/pathways`} element={<PathwayPage />} />
         <Route path={routes.emergencies} element={<EmergenciesPage />} />
         <Route path={`${routes.emergencies}/:id`} element={<EmergencyPage />} />
+        <Route path={routes.guides} element={<GuidesPage />} />
+        <Route path={`${routes.guides}/:id`} element={<GuidePage />} />
         <Route path={routes.drugs} element={<DrugsPage />} />
         <Route path={`${routes.drugs}/:id`} element={<DrugPage />} />
         <Route path={routes.scores} element={<ScoresPage />} />

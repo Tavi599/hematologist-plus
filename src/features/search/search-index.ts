@@ -6,6 +6,7 @@ import { localize, type LocalizedText } from '../../lib/localized'
 import { registerName } from '../../lib/register'
 import type { RegisterIndex } from '../../schemas/register'
 import { EMERGENCIES } from '../emergencies/registry'
+import { GUIDES } from '../guides/registry'
 
 /**
  * One index over the whole catalog, searched from the header: the name of a regimen, a drug in a
@@ -17,7 +18,7 @@ import { EMERGENCIES } from '../emergencies/registry'
  * built from the catalog already in memory, so it answers offline like the rest of the app.
  */
 
-export type SearchKind = 'emergency' | 'regimen' | 'disease' | 'drug' | 'register'
+export type SearchKind = 'emergency' | 'guide' | 'regimen' | 'disease' | 'drug' | 'register'
 
 export interface SearchEntry {
   /** Unique within the index: a drug appears once per disease it is used in. */
@@ -92,6 +93,19 @@ export function buildSearchIndex(
       haystack: normalize(
         [emergency.title.uk, emergency.title.en, ...emergency.keywords].join(' | '),
       ),
+    })
+  }
+
+  for (const guide of GUIDES) {
+    const title = guide.title[language]
+    entries.push({
+      key: `guide:${guide.id}`,
+      kind: 'guide',
+      title,
+      subtitle: guide.summary[language],
+      to: routes.guide(guide.id),
+      name: normalize(title),
+      haystack: normalize([guide.title.uk, guide.title.en, ...guide.keywords].join(' | ')),
     })
   }
 
@@ -210,6 +224,7 @@ export function searchCatalog(
   const q = normalize(query)
   const empty = (): Record<SearchKind, { shown: SearchEntry[]; total: number }> => ({
     emergency: { shown: [], total: 0 },
+    guide: { shown: [], total: 0 },
     regimen: { shown: [], total: 0 },
     disease: { shown: [], total: 0 },
     drug: { shown: [], total: 0 },

@@ -4,6 +4,7 @@ export const routes = {
   need: '/need',
   diseases: '/diseases',
   emergencies: '/emergencies',
+  guides: '/guides',
   sources: '/sources',
   proposals: '/proposals',
   library: '/library',
@@ -16,6 +17,7 @@ export const routes = {
   disease: (slug: string) => `/diseases/${encodeURIComponent(slug)}`,
   drug: (id: string) => `/drugs/${encodeURIComponent(id)}`,
   emergency: (id: string) => `/emergencies/${encodeURIComponent(id)}`,
+  guide: (id: string) => `/guides/${encodeURIComponent(id)}`,
   pathways: (slug: string) => `/diseases/${encodeURIComponent(slug)}/pathways`,
   handbookChapter: (number: number) => `/handbook/${number}`,
 } as const

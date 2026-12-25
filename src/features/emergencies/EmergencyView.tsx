@@ -19,7 +19,13 @@ function jumpTo(id: string) {
 }
 
 /** Numbers of the sources a point rests on, as they stand in the list at the end of the page. */
-function SourceMarks({ ids, all }: { ids: readonly string[]; all: readonly EmergencySource[] }) {
+export function SourceMarks({
+  ids,
+  all,
+}: {
+  ids: readonly string[]
+  all: readonly EmergencySource[]
+}) {
   const numbers = ids.flatMap((id) => {
     const index = all.findIndex((source) => source.id === id)
     return index < 0 ? [] : [{ id, number: index + 1, name: all[index]?.name ?? '' }]
@@ -43,7 +49,13 @@ function SourceMarks({ ids, all }: { ids: readonly string[]; all: readonly Emerg
   )
 }
 
-function Points({ points, all }: { points: readonly Point[]; all: readonly EmergencySource[] }) {
+export function Points({
+  points,
+  all,
+}: {
+  points: readonly Point[]
+  all: readonly EmergencySource[]
+}) {
   const language = currentLanguage()
   if (points.length === 0) return null
   return (
@@ -146,6 +158,32 @@ function StepCard({
         )}
       </Card>
     </li>
+  )
+}
+
+/** The numbered list the marks point to. */
+export function SourceList({ sources }: { sources: readonly EmergencySource[] }) {
+  const { t } = useTranslation()
+  return (
+    <section>
+      <Title order={2} size="h5" mb={4}>
+        {t('emergencies.section.sources')}
+      </Title>
+      <ol className={classes.sources}>
+        {sources.map((source) => (
+          <li key={source.id} id={sourceAnchor(source.id)} tabIndex={-1}>
+            <Anchor href={readableUrl(source.url)} target="_blank" rel="noreferrer" size="xs">
+              {source.name}
+            </Anchor>
+            <Text span size="xs" c="dimmed">
+              {source.updatedOn !== undefined &&
+                ` · ${t('emergencies.updatedOn', { date: source.updatedOn })}`}
+              {` · ${t('emergencies.checkedOn', { date: source.checkedOn })}`}
+            </Text>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
 
@@ -264,25 +302,7 @@ export function EmergencyView({ entry }: { entry: Emergency }) {
         </Group>
       )}
 
-      <section>
-        <Title order={2} size="h5" mb={4}>
-          {t('emergencies.section.sources')}
-        </Title>
-        <ol className={classes.sources}>
-          {all.map((source) => (
-            <li key={source.id} id={sourceAnchor(source.id)} tabIndex={-1}>
-              <Anchor href={readableUrl(source.url)} target="_blank" rel="noreferrer" size="xs">
-                {source.name}
-              </Anchor>
-              <Text span size="xs" c="dimmed">
-                {source.updatedOn !== undefined &&
-                  ` · ${t('emergencies.updatedOn', { date: source.updatedOn })}`}
-                {` · ${t('emergencies.checkedOn', { date: source.checkedOn })}`}
-              </Text>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <SourceList sources={all} />
     </Stack>
   )
 }
