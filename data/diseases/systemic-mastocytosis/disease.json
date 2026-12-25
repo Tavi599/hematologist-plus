@@ -1,0 +1,89 @@
+{
+  "$comment": "Системний мастоцитоз. Джерела: огляд (PMC12052678), італійський консенсус щодо мідостаурину (PMC9652003), інструкції FDA на мідостаурин та авапритиніб.",
+  "id": "systemic-mastocytosis",
+  "name": {
+    "uk": "Системний мастоцитоз",
+    "en": "Systemic mastocytosis"
+  },
+  "summary": {
+    "uk": "Клональне накопичення мастоцитів у мозку та інших органах, зазвичай через мутацію KIT D816V. Індолентна форма виявляється переважно симптомами від медіаторів, просунута руйнує органи й потребує інгібітора KIT або трансплантації.",
+    "en": "Clonal accumulation of mast cells in marrow and other organs, usually with KIT D816V. Indolent disease causes mediator symptoms; advanced disease damages organs and needs a KIT inhibitor or transplant."
+  },
+  "clinical_group": "myeloproliferative",
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "D47.0",
+      "is_primary": true
+    },
+    {
+      "system_id": "icd-10",
+      "code": "C96.2",
+      "is_primary": false
+    },
+    {
+      "system_id": "icd-10",
+      "code": "C94.3",
+      "is_primary": false
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12052678/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9652003/"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=11fa3fc9-6776-49a6-b1c1-653f627c3e58"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=645c887c-8cd4-4623-8da9-ac223d71a8b9"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "indolent",
+      "kind": "stage",
+      "title": {
+        "uk": "Індолентна та тліюча форми",
+        "en": "Indolent and smouldering disease"
+      },
+      "description": {
+        "uk": "Лікують симптоми, уникають пускових чинників, стежать за кістками. Авапритиніб 25 мг на добу — при індолентній формі з вираженими симптомами.",
+        "en": "Treat symptoms, avoid triggers, look after the bones. Avapritinib 25 mg daily for indolent disease with marked symptoms."
+      }
+    },
+    {
+      "key": "advanced",
+      "kind": "stage",
+      "title": {
+        "uk": "Просунуті форми",
+        "en": "Advanced disease"
+      },
+      "description": {
+        "uk": "Мідостаурин 100 мг двічі на добу з їжею або авапритиніб 200 мг на добу, якщо тромбоцити не нижче 50×10⁹/л. Інші варіанти: кладрибін, пегільований інтерферон.",
+        "en": "Midostaurin 100 mg twice daily with food, or avapritinib 200 mg daily if platelets are at least 50 x10^9/L. Other options: cladribine, pegylated interferon."
+      }
+    },
+    {
+      "key": "transplant",
+      "kind": "stage",
+      "title": {
+        "uk": "Алогенна трансплантація",
+        "en": "Allogeneic transplant"
+      },
+      "description": {
+        "uk": "Коли її потребує супутня мієлоїдна пухлина або хвороба прогресує на сучасному інгібіторі KIT.",
+        "en": "When the associated myeloid neoplasm requires it, or disease progresses on a modern KIT inhibitor."
+      }
+    }
+  ]
+}

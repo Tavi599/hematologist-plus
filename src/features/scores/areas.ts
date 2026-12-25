@@ -55,7 +55,7 @@ export const RISK_AREAS: Area[] = [
     id: 'haemostasis',
     title: t('Тромбози, кровотечі та низькі тромбоцити', 'Thrombosis, bleeding and low platelets'),
     scoreIds: ['padua', 'wells-dvt', 'wells-pe', 'vte-bleed', '4ts', 'isth-dic', 'plasmic'],
-    diseases: [],
+    diseases: ['ttp'],
   },
   {
     id: 'itp',
@@ -73,7 +73,7 @@ export const RISK_AREAS: Area[] = [
     id: 'aplastic',
     title: t('Апластична анемія', 'Aplastic anaemia'),
     scoreIds: ['aplastic-camitta'],
-    diseases: [],
+    diseases: ['aplastic-anemia'],
   },
   {
     id: 'cell-therapy',
@@ -167,7 +167,7 @@ export const RISK_AREAS: Area[] = [
     id: 'mastocytosis',
     title: t('Системний мастоцитоз', 'Systemic mastocytosis'),
     scoreIds: ['mars-mastocytosis'],
-    diseases: [],
+    diseases: ['systemic-mastocytosis'],
   },
   {
     id: 'lymphoma',
@@ -237,7 +237,7 @@ export const RISK_AREAS: Area[] = [
       'Primary central nervous system lymphoma',
     ),
     scoreIds: ['ielsg-pcnsl', 'mskcc-pcnsl'],
-    diseases: [],
+    diseases: ['primary-cns-lymphoma'],
   },
   {
     id: 'hodgkin',

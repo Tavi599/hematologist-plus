@@ -1,0 +1,88 @@
+{
+  "$comment": "Первинна лімфома ЦНС. Джерело: огляд 2026 (PMC13189747) і PMC13064001. Настанови NCCN CNS у нас немає. HD-MTX у каталозі розрахований на профілактику, тому як лікувальну схему його не прив’язано.",
+  "id": "primary-cns-lymphoma",
+  "name": {
+    "uk": "Первинна лімфома центральної нервової системи",
+    "en": "Primary central nervous system lymphoma"
+  },
+  "summary": {
+    "uk": "Агресивна, зазвичай В-великоклітинна лімфома мозку, оболонок, ока або спинного мозку без ураження поза нервовою системою. Потрібна біопсія, а стероїд до неї може зробити результат недіагностичним. Основа лікування — високодозовий метотрексат із консолідацією.",
+    "en": "An aggressive, usually large B-cell lymphoma of the brain, meninges, eye or spinal cord with no disease elsewhere. Biopsy is essential, and a steroid given first may make it non-diagnostic. Treatment rests on high-dose methotrexate with consolidation."
+  },
+  "clinical_group": "lymphoma",
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "C83.3",
+      "is_primary": true
+    },
+    {
+      "system_id": "icd-10",
+      "code": "C85.9",
+      "is_primary": false
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13189747/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13064001/"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "induction",
+      "kind": "line",
+      "title": {
+        "uk": "Індукція",
+        "en": "Induction"
+      },
+      "description": {
+        "uk": "Комбінація на основі метотрексату від 3 г/м²: MATRix, R-MPV, R-MBVP або метотрексат + темозоломід + ритуксимаб. Порівняльних даних, які визначили б одну найкращу, немає. Перед метотрексатом перевіряють функцію нирок і відсутність рідини в порожнинах.",
+        "en": "A combination built on methotrexate of at least 3 g/m2: MATRix, R-MPV, R-MBVP, or methotrexate + temozolomide + rituximab. No single regimen is proven best. Check renal function and exclude fluid collections before methotrexate."
+      }
+    },
+    {
+      "key": "consolidation",
+      "kind": "stage",
+      "title": {
+        "uk": "Консолідація",
+        "en": "Consolidation"
+      },
+      "description": {
+        "uk": "Молодшим і витривалим хворим з відповіддю — високодозова хімієтерапія з тіотепою та автотрансплантація. Альтернативи: цитарабін ± етопозид або зменшена доза опромінення мозку (23,4 Гр).",
+        "en": "Younger, fit responders: thiotepa-based high-dose chemotherapy with autologous transplant. Alternatives: cytarabine +/- etoposide or reduced-dose whole-brain radiotherapy (23.4 Gy)."
+      }
+    },
+    {
+      "key": "unfit",
+      "kind": "group",
+      "title": {
+        "uk": "Літні й ослаблені хворі",
+        "en": "Older and frail patients"
+      },
+      "description": {
+        "uk": "Поганий стан через саму пухлину не є причиною відмовляти в метотрексаті. Можна почати з метотрексату ± ритуксимаб. Якщо він неможливий: темозоломід ± ритуксимаб або опромінення.",
+        "en": "Poor condition caused by the tumour is not a reason to withhold methotrexate. Start with methotrexate +/- rituximab; if impossible, temozolomide +/- rituximab or radiotherapy."
+      }
+    },
+    {
+      "key": "relapse",
+      "kind": "line",
+      "title": {
+        "uk": "Рецидив",
+        "en": "Relapse"
+      },
+      "description": {
+        "uk": "Ремісія тривала понад 12–24 місяці — знову метотрексат. Інакше: автотрансплантація з тіотепою, ібрутиніб, опромінення або дослідження.",
+        "en": "Remission longer than 12-24 months: methotrexate again. Otherwise thiotepa-based autologous transplant, ibrutinib, radiotherapy or a trial."
+      }
+    }
+  ]
+}

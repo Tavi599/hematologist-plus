@@ -1,0 +1,78 @@
+{
+  "$comment": "Хвороба Віллебранда. Джерела: класифікація (PMC12663510), лікування (PMC12887782), моніторинг (PMC12275182), інструкція FDA на десмопресин.",
+  "id": "von-willebrand-disease",
+  "name": {
+    "uk": "Хвороба Віллебранда",
+    "en": "Von Willebrand disease"
+  },
+  "summary": {
+    "uk": "Найчастіше спадкове порушення згортання: фактора Віллебранда мало або він неповноцінний. Лікування залежить від типу. Десмопресин протипоказаний при типах 2B та 3.",
+    "en": "The commonest inherited bleeding disorder: von Willebrand factor is low or defective. Treatment depends on the type. Desmopressin is contraindicated in types 2B and 3."
+  },
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "D68.0",
+      "is_primary": true
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12663510/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12887782/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12275182/"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52680415-52a0-61c2-e063-6294a90ae27e"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "minor",
+      "kind": "group",
+      "title": {
+        "uk": "Мала кровотеча",
+        "en": "Minor bleeding"
+      },
+      "description": {
+        "uk": "Транексамова кислота, особливо при кровотечах зі слизових. Десмопресин 0,3 мкг/кг (до 20 мкг) внутрішньовенно, якщо пробне введення показало відповідь. Не при типах 2B і 3.",
+        "en": "Tranexamic acid, above all for mucosal bleeding. Desmopressin 0.3 mcg/kg (up to 20 mcg) IV if a trial showed a response. Not in types 2B and 3."
+      }
+    },
+    {
+      "key": "major",
+      "kind": "group",
+      "title": {
+        "uk": "Велика кровотеча або операція",
+        "en": "Major bleeding or surgery"
+      },
+      "description": {
+        "uk": "Концентрат фактора Віллебранда. При великій кровотечі пікова активність фактора Віллебранда та фактора VIII щонайменше 0,80–1,00 МО/мл, далі не нижче 0,50 МО/мл до гемостазу. Після великої операції не нижче 0,50 МО/мл щонайменше 3 дні.",
+        "en": "Von Willebrand factor concentrate. In major bleeding, peak VWF activity and factor VIII of at least 0.80-1.00 IU/mL, then not below 0.50 IU/mL until haemostasis. After major surgery not below 0.50 IU/mL for at least 3 days."
+      }
+    },
+    {
+      "key": "prophylaxis",
+      "kind": "line",
+      "title": {
+        "uk": "Профілактика",
+        "en": "Prophylaxis"
+      },
+      "description": {
+        "uk": "При тяжких або частих кровотечах — концентрат фактора щонайменше раз на тиждень.",
+        "en": "For severe or frequent bleeding: concentrate at least once a week."
+      }
+    }
+  ]
+}

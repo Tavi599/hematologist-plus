@@ -1,0 +1,83 @@
+{
+  "$comment": "Залізодефіцит. Джерела: ASH 2026 (PMC13743953), порівняння щоденного прийому й прийому через день (PMC13453672, PMC13696616), інструкція FDA на залізо карбоксимальтозу.",
+  "id": "iron-deficiency-anemia",
+  "name": {
+    "uk": "Залізодефіцит і залізодефіцитна анемія",
+    "en": "Iron deficiency and iron deficiency anaemia"
+  },
+  "summary": {
+    "uk": "Найчастіша причина анемії. ASH 2026 радить вважати феритин ≤30 нг/мл ознакою дефіциту в дорослих. Нестачу заліза лікують і водночас обов’язково шукають її причину.",
+    "en": "The commonest cause of anaemia. ASH 2026 suggests ferritin of 30 ng/mL or below as the threshold in adults. Replace the iron and always look for the cause."
+  },
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "D50.9",
+      "is_primary": true
+    },
+    {
+      "system_id": "icd-10",
+      "code": "D50.0",
+      "is_primary": false
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13743953/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453672/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13696616/"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e8e95f4-8d3a-4658-9f6c-09edf2210341"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "cause",
+      "kind": "stage",
+      "title": {
+        "uk": "Знайти причину",
+        "en": "Find the cause"
+      },
+      "description": {
+        "uk": "Втрата крові (менструації, шлунково-кишковий тракт), порушене всмоктування, вагітність, донорство. Без цього анемія повернеться, а пухлину кишківника можна пропустити.",
+        "en": "Blood loss (menstrual, gastrointestinal), malabsorption, pregnancy, blood donation. Otherwise the anaemia returns and a bowel tumour may be missed."
+      }
+    },
+    {
+      "key": "oral",
+      "kind": "line",
+      "title": {
+        "uk": "Залізо всередину",
+        "en": "Oral iron"
+      },
+      "description": {
+        "uk": "Зазвичай перший крок. Щоденний прийом і прийом через день дають подібний результат. Обирають той графік, який хворий витримає.",
+        "en": "Usually the first step. Daily and alternate-day dosing give similar results; choose the schedule the patient can keep to."
+      }
+    },
+    {
+      "key": "iv",
+      "kind": "line",
+      "title": {
+        "uk": "Залізо внутрішньовенно",
+        "en": "Intravenous iron"
+      },
+      "description": {
+        "uk": "Коли таблетки не діють, не всмоктуються чи погано переносяться або коли залізо потрібне швидко. Дефіцит рахують за формулою Ганцоні, схему введення беруть з інструкції на препарат.",
+        "en": "When tablets fail, are not absorbed or not tolerated, or when iron is needed quickly. Calculate the deficit with the Ganzoni formula and take the schedule from the product label."
+      }
+    }
+  ]
+}

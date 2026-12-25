@@ -1,0 +1,113 @@
+{
+  "$comment": "Тромботична тромбоцитопенічна пурпура. Джерела: Корейський консенсус (PMC13358782), огляд оновлень (PMC13342277), інструкція FDA на каплацизумаб. Настанову BSH (PubMed 37586700) читали лише в рефераті.",
+  "id": "ttp",
+  "name": {
+    "uk": "Тромботична тромбоцитопенічна пурпура",
+    "en": "Thrombotic thrombocytopenic purpura"
+  },
+  "summary": {
+    "uk": "Невідкладний стан: тромбоцитопенія з гемолізом і шистоцитами через дефіцит ADAMTS13. Плазмообмін починають за самою підозрою, бо без нього помирають понад 90% хворих, а з ним менше 10%.",
+    "en": "An emergency: thrombocytopenia with haemolysis and schistocytes caused by ADAMTS13 deficiency. Start plasma exchange on suspicion alone: mortality is above 90% without it and below 10% with it."
+  },
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "M31.1",
+      "is_primary": true
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13358782/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13342277/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37586700/"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2348f06e-8004-4040-832e-e9e86a39f905"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "acute",
+      "kind": "line",
+      "title": {
+        "uk": "Гострий епізод",
+        "en": "Acute episode"
+      },
+      "description": {
+        "uk": "Кров на ADAMTS13 беруть до першої плазми, але результату не чекають. Плазмообмін щодня, доки тромбоцити не перевищать 150×10⁹/л, а ЛДГ майже не нормалізується впродовж 2–3 днів поспіль.",
+        "en": "Take blood for ADAMTS13 before the first plasma but do not wait for the result. Daily plasma exchange until platelets exceed 150 x10^9/L and LDH is near normal for 2-3 consecutive days."
+      },
+      "regimens": [
+        {
+          "regimen_id": "rituximab-mono",
+          "notes": {
+            "uk": "375 мг/м² щотижня, 4 введення. Вводять після сеансу плазмообміну, щоб препарат не вивівся. Описано й малу дозу: 100 мг щотижня.",
+            "en": "375 mg/m2 weekly for 4 doses. Give it after a plasma exchange session so that it is not removed. A low dose, 100 mg weekly, is also described."
+          }
+        }
+      ],
+      "children": [
+        {
+          "key": "steroids",
+          "kind": "group",
+          "title": {
+            "uk": "Глюкокортикоїди",
+            "en": "Glucocorticoids"
+          },
+          "description": {
+            "uk": "Преднізон 1 мг/кг на добу або метилпреднізолон 125 мг внутрішньовенно 2–4 рази на добу, потім поступове зниження приблизно за 3 тижні.",
+            "en": "Prednisone 1 mg/kg daily or methylprednisolone 125 mg IV 2-4 times daily, then a taper over about 3 weeks."
+          }
+        },
+        {
+          "key": "caplacizumab",
+          "kind": "group",
+          "title": {
+            "uk": "Каплацизумаб",
+            "en": "Caplacizumab"
+          },
+          "description": {
+            "uk": "11 мг внутрішньовенно щонайменше за 15 хвилин до першого плазмообміну, після нього 11 мг підшкірно; далі щодня і ще 30 днів після останнього сеансу. В Україні не зареєстрований.",
+            "en": "11 mg IV at least 15 minutes before the first exchange and 11 mg SC after it; then daily and for 30 days after the last exchange. Not registered in Ukraine."
+          }
+        }
+      ]
+    },
+    {
+      "key": "remission",
+      "kind": "stage",
+      "title": {
+        "uk": "Ремісія",
+        "en": "Remission"
+      },
+      "description": {
+        "uk": "ADAMTS13 контролюють щомісяця 3 місяці, потім кожні 3 місяці впродовж першого року, далі кожні 6–12 місяців. Активність нижче 10% без симптомів — привід обговорити превентивний ритуксимаб.",
+        "en": "Check ADAMTS13 monthly for 3 months, every 3 months in the first year, then every 6-12 months. Activity below 10% without symptoms is a reason to discuss pre-emptive rituximab."
+      }
+    },
+    {
+      "key": "congenital",
+      "kind": "group",
+      "title": {
+        "uk": "Спадкова форма",
+        "en": "Congenital form"
+      },
+      "description": {
+        "uk": "Дефіцит через мутації обох копій гена ADAMTS13, без інгібітора. Лікують плазмою або рекомбінантним ADAMTS13, імуносупресія не потрібна.",
+        "en": "Deficiency from variants in both copies of ADAMTS13, without an inhibitor. Treated with plasma or recombinant ADAMTS13; immunosuppression is not needed."
+      }
+    }
+  ]
+}

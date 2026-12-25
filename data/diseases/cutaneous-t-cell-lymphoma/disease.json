@@ -1,0 +1,120 @@
+{
+  "$comment": "Грибоподібний мікоз і синдром Сезарі. Джерела: міжнародні рекомендації EHA/EORTC щодо пізніх стадій (PMC13738200), настанова для країн з обмеженими ресурсами щодо ранніх стадій (PMC9904957), інструкції FDA.",
+  "id": "cutaneous-t-cell-lymphoma",
+  "name": {
+    "uk": "Грибоподібний мікоз і синдром Сезарі",
+    "en": "Mycosis fungoides and Sézary syndrome"
+  },
+  "summary": {
+    "uk": "Найчастіші Т-клітинні лімфоми шкіри. На ранніх стадіях лікують шкіру, а не весь організм: рання хімієтерапія не покращує виживаність. При пізніх стадіях обирають системні препарати, а придатним хворим — алогенну трансплантацію.",
+    "en": "The commonest cutaneous T-cell lymphomas. Early stages are treated on the skin, not systemically. Advanced stages need systemic drugs and, in suitable patients, allogeneic transplant."
+  },
+  "clinical_group": "lymphoma",
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "C84.0",
+      "is_primary": true
+    },
+    {
+      "system_id": "icd-10",
+      "code": "C84.1",
+      "is_primary": false
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13738200/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9904957/"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e53960ab-42a1-40d1-9c7d-eb013fe7f18f"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d1eb4bd-51f9-4c9b-9fb1-0be5e30a3dc5"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd86ee78-2781-468b-930c-3c4677bcc092"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73a2028d-6735-4cd4-b63d-d072df9927a1"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "early",
+      "kind": "stage",
+      "title": {
+        "uk": "Ранні стадії (IA–IIA)",
+        "en": "Early stages (IA-IIA)"
+      },
+      "description": {
+        "uk": "Місцеві стероїди, фототерапія (вузькосмугова UVB або PUVA), місцеве опромінення. При стадії IA можливе спостереження.",
+        "en": "Topical steroids, phototherapy (narrow-band UVB or PUVA), local radiotherapy. Observation is possible in stage IA."
+      }
+    },
+    {
+      "key": "advanced",
+      "kind": "line",
+      "title": {
+        "uk": "Пізні стадії (IIB–IV): перша лінія",
+        "en": "Advanced stages (IIB-IV): first line"
+      },
+      "description": {
+        "uk": "Єдиного стандарту немає. Бексаротен, пегільований інтерферон, малі дози метотрексату 5–35 мг на тиждень, екстракорпоральний фотоферез при еритродермії. Поліхімієтерапію першою не дають.",
+        "en": "There is no single standard. Bexarotene, pegylated interferon, low-dose methotrexate 5-35 mg weekly, extracorporeal photopheresis for erythroderma. Combination chemotherapy is not used first."
+      }
+    },
+    {
+      "key": "relapsed",
+      "kind": "line",
+      "title": {
+        "uk": "Друга й наступні лінії",
+        "en": "Second and later lines"
+      },
+      "description": {
+        "uk": "Брентуксимаб ведотин при CD30, особливо при пухлинах; могамулізумаб при ураженні крові; інгібітори гістондеацетилази; гемцитабін або пегільований ліпосомний доксорубіцин.",
+        "en": "Brentuximab vedotin with CD30, above all for tumours; mogamulizumab for blood involvement; histone deacetylase inhibitors; gemcitabine or pegylated liposomal doxorubicin."
+      },
+      "regimens": [
+        {
+          "regimen_id": "brentuximab-mono",
+          "notes": {
+            "uk": "1,8 мг/кг кожні 3 тижні, до 16 циклів. Відповідь буває й за малої експресії CD30.",
+            "en": "1.8 mg/kg every 3 weeks, up to 16 cycles. Responses occur even with low CD30 expression."
+          }
+        },
+        {
+          "regimen_id": "romidepsin-ptcl",
+          "notes": {
+            "uk": "14 мг/м² у дні 1, 8, 15 кожні 28 днів — та сама схема, що й при периферичних Т-клітинних лімфомах. Подовжує QT.",
+            "en": "14 mg/m2 on days 1, 8, 15 every 28 days, the same schedule as in peripheral T-cell lymphoma. Prolongs QT."
+          }
+        }
+      ]
+    },
+    {
+      "key": "transplant",
+      "kind": "stage",
+      "title": {
+        "uk": "Алогенна трансплантація",
+        "en": "Allogeneic transplant"
+      },
+      "description": {
+        "uk": "Обговорюють завчасно з придатними хворими на пізній стадії. Спершу домагаються найкращого контролю хвороби.",
+        "en": "Discuss early in suitable patients with advanced disease, after the best possible disease control."
+      }
+    }
+  ]
+}

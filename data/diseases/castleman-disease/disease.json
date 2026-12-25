@@ -1,0 +1,89 @@
+{
+  "$comment": "Хвороба Кастлемана. Джерела: австралійський консенсус щодо ідіопатичної мультицентричної форми (PMC13409200), огляд уніцентричної форми брижі (PMC13110083), інструкція FDA на силтуксимаб.",
+  "id": "castleman-disease",
+  "name": {
+    "uk": "Хвороба Кастлемана",
+    "en": "Castleman disease"
+  },
+  "summary": {
+    "uk": "Група рідкісних лімфопроліферативних хвороб. Уніцентрична форма уражає одну ділянку вузлів, її видаляють. Мультицентрична дає системне запалення, і лікування залежить від причини: HHV-8, POEMS чи ідіопатична форма.",
+    "en": "A group of rare lymphoproliferative disorders. The unicentric form affects one nodal region and is excised. The multicentric form causes systemic inflammation, and treatment depends on the cause: HHV-8, POEMS or idiopathic."
+  },
+  "clinical_group": "lymphoma",
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "D47.7",
+      "is_primary": true
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13409200/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110083/"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d663642-f52e-49c0-a023-2da083fdfc0b"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "unicentric",
+      "kind": "group",
+      "title": {
+        "uk": "Уніцентрична форма",
+        "en": "Unicentric disease"
+      },
+      "description": {
+        "uk": "Повне хірургічне видалення.",
+        "en": "Complete surgical excision."
+      }
+    },
+    {
+      "key": "imcd",
+      "kind": "group",
+      "title": {
+        "uk": "Ідіопатична мультицентрична форма",
+        "en": "Idiopathic multicentric disease"
+      },
+      "description": {
+        "uk": "Перша лінія — силтуксимаб 11 мг/кг кожні 3 тижні; при тяжкій хворобі разом із метилпреднізолоном 500 мг внутрішньовенно 3 дні.",
+        "en": "First line: siltuximab 11 mg/kg every 3 weeks; in severe disease with methylprednisolone 500 mg IV for 3 days."
+      },
+      "children": [
+        {
+          "key": "imcd-second",
+          "kind": "line",
+          "title": {
+            "uk": "Друга й третя лінії",
+            "en": "Second and third line"
+          },
+          "description": {
+            "uk": "Друга: схеми з ритуксимабом. Третя: циклоспорин (насамперед TAFRO), сиролімус, анакінра, талідомід. При тяжкій рефрактерній хворобі — хімієтерапія.",
+            "en": "Second: rituximab-based regimens. Third: ciclosporin (above all in TAFRO), sirolimus, anakinra, thalidomide. Chemotherapy for severe refractory disease."
+          }
+        }
+      ]
+    },
+    {
+      "key": "secondary",
+      "kind": "group",
+      "title": {
+        "uk": "HHV-8 і POEMS",
+        "en": "HHV-8 and POEMS"
+      },
+      "description": {
+        "uk": "Це інші хвороби за причиною. Силтуксимаб не вивчали при ВІЛ- або HHV-8-позитивній хворобі. При POEMS лікують плазмоклітинний клон.",
+        "en": "These have other causes. Siltuximab has not been studied in HIV- or HHV-8-positive disease. In POEMS the plasma cell clone is treated."
+      }
+    }
+  ]
+}

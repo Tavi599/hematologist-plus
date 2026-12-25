@@ -1,0 +1,63 @@
+{
+  "$comment": "Дефіцит B12. Джерела: Delphi-консенсус 2024 (PMC11050313), інструкція FDA на ціанокобаламін.",
+  "id": "vitamin-b12-deficiency",
+  "name": {
+    "uk": "Дефіцит вітаміну B12",
+    "en": "Vitamin B12 deficiency"
+  },
+  "summary": {
+    "uk": "Дає макроцитарну анемію, цитопенії та ураження нервової системи, причому неврологічні прояви бувають і без анемії. При тяжких або гострих симптомах вітамін вводять парентерально й не чекають усіх аналізів.",
+    "en": "Causes macrocytic anaemia, cytopenias and nerve damage; neurological signs can occur without anaemia. With severe or acute symptoms give the vitamin parenterally without waiting for every result."
+  },
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "D51.9",
+      "is_primary": true
+    },
+    {
+      "system_id": "icd-10",
+      "code": "D51.0",
+      "is_primary": false
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050313/"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6436212-9246-4e29-8540-9af992b667eb"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "parenteral",
+      "kind": "line",
+      "title": {
+        "uk": "Парентеральне лікування",
+        "en": "Parenteral treatment"
+      },
+      "description": {
+        "uk": "Тяжкі чи гострі симптоми, ураження нервової системи, порушене всмоктування. Ціанокобаламін за інструкцією FDA: 100 мкг щодня 6–7 днів, далі рідше, потім 100 мкг щомісяця довічно. Єдиної загальновизнаної дози немає.",
+        "en": "Severe or acute symptoms, neurological involvement, malabsorption. Cyanocobalamin per the FDA label: 100 mcg daily for 6-7 days, then less often, then 100 mcg monthly for life. There is no single agreed dose."
+      }
+    },
+    {
+      "key": "prevention",
+      "kind": "group",
+      "title": {
+        "uk": "Профілактика в групах ризику",
+        "en": "Prevention in groups at risk"
+      },
+      "description": {
+        "uk": "Баріатрична операція, веганське харчування, атрофічний гастрит, вагітність із чинниками ризику. На метформіні B12 перевіряють щороку.",
+        "en": "Bariatric surgery, vegan diet, atrophic gastritis, pregnancy with risk factors. On metformin check B12 yearly."
+      }
+    }
+  ]
+}

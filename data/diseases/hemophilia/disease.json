@@ -1,0 +1,108 @@
+{
+  "$comment": "Гемофілія A і B, набута гемофілія A. Джерела: мексиканський консенсус (PMC13409550), огляд набутої гемофілії (PMC13508639), інструкції FDA. Настанову WFH (PubMed 32744769) читали лише в рефераті.",
+  "id": "hemophilia",
+  "name": {
+    "uk": "Гемофілія A і B",
+    "en": "Haemophilia A and B"
+  },
+  "summary": {
+    "uk": "Спадковий дефіцит фактора VIII (A) або IX (B). При підозрі на кровотечу фактор вводять негайно, до знімків. Тяжку форму лікують профілактично. Окремо описано набуту гемофілію A в дорослих.",
+    "en": "Inherited deficiency of factor VIII (A) or IX (B). For a suspected bleed give factor at once, before imaging. Severe disease is treated with prophylaxis. Acquired haemophilia A in adults is covered separately."
+  },
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "D66",
+      "is_primary": true
+    },
+    {
+      "system_id": "icd-10",
+      "code": "D67",
+      "is_primary": false
+    },
+    {
+      "system_id": "icd-10",
+      "code": "D68.3",
+      "is_primary": false
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13409550/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13508639/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32744769/"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89ba5048-469c-4f08-a173-81b0c6f3004d"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ea37235-35fd-410d-b8c4-40ba15fe1294"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2483adba-fab6-4d1b-96c5-c195577ed071"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "bleed",
+      "kind": "group",
+      "title": {
+        "uk": "Кровотеча",
+        "en": "Bleeding"
+      },
+      "description": {
+        "uk": "Спершу фактор, потім обстеження. Гемофілія A: доза фактора VIII (МО) = маса × бажане підвищення (МО/дл) × 0,5. Цільовий рівень залежить від місця кровотечі.",
+        "en": "Factor first, investigations afterwards. Haemophilia A: factor VIII dose (IU) = weight x desired rise (IU/dL) x 0.5. The target level depends on the site."
+      }
+    },
+    {
+      "key": "prophylaxis",
+      "kind": "line",
+      "title": {
+        "uk": "Профілактика",
+        "en": "Prophylaxis"
+      },
+      "description": {
+        "uk": "Пропонують при вихідному рівні до 5 МО/дл, а також при тяжкому перебігу з вищим рівнем. При гемофілії A альтернатива фактору — еміцизумаб підшкірно.",
+        "en": "Offered at a baseline of up to 5 IU/dL, and with a severe bleeding pattern at higher levels. In haemophilia A subcutaneous emicizumab is an alternative to factor."
+      }
+    },
+    {
+      "key": "inhibitor",
+      "kind": "group",
+      "title": {
+        "uk": "Інгібітор",
+        "en": "Inhibitor"
+      },
+      "description": {
+        "uk": "Підозра: фактор перестав діяти. При кровотечі дають препарати обхідної дії. На еміцизумабі активований протромбіновий комплекс понад 100 Од/кг за 24 години небезпечний тромбозом.",
+        "en": "Suspect it when factor stops working. Bleeds are treated with bypassing agents. On emicizumab, activated prothrombin complex above 100 U/kg in 24 hours carries a risk of thrombosis."
+      }
+    },
+    {
+      "key": "acquired",
+      "kind": "group",
+      "title": {
+        "uk": "Набута гемофілія A",
+        "en": "Acquired haemophilia A"
+      },
+      "description": {
+        "uk": "Нові великі гематоми в дорослого без сімейного анамнезу та ізольовано подовжений аЧТЧ. Зупиняють кровотечу препаратами обхідної дії й пригнічують антитіла.",
+        "en": "New large haematomas in an adult with no family history and an isolated long aPTT. Stop bleeding with bypassing agents and suppress the antibody."
+      }
+    }
+  ]
+}

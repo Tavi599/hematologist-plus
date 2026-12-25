@@ -1,0 +1,102 @@
+{
+  "$comment": "Пароксизмальна нічна гемоглобінурія. Джерела: PMC10710797, PMC13834460, PMC13753068, PMC11594386, інструкції FDA на інгібітори комплементу.",
+  "id": "pnh",
+  "name": {
+    "uk": "Пароксизмальна нічна гемоглобінурія",
+    "en": "Paroxysmal nocturnal haemoglobinuria"
+  },
+  "summary": {
+    "uk": "Набута мутація гена PIGA робить клітини крові беззахисними перед комплементом. Наслідки: гемоліз, тромбози, недостатність мозку. Інгібітор комплементу зменшує гемоліз і ризик тромбозу, але потребує захисту від менінгокока.",
+    "en": "An acquired PIGA mutation leaves blood cells defenceless against complement, causing haemolysis, thrombosis and marrow failure. Complement inhibitors reduce haemolysis and thrombosis but require protection against meningococcus."
+  },
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "D59.5",
+      "is_primary": true
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10710797/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13834460/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13753068/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11594386/"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1fa1aa80-1c59-44d4-9841-b6c52882651b"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a9a590d9-0217-43c7-908d-e62a71279791"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2597efc2-a97b-487c-b500-a67fd282a73b"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a76b5845-6e21-4d3b-ad07-cd8df1b60bee"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c23d89e9-b00b-4520-e053-2995a90a95af"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab8d1cbd-a28b-4d49-82ab-5c7460719ac7"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "haemolytic",
+      "kind": "line",
+      "title": {
+        "uk": "Гемолітична або тромботична форма",
+        "en": "Haemolytic or thrombotic disease"
+      },
+      "description": {
+        "uk": "Інгібітор C5: равулізумаб, кровалімаб або екулізумаб. Показання зазвичай — ЛДГ понад 1,5 норми та хоча б один прояв хвороби або тромбоз.",
+        "en": "A C5 inhibitor: ravulizumab, crovalimab or eculizumab. The usual indication is LDH above 1.5 times normal with at least one manifestation, or thrombosis."
+      }
+    },
+    {
+      "key": "residual",
+      "kind": "line",
+      "title": {
+        "uk": "Анемія на інгібіторі C5",
+        "en": "Anaemia on a C5 inhibitor"
+      },
+      "description": {
+        "uk": "Спершу з’ясувати причину: позасудинний гемоліз, прорив гемолізу, недостатність мозку, нестача заліза. При позасудинному гемолізі переходять на іптакопан чи пегцетакоплан або додають данікопан.",
+        "en": "First find the cause: extravascular haemolysis, breakthrough, marrow failure or iron deficiency. For extravascular haemolysis switch to iptacopan or pegcetacoplan, or add danicopan."
+      }
+    },
+    {
+      "key": "marrow",
+      "kind": "group",
+      "title": {
+        "uk": "Поєднання з апластичною анемією",
+        "en": "With aplastic anaemia"
+      },
+      "description": {
+        "uk": "Малий клон без гемолізу не лікують, його контролюють. Лікують апластичну анемію. Трансплантація — єдиний спосіб вилікувати, але її роблять при тяжкій недостатності мозку.",
+        "en": "A small clone without haemolysis is monitored, not treated; treat the aplastic anaemia. Transplant is the only cure and is reserved for severe marrow failure."
+      }
+    }
+  ]
+}

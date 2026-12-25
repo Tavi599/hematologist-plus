@@ -1,0 +1,101 @@
+{
+  "$comment": "Набута апластична анемія. Джерела: ASH 2026 (PMC13546908), консенсусний коментар (PMC11570707), інструкції FDA на Атгам та елтромбопаг. BSH 2024 читали лише в рефераті.",
+  "id": "aplastic-anemia",
+  "name": {
+    "uk": "Набута апластична анемія",
+    "en": "Acquired aplastic anaemia"
+  },
+  "summary": {
+    "uk": "Недостатність кісткового мозку з панцитопенією та гіпоцелюлярним мозком. Хворому, якому можлива трансплантація, HLA-типування роблять одразу. Вибір між трансплантацією та імуносупресією залежить від віку й донора.",
+    "en": "Bone marrow failure with pancytopenia and a hypocellular marrow. HLA typing is done at once in anyone who could be transplanted. The choice between transplant and immunosuppression depends on age and donor."
+  },
+  "codes": [
+    {
+      "system_id": "icd-10",
+      "code": "D61.3",
+      "is_primary": true
+    },
+    {
+      "system_id": "icd-10",
+      "code": "D61.9",
+      "is_primary": false
+    }
+  ],
+  "references": [
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13546908/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11570707/"
+    },
+    {
+      "kind": "other",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38247114/"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bd545ba1-2366-4df1-bd67-10dfd7632b54"
+    },
+    {
+      "kind": "other",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52ba8e06-aa7d-caa6-e063-6294a90a5ce5"
+    }
+  ],
+  "reviewed": {
+    "own": "2026-12-25"
+  },
+  "treatment": [
+    {
+      "key": "first-line",
+      "kind": "line",
+      "title": {
+        "uk": "Перша лінія тяжкої апластичної анемії",
+        "en": "First line in severe aplastic anaemia"
+      },
+      "description": {
+        "uk": "Є сумісний родинний донор: до 40 років трансплантація, після 40 років імуносупресія. Є сумісний неродинний донор: до 40 років можливі обидва шляхи, після 40 років імуносупресія. Якщо є лише гаплоідентичний донор, у будь-якому віці починають з імуносупресії (ASH 2026).",
+        "en": "Matched sibling donor: transplant up to 40 years, immunosuppression above 40. Matched unrelated donor: either route up to 40, immunosuppression above 40. If only a haploidentical donor is available, start with immunosuppression at any age (ASH 2026)."
+      },
+      "children": [
+        {
+          "key": "ist",
+          "kind": "group",
+          "title": {
+            "uk": "Імуносупресивна терапія",
+            "en": "Immunosuppressive therapy"
+          },
+          "description": {
+            "uk": "Кінський антитимоцитарний глобулін + циклоспорин + елтромбопаг. Елтромбопаг за інструкцією FDA: 150 мг на добу від 12 років, 6 місяців; половина дози при порушенні функції печінки та хворим східно- чи південно-східноазійського походження.",
+            "en": "Horse antithymocyte globulin + ciclosporin + eltrombopag. Eltrombopag per the FDA label: 150 mg daily from 12 years, for 6 months; half the dose in hepatic impairment and in patients of East or Southeast Asian ancestry."
+          }
+        }
+      ]
+    },
+    {
+      "key": "second-line",
+      "kind": "line",
+      "title": {
+        "uk": "Немає відповіді або рецидив",
+        "en": "No response or relapse"
+      },
+      "description": {
+        "uk": "Немає відповіді: до 60 років трансплантація краща за другий курс глобуліну, після 60 років можливі обидва шляхи. Рецидив: до 60 років можливі обидва шляхи, після 60 років другий курс глобуліну. Рішення не відкладають довше ніж на 6 місяців після глобуліну.",
+        "en": "No response: below 60 years transplant is preferred to a second course of globulin; above 60 either is possible. Relapse: up to 60 years either is possible, above 60 a second course. The decision is made no later than 6 months after the globulin."
+      }
+    },
+    {
+      "key": "supportive",
+      "kind": "line",
+      "title": {
+        "uk": "Супровід",
+        "en": "Supportive care"
+      },
+      "description": {
+        "uk": "Нейтрофіли нижче 0,5×10⁹/л: профілактика протигрибковим препаратом, активним щодо плісняви, та антибіотиком. Хворим, яким інтенсивне лікування не під силу, пропонують циклоспорин, елтромбопаг, андрогени або трансфузії.",
+        "en": "Neutrophils below 0.5 x10^9/L: prophylaxis with a mould-active antifungal and an antibiotic. Patients unfit for intensive treatment are offered ciclosporin, eltrombopag, androgens or transfusion."
+      }
+    }
+  ]
+}
