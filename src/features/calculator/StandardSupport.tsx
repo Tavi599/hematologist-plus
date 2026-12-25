@@ -15,12 +15,15 @@ import type { CourseItem } from '../../lib/course-input'
 import { currentLanguage } from '../../lib/i18n'
 import { localize } from '../../lib/localized'
 import {
+  ANTIFUNGAL_AGENTS,
   ANTIVIRAL_AGENTS,
   GASTRO_AGENTS,
   categoryItemIds,
+  hintedSupport,
   indicatedSupport,
   SUPPORT_CATEGORIES,
   THROMBO_AGENTS,
+  type AntifungalAgent,
   type AntiviralAgent,
   type GastroAgent,
   type SupportCategory,
@@ -40,6 +43,8 @@ export function StandardSupport({
   onThromboAgent,
   antiviralAgent,
   onAntiviralAgent,
+  antifungalAgent,
+  onAntifungalAgent,
   gastroAgent,
   onGastroAgent,
   children,
@@ -51,6 +56,8 @@ export function StandardSupport({
   onThromboAgent: (agent: ThromboAgent) => void
   antiviralAgent: AntiviralAgent
   onAntiviralAgent: (agent: AntiviralAgent) => void
+  antifungalAgent: AntifungalAgent
+  onAntifungalAgent: (agent: AntifungalAgent) => void
   gastroAgent: GastroAgent
   onGastroAgent: (agent: GastroAgent) => void
   /** More of the standard support below the switches: the infusion therapy. */
@@ -59,6 +66,7 @@ export function StandardSupport({
   const { t } = useTranslation()
   const language = currentLanguage()
   const indicated = indicatedSupport(items)
+  const hinted = hintedSupport(items)
   const drugName = (drugId: string) => {
     const found = items.find((entry) => entry.item.drug_id === drugId)
     return found ? localize(found.drug.name, language) : drugId
@@ -79,6 +87,8 @@ export function StandardSupport({
             const because = indicated[category]
             const choosesAgent = category === 'thrombosis' && own === 0 && value[category]
             const choosesAntiviral = category === 'antiviral' && own === 0 && value[category]
+            const choosesAntifungal = category === 'antifungal' && own === 0 && value[category]
+            const worthChecking = hinted[category]
             const choosesGastro = category === 'gastroprotection' && own === 0 && value[category]
             return (
               <Stack key={category} gap={4}>
@@ -91,9 +101,11 @@ export function StandardSupport({
                         ? t(`calculator.standardSupport.thromboAgent.${thromboAgent}`)
                         : category === 'antiviral'
                           ? t(`calculator.standardSupport.antiviralAgent.${antiviralAgent}`)
-                          : category === 'gastroprotection'
-                            ? t(`calculator.standardSupport.gastroAgent.${gastroAgent}`)
-                            : t(`calculator.standardSupport.standard.${category}`)
+                          : category === 'antifungal'
+                            ? t(`calculator.standardSupport.antifungalAgent.${antifungalAgent}`)
+                            : category === 'gastroprotection'
+                              ? t(`calculator.standardSupport.gastroAgent.${gastroAgent}`)
+                              : t(`calculator.standardSupport.standard.${category}`)
                   }
                   checked={value[category]}
                   onChange={(event) => onChange(category, event.currentTarget.checked)}
@@ -132,6 +144,31 @@ export function StandardSupport({
                     data={GASTRO_AGENTS.map((agent) => ({
                       value: agent,
                       label: t(`calculator.standardSupport.gastroAgentName.${agent}`),
+                    }))}
+                  />
+                )}
+                {category === 'hbv' && worthChecking && (
+                  <Badge
+                    size="sm"
+                    variant="light"
+                    color={value[category] ? 'teal' : 'gray'}
+                    tt="none"
+                    style={{ alignSelf: 'flex-start', height: 'auto', whiteSpace: 'normal' }}
+                  >
+                    {t('calculator.standardSupport.hinted.hbv', {
+                      drugs: worthChecking.map(drugName).join(', '),
+                    })}
+                  </Badge>
+                )}
+                {choosesAntifungal && (
+                  <SegmentedControl
+                    size="xs"
+                    fullWidth
+                    value={antifungalAgent}
+                    onChange={(next) => onAntifungalAgent(next as AntifungalAgent)}
+                    data={ANTIFUNGAL_AGENTS.map((agent) => ({
+                      value: agent,
+                      label: t(`calculator.standardSupport.antifungalAgentName.${agent}`),
                     }))}
                   />
                 )}

@@ -5,6 +5,7 @@ import type { CatalogIndex } from './catalog-index'
 import type { CourseItem } from './course-input'
 import {
   categoryItemIds,
+  hintedSupport,
   indicatedSupport,
   isStandardSupportId,
   NO_SUPPORT,
@@ -26,6 +27,8 @@ const ALL = [
   'acetylsalicylic-acid',
   'apixaban',
   'enoxaparin',
+  'entecavir',
+  'posaconazole',
 ]
 
 function entry(
@@ -51,6 +54,7 @@ const ON = {
   pneumocystis: true,
   antifungal: true,
   antibacterial: false,
+  hbv: false,
   gastroprotection: false,
   allopurinol: false,
   thrombosis: true,
@@ -177,7 +181,99 @@ describe('standardSupportRows', () => {
   })
 })
 
+describe('hepatitis B and posaconazole prophylaxis', () => {
+  it('adds entecavir 0.5 mg a day for the cycle, with the label clearance ranges', () => {
+    const rows = standardSupportRows(catalog(ALL), chemo, 21, '2026-10-05', {
+      ...NO_SUPPORT,
+      hbv: true,
+    })
+    expect(rows).toHaveLength(1)
+    const [entecavir] = rows
+    expect(entecavir).toMatchObject({
+      id: 'standard-support.hbv',
+      drug_id: 'entecavir',
+      route: 'oral',
+      dose_value: 0.5,
+      administrations_per_day: 1,
+      block: 'ward',
+    })
+    expect(entecavir!.days).toHaveLength(21)
+    // SmPC Baraclude 4.2, nucleoside-naive: 0.25 / 0.15 / 0.05 mg a day below 50 mL/min.
+    expect(
+      entecavir!.renal_bands.map((band) => [band.crcl_min, band.crcl_max, band.dose_value]),
+    ).toEqual([
+      [30, 49, 0.25],
+      [10, 29, 0.15],
+      [0, 9, 0.05],
+    ])
+    // Only 0.5 mg tablets in Ukraine: 0.5 mg every 48 h is the other-day alternative.
+    expect(entecavir!.renal_bands[0]!.every_other_day_full).toBe(true)
+    expect(entecavir!.renal_bands[1]!.every_other_day_full).toBeUndefined()
+  })
+
+  it('gives posaconazole 300 mg twice on day 1, then 300 mg once a day', () => {
+    const rows = standardSupportRows(
+      catalog(ALL),
+      chemo,
+      7,
+      '2026-10-05',
+      { ...NO_SUPPORT, antifungal: true },
+      'aspirin',
+      'aciclovir',
+      'tablet',
+      'posaconazole',
+    )
+    expect(
+      rows.map((row) => [row.id, row.dose_value, row.administrations_per_day, row.days]),
+    ).toEqual([
+      ['standard-support.antifungal', 300, 2, [1]],
+      // The regimen's day 8 outlasts the 7-day cycle, so the prophylaxis runs to it.
+      ['standard-support.antifungal.maintenance', 300, 1, [2, 3, 4, 5, 6, 7, 8]],
+    ])
+    expect(rows[0]!.interval_min).toBe(720)
+    expect(rows.every((row) => row.drug_id === 'posaconazole')).toBe(true)
+  })
+
+  it('keeps fluconazole as the default antifungal', () => {
+    const rows = standardSupportRows(catalog(ALL), chemo, 7, '2026-10-05', {
+      ...NO_SUPPORT,
+      antifungal: true,
+    })
+    expect(rows.map((row) => row.drug_id)).toEqual(['fluconazole'])
+  })
+
+  it('hints at hepatitis B prophylaxis with an anti-CD20 antibody without switching it on', () => {
+    expect(hintedSupport(chemo)).toEqual({ hbv: ['rituximab'] })
+    expect(indicatedSupport(chemo)).toEqual({})
+    expect(
+      hintedSupport([entry('x.rituximab', 'rituximab', 'supportive', 'iv_infusion', [1])]),
+    ).toEqual({})
+  })
+})
+
 describe('indicatedSupport', () => {
+  it('calls for aciclovir and co-trimoxazole with a purine analogue or bendamustine (NCCN CLL)', () => {
+    const fcr = [
+      entry('f.fludarabine', 'fludarabine', 'main', 'iv_infusion', [1, 2, 3]),
+      entry('f.rituximab', 'rituximab', 'main', 'iv_infusion', [1]),
+    ]
+    expect(indicatedSupport(fcr)).toEqual({
+      antiviral: ['fludarabine'],
+      pneumocystis: ['fludarabine'],
+    })
+    const br = [entry('b.bendamustine', 'bendamustine', 'main', 'iv_infusion', [1, 2])]
+    expect(indicatedSupport(br)).toEqual({
+      antiviral: ['bendamustine'],
+      pneumocystis: ['bendamustine'],
+    })
+  })
+
+  it('calls for aciclovir with a bispecific antibody of myeloma (NCCN MYEL-K)', () => {
+    expect(
+      indicatedSupport([entry('t.teclistamab', 'teclistamab', 'main', 'subcutaneous', [1])]),
+    ).toEqual({ antiviral: ['teclistamab'] })
+  })
+
   it('calls for aciclovir with a proteasome inhibitor and thromboprophylaxis with lenalidomide', () => {
     const vrd = [
       entry('v.bortezomib', 'bortezomib', 'main', 'subcutaneous', [1, 4, 8, 11]),

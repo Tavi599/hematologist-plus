@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import type { CourseState } from '../features/calculator/course-state'
 import { STANDARD_INFUSION_RATE_ML_H } from '../features/calculator/supportive-rows'
-import { SUPPORT_CATEGORIES } from '../lib/standard-support'
+import { NO_SUPPORT, SUPPORT_CATEGORIES } from '../lib/standard-support'
 import { regimenItemRowSchema } from './catalog'
 import { CREATININE_UNITS, type PatientFormValues } from './patient'
 import { routeSchema } from './common'
@@ -120,9 +120,14 @@ export const courseStateSchema: z.ZodType<CourseState> = z.object({
   infusionStart: z.record(z.string(), z.number().int().positive()),
   header: headerSchema,
   manualRows: z.array(manualRowSchema),
-  support: z.record(z.enum(SUPPORT_CATEGORIES), z.boolean()),
+  // A kind added later is missing from an older card: it reads as switched off, so the card still
+  // opens. Every kind the card does name keeps its value.
+  support: z
+    .partialRecord(z.enum(SUPPORT_CATEGORIES), z.boolean())
+    .transform((value) => ({ ...NO_SUPPORT, ...value })),
   thromboAgent: z.enum(['apixaban', 'enoxaparin', 'aspirin']),
   antiviralAgent: z.enum(['aciclovir', 'valaciclovir']),
+  antifungalAgent: z.enum(['fluconazole', 'posaconazole']).default('fluconazole'),
   gastroAgent: z.enum(['tablet', 'iv_daily', 'iv_steroid']),
   mesnaFor: z.array(z.string()),
   chosenRoutes: z.record(z.string(), routeSchema),

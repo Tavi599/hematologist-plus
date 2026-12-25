@@ -128,6 +128,30 @@ const NCCN_ALL = nccn(
   'Version 3.2026 від 17.09.2026, Discussion (Supportive Care)',
 )
 
+const NCCN_AML: ProphylaxisSource = {
+  short: 'NCCN AML',
+  name: 'NCCN Guidelines: Acute Myeloid Leukemia',
+  url: `${NCCN}/aml.pdf`,
+  version: 'Version 5.2026 від 15.07.2026, Supportive Care for Patients with AML (AML-F)',
+  checkedOn: '2026-12-25',
+}
+const NCCN_TCELL: ProphylaxisSource = {
+  short: 'NCCN T-Cell',
+  name: 'NCCN Guidelines: T-Cell Lymphomas',
+  url: `${NCCN}/t-cell.pdf`,
+  version: 'Version 2.2026 від 13.02.2026, Secondary HLH, Supportive Care',
+  checkedOn: '2026-12-25',
+}
+const NCCN_MM_VIRAL: ProphylaxisSource = { ...NCCN_MM, checkedOn: '2026-12-25' }
+
+const NOXAFIL: ProphylaxisSource = {
+  short: 'SmPC Noxafil',
+  name: 'SmPC (Велика Британія, emc): Noxafil 100 mg gastro-resistant tablets (позаконазол)',
+  url: 'https://www.medicines.org.uk/emc/product/5388/smpc',
+  version: 'ред. 16.07.2026, розд. 4.1–4.2',
+  checkedOn: '2026-12-25',
+}
+
 const BISEPTOL = label(
   'Бісептол® 400 мг/80 мг',
   '099F21252E48AB3F42258E5E00468E98/$file/UA30270102_4B01.mht',
@@ -261,6 +285,49 @@ export const PROPHYLAXIS: ProphylaxisSection[] = [
         'caution',
         'Протипоказання: епілепсія, ушкодження сухожиль від фторхінолонів в анамнезі, вік до 18 років, вагітність і годування груддю',
         LEVAXELA,
+      ),
+    ],
+  },
+  {
+    id: 'antifungal',
+    title: 'Грибкові інфекції: флуконазол, позаконазол',
+    drugIds: ['fluconazole', 'posaconazole', 'voriconazole'],
+    riskDrugIds: ['venetoclax', 'midostaurin'],
+    points: [
+      p(
+        'who',
+        'Позаконазол: індукція ремісії ГМЛ чи МДС з очікуваною тривалою нейтропенією і високим ризиком інвазивної грибкової інфекції; РТПХ після трансплантації на інтенсивній імуносупресії',
+        NOXAFIL,
+      ),
+      p(
+        'who',
+        'ГМЛ: позаконазол значно знижує частоту грибкових інфекцій порівняно з флуконазолом та ітраконазолом; інші азоли, ехінокандини чи амфотерицин B можуть дати рівноцінний результат. Вибір — за місцевою практикою',
+        NCCN_AML,
+      ),
+      p(
+        'who',
+        'Мієлома: дріжджі — флуконазол 400 мг перорально раз на добу від АКН < 0,5 × 10⁹/л (або на розсуд лікаря) до відновлення нейтрофілів; при високому ризику (CAR-T, біспецифічні антитіла, тривалі високі дози стероїдів, тоцилізумаб більше одного разу) — розглянути азол, активний проти плісняви',
+        NCCN_MM_VIRAL,
+      ),
+      p(
+        'who',
+        'Вторинний ГЛГ при Т-клітинних лімфомах на тривалих курсах стероїдів — розглянути протиплісняве покриття: позаконазол або ізавуконазол',
+        NCCN_TCELL,
+      ),
+      p(
+        'timing',
+        'ГМЛ/МДС: почати за кілька днів до очікуваної нейтропенії і продовжити 7 днів після нейтрофілів > 0,5 × 10⁹/л; в інших випадках — до відновлення після нейтропенії чи імуносупресії',
+        NOXAFIL,
+      ),
+      p(
+        'dose',
+        'Позаконазол таблетки: 300 мг (3 таблетки по 100 мг) двічі в день 1, далі 300 мг раз на добу; з їжею чи без, таблетки не ділити й не розжовувати. Корекція за функцією нирок не потрібна',
+        NOXAFIL,
+      ),
+      p(
+        'caution',
+        'Флуконазол: стандарт низького ризику в калькуляторі — 50 мг на добу (за протоколами NSSG), а NCCN Myeloma для профілактики дріжджових інфекцій дає 400 мг на добу. Дозу обирає лікар',
+        NCCN_MM_VIRAL,
       ),
     ],
   },

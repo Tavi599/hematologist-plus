@@ -130,6 +130,21 @@ describe('course draft', () => {
     expect(parseCourseCard(JSON.stringify(damaged))).toBeNull()
   })
 
+  it('opens a card saved before hepatitis B prophylaxis and posaconazole were added', () => {
+    const card = courseCard('r-chop-21', {
+      ...laidOut(),
+      support: { ...initialCourseState().support, antiviral: true },
+    })
+    const { hbv: _hbv, ...olderSupport } = card.state.support
+    const { antifungalAgent: _agent, ...olderState } = card.state
+    const older = { ...card, state: { ...olderState, support: olderSupport } }
+
+    const opened = parseCourseCard(JSON.stringify(older))
+    expect(opened?.state.support.antiviral).toBe(true)
+    expect(opened?.state.support.hbv).toBe(false)
+    expect(opened?.state.antifungalAgent).toBe('fluconazole')
+  })
+
   it('leaves the measurements alone when it takes the identity out', () => {
     const stripped = withoutPersonal(laidOut())
     expect(stripped.patientForm.fullName).toBe('')

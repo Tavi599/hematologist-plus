@@ -4,6 +4,7 @@ import type { ClearanceWeight, RenalBandLevel } from '../../domain'
 import type { AdministrationMode, SheetChoice } from '../../lib/course-input'
 import type { RowPlan } from '../../lib/row-plan'
 import type {
+  AntifungalAgent,
   AntiviralAgent,
   GastroAgent,
   SupportCategory,
@@ -59,6 +60,7 @@ export interface CourseState {
   support: Record<SupportCategory, boolean>
   thromboAgent: ThromboAgent
   antiviralAgent: AntiviralAgent
+  antifungalAgent: AntifungalAgent
   gastroAgent: GastroAgent
   /** Cyclophosphamide items the physician has added mesna to. */
   mesnaFor: string[]
@@ -100,6 +102,7 @@ export function initialCourseState(): CourseState {
     support: NO_SUPPORT,
     thromboAgent: 'apixaban',
     antiviralAgent: 'aciclovir',
+    antifungalAgent: 'fluconazole',
     gastroAgent: 'tablet',
     mesnaFor: [],
     chosenRoutes: {},

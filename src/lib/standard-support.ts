@@ -34,6 +34,7 @@ export const SUPPORT_CATEGORIES = [
   'pneumocystis',
   'antifungal',
   'antibacterial',
+  'hbv',
   'gastroprotection',
   'allopurinol',
   'thrombosis',
@@ -46,6 +47,7 @@ const CATEGORY_DRUGS: Record<SupportCategory, readonly string[]> = {
   pneumocystis: ['co-trimoxazole'],
   antifungal: ['fluconazole', 'posaconazole', 'voriconazole'],
   antibacterial: ['levofloxacin', 'ciprofloxacin'],
+  hbv: ['entecavir'],
   gastroprotection: ['omeprazole'],
   allopurinol: ['allopurinol'],
   thrombosis: ['acetylsalicylic-acid', 'apixaban', 'enoxaparin'],
@@ -76,27 +78,83 @@ export const ANTIVIRAL_AGENTS = ['aciclovir', 'valaciclovir'] as const
 export type AntiviralAgent = (typeof ANTIVIRAL_AGENTS)[number]
 
 /**
- * The drugs that make a kind of prophylaxis part of the course, per the NSSG myeloma protocols:
- * aciclovir with a proteasome inhibitor or an anti-CD38 antibody (for the whole treatment and three
- * months after), thromboprophylaxis with an immunomodulatory drug. Such a kind opens switched on.
+ * Antifungal prophylaxis: fluconazole 50 mg a day, the low-risk standard, or posaconazole, the
+ * label's prophylaxis for remission induction of AML or MDS and for GvHD after a transplant.
+ */
+export const ANTIFUNGAL_AGENTS = ['fluconazole', 'posaconazole'] as const
+export type AntifungalAgent = (typeof ANTIFUNGAL_AGENTS)[number]
+
+/** Purine analogues, bendamustine, alemtuzumab and PI3K inhibitors (NCCN CLL, Supportive Care). */
+const CLL_PROPHYLAXIS_DRUGS = [
+  'fludarabine',
+  'cladribine',
+  'pentostatin',
+  'bendamustine',
+  'alemtuzumab',
+  'idelalisib',
+  'duvelisib',
+]
+
+/**
+ * The drugs that make a kind of prophylaxis part of the course. Such a kind opens switched on.
+ * - Aciclovir with a proteasome inhibitor or a monoclonal antibody of myeloma, anti-CD38,
+ *   elotuzumab or a bispecific (NSSG myeloma protocols; NCCN Multiple Myeloma, MYEL-K).
+ * - Aciclovir and co-trimoxazole with a purine analogue, bendamustine, alemtuzumab or a PI3K
+ *   inhibitor (NCCN CLL, Supportive Care for Patients with CLL/SLL).
+ * - Thromboprophylaxis with an immunomodulatory drug (NSSG myeloma protocols).
  */
 const INDICATED_BY: Partial<Record<SupportCategory, readonly string[]>> = {
-  antiviral: ['bortezomib', 'carfilzomib', 'ixazomib', 'daratumumab', 'isatuximab'],
+  antiviral: [
+    'bortezomib',
+    'carfilzomib',
+    'ixazomib',
+    'daratumumab',
+    'isatuximab',
+    'elotuzumab',
+    'teclistamab',
+    'elranatamab',
+    'talquetamab',
+    ...CLL_PROPHYLAXIS_DRUGS,
+  ],
+  pneumocystis: CLL_PROPHYLAXIS_DRUGS,
   thrombosis: ['lenalidomide', 'thalidomide', 'pomalidomide'],
+}
+
+/**
+ * The drugs that make a kind of prophylaxis worth checking, without switching it on: it depends on
+ * a test the calculator does not know. Entecavir with an anti-CD20 antibody is for a patient who
+ * is HBsAg-positive, or HBcAb-positive (NCCN B-Cell Lymphomas, NHODG-B; NCCN CLL).
+ */
+const HINTED_BY: Partial<Record<SupportCategory, readonly string[]>> = {
+  hbv: ['rituximab', 'obinutuzumab'],
+}
+
+function mainDrugsOf(items: CourseItem[], drugIds: readonly string[] | undefined): string[] {
+  return [
+    ...new Set(
+      items
+        .filter((entry) => entry.item.role === 'main')
+        .map((entry) => entry.item.drug_id)
+        .filter((drugId) => drugIds?.includes(drugId)),
+    ),
+  ]
+}
+
+/** For each kind worth checking, the drugs of the regimen that make it so. */
+export function hintedSupport(items: CourseItem[]): Partial<Record<SupportCategory, string[]>> {
+  const result: Partial<Record<SupportCategory, string[]>> = {}
+  for (const category of SUPPORT_CATEGORIES) {
+    const drugs = mainDrugsOf(items, HINTED_BY[category])
+    if (drugs.length > 0) result[category] = drugs
+  }
+  return result
 }
 
 /** For each kind the course calls for, the drugs of the regimen that call for it. */
 export function indicatedSupport(items: CourseItem[]): Partial<Record<SupportCategory, string[]>> {
   const result: Partial<Record<SupportCategory, string[]>> = {}
   for (const category of SUPPORT_CATEGORIES) {
-    const drugs = [
-      ...new Set(
-        items
-          .filter((entry) => entry.item.role === 'main')
-          .map((entry) => entry.item.drug_id)
-          .filter((drugId) => INDICATED_BY[category]?.includes(drugId)),
-      ),
-    ]
+    const drugs = mainDrugsOf(items, INDICATED_BY[category])
     if (drugs.length > 0) result[category] = drugs
   }
   return result
@@ -108,6 +166,7 @@ export const NO_SUPPORT: Record<SupportCategory, boolean> = {
   pneumocystis: false,
   antifungal: false,
   antibacterial: false,
+  hbv: false,
   gastroprotection: false,
   allopurinol: false,
   thrombosis: false,
@@ -189,6 +248,7 @@ export function standardSupportRows(
   thromboAgent: ThromboAgent = 'aspirin',
   antiviralAgent: AntiviralAgent = 'aciclovir',
   gastroAgent: GastroAgent = 'tablet',
+  antifungalAgent: AntifungalAgent = 'fluconazole',
 ): RegimenItem[] {
   const lastDay = Math.max(cycleLengthDays ?? 0, ...items.flatMap((entry) => entry.item.days), 1)
   const cycle = wholeCycle(lastDay)
@@ -314,7 +374,13 @@ export function standardSupportRows(
         }),
       )
     }
-    if (category === 'antifungal' && has('fluconazole')) {
+    if (category === 'antifungal' && antifungalAgent === 'posaconazole' && has('posaconazole')) {
+      result.push(...posaconazoleRows(base, cycle))
+    }
+    if (category === 'hbv' && has('entecavir')) {
+      result.push(entecavirRow(base, cycle))
+    }
+    if (category === 'antifungal' && antifungalAgent === 'fluconazole' && has('fluconazole')) {
       result.push(
         row(base, category, {
           drug_id: 'fluconazole',
@@ -392,6 +458,119 @@ const VALTREX_SMPC = {
   url: 'https://www.medicines.org.uk/emc/product/5467/smpc',
   version: 'ред. 18.06.2026',
   checkedOn: '2026-10-13',
+}
+
+const BARACLUDE_SMPC = {
+  name: 'SmPC Baraclude 0.5 mg film-coated tablets (entecavir, emc), 4.2',
+  url: 'https://www.medicines.org.uk/emc/product/213/smpc',
+  version: 'ред. 01/2021',
+  checkedOn: '2026-12-25',
+}
+
+/**
+ * Entecavir 0.5 mg a day, the label's dose for a patient not treated with a nucleoside before,
+ * for the whole cycle. Below 50 mL/min the label lowers the daily dose with the oral solution, which
+ * Ukraine has not registered (State Register, 22.12.2026: tablets of 0.5 and 1 mg only), or keeps
+ * the 0.5 mg tablet and lengthens the interval: every 48 h is offered as every other day; every
+ * 72 h and every 5-7 days the calculator cannot lay out, so the note says so.
+ */
+function entecavirRow(
+  base: Pick<RegimenItem, 'regimen_id' | 'sort_order'>,
+  cycle: number[],
+): RegimenItem {
+  const band = (
+    crclMin: number,
+    crclMax: number,
+    dose: number,
+    uk: string,
+    en: string,
+    everyOtherDay = false,
+  ): RegimenItem['renal_bands'][number] => ({
+    crcl_min: crclMin,
+    crcl_max: crclMax,
+    dose_value: dose,
+    administrations_per_day: 1,
+    withhold: null,
+    dose_min: null,
+    dose_max: null,
+    interval_min: null,
+    ...(everyOtherDay ? { every_other_day_full: true as const } : {}),
+    notes: { uk, en },
+    source: BARACLUDE_SMPC,
+  })
+  return row(base, 'hbv', {
+    drug_id: 'entecavir',
+    route: 'oral',
+    dose_value: 0.5,
+    days: cycle,
+    renal_bands: [
+      band(
+        30,
+        49,
+        0.25,
+        'SmPC: КК 30–49 — 0,25 мг раз на добу (розчином) або 0,5 мг кожні 48 год. Розчину ентекавіру в Україні не зареєстровано: таблетка 0,5 мг через день.',
+        'SmPC: CrCl 30-49, 0.25 mg once a day (as the solution) or 0.5 mg every 48 h. No entecavir solution is registered in Ukraine: the 0.5 mg tablet every other day.',
+        true,
+      ),
+      band(
+        10,
+        29,
+        0.15,
+        'SmPC: КК 10–29 — 0,15 мг раз на добу (розчином) або 0,5 мг кожні 72 год. Розчину в Україні не зареєстровано: таблетка 0,5 мг кожні 72 год — дні виставити вручну.',
+        'SmPC: CrCl 10-29, 0.15 mg once a day (as the solution) or 0.5 mg every 72 h. No solution is registered in Ukraine: the 0.5 mg tablet every 72 h, days set by hand.',
+      ),
+      band(
+        0,
+        9,
+        0.05,
+        'SmPC: КК < 10, гемодіаліз або ПАПД — 0,05 мг раз на добу (розчином) або 0,5 мг кожні 5–7 днів; у дні гемодіалізу — після сеансу. Розчину в Україні не зареєстровано: таблетка 0,5 мг кожні 5–7 днів — дні виставити вручну.',
+        'SmPC: CrCl < 10, haemodialysis or CAPD, 0.05 mg once a day (as the solution) or 0.5 mg every 5-7 days; on dialysis days, after the session. No solution is registered in Ukraine: the 0.5 mg tablet every 5-7 days, days set by hand.',
+      ),
+    ],
+    notes: {
+      uk: 'Профілактика реактивації гепатиту B: ентекавір 0,5 мг раз на добу (SmPC, хворі без попереднього лікування нуклеозидами). NCCN: перед анти-CD20 — HBsAg і анти-HBc (HBcAb) усім; профілактика рекомендована при HBsAg+, при анти-HBc+ — переважно теж (при високому титрі анти-HBs можна лише стежити за ДНК HBV). Ламівудину уникати. ДНК HBV щомісяця під час лікування, далі кожні 3 місяці; профілактику продовжують до 12 місяців після завершення лікування. Додано перемикачем «Супровід за стандартом».',
+      en: 'Hepatitis B reactivation prophylaxis: entecavir 0.5 mg once a day (SmPC, patients not treated with nucleosides before). NCCN: HBsAg and HBcAb in everyone before anti-CD20; prophylaxis is recommended when HBsAg-positive and preferred when HBcAb-positive (with a high anti-HBs titre HBV DNA may be followed instead). Avoid lamivudine. HBV DNA monthly during treatment, then every 3 months; prophylaxis continues for up to 12 months after treatment ends. Added by the «Standard support» switch.',
+    },
+  })
+}
+
+/**
+ * Posaconazole tablets, the label's prophylaxis: 300 mg twice on the first day, then 300 mg once a
+ * day. Renal function changes nothing. Source: SmPC Noxafil 100 mg gastro-resistant tablets (emc,
+ * product 5388, rev. 16.07.2026), 4.1-4.2, read 2026-12-25; registered in Ukraine as 100 mg
+ * gastro-resistant tablets (Посотеро, State Register 22.12.2026).
+ */
+function posaconazoleRows(
+  base: Pick<RegimenItem, 'regimen_id' | 'sort_order'>,
+  cycle: number[],
+): RegimenItem[] {
+  const first = cycle[0] ?? 1
+  const rest = cycle.filter((day) => day !== first)
+  const note = {
+    uk: 'Протигрибкова профілактика високого ризику: позаконазол таблетки, 300 мг (3 таблетки по 100 мг) двічі в день 1, далі 300 мг раз на добу; незалежно від їжі, таблетки не ділити й не розжовувати. SmPC: при індукції ремісії ГМЛ чи МДС з очікуваною тривалою нейтропенією і при РТПХ після трансплантації; при ГМЛ/МДС почати за кілька днів до очікуваної нейтропенії і продовжити 7 днів після нейтрофілів > 0,5 ×10⁹/л — дні обирає лікар. NCCN AML: позаконазол знижує частоту грибкових інфекцій порівняно з флуконазолом. Сильний інгібітор CYP3A4: венетоклакс, вінкристин, мідостаурин, циклоспорин, такролімус — звірити дози. Корекція за функцією нирок не потрібна. Додано перемикачем «Супровід за стандартом».',
+    en: 'High-risk antifungal prophylaxis: posaconazole tablets, 300 mg (three 100 mg tablets) twice on day 1, then 300 mg once a day; with or without food, not split or chewed. SmPC: remission induction of AML or MDS with expected long neutropenia, and GvHD after a transplant; in AML/MDS start a few days before the expected neutropenia and continue 7 days after neutrophils exceed 0.5 ×10⁹/L, the physician sets the days. NCCN AML: posaconazole lowers fungal infections compared with fluconazole. A strong CYP3A4 inhibitor: venetoclax, vincristine, midostaurin, ciclosporin, tacrolimus, check the doses. No renal adjustment. Added by the «Standard support» switch.',
+  }
+  const loading = row(base, 'antifungal', {
+    drug_id: 'posaconazole',
+    route: 'oral',
+    dose_value: 300,
+    days: [first],
+    administrations_per_day: 2,
+    interval_min: 720,
+    notes: note,
+  })
+  if (rest.length === 0) return [loading]
+  return [
+    loading,
+    row(base, 'antifungal', {
+      id: `${STANDARD_ID_PREFIX}antifungal.maintenance`,
+      drug_id: 'posaconazole',
+      route: 'oral',
+      dose_value: 300,
+      days: rest,
+      notes: note,
+    }),
+  ]
 }
 
 const LEVOFLOXACIN_SMPC = {

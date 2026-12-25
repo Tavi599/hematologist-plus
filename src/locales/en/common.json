@@ -347,6 +347,7 @@
       "pneumocystis": "Pneumocystis pneumonia prophylaxis",
       "antifungal": "Antifungal prophylaxis",
       "antibacterial": "Antibacterial prophylaxis",
+      "hbv": "Hepatitis B reactivation prophylaxis",
       "gastroprotection": "Gastroprotection",
       "allopurinol": "Allopurinol (tumour lysis prophylaxis)",
       "ownRows": "Rows of the regimen: {{count}}",
@@ -356,6 +357,7 @@
         "pneumocystis": "Adds co-trimoxazole 480 mg on Mon, Wed and Fri",
         "antifungal": "Adds fluconazole 50 mg a day for the whole cycle",
         "antibacterial": "Adds levofloxacin 500 mg once a day for the whole cycle",
+        "hbv": "Adds entecavir 0.5 mg once a day for the whole cycle",
         "allopurinol": "Adds allopurinol 300 mg once a day, days 1-7"
       },
       "thrombosis": "Thromboprophylaxis",
@@ -377,6 +379,17 @@
       "antiviralAgentName": {
         "aciclovir": "Aciclovir",
         "valaciclovir": "Valaciclovir"
+      },
+      "antifungalAgent": {
+        "fluconazole": "Adds fluconazole 50 mg a day for the whole cycle",
+        "posaconazole": "Adds posaconazole 300 mg twice on day 1, then 300 mg once a day"
+      },
+      "antifungalAgentName": {
+        "fluconazole": "Fluconazole",
+        "posaconazole": "Posaconazole"
+      },
+      "hinted": {
+        "hbv": "Check HBsAg and HBcAb: if positive, prophylaxis (NCCN). Drug: {{drugs}}"
       },
       "gastroAgent": {
         "tablet": "Adds omeprazole 20 mg by mouth once a day for the whole cycle",

@@ -190,6 +190,7 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
     // NSSG's standard with an immunomodulatory drug; aspirin is for a patient with no other risk.
     thromboAgent,
     antiviralAgent,
+    antifungalAgent,
     gastroAgent,
     // Cyclophosphamide items the physician has added mesna to; the protocol's own mesna is apart.
     mesnaFor,
@@ -226,6 +227,7 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
     support: setSupport,
     thromboAgent: setThromboAgent,
     antiviralAgent: setAntiviralAgent,
+    antifungalAgent: setAntifungalAgent,
     gastroAgent: setGastroAgent,
     mesnaFor: setMesnaFor,
     chosenRoutes: setChosenRoutes,
@@ -397,6 +399,7 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
                         thromboAgent,
                         antiviralAgent,
                         gastroAgent,
+                        antifungalAgent,
                       ),
                       variants,
                     ),
@@ -435,6 +438,7 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
       thromboAgent,
       antiviralAgent,
       gastroAgent,
+      antifungalAgent,
       chosenDoses,
       chosenModifiers,
       administrationModes,
@@ -476,6 +480,7 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
     })
     setThromboAgent('apixaban')
     setAntiviralAgent('aciclovir')
+    setAntifungalAgent('fluconazole')
     setGastroAgent('tablet')
     setMesnaFor([])
     // Immunoglobulin opens with the department's standard support written out above it: lines
@@ -805,6 +810,8 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
               onThromboAgent={setThromboAgent}
               antiviralAgent={antiviralAgent}
               onAntiviralAgent={setAntiviralAgent}
+              antifungalAgent={antifungalAgent}
+              onAntifungalAgent={setAntifungalAgent}
               gastroAgent={gastroAgent}
               onGastroAgent={setGastroAgent}
             >
