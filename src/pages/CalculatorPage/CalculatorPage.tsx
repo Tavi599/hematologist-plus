@@ -27,7 +27,11 @@ import {
   saveDraft,
   setPersonalInDraft,
 } from '../../lib/course-draft'
-import { initialCourseState, useCourseState } from '../../features/calculator/course-state'
+import {
+  initialCourseState,
+  useCourseState,
+  type CourseState,
+} from '../../features/calculator/course-state'
 import { courseFileTarget } from '../../lib/course-file-name'
 import type { SaveOutcome } from '../../lib/save-folder'
 import { useSaveFolder } from '../../lib/use-save-folder'
@@ -42,6 +46,7 @@ import {
   NO_INFUSION_THERAPY,
 } from '../../features/calculator/supportive-rows'
 import { InfusionTherapyControls } from '../../features/calculator/InfusionTherapyControls'
+import { ResetSheet } from '../../features/calculator/ResetSheet'
 import { PatientForm } from '../../features/calculator/PatientForm'
 import { ScheduleTable } from '../../features/calculator/ScheduleTable'
 import { PreparationTable } from '../../features/calculator/PreparationTable'
@@ -248,11 +253,17 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
   const [keptRegimen, setKeptRegimen] = useState<string | null>(
     urlRegimen ?? (restored ? draft.regimenId : null),
   )
-  if (urlRegimen !== null && urlRegimen !== keptRegimen) setKeptRegimen(urlRegimen)
+  // The address is taken over when it changes, not whenever it differs: the router updates it a
+  // render later than the page, and a regimen just cleared would come back from the old address.
+  const [seenUrlRegimen, setSeenUrlRegimen] = useState(urlRegimen)
+  if (urlRegimen !== seenUrlRegimen) {
+    setSeenUrlRegimen(urlRegimen)
+    if (urlRegimen !== null) setKeptRegimen(urlRegimen)
+  }
   if (urlRegimen === null && pendingRegimen === null && keptRegimen !== null) {
     setPendingRegimen(keptRegimen)
   }
-  const regimenId = urlRegimen ?? pendingRegimen ?? keptRegimen
+  const regimenId = keptRegimen
 
   // A restored course puts its regimen back into the address, and is let go of only once the
   // address carries it: in between, the course must not be left standing with no regimen at all.
@@ -501,7 +512,34 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
       .then(setCardSaved)
   }
 
-  /** A course card opened from a file replaces the course on screen, regimen and all. */
+  /** Another course in place of the one on screen, regimen and all. */
+  const replaceCourse = (nextRegimenId: string | null, next: CourseState) => {
+    setState(next)
+    // The patient form reads its values at mount, and the switches are the new course's own.
+    setFormKey((current) => current + 1)
+    setPendingRegimen(null)
+    setKeptRegimen(nextRegimenId)
+    setToggledRegimen(nextRegimenId)
+    setPhaseNote(null)
+    setSearchParams(
+      (current) => {
+        const params = new URLSearchParams(current)
+        if (nextRegimenId) params.set('regimen', nextRegimenId)
+        else params.delete('regimen')
+        return params
+      },
+      { replace: true },
+    )
+  }
+
+  /** An empty calculator; only the hospital's header stays, as it is not the patient's. */
+  const resetCourse = () => {
+    replaceCourse(null, { ...initialCourseState(), header })
+    setCardNote(null)
+    setCardSaved(null)
+  }
+
+  /** A course card opened from a file replaces the course on screen. */
   const openCard = (file: File) => {
     void file.text().then((text) => {
       const card = parseCourseCard(text)
@@ -509,23 +547,8 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
         setCardNote('invalid')
         return
       }
-      setState(card.state)
-      // The patient form reads its values at mount, and the switches are the card's own.
-      setFormKey((current) => current + 1)
-      setPendingRegimen(null)
-      setKeptRegimen(card.regimenId)
-      setToggledRegimen(card.regimenId)
-      setPhaseNote(null)
+      replaceCourse(card.regimenId, card.state)
       setCardNote('opened')
-      setSearchParams(
-        (current) => {
-          const params = new URLSearchParams(current)
-          if (card.regimenId) params.set('regimen', card.regimenId)
-          else params.delete('regimen')
-          return params
-        },
-        { replace: true },
-      )
     })
   }
 
@@ -750,6 +773,9 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
           the doses beside it change with it. On a narrow screen the two simply stack. */}
       <aside className={classes.inputs}>
         <Stack gap="sm">
+          <Group justify="flex-end">
+            <ResetSheet warning={t('resetSheet.calculator')} onReset={resetCourse} />
+          </Group>
           <PatientForm key={formKey} initialValues={patientForm} onChange={set.patientForm} />
           <CourseSettings
             catalog={catalog}

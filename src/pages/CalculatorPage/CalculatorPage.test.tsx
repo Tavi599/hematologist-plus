@@ -99,6 +99,25 @@ describe('CalculatorPage', { timeout: 60_000 }, () => {
     expect(within(row).getByText('750 мг')).toBeInTheDocument()
   })
 
+  it('empties the calculator once the reset is confirmed', async () => {
+    renderWithProviders(<CalculatorPage />, REGIMEN_ROUTE)
+    await screen.findByRole('combobox', { name: 'Схема' })
+    await fillPatient()
+    expect(window.localStorage.getItem('hp.courseDraft')).not.toBeNull()
+
+    const press = async (name: string) =>
+      act(async () => fireEvent.click(await screen.findByRole('button', { name })))
+    await press('Скинути лист')
+    // Nothing is touched while the question stands.
+    expect(screen.getByLabelText('Вага, кг')).toHaveValue('80')
+    await press('Так, скинути')
+
+    expect(screen.getByLabelText('Вага, кг')).toHaveValue('')
+    expect(screen.getByRole('combobox', { name: 'Схема' })).toHaveValue('')
+    expect(screen.queryByRole('table', { name: 'Дози', hidden: true })).not.toBeInTheDocument()
+    expect(window.localStorage.getItem('hp.courseDraft')).toBeNull()
+  })
+
   it('calculates no clearance until the sex is chosen', async () => {
     renderWithProviders(<CalculatorPage />, REGIMEN_ROUTE)
     await screen.findByRole('combobox', { name: 'Схема' })

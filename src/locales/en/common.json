@@ -46,6 +46,14 @@
     "empty": "Add at least one line, then the sheet can be previewed and saved.",
     "noDate": "Set day 1: the dates of the sheet count from it."
   },
+  "resetSheet": {
+    "button": "Reset the sheet",
+    "title": "Reset the sheet?",
+    "calculator": "The patient, the regimen, every dose change and written line, and the draft on this device will be deleted. The hospital header stays. This cannot be undone, unless you saved the course card to a file.",
+    "freeSheet": "All the orders, the name and the record number, and the draft on this device will be deleted. Day 1 becomes today. The hospital header stays. This cannot be undone.",
+    "cancel": "Keep it",
+    "confirm": "Yes, reset"
+  },
   "calculator": {
     "title": "Dose calculator",
     "patient": {

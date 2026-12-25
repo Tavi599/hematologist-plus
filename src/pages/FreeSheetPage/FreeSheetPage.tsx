@@ -1,4 +1,4 @@
-import { Card, Stack, Switch, Text, TextInput, Title } from '@mantine/core'
+import { Card, Group, Stack, Switch, Text, TextInput, Title } from '@mantine/core'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -8,6 +8,7 @@ import { CourseExport } from '../../features/calculator/CourseExport'
 import { HospitalHeader } from '../../features/calculator/HospitalHeader'
 import { isWritten } from '../../features/calculator/manual-rows'
 import { ManualRowsEditor } from '../../features/calculator/ManualRows'
+import { ResetSheet } from '../../features/calculator/ResetSheet'
 import { SaveFolderCard } from '../../features/calculator/SaveFolder'
 import type { CatalogIndex } from '../../lib/catalog-index'
 import { personalInDraft, setPersonalInDraft } from '../../lib/course-draft'
@@ -79,9 +80,16 @@ function FreeSheet({ catalog }: { catalog: CatalogIndex }) {
       <Stack gap="sm" className={classes.results}>
         <Card withBorder component="section">
           <Stack gap="xs">
-            <Title order={2} size="h4">
-              {t('freeSheet.rows')}
-            </Title>
+            <Group justify="space-between" gap="xs">
+              <Title order={2} size="h4">
+                {t('freeSheet.rows')}
+              </Title>
+              <ResetSheet
+                warning={t('resetSheet.freeSheet')}
+                // The hospital's header stays: it is not the patient's.
+                onReset={() => change({ ...initialFreeSheet(), header: sheet.header })}
+              />
+            </Group>
             <Text size="xs" c="dimmed">
               {t('freeSheet.rowsHint')}
             </Text>

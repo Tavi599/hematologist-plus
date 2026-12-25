@@ -85,6 +85,33 @@ describe('FreeSheetPage', () => {
     expect(await screen.findByDisplayValue('Sol. NaCl 0,9% — 400,0')).toBeInTheDocument()
   })
 
+  it('empties the sheet only once the reset is confirmed, and keeps the hospital header', async () => {
+    const header = { ...initialFreeSheet().header, hospitalId: 'x', institution: 'Моя лікарня' }
+    const row = {
+      id: 'm1',
+      what: 'Рядок для скидання',
+      how: '',
+      days: [1],
+      hour: null,
+      block: 'ward' as const,
+    }
+    saveFreeSheet({ ...initialFreeSheet(), fullName: 'Петренко Іван', header, rows: [row] }, true)
+    renderWithProviders(<FreeSheetPage />)
+    const press = async (name: string) =>
+      act(async () => fireEvent.click(await screen.findByRole('button', { name })))
+
+    await press('Скинути лист')
+    await press('Не скидати')
+    expect(screen.getByDisplayValue('Рядок для скидання')).toBeInTheDocument()
+
+    await press('Скинути лист')
+    await press('Так, скинути')
+    expect(screen.queryByDisplayValue('Рядок для скидання')).not.toBeInTheDocument()
+    expect(screen.queryByDisplayValue('Петренко Іван')).not.toBeInTheDocument()
+    expect(screen.getByDisplayValue('Моя лікарня')).toBeInTheDocument()
+    expect(loadFreeSheet()).toBeNull()
+  })
+
   it('keeps no name on the device without consent, and lets an old sheet go', () => {
     const named = { ...initialFreeSheet(), fullName: 'Петренко Іван', rows: [] }
     saveFreeSheet(named, false)
