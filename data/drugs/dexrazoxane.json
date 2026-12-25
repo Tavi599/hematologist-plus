@@ -1,0 +1,30 @@
+{
+  "$comment": "Додано 2026-12-25 як антидот при екстравазації антрациклінів (сторінка невідкладних станів). У Державному реєстрі України (зріз від 24.12.2026) препарату немає.",
+  "id": "dexrazoxane",
+  "name": {
+    "uk": "Дексразоксан",
+    "en": "Dexrazoxane"
+  },
+  "amount_unit": "mg",
+  "availability": "unavailable",
+  "sources": [
+    {
+      "name": "EMC SmPC: Savene (dexrazoxane)",
+      "url": "https://www.medicines.org.uk/emc/product/100135/smpc",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "name": "Державний реєстр лікарських засобів України (відкриті дані, reestr.csv, drlz.com.ua / data.gov.ua)",
+      "url": "https://data.gov.ua/dataset/fded13b8-4e2c-4c48-bf14-65d0e3106463",
+      "version": "зріз від 24.12.2026: не знайдено",
+      "checkedOn": "2026-12-25"
+    }
+  ],
+  "presentations": [
+    {
+      "key": "v500",
+      "form": "vial",
+      "strength_amount": 500
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { DOMAIN_DEFAULTS } from '../../domain/config'
 import { calvertDose, cockcroftGault, creatinineToMgDl } from '../../domain/renal'
 import type { CreatinineUnit } from '../../domain/types'
 import { AGE, HEIGHT, num, SEX, t, WEIGHT } from './build'
+import { CUMULATIVE_SCORES } from './cumulative'
 import { EVERYDAY_SCORES } from './everyday'
 import { performanceStatus } from './performance'
 import type { Field, Score, Values } from './types'
@@ -353,5 +354,6 @@ export const GENERAL_SCORES: Score[] = [
   calvert,
   calcium,
   anc,
+  ...CUMULATIVE_SCORES,
   ...EVERYDAY_SCORES,
 ]
