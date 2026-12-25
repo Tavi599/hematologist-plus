@@ -330,6 +330,8 @@ describe('score groups', () => {
       'car-hematotox',
       'lugano-stage',
       'deauville',
+      'lugano-pet-response',
+      'lugano-ct-response',
     ])
     expect(scoresForDisease('nope')).toEqual([])
   })

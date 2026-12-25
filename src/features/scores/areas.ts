@@ -113,7 +113,7 @@ export const RISK_AREAS: Area[] = [
   {
     id: 'aml',
     title: t('Гостра мієлоїдна лейкемія', 'Acute myeloid leukaemia'),
-    scoreIds: ['eln-2022', 'eln-2024', 'ferrara-fitness'],
+    scoreIds: ['eln-2022', 'eln-2024', 'ferrara-fitness', 'eln-aml-response'],
     diseases: ['aml'],
   },
   {
@@ -137,7 +137,7 @@ export const RISK_AREAS: Area[] = [
   {
     id: 'cml',
     title: t('Хронічна мієлоїдна лейкемія', 'Chronic myeloid leukaemia'),
-    scoreIds: ['elts', 'sokal', 'hasford', 'eutos'],
+    scoreIds: ['elts', 'sokal', 'hasford', 'eutos', 'eln-cml-milestones'],
     diseases: ['cml'],
   },
   {
@@ -173,7 +173,7 @@ export const RISK_AREAS: Area[] = [
     id: 'lymphoma',
     shared: true,
     title: t('Будь-яка лімфома', 'Any lymphoma'),
-    scoreIds: ['lugano-stage', 'deauville'],
+    scoreIds: ['lugano-stage', 'deauville', 'lugano-pet-response', 'lugano-ct-response'],
     diseases: [
       'dlbcl',
       'hgbl',
@@ -262,6 +262,7 @@ export const RISK_AREAS: Area[] = [
     title: t('Множинна мієлома', 'Multiple myeloma'),
     scoreIds: [
       'slim-crab',
+      'imwg-response',
       'iss',
       'r-iss',
       'r2-iss',

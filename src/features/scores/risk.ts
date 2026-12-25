@@ -11,6 +11,7 @@ import { TRANSPLANT_COMPLICATION_SCORES } from './transplant-complications'
 import { mascc } from './mascc'
 import { MYELOPROLIFERATIVE_SCORES } from './myeloproliferative'
 import { PLASMA_CELL_SCORES } from './plasma-cell'
+import { RESPONSE_SCORES } from './response'
 import { hctCi } from './transplant'
 import type { Field, Outcome, Score, Source, Text2, Tone, Values } from './types'
 
@@ -2187,4 +2188,5 @@ export const RISK_SCORES: Score[] = [
   ...MPN_SURVIVAL_SCORES,
   ...TRANSPLANT_COMPLICATION_SCORES,
   ...LYMPHOID_CRITERIA_SCORES,
+  ...RESPONSE_SCORES,
 ]
