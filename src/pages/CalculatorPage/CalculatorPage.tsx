@@ -58,6 +58,7 @@ import { InteractionList } from '../../features/calculator/InteractionList'
 import { courseInteractions } from '../../lib/course-interactions'
 import { CatalogGate } from '../../features/catalog/CatalogGate'
 import { WithRegister } from '../../features/register/WithRegister'
+import { BaselineTestsCard, CycleCheckCard } from '../../features/cycle-check/CycleCheck'
 import { RegimenEvidence } from '../../features/catalog/RegimenEvidence'
 import type { CatalogIndex } from '../../lib/catalog-index'
 import { StandardSupport } from '../../features/calculator/StandardSupport'
@@ -857,6 +858,15 @@ function Calculator({ catalog }: { catalog: CatalogIndex }) {
           </Card>
         )}
         {regimen && <RegimenEvidence regimen={regimen} />}
+        {/* Another regimen has thresholds of its own; the counts belong to the patient's day and
+            are typed afresh with it. */}
+        <CycleCheckCard
+          key={regimenId ?? 'none'}
+          catalog={catalog}
+          regimenId={regimenId}
+          cycleNumber={courseSettings.cycleNumber}
+        />
+        <BaselineTestsCard items={ownItems} />
 
         {!measured && items.length > 0 && (
           <MissingDataAlert items={items} missing={missing} invalid={patientIssues} />

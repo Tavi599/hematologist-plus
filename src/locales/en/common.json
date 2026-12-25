@@ -54,6 +54,36 @@
     "cancel": "Keep it",
     "confirm": "Yes, reset"
   },
+  "cycleCheck": {
+    "title": "May the cycle start",
+    "hint": "counts against the protocol",
+    "anc": "Neutrophils",
+    "platelets": "Platelets",
+    "ancLabel": "Neutrophils, ×10⁹/L",
+    "plateletsLabel": "Platelets, ×10⁹/L",
+    "fullDose": "Full dose: {{count}}",
+    "noThreshold": "The protocol names no threshold",
+    "noRule": "The protocols read give no blood count thresholds for this regimen or cycle.",
+    "firstCycle": "The thresholds of the protocol are for cycle 2 onwards. Before the first the decision depends on what causes the cytopenia.",
+    "verdict": {
+      "start": "The blood count allows the cycle to start",
+      "caution": "Start with caution",
+      "reduce": "Start at a reduced dose",
+      "delay": "Delay"
+    },
+    "startNote": "First check the rest: fever, signs of infection and the toxicity of the last cycle.",
+    "marrow": "When the marrow disease lowers the counts, the protocol allows going below these thresholds.",
+    "source": "Thresholds:",
+    "noDoseChange": "The doses in the table do not change by this: the physician enters a reduction.",
+    "organs": "Kidneys and liver: what the labels say",
+    "organ": { "renal": "kidneys", "hepatic": "liver" },
+    "tests": {
+      "title": "Tests before treatment",
+      "hint": "by the drugs of the regimen",
+      "byDrug": "Because of the drugs of this regimen",
+      "common": "Before any anticancer treatment"
+    }
+  },
   "calculator": {
     "title": "Dose calculator",
     "patient": {
