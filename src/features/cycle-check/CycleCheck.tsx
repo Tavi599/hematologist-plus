@@ -153,6 +153,15 @@ export function CycleCheckCard({
                       {t(`cycleCheck.organ.${caution.condition as 'renal' | 'hepatic'}`)}
                     </Badge>
                     <b>{localize(catalog.drugs.get(entry.drugId)!.name, language)}:</b>{' '}
+                    <Text
+                      span
+                      inherit
+                      fw={600}
+                      c={caution.level === 'contraindicated' ? 'red' : undefined}
+                    >
+                      {t(`cautionLevel.${caution.level}`)}
+                    </Text>
+                    {'. '}
                     {localize(caution.notes, language)}{' '}
                     <Anchor href={caution.source.url} target="_blank" rel="noreferrer" size="xs">
                       {caution.source.name}
