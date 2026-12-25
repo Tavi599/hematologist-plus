@@ -1434,7 +1434,7 @@
   },
   "afav": {
     "title": "Antifungal and antiviral drugs",
-    "lead": "A reference by class: spectrum, indications, monitoring, adverse effects, interactions, kidney and liver. These are single facts cut out of the MSD Manual Professional (Ukrainian edition) and the infection sections of NCCN guidelines (B-cell lymphomas, CLL, myeloma, AML), not a retelling; each class links its sources and the date checked. Doses appear only where a source gives a number, otherwise «без розрахунку»: MSD gives no dose for most of these drugs. The NCCN guideline «Prevention and Treatment of Cancer-Related Infections» was not read. The fact text itself is in Ukrainian.",
+    "lead": "A reference by class: doses, spectrum, indications, monitoring, adverse effects, interactions, kidney and liver; plus treatment by pathogen and azole interactions. The facts are cut out of the MSD Manual Professional (Ukrainian edition), the infection sections of NCCN guidelines, official labels (State Register, EMA, FDA) and the open ECIL, AGIHO and ECMM guidelines; each block links its sources and the date checked. Doses and organ corrections come from the labels in a short retelling by Claude that no physician has checked: compare with the label of your product before prescribing. No calculation uses these doses. The NCCN guideline «Prevention and Treatment of Cancer-Related Infections» was not read. The fact text itself is in Ukrainian.",
     "search": "Search by drug or fact",
     "searchNone": "Nothing found.",
     "group": {
@@ -1453,7 +1453,29 @@
     "register": "State Register of Medicinal Products",
     "sources": "Sources:",
     "checkedOn": "checked",
-    "classFacts": "The class as a whole"
+    "classFacts": "The class as a whole",
+    "pathogens": {
+      "title": "Treatment by pathogen",
+      "hint": "A short retelling of open guidelines, not checked by a physician. The letter is the strength of the recommendation (A strong, D against), the Roman numeral the quality of evidence. Drug doses are on the class cards.",
+      "seeClass": "Doses:",
+      "topic": {
+        "first": "First line",
+        "alternative": "Alternative",
+        "salvage": "Second line",
+        "support": "Also",
+        "avoid": "Avoid",
+        "duration": "Duration",
+        "monitoring": "Monitoring",
+        "prevention": "Prevention",
+        "discrepancy": "Sources disagree"
+      }
+    },
+    "azoles": {
+      "title": "Azoles and haematological drugs",
+      "hint": "What to do with the dose of the haematological drug when an azole is added. From the labels, in a short retelling not checked by a physician. Review the dose again once the azole is stopped.",
+      "strong": "Strong CYP3A4 inhibitors",
+      "moderate": "Moderate"
+    }
   },
   "appearance": {
     "palette": "Palette: {{current}}",

@@ -1,8 +1,6 @@
 import {
   Anchor,
   Badge,
-  Card,
-  Collapse,
   Group,
   List,
   Popover,
@@ -11,9 +9,8 @@ import {
   Text,
   TextInput,
   Title,
-  UnstyledButton,
 } from '@mantine/core'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { CatalogIndex } from '../../lib/catalog-index'
@@ -30,42 +27,12 @@ import {
   type Group as AgentGroup,
   type SourceId,
 } from './agents'
-
-function Fold({
-  title,
-  children,
-  defaultOpen = false,
-  id,
-}: {
-  title: string
-  children: ReactNode
-  defaultOpen?: boolean
-  id?: string
-}) {
-  const [open, setOpen] = useState(defaultOpen)
-  return (
-    <Card withBorder component="section" id={id} style={{ scrollMarginTop: 60 }}>
-      <UnstyledButton
-        onClick={() => setOpen((shown) => !shown)}
-        aria-expanded={open}
-        w="100%"
-        style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}
-      >
-        <Title order={3} size="h4">
-          {title}
-        </Title>
-        <Text c="dimmed" aria-hidden>
-          {open ? '▴' : '▾'}
-        </Text>
-      </UnstyledButton>
-      <Collapse expanded={open}>
-        <Stack gap="xs" pt={6}>
-          {children}
-        </Stack>
-      </Collapse>
-    </Card>
-  )
-}
+import { findAzoleInteractions } from './azole-interactions'
+import { AzoleInteractionsBlock } from './AzoleInteractionsBlock'
+import { Fold } from './Fold'
+import { findPathogens } from './pathogens'
+import { PathogensBlock } from './PathogensBlock'
+import { SourceLine } from './SourceLine'
 
 /** The facts of one list grouped under their topic; a fact from another source names it. */
 function FactList({ facts, main }: { facts: Fact[]; main: SourceId | undefined }) {
@@ -117,24 +84,6 @@ function narrow(cls: AfavClass, query: string): AfavClass | null {
   return facts.length + drugs.length > 0 ? { ...cls, facts, drugs } : null
 }
 
-function SourceLine({ ids }: { ids: SourceId[] }) {
-  const { t } = useTranslation()
-  return (
-    <Text size="xs" c="dimmed">
-      {t('afav.sources')}{' '}
-      {ids.map((id, index) => (
-        <span key={id}>
-          {index > 0 && '; '}
-          <Anchor href={SOURCES[id].url} target="_blank" rel="noreferrer" size="xs">
-            {SOURCES[id].label}
-          </Anchor>{' '}
-          ({t('afav.checkedOn')} {SOURCES[id].checkedOn})
-        </span>
-      ))}
-    </Text>
-  )
-}
-
 /** What the catalog or the State Register says about the drug, as a badge. */
 function DrugBadge({ drug, catalog }: { drug: AfavDrug; catalog: CatalogIndex }) {
   const { t } = useTranslation()
@@ -176,7 +125,7 @@ function DrugBadge({ drug, catalog }: { drug: AfavDrug; catalog: CatalogIndex })
           <Anchor href={REGISTER_URL} target="_blank" rel="noreferrer" size="xs">
             {t('afav.register')}
           </Anchor>
-          , {t('afav.checkedOn')} {REGISTER_CHECKED_ON}
+          , {t('afav.checkedOn')} {drug.register.checkedOn ?? REGISTER_CHECKED_ON}
         </Text>
       </Popover.Dropdown>
     </Popover>
@@ -313,7 +262,8 @@ function Discrepancies() {
 const GROUPS: AgentGroup[] = ['antifungal', 'antiviral']
 
 /**
- * The antifungal and antiviral reference: a search box, the haematology summary, the classes as
+ * The antifungal and antiviral reference: a search box, the haematology summary, treatment by
+ * pathogen, azoles against haematological drugs, the classes as
  * folded cards under two headings (the one named in `?class=` opens at once) and the list of
  * places where a source and the catalog differ.
  */
@@ -332,6 +282,10 @@ export function AntifungalsAntiviralsReference({
     return narrowed ? [narrowed] : []
   })
 
+  const pathogens = findPathogens(needle)
+  const interactions = findAzoleInteractions(needle)
+  const nothing = shown.length + pathogens.length + interactions.length === 0
+
   // A link from another page (`?class=`) lands on its card, not on the top of a long page.
   useEffect(() => {
     if (linked === undefined) return
@@ -347,6 +301,12 @@ export function AntifungalsAntiviralsReference({
         onChange={(event) => setQuery(event.currentTarget.value)}
       />
       {needle === '' && <HemeSummary />}
+      <PathogensBlock key={`pathogens-${needle}`} sections={pathogens} forceOpen={needle !== ''} />
+      <AzoleInteractionsBlock
+        key={`azoles-${needle}`}
+        rows={interactions}
+        forceOpen={needle !== ''}
+      />
       {GROUPS.map((group) => {
         const own = shown.filter((cls) => cls.group === group)
         if (own.length === 0) return null
@@ -366,7 +326,7 @@ export function AntifungalsAntiviralsReference({
           </Stack>
         )
       })}
-      {needle !== '' && shown.length === 0 && (
+      {nothing && (
         <Text size="sm" c="dimmed">
           {t('afav.searchNone')}
         </Text>
